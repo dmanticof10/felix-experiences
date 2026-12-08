@@ -10,7 +10,7 @@ NN = " "   # narrow non-breaking space
 C = {
   "lang": "fr", "dir": "ltr", "locale": "fr_FR", "lang_name": "Français",
   "price_fmt": "{n}" + NB + "$",
-  "fx": {"to": "EUR", "fallback": 0.86, "fmt": "(≈" + NB + "{n}" + NB + "€)", "locale": "fr-FR"},
+  "fx": {"to": "EUR", "fallback": 0.92, "fmt": "(≈" + NB + "{n}" + NB + "€)", "locale": "fr-FR"},
 
   # ---------- commun ----------
   "nav": [("home", "Accueil"), ("experiences", "Les ateliers"), ("about", "Notre histoire")],
