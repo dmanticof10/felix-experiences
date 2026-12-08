@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reserve your place · Felix Experiences</title>
+<meta name="description" content="Request your evening in under a minute. No card needed. Daniel confirms personally by WhatsApp and you pay on the day.">
+<link rel="canonical" href="https://felix-experiences.netlify.app/en/book/">
+<link rel="alternate" hreflang="en" href="https://felix-experiences.netlify.app/en/book/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Felix Experiences">
+<meta property="og:title" content="Reserve your place · Felix Experiences"><meta property="og:description" content="Request your evening in under a minute. No card needed. Daniel confirms personally by WhatsApp and you pay on the day.">
+<meta property="og:url" content="https://felix-experiences.netlify.app/en/book/"><meta property="og:image" content="https://felixexperiences.netlify.app/og.jpg"><meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FBF8F3">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+</head>
+<body class="page-book">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../../en/" aria-label="Felix Experiences, home"><span class="l1">Felix</span><span class="l2">Experiences</span></a>
+    <nav class="nav" aria-label="Main"><a href="../../en/">Home</a><a href="../../en/experiences/">Experiences</a><a href="../../en/about/">Our story</a></nav>
+    <div class="header-actions"><a class="btn btn-primary btn-sm hide-m" href="../../en/book/">Reserve</a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="mnav" data-open="Menu" data-close="Close"><span class="burger" aria-hidden="true"></span><span class="sr">Menu</span></button></div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Mobile"><a href="../../en/">Home</a><a href="../../en/experiences/">Experiences</a><a href="../../en/about/">Our story</a><a class="btn btn-primary wide" href="../../en/book/">Reserve your place</a></nav>
+</header>
+<main id="main">
+
+<section class="hero short"><div class="wrap narrow"><p class="eyebrow reveal">Reserve</p><h1 data-words>Request your evening</h1><p class="lead reveal">Under a minute, nothing to pay, no card details. Daniel confirms personally.</p>
+<ol class="mini-steps reveal"><li><span class="n">1</span><div><b>You send a request</b><span>Nothing is charged or locked in yet.</span></div></li><li><span class="n">2</span><div><b>We confirm by WhatsApp</b><span>Usually within a few hours, with the address.</span></div></li><li><span class="n">3</span><div><b>You pay on the evening</b><span>Card, cash, Mercado Pago or PayPal.</span></div></li></ol></div></section>
+<section class="sec pt0"><div class="wrap book-grid">
+<div class="form-card reveal">
+<form id="booking-form" name="booking" method="POST" action="../../en/book/thanks/" data-netlify="true" netlify-honeypot="company" data-whatsapp="5491125816767" novalidate>
+  <input type="hidden" name="form-name" value="booking"><input type="hidden" name="language" value="en">
+  <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+  <script type="application/json" id="form-text">{"guest": "guest", "guests_word": "guests", "guests_hint_shared": "Up to 12 guests on a shared evening.", "guests_hint_private": "Private evenings are 2 to 20 guests. We'll send the price with your confirmation.", "estimate_label": "Estimated total, paid on the evening", "estimate_note": "Nothing is charged now. You pay when you arrive.", "estimate_private": "Priced on request", "estimate_private_note": "We'll send the price for your private evening with your confirmation.", "err_date": "Please choose a date.", "err_date_past": "Please choose today or a later date.", "err_monday": "We don't host on Mondays. Please choose Tuesday to Sunday.", "err_send": "Sending failed, so your request did not reach us.", "err_send_link": "Send it on WhatsApp instead", "sending": "Sending…", "ok_text": "Thank you, {name}. Your request has reached Daniel, who will reply personally by email or WhatsApp, usually within a few hours.", "wa_intro": "Hi Daniel! I would like to reserve:", "wa_date": "Date", "wa_guests": "Guests", "wa_name": "Name", "wa_prepare": "Please prepare", "lang": "en"}</script>
+  <fieldset><legend>The evening</legend>
+    <div class="field"><span class="label">Experience</span><div class="choices">
+      <label class="choice"><input type="radio" name="experience" id="exp-empanada" value="Empanada workshop" data-price="40" checked><span>Empanada workshop<small>$40 per person</small></span></label>
+      <label class="choice"><input type="radio" name="experience" id="exp-mate" value="Mate workshop" data-price="30"><span>Mate workshop<small>$30 per person</small></span></label>
+    </div></div>
+    <div class="field"><span class="label">Shared or private</span><div class="choices">
+      <label class="choice"><input type="radio" name="format" id="fmt-shared" value="shared" checked><span>Shared evening<small>Join a small group</small></span></label>
+      <label class="choice"><input type="radio" name="format" id="fmt-private" value="private"><span>Private evening<small>Just your group, 2 to 20</small></span></label>
+    </div></div>
+    <div class="two">
+      <div class="field"><label for="date">Preferred date</label><input type="date" id="date" name="date" required><p class="hint">We host Tuesday to Sunday, from 18:00.</p><p class="err">Please choose a date.</p></div>
+      <div class="field"><label for="guests">Number of guests</label><select id="guests" name="guests"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select><p class="hint" id="guests-hint">Up to 12 guests on a shared evening.</p></div>
+    </div>
+    <div class="estimate" id="estimate" aria-live="polite"><span class="label">Estimated total, paid on the evening</span><strong>$80 USD</strong><p>Nothing is charged now. You pay when you arrive.</p></div>
+  </fieldset>
+  <fieldset><legend>About you</legend>
+    <div class="two">
+      <div class="field"><label for="name">Your name</label><input type="text" id="name" name="name" autocomplete="name" required><p class="err">Please enter your name.</p></div>
+      <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required><p class="err">Please enter an email we can reply to.</p></div>
+    </div>
+    <div class="field"><label for="phone">WhatsApp number <span class="opt">(optional)</span></label><input type="tel" id="phone" name="whatsapp" autocomplete="tel" placeholder="+1 555 123 4567" dir="ltr"></div>
+    <div class="field"><span class="label">Anything we should prepare for?</span><div class="checks"><label><input type="checkbox" name="diet_vegetarian" value="Vegetarian"> Vegetarian</label><label><input type="checkbox" name="diet_gluten_free" value="Gluten-free"> Gluten-free</label><label><input type="checkbox" name="diet_no_alcohol" value="No alcohol"> No alcohol</label><label><input type="checkbox" name="access_step_free" value="Step-free access"> Step-free access</label></div></div>
+    <div class="field"><label for="message">Anything else? <span class="opt">(optional)</span></label><textarea id="message" name="message" placeholder="Celebrating something? Travelling with kids?"></textarea></div>
+  </fieldset>
+  <button class="btn btn-primary wide" type="submit">Send my request</button>
+  <div class="form-status" id="form-status" role="alert"></div>
+  <p class="fine">Sending a request costs nothing. We confirm by email or WhatsApp, and you can cancel free of charge up to 24 hours before.</p>
+</form>
+<div class="success" id="form-success" role="status" aria-live="polite">
+  <div class="mark">✓</div><h2>Request sent</h2><p class="lead" data-ok></p><p class="muted" data-summary></p><p class="fine">Nothing has been charged. You pay on the evening.</p>
+  <div class="btn-row center"><a class="btn btn-ghost" data-wa target="_blank" rel="noopener" href="https://wa.me/5491125816767"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg> Want a faster reply? Send it on WhatsApp too</a></div>
+</div>
+</div>
+<aside class="side">
+  <div class="side-box reveal"><h3>How you pay</h3><ul class="pills"><li>Visa</li><li>Mastercard</li><li>American Express</li><li>PayPal</li><li>Mercado Pago</li><li>Cash (ARS or USD)</li></ul><p>On the evening, through our own card terminal or in cash. We never ask for card details online.</p></div>
+  <div class="side-box reveal"><h3>Cancellation</h3><p>Free up to 24 hours before. Inside that window, please tell us as soon as you can.</p></div>
+  <div class="side-box reveal"><h3>Booking for tonight?</h3><p>WhatsApp is much faster than the form. <a class="text-link" href="https://wa.me/5491125816767?text=Hi%20Daniel%21%20Is%20there%20a%20place%20for%20tonight%3F" target="_blank" rel="noopener">Message Daniel</a></p></div>
+</aside>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="foot-faq" id="questions"><h2>Quick answers</h2><div class="faq"><details><summary>What language are the evenings in?</summary><p>English or Spanish, your choice. Tell us which when you reserve.</p></details><details><summary>Do I pay when I reserve?</summary><p>No. Reserving is free and needs no card. You pay on the evening by card, cash (pesos or dollars), Mercado Pago or PayPal.</p></details><details><summary>How many people will be there?</summary><p>Shared evenings have up to twelve guests, often fewer. Any experience can also be booked privately, from 2 up to 20 guests.</p></details><details><summary>I&#x27;m vegetarian, gluten-free or not drinking.</summary><p>No problem. Vegetarian and gluten-free versions are made properly, and there are full alcohol-free pairings. Just tell us when you reserve.</p></details><details><summary>Where are you, and is it accessible?</summary><p>Caballito, two blocks from Parque Centenario, about fifteen minutes from Palermo by taxi. Ground floor, no stairs, wheelchair accessible. The exact address comes by WhatsApp once you&#x27;re confirmed.</p></details><details><summary>What if I need to cancel?</summary><p>Cancel up to 24 hours before and you owe nothing. Inside 24 hours, please tell us as soon as you can, because the shopping for your group is already done.</p></details><details><summary>Can I book for tonight?</summary><p>Sometimes. WhatsApp is the fastest way to find out.</p></details></div></div>
+    <div class="foot-contact" id="contact">
+      <a class="logo" href="../../en/"><span class="l1">Felix</span><span class="l2">Experiences</span></a>
+      <h2>Talk to Daniel</h2><p>No call centre, no booking desk. Messages go straight to your host, in English or Spanish, usually answered within a few hours.</p>
+      <ul class="contact-list"><li><a href="https://wa.me/5491125816767?text=Hi%20Daniel%21%20I%20have%20a%20question%20about%20Felix%20Experiences." target="_blank" rel="noopener" dir="ltr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg> +54 9 11 2581-6767</a></li><li><a href="https://instagram.com/felixexperiences" target="_blank" rel="noopener" dir="ltr">@felixexperiences</a></li></ul>
+      <p class="fine">Caballito, two blocks from Parque Centenario<br>Tuesday to Sunday, from 18:00</p>
+    </div>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 Felix Experiences. Buenos Aires, Argentina.</span><em>Named after Felix, who never let anybody feel like a stranger.</em></div>
+</footer>
+
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
