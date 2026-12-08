@@ -130,6 +130,9 @@ def fold_scene(x):
 </div>"""
 
 # ---------------- blocks ----------------
+def money(x, n):
+    return x.c.get("price_fmt", "${n}").replace("{n}", str(n))
+
 def flip_card(x, key):
     ex = x.c["exp"][key]
     inc = "".join(f"<li>{e(i)}</li>" for i in ex["included"])
@@ -139,12 +142,12 @@ def flip_card(x, key):
   <div class="face front">
     <div class="photo zoom">{x.img(*ex['photo'])}</div>
     <div class="face-body"><span class="tag {key}">{e(ex['tag'])}</span><h3>{e(ex['title'])}</h3><p>{e(ex['blurb'])}</p>
-    <div class="face-foot"><span class="price">${ex['price']} <small>{e(x.c['per_person'])}</small></span>
+    <div class="face-foot"><span class="price">{money(x, ex['price'])} <small>{e(x.c['per_person'])}</small></span>
     <button type="button" class="flip-btn" aria-expanded="false">{FLIP_IC}<span>{e(x.c['tap_flip'])}</span></button></div></div>
   </div>
   <div class="face back" aria-hidden="true">
     <span class="tag {key}">{e(ex['tag'])}</span><h3>{e(ex['title'])}</h3>
-    <p class="big-price">${ex['price']} <small>{e(x.c['per_person'])}</small></p>
+    <p class="big-price">{money(x, ex['price'])} <small>{e(x.c['per_person'])}</small></p>
     <ul class="facts">{facts}</ul><ul class="ticks">{inc}</ul>
     <div class="back-foot"><a class="btn btn-primary" href="{x.url('book')}?experience={key}" tabindex="-1">{e(x.c['reserve'])}</a>
     <a class="btn btn-ghost" href="{x.url('experiences')}#{key}" tabindex="-1">{e(x.c['experiences']['how'])}</a></div>
@@ -242,7 +245,7 @@ def exp_section(x, key, visual):
   {visual}
   <div class="exp-info">
     <div class="reveal"><h3>{e(t['included'])}</h3><ul class="ticks">{inc}</ul></div>
-    <div class="price-box reveal"><p class="big-price">${ex['price']} <small>{e(c['per_person'])}</small></p><dl>{det}</dl>
+    <div class="price-box reveal"><p class="big-price">{money(x, ex['price'])} <small>{e(c['per_person'])}</small></p><dl>{det}</dl>
       <a class="btn btn-primary wide" href="{x.url('book')}?experience={key}">{e(c['reserve_long'])}</a><p class="fine">{e(t['free'])}</p></div>
   </div>
   {gallery(x, ex['gallery'])}
@@ -288,7 +291,7 @@ def book(x):
     diet = "".join(f'<label><input type="checkbox" name="{n}" value="{e(l)}"> {e(l)}</label>' for n, l in b["diet"])
     pills = "".join(f"<li>{e(p)}</li>" for p in x.c["pay_methods"])
     guest_opts = "".join(f'<option value="{i}"{" selected" if i == 2 else ""}>{i}</option>' for i in range(1, 13))
-    js = {k: b[k] for k in ["guest_one", "guest", "guests_word", "estimate_fmt", "guests_hint_shared", "guests_hint_private", "estimate_label", "estimate_note", "estimate_private",
+    js = {k: b.get(k) for k in ["guest_forms", "guest_one", "guest", "guests_word", "estimate_fmt", "guests_hint_shared", "guests_hint_private", "estimate_label", "estimate_note", "estimate_private",
                             "estimate_private_note", "err_date", "err_date_past", "err_monday", "err_send", "err_send_link", "sending", "ok_text",
                             "wa_intro", "wa_date", "wa_guests", "wa_name", "wa_prepare"]}
     js["lang"] = x.c["lang"]
@@ -303,8 +306,8 @@ def book(x):
   <script type="application/json" id="form-text">{json.dumps(js, ensure_ascii=False)}</script>
   <fieldset><legend>{e(b['legend1'])}</legend>
     <div class="field"><span class="label">{e(b['experience'])}</span><div class="choices">
-      <label class="choice"><input type="radio" name="experience" id="exp-empanada" value="{e(ex['empanada']['title'])}" data-price="{ex['empanada']['price']}" checked><span>{e(ex['empanada']['title'])}<small>${ex['empanada']['price']} {e(x.c['per_person'])}</small></span></label>
-      <label class="choice"><input type="radio" name="experience" id="exp-mate" value="{e(ex['mate']['title'])}" data-price="{ex['mate']['price']}"><span>{e(ex['mate']['title'])}<small>${ex['mate']['price']} {e(x.c['per_person'])}</small></span></label>
+      <label class="choice"><input type="radio" name="experience" id="exp-empanada" value="{e(ex['empanada']['title'])}" data-price="{ex['empanada']['price']}" checked><span>{e(ex['empanada']['title'])}<small>{money(x, ex['empanada']['price'])} {e(x.c['per_person'])}</small></span></label>
+      <label class="choice"><input type="radio" name="experience" id="exp-mate" value="{e(ex['mate']['title'])}" data-price="{ex['mate']['price']}"><span>{e(ex['mate']['title'])}<small>{money(x, ex['mate']['price'])} {e(x.c['per_person'])}</small></span></label>
     </div></div>
     <div class="field"><span class="label">{e(b['format'])}</span><div class="choices">
       <label class="choice"><input type="radio" name="format" id="fmt-shared" value="shared" checked><span>{e(b['shared'])}<small>{e(b['shared_sub'])}</small></span></label>

@@ -160,7 +160,7 @@
   var FX = null;
   try { FX = JSON.parse(document.documentElement.dataset.fx || 'null'); } catch (e) {}
   var fxRate = FX ? FX.fallback : 0;
-  var DOLLARS = /(\$\s?(\d[\d,]*)|(\d[\d,]*)\s?דולר)/g;
+  var DOLLARS = /(\$\s?(\d[\d,]*)|(\d[\d,]*)\s?(?:\$|דולר))/g;
   function addShekels(root) {
     if (!FX || !root) return;
     var walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), nodes = [], n;
@@ -178,7 +178,7 @@
         frag.appendChild(document.createTextNode(text.slice(last, m.index + m[0].length)));
         var span = document.createElement('span');
         span.className = 'fx'; span.dataset.usd = usd;
-        span.textContent = ' ' + FX.fmt.replace('{n}', Math.round(usd * fxRate).toLocaleString('he-IL'));
+        span.textContent = ' ' + FX.fmt.replace('{n}', Math.round(usd * fxRate).toLocaleString(FX.locale || 'he-IL'));
         frag.appendChild(span);
         last = m.index + m[0].length;
       }
@@ -187,7 +187,7 @@
     });
   }
   function refreshShekels() {
-    $$('.fx').forEach(function (s) { s.textContent = ' ' + FX.fmt.replace('{n}', Math.round(s.dataset.usd * fxRate).toLocaleString('he-IL')); });
+    $$('.fx').forEach(function (s) { s.textContent = ' ' + FX.fmt.replace('{n}', Math.round(s.dataset.usd * fxRate).toLocaleString(FX.locale || 'he-IL')); });
   }
   if (FX) {
     addShekels(document.body);
@@ -225,7 +225,14 @@
 
   function checked(name) { return $('[name="' + name + '"]:checked', form); }
   function isPrivate() { return checked('format').value === 'private'; }
-  function guestWord(n) { return n == 1 ? (T.guest_one || '1 ' + T.guest) : n + ' ' + T.guests_word; }
+  function guestWord(n) {
+    n = parseInt(n, 10);
+    if (T.guest_forms && window.Intl && Intl.PluralRules) {
+      var form = new Intl.PluralRules(T.lang).select(n);
+      return n + ' ' + (T.guest_forms[form] || T.guest_forms.other);
+    }
+    return n == 1 ? (T.guest_one || '1 ' + T.guest) : n + ' ' + T.guests_word;
+  }
 
   function fillGuests() {
     var min = isPrivate() ? 2 : 1, max = isPrivate() ? 20 : 12;
