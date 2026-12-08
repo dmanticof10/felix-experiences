@@ -3,27 +3,29 @@
 // three.js is loaded from jsDelivr only when the cup is about to be seen.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-function leatherTexture() {
+function woodTexture() {
+  // light wood like the real workshop cups, with one hand-painted motif on the front
   const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
   const g = c.getContext('2d');
-  // canvas top = rim of the cup, bottom = base
-  const base = g.createLinearGradient(0, 0, 0, 512);
-  base.addColorStop(0, '#4a2c1a'); base.addColorStop(0.5, '#6a4227'); base.addColorStop(1, '#3d2414');
-  g.fillStyle = base; g.fillRect(0, 0, 1024, 512);
-  for (let i = 0; i < 9000; i++) {            // leather grain
-    g.fillStyle = Math.random() < 0.5 ? 'rgba(0,0,0,0.08)' : 'rgba(255,220,180,0.05)';
-    g.fillRect(Math.random() * 1024, Math.random() * 512, 1.5, 1.5);
+  g.fillStyle = '#a8784f'; g.fillRect(0, 0, 1024, 512);
+  for (let i = 0; i < 260; i++) {             // vertical grain lines
+    const x = Math.random() * 1024, w = 0.6 + Math.random() * 2.6;
+    g.strokeStyle = Math.random() < 0.55 ? `rgba(92,58,32,${0.08 + Math.random() * 0.18})` : `rgba(230,190,150,${0.06 + Math.random() * 0.12})`;
+    g.lineWidth = w; g.beginPath(); g.moveTo(x, 0);
+    for (let y = 0; y <= 512; y += 32) g.lineTo(x + Math.sin(y / 70 + i) * 3, y);
+    g.stroke();
   }
-  // the hand-painted band
-  const top = 200, h = 92;
-  g.fillStyle = '#A8511F'; g.fillRect(0, top, 1024, h);
-  g.strokeStyle = '#F1E7DA'; g.lineWidth = 7; g.lineJoin = 'round';
-  g.beginPath();
-  for (let x = 0; x <= 1024; x += 32) g.lineTo(x, top + (x / 32 % 2 ? 22 : h - 22));
+  for (let i = 0; i < 7000; i++) { g.fillStyle = 'rgba(70,40,20,0.06)'; g.fillRect(Math.random() * 1024, Math.random() * 512, 1.2, 2.5); }
+  // the painted part: a terracotta zigzag band with cream dots, on one side only
+  g.save(); g.beginPath(); g.rect(380, 0, 360, 512); g.clip();
+  const top = 220, h = 70;
+  g.fillStyle = '#A8511F'; g.fillRect(380, top, 360, h);
+  g.strokeStyle = '#F1E7DA'; g.lineWidth = 6; g.lineJoin = 'round'; g.beginPath();
+  for (let x = 380; x <= 740; x += 28) g.lineTo(x, top + ((x - 380) / 28 % 2 ? 16 : h - 16));
   g.stroke();
-  g.fillStyle = '#F1E7DA';
-  for (let x = 16; x < 1024; x += 64) { g.beginPath(); g.arc(x, top + 14, 4, 0, Math.PI * 2); g.fill(); g.beginPath(); g.arc(x + 32, top + h - 14, 4, 0, Math.PI * 2); g.fill(); }
-  g.fillStyle = '#E6D8C6'; g.fillRect(0, top - 6, 1024, 4); g.fillRect(0, top + h + 2, 1024, 4);
+  g.fillStyle = '#4A5D46';
+  for (let x = 394; x < 740; x += 56) { g.beginPath(); g.arc(x, top - 18, 6, 0, Math.PI * 2); g.fill(); g.beginPath(); g.arc(x + 28, top + h + 18, 6, 0, Math.PI * 2); g.fill(); }
+  g.restore();
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 4;
   return t;
@@ -69,40 +71,37 @@ function softEnvironment(renderer) {
 }
 
 function buildMate() {
+  // a barrel-shaped wooden cup, like the ones on the workshop table
   const cup = new THREE.Group();
-  const profile = [
-    [0.0, 0.0], [0.32, 0.015], [0.6, 0.09], [0.82, 0.24], [0.96, 0.45], [1.0, 0.66], [0.97, 0.88],
-    [0.88, 1.08], [0.76, 1.25], [0.67, 1.4], [0.62, 1.53], [0.61, 1.63]
+  const outside = [
+    [0.0, 0.0], [0.5, 0.0], [0.6, 0.03], [0.66, 0.12], [0.73, 0.4], [0.76, 0.75],
+    [0.75, 1.05], [0.71, 1.32], [0.66, 1.52], [0.63, 1.6]
   ].map(([r, y]) => new THREE.Vector2(r, y));
-  const curve = new THREE.SplineCurve(profile).getPoints(90);
-  curve.push(new THREE.Vector2(0.56, 1.64), new THREE.Vector2(0.55, 1.5));   // lip and inside wall
-  const body = new THREE.Mesh(
-    new THREE.LatheGeometry(curve, 128),
-    new THREE.MeshStandardMaterial({ map: leatherTexture(), roughness: 0.62, metalness: 0.0, envMapIntensity: 0.6, side: THREE.DoubleSide })
-  );
-  cup.add(body);
-
-  const silver = new THREE.MeshStandardMaterial({ color: '#dcdcdc', metalness: 1, roughness: 0.25 });
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.05, 24, 128), silver);
-  rim.rotation.x = Math.PI / 2; rim.position.y = 1.635; cup.add(rim);
+  const profile = new THREE.SplineCurve(outside).getPoints(80);
+  profile.push(new THREE.Vector2(0.6, 1.63), new THREE.Vector2(0.56, 1.6), new THREE.Vector2(0.58, 1.3), new THREE.Vector2(0.6, 0.6), new THREE.Vector2(0.45, 0.14), new THREE.Vector2(0, 0.12));
+  const wood = new THREE.MeshStandardMaterial({ map: woodTexture(), roughness: 0.78, metalness: 0, envMapIntensity: 0.45, side: THREE.DoubleSide });
+  cup.add(new THREE.Mesh(new THREE.LatheGeometry(profile, 128), wood));
 
   const yerbaMat = new THREE.MeshStandardMaterial({ map: yerbaTexture(), roughness: 1 });
-  const yerba = new THREE.Mesh(new THREE.CircleGeometry(0.56, 64), yerbaMat);
-  yerba.rotation.x = -Math.PI / 2; yerba.position.y = 1.56; cup.add(yerba);
+  const yerba = new THREE.Mesh(new THREE.CircleGeometry(0.585, 64), yerbaMat);
+  yerba.rotation.x = -Math.PI / 2; yerba.position.y = 1.46; cup.add(yerba);
   const mound = new THREE.Mesh(new THREE.SphereGeometry(0.42, 48, 16, 0, Math.PI * 2, 0, Math.PI / 2), yerbaMat);
-  mound.scale.set(1, 0.32, 1); mound.position.set(-0.12, 1.55, -0.05); cup.add(mound);
+  mound.scale.set(1, 0.34, 1); mound.position.set(-0.14, 1.45, -0.06); cup.add(mound);
 
-  const alpaca = new THREE.MeshStandardMaterial({ color: '#d8cfb8', metalness: 1, roughness: 0.3 });
+  // steel bombilla: a long shaft with the typical bend near the mouthpiece
+  const steel = new THREE.MeshStandardMaterial({ color: '#cfd3d6', metalness: 1, roughness: 0.22 });
   const straw = new THREE.Group();
-  const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 2.2, 24), alpaca);
-  tube.position.y = 1.1; straw.add(tube);
-  const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.04, 0.2, 24), new THREE.MeshStandardMaterial({ color: '#C9A86A', metalness: 1, roughness: 0.25 }));
-  tip.scale.z = 0.6; tip.position.y = 2.22; straw.add(tip);
-  straw.position.set(0.2, 0.75, 0.1); straw.rotation.z = -0.32; straw.rotation.x = 0.08;
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.9, 24), steel);
+  shaft.position.y = 0.95; straw.add(shaft);
+  const bend = new THREE.Group(); bend.position.y = 1.9; bend.rotation.z = 0.35; straw.add(bend);
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(0.033, 0.035, 0.42, 24), steel);
+  top.position.y = 0.21; bend.add(top);
+  const lip = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.04, 0.08, 24), steel);
+  lip.scale.z = 0.55; lip.position.y = 0.45; bend.add(lip);
+  straw.position.set(0.2, 0.6, 0.12); straw.rotation.z = -0.3; straw.rotation.x = 0.1;
   cup.add(straw);
 
-  cup.scale.set(1, 1.14, 1);          // a little taller, like a real gourd
-  cup.position.y = -0.9;
+  cup.position.y = -0.82;
   return cup;
 }
 

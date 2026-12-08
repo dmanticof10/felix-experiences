@@ -76,7 +76,7 @@ C = {
       "blurb": "Paint your own mate cup, learn the ritual and its rules, then share the first round from the cup you made.",
       "facts": ["3 to 4 hours, from 18:00", "Up to 12 guests, or private from 2"],
       "included": ["A mate cup you paint and keep", "All paints and materials", "Yerba mate to take home", "Facturas and traditional snacks"],
-      "photo": ("mate/hero.jpg", "A painted mate gourd with a silver straw beside loose yerba mate"),
+      "photo": ("media:mate-cup", "A wooden mate cup with a steel bombilla on the workshop table, next to a Felix Experiences card"),
       "intro": "Mate is not a drink, it is a way of including someone. This is the evening I would send my own friends to first.",
       "steps": [
         ("Choose your cup", "A bare cup, brushes and paint. No artistic skill required."),
@@ -84,9 +84,9 @@ C = {
         ("The rules nobody tells you", "Who pours, which way the circle turns, and what gracias really means."),
         ("The first round", "Brewed properly and shared from the cups you made, with facturas on the table."),
       ],
-      "gallery": [("mate/gourds.jpg", "A row of mate gourds waiting to be decorated"),
+      "gallery": [("media:mate-table", "The table set for six: wooden mate cups, steel bombillas, paints and brushes"),
+                  ("media:mate-paints", "A wooden mate cup and its bombilla beside little pots of paint and a pack of brushes"),
                   ("mate/painting.jpg", "Hands painting a pattern onto a cup with a fine brush"),
-                  ("mate/sharing.jpg", "A man in a poncho holding a mate gourd, the bombilla resting in it"),
                   ("mate/yerba.jpg", "A leather-bound mate gourd and a thermos, ready for a round in the sun")],
     },
   },
@@ -99,7 +99,7 @@ C = {
     "button": "Discover the mate workshop",
     "hint_mouse": "Move your mouse to turn it",
     "hint_touch": "Drag to turn it",
-    "label": "A 3D mate cup with a silver bombilla, slowly turning",
+    "label": "A 3D wooden mate cup with a steel bombilla, slowly turning",
   },
 
   "marquee": ["Empanadas", "Mate", "Mendoza red", "Caballito", "Small groups", "Hosted by a local"],
@@ -113,6 +113,8 @@ C = {
     "lead": "Not a tour. An evening in a Buenos Aires home where you cook, paint, pour and talk with people who actually live here.",
     "primary": "See the experiences",
     "trust": ["Free to reserve", "Pay when you arrive", "From $30"],
+    "hero_video": None,            # e.g. "hero-cooking" once media/hero-cooking.mp4 exists
+    "hero_video_poster": "",       # e.g. "hero-cooking-poster.jpg"
     "hero_photo": ("home/hero.jpg", "Daniel cooking with guests in his kitchen in Caballito, Buenos Aires, everyone laughing"),
     "exp_eyebrow": "The experiences", "exp_title": "Two evenings, one welcome",
     "exp_text": "Three to four hours in a small group, everything you eat and drink included.",

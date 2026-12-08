@@ -48,18 +48,23 @@ class Ctx:
     def url(self, key_or_path, lang=None):
         lang = lang or self.c["lang"]
         path = PAGE_PATHS.get(key_or_path, key_or_path)
-        full = f"{lang}/{path}" if not path.startswith(("assets/", "favicon")) else path
+        full = f"{lang}/{path}" if not path.startswith(("assets/", "favicon", "media/")) else path
         if path.startswith("assets/") and path.endswith((".css", ".js")):
             full += "?v=" + ASSET_VERSION      # new version number whenever the file changes, so browsers never show an old look
         if PREVIEW and (full.endswith("/")):
             full += "index.html"
         return "../" * self.depth + full
     def img(self, src, alt, eager=False, cls="", sizes="(max-width: 820px) 100vw, 50vw"):
+        lazy = ' fetchpriority="high"' if eager else ' loading="lazy"'
+        if src.startswith("media:"):                 # Daniel's own photos, stored in this repository
+            name = src[6:]
+            srcset = ", ".join(f"{self.url(f'media/{name}-{w}.webp')} {w}w" for w in (640, 1080, 1600))
+            return (f'<picture><source type="image/webp" srcset="{srcset}" sizes="{sizes}">'
+                    f'<img class="{cls}" src="{self.url(f"media/{name}-1080.jpg")}" alt="{e(alt)}"{lazy} decoding="async"></picture>')
         if PREVIEW:
             return f'<div class="ph {cls}" role="img" aria-label="{e(alt)}"><span>{e(self.c["your_photo"])}: {e(alt)}</span></div>'
         q = urllib.parse.quote("/images/" + src, safe="")
         srcset = ", ".join(f"{RESIZER}?url={q}&amp;w={w}&amp;q=75 {w}w" for w in (640, 1080, 1920))
-        lazy = ' fetchpriority="high"' if eager else ' loading="lazy"'
         return (f'<img class="{cls}" src="{RESIZER}?url={q}&amp;w=1080&amp;q=75" srcset="{srcset}" sizes="{sizes}" '
                 f'alt="{e(alt)}"{lazy} decoding="async">')
 
@@ -164,6 +169,11 @@ ICONS = [
   '<svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M12 7v6h5l2 6M12 10h4M9 11a6 6 0 1 0 7 8"/></svg>',
 ]
 
+def video(x, name, poster_src, alt):
+    """A silent looping clip (media/<name>.mp4). Shows the poster photo until it plays."""
+    return (f'<video class="bg-video" autoplay muted loop playsinline preload="metadata" aria-label="{e(alt)}" '
+            f'poster="{x.url(f"media/{poster_src}")}"><source src="{x.url(f"media/{name}.mp4")}" type="video/mp4"></video>')
+
 def marquee(x):
     words = "".join(f"<span>{e(w)}</span><i aria-hidden='true'>✦</i>" for w in x.c["marquee"])
     return f'<div class="marquee" aria-hidden="true"><div class="marquee-track">{words}{words}{words}{words}</div></div>'
@@ -183,7 +193,7 @@ def home(x):
     easy = "".join(f'<li class="reveal"><span class="icon" aria-hidden="true">{ICONS[i]}</span><h3>{e(t)}</h3><p>{e(p)}</p></li>' for i, (t, p) in enumerate(h["easy"]))
     return f"""
 <section class="hero-full">
-  <div class="hero-bg" data-parallax="0.25">{x.img(*h['hero_photo'], eager=True, sizes="100vw")}</div>
+  <div class="hero-bg" data-parallax="0.25">{video(x, h['hero_video'], h['hero_video_poster'], h['hero_photo'][1]) if h.get('hero_video') else x.img(*h['hero_photo'], eager=True, sizes="100vw")}</div>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap hero-content">
     <p class="eyebrow reveal">{e(h['eyebrow'])}</p>
@@ -428,6 +438,8 @@ def business_ld(c):
 # ---------------- build ----------------
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(os.path.join(OUT, "assets"))
+if os.path.isdir(os.path.join(HERE, "media")):
+    shutil.copytree(os.path.join(HERE, "media"), os.path.join(OUT, "media"))
 for f in ("site.css", "site.js", "mate3d.js"):
     shutil.copy(os.path.join(HERE, f), os.path.join(OUT, "assets", f))
 with open(os.path.join(OUT, "favicon.svg"), "w") as fh:
