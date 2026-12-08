@@ -101,7 +101,8 @@ function buildMate() {
   straw.position.set(0.2, 0.75, 0.1); straw.rotation.z = -0.32; straw.rotation.x = 0.08;
   cup.add(straw);
 
-  cup.position.y = -0.82;
+  cup.scale.set(1, 1.14, 1);          // a little taller, like a real gourd
+  cup.position.y = -0.9;
   return cup;
 }
 
@@ -119,7 +120,7 @@ export function start(el, opts = {}) {
   const scene = new THREE.Scene();
   scene.environment = softEnvironment(renderer);
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
-  camera.position.set(0, 1.2, 6.4); camera.lookAt(0, 0.05, 0);
+  camera.position.set(0, 1.1, 6.6); camera.lookAt(0, 0.15, 0);
 
   scene.add(new THREE.HemisphereLight('#fff4e6', '#3a2a1a', 0.8));
   const key = new THREE.DirectionalLight('#ffe2c4', 2.4); key.position.set(3, 4, 4); scene.add(key);
