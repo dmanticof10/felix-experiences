@@ -68,50 +68,73 @@
     $('.photo', front).addEventListener('click', function () { set(true); });
   });
 
-  // ---------- scroll progress + parallax ----------
-  var progress = $('.progress'), par = $$('[data-parallax]');
-  function frame() {
-    var y = window.scrollY, h = document.documentElement.scrollHeight - window.innerHeight;
-    if (progress) progress.style.setProperty('--p', h > 0 ? (y / h).toFixed(4) : 0);
-    if (!reduce) par.forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
-      var k = parseFloat(el.dataset.parallax) || 0.2;
-      var off = (r.top + r.height / 2 - window.innerHeight / 2) * k;
-      var target = el.classList.contains('hero-bg') ? el : (el.querySelector('img') || el);
-      target.style.transform = 'translate3d(0,' + (-off).toFixed(1) + 'px,0)';
-    });
-  }
-  var queued = false;
-  window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; frame(); }); } }, { passive: true });
-  frame();
+  // ---------- paint the mate ----------
+  $$('.mate-toy').forEach(function (toy) {
+    var uid = toy.dataset.uid, svg = $('svg', toy), turn = $('.mate-turn', toy);
+    var bands = $$('.band', svg), patRect = $('.band-pat', svg), shade = $('#sh' + uid, svg);
+    var defaults = bands.map(function (b) { return b.getAttribute('fill'); });
+    var colour = $('.sw.on', toy).dataset.colour;
+    var NS = 'http://www.w3.org/2000/svg';
 
-  // ---------- magnetic buttons (mouse only) ----------
-  if (finePointer && !reduce) $$('.magnetic').forEach(function (b) {
-    b.addEventListener('pointermove', function (ev) {
-      var r = b.getBoundingClientRect();
-      b.style.transform = 'translate(' + ((ev.clientX - r.left - r.width / 2) * 0.25) + 'px,' + ((ev.clientY - r.top - r.height / 2) * 0.35) + 'px)';
+    $$('.sw', toy).forEach(function (sw) {
+      sw.addEventListener('click', function () {
+        $$('.sw', toy).forEach(function (s) { s.classList.remove('on'); s.setAttribute('aria-pressed', 'false'); });
+        sw.classList.add('on'); sw.setAttribute('aria-pressed', 'true'); colour = sw.dataset.colour;
+      });
     });
-    b.addEventListener('pointerleave', function () { b.style.transform = ''; });
-  });
+    function paint(band, x, y) {
+      band.setAttribute('fill', colour);
+      if (reduce) return;
+      var c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 14);
+      c.setAttribute('fill', colour); c.setAttribute('class', 'splash'); c.setAttribute('pointer-events', 'none');
+      band.parentNode.insertBefore(c, patRect.nextSibling);
+      setTimeout(function () { c.remove(); }, 650);
+    }
+    svg.addEventListener('click', function (ev) {
+      var pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+      var p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      var band = ev.target.classList && ev.target.classList.contains('band') ? ev.target
+        : bands[p.y < 98 ? 0 : p.y < 190 ? 1 : 2];
+      paint(band, p.x, p.y);
+    });
+    // keyboard: Enter/Space paints the middle band
+    svg.setAttribute('tabindex', '0');
+    svg.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); paint(bands[1], 100, 140); }
+    });
+    $$('.chip[data-pattern]', toy).forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        $$('.chip[data-pattern]', toy).forEach(function (c) { c.classList.remove('on'); c.setAttribute('aria-pressed', 'false'); });
+        chip.classList.add('on'); chip.setAttribute('aria-pressed', 'true');
+        var k = chip.dataset.pattern;
+        patRect.setAttribute('fill', k === 'none' ? 'none' : 'url(#' + k + uid + ')');
+      });
+    });
+    $('.reset', toy).addEventListener('click', function () {
+      bands.forEach(function (b, i) { b.setAttribute('fill', defaults[i]); });
+      patRect.setAttribute('fill', 'none');
+      $('.chip[data-pattern="none"]', toy).click();
+    });
 
-  // ---------- 3D mate: load only when it is about to be seen ----------
-  var mates = $$('[data-mate3d]');
-  mates.forEach(function (m) {
-    var hint = $('.mate3d-hint', m);
-    if (hint) hint.textContent = finePointer ? hint.dataset.mouse : hint.dataset.touch;
+    // the cup turns: sway + the pattern and the light slide, so it looks round
+    if (reduce) return;
+    turn.style.animation = 'none';
+    var visible = false;
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) requestAnimationFrame(loop); }).observe(toy);
+    var pats = $$('pattern.pat', svg);
+    function loop(t) {
+      if (!visible) return;
+      var a = Math.sin(t / 1100) * 16;
+      turn.style.transform = 'rotateY(' + a + 'deg) rotateZ(' + (a / 10) + 'deg)';
+      pats.forEach(function (p) {
+        var base = p.id.indexOf('stripes') === 0 ? ' rotate(-20)' : '';
+        p.setAttribute('patternTransform', 'translate(' + (-a * 1.6) + ' 0)' + base);
+      });
+      if (shade) shade.setAttribute('cx', (38 - a * 0.9) + '%');
+      requestAnimationFrame(loop);
+    }
   });
-  if (mates.length && 'IntersectionObserver' in window) {
-    var started = false;
-    var mo = new IntersectionObserver(function (en) {
-      if (started || !en.some(function (x) { return x.isIntersecting; })) return;
-      started = true; mo.disconnect();
-      import(document.documentElement.dataset.assets + 'mate3d.js')
-        .then(function (mod) { mates.forEach(function (m) { mod.start(m, { reduce: reduce, fine: finePointer }); }); })
-        .catch(function () { /* the still picture stays */ });
-    }, { rootMargin: '400px 0px' });
-    mates.forEach(function (m) { mo.observe(m); });
-  }
 
   // ---------- empanada folds as you scroll ----------
   $$('[data-fold]').forEach(function (fold) {
