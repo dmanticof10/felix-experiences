@@ -1,0 +1,469 @@
+#!/usr/bin/env python3
+"""Felix Experiences — version 2 static site builder.
+
+Usage: python3 build.py <output-folder> [--preview]
+  --preview   links point at .../index.html, photos become labelled placeholders,
+              and the booking form pretends to send (no server behind a preview).
+Contact email: read from the FELIX_EMAIL environment variable; left off when unset.
+Languages: every content_<code>.py next to this file is built under /<code>/.
+"""
+import html, json, math, os, shutil, sys, urllib.parse, importlib.util
+from datetime import date
+
+OUT = sys.argv[1]
+PREVIEW = "--preview" in sys.argv
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# ---------------- business settings ----------------
+SITE_URL = "https://felix-experiences.netlify.app"
+RESIZER = "https://felixexperiences.netlify.app/_next/image"   # photos come from the old site, resized and compressed on the fly
+OG_IMAGE = "https://felixexperiences.netlify.app/og.jpg"
+EMAIL = os.environ.get("FELIX_EMAIL", "").strip()
+WA = "5491125816767"
+WA_DISPLAY = "+54 9 11 2581-6767"
+IG = "felixexperiences"
+
+e = html.escape
+PAGE_PATHS = {"home": "", "experiences": "experiences/", "about": "about/", "book": "book/"}
+
+def load_langs():
+    langs = []
+    for f in sorted(os.listdir(HERE)):
+        if f.startswith("content_") and f.endswith(".py"):
+            spec = importlib.util.spec_from_file_location(f[:-3], os.path.join(HERE, f))
+            m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+            langs.append(m.C)
+    langs.sort(key=lambda c: c["lang"] != "en")   # English first
+    return langs
+
+def wa(text=None):
+    return f"https://wa.me/{WA}" + (f"?text={urllib.parse.quote(text)}" if text else "")
+
+class Ctx:
+    """Per-page helper: knows the language and how deep the page sits, for relative links."""
+    def __init__(self, c, depth):
+        self.c, self.depth = c, depth
+    def url(self, key_or_path, lang=None):
+        lang = lang or self.c["lang"]
+        path = PAGE_PATHS.get(key_or_path, key_or_path)
+        full = f"{lang}/{path}" if not path.startswith(("assets/", "favicon")) else path
+        if PREVIEW and (full.endswith("/")):
+            full += "index.html"
+        return "../" * self.depth + full
+    def img(self, src, alt, eager=False, cls="", sizes="(max-width: 820px) 100vw, 50vw"):
+        if PREVIEW:
+            return f'<div class="ph {cls}" role="img" aria-label="{e(alt)}"><span>{e(self.c["your_photo"])}: {e(alt)}</span></div>'
+        q = urllib.parse.quote("/images/" + src, safe="")
+        srcset = ", ".join(f"{RESIZER}?url={q}&amp;w={w}&amp;q=75 {w}w" for w in (640, 1080, 1920))
+        lazy = ' fetchpriority="high"' if eager else ' loading="lazy"'
+        return (f'<img class="{cls}" src="{RESIZER}?url={q}&amp;w=1080&amp;q=75" srcset="{srcset}" sizes="{sizes}" '
+                f'alt="{e(alt)}"{lazy} decoding="async">')
+
+ARROW = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+FLIP_IC = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+WA_ICON = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>'
+
+# ---------------- interactive pieces ----------------
+GOURD = "M66 52 C60 86 24 104 24 162 C24 218 60 248 100 248 C140 248 176 218 176 162 C176 104 140 86 134 52 Z"
+
+def mate3d(x, uid):
+    m = x.c["mate3d"]
+    still = f"""<svg viewBox="0 0 200 262" class="mate-still" aria-hidden="true">
+<defs><clipPath id="sg{uid}"><path d="{GOURD}"/></clipPath>
+<radialGradient id="ss{uid}" cx="36%" cy="40%" r="72%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+<pattern id="sz{uid}" width="24" height="14" patternUnits="userSpaceOnUse"><path d="M0 10 L6 3 L12 10 L18 3 L24 10" fill="none" stroke="#F1E7DA" stroke-width="2.4"/></pattern></defs>
+<path d="M112 58 L150 4" stroke="#D9C08A" stroke-width="6" stroke-linecap="round"/>
+<g clip-path="url(#sg{uid})"><rect width="200" height="262" fill="#5B3A24"/><rect y="118" width="200" height="56" fill="#A8511F"/><rect y="118" width="200" height="56" fill="url(#sz{uid})"/><rect width="200" height="262" fill="url(#ss{uid})"/></g>
+<ellipse cx="100" cy="52" rx="34" ry="8" fill="#6B7B3A"/><ellipse cx="100" cy="52" rx="35" ry="8.5" fill="none" stroke="#CFCFCF" stroke-width="4"/>
+</svg>"""
+    return f"""<div class="mate3d" data-mate3d role="img" aria-label="{e(m['label'])}">
+  <div class="mate3d-glow" aria-hidden="true"></div>
+  {still}
+  <p class="mate3d-hint" data-mouse="{e(m['hint_mouse'])}" data-touch="{e(m['hint_touch'])}" aria-hidden="true"></p>
+</div>"""
+
+def repulgue_path(cx=160, cy=88, r=84, n=22, bump=9):
+    pts = []
+    for i in range(n + 1):
+        a = math.pi - math.pi * i / n          # from left, round the bottom, to right
+        pts.append((cx + r * math.cos(a), cy + r * math.sin(a), a))
+    d = f"M{pts[0][0]:.1f} {pts[0][1]:.1f}"
+    for i in range(1, len(pts)):
+        am = (pts[i - 1][2] + pts[i][2]) / 2
+        qx, qy = cx + (r + bump) * math.cos(am), cy + (r + bump) * math.sin(am)
+        d += f" Q{qx:.1f} {qy:.1f} {pts[i][0]:.1f} {pts[i][1]:.1f}"
+    return d
+
+def fold_scene(x):
+    ex = x.c["exp"]["empanada"]
+    steps = "".join(f'<li data-step="{i}"><span class="n">{i + 1}</span><div><h3>{e(t)}</h3><p>{e(p)}</p></div></li>' for i, (t, p) in enumerate(ex["steps"]))
+    svg = f"""<svg viewBox="0 0 320 200" class="fold-svg" role="img" aria-label="{e(ex['title'])}: {e(', '.join(t for t, _ in ex['steps']))}">
+<defs>
+  <radialGradient id="dough" cx="45%" cy="35%" r="75%"><stop offset="0" stop-color="var(--d1)"/><stop offset="1" stop-color="var(--d2)"/></radialGradient>
+  <linearGradient id="under" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--d2)"/><stop offset="1" stop-color="var(--d3)"/></linearGradient>
+</defs>
+<ellipse class="f-shadow" cx="160" cy="186" rx="104" ry="9" fill="#1F1D1B" opacity=".08"/>
+<g class="f-glass" transform="translate(268 70)"><path d="M-14 0 H14 C14 22 6 30 0 31 C-6 30 -14 22 -14 0Z" fill="#6E2233" opacity=".85"/><path d="M-16 -18 H16 C16 24 7 33 0 34 C-7 33 -16 24 -16 -18Z" fill="none" stroke="#5C554E" stroke-width="1.6"/><path d="M0 34 V62 M-12 63 H12" stroke="#5C554E" stroke-width="1.6" stroke-linecap="round"/></g>
+<g class="f-dough">
+  <path class="f-lower" d="M76 88 A84 84 0 0 0 244 88 Z" fill="url(#dough)"/>
+  <g class="f-filling"><ellipse cx="160" cy="112" rx="52" ry="17" fill="#8C4118"/><circle cx="140" cy="108" r="4" fill="#4A5D46"/><circle cx="172" cy="116" r="3.5" fill="#F1E7DA"/><circle cx="182" cy="106" r="3" fill="#C4622D"/><circle cx="152" cy="119" r="3" fill="#F1E7DA"/></g>
+  <path class="f-upper" d="M76 88 A84 84 0 0 1 244 88 Z" fill="url(#dough)"/>
+  <path class="f-braid" d="{repulgue_path()}" pathLength="1" fill="none" stroke="var(--d3)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="f-steam" stroke="#8B8178" stroke-width="2" fill="none" stroke-linecap="round"><path d="M136 60 c-6 -10 6 -16 0 -28"/><path d="M160 54 c-6 -10 6 -16 0 -28"/><path d="M184 60 c-6 -10 6 -16 0 -28"/></g>
+</svg>"""
+    return f"""<div class="fold" data-fold>
+  <div class="fold-sticky">
+    <div class="fold-art">{svg}<p class="fold-hint">{e(ex['scroll_hint'])} ↓</p></div>
+    <ol class="fold-steps">{steps}</ol>
+  </div>
+</div>"""
+
+# ---------------- blocks ----------------
+def flip_card(x, key):
+    ex = x.c["exp"][key]
+    inc = "".join(f"<li>{e(i)}</li>" for i in ex["included"])
+    facts = "".join(f"<li>{e(f)}</li>" for f in ex["facts"])
+    return f"""<article class="flip reveal" data-tilt>
+<div class="flip-inner">
+  <div class="face front">
+    <div class="photo zoom">{x.img(*ex['photo'])}</div>
+    <div class="face-body"><span class="tag {key}">{e(ex['tag'])}</span><h3>{e(ex['title'])}</h3><p>{e(ex['blurb'])}</p>
+    <div class="face-foot"><span class="price">${ex['price']} <small>{e(x.c['per_person'])}</small></span>
+    <button type="button" class="flip-btn" aria-expanded="false">{FLIP_IC}<span>{e(x.c['tap_flip'])}</span></button></div></div>
+  </div>
+  <div class="face back" aria-hidden="true">
+    <span class="tag {key}">{e(ex['tag'])}</span><h3>{e(ex['title'])}</h3>
+    <p class="big-price">${ex['price']} <small>{e(x.c['per_person'])}</small></p>
+    <ul class="facts">{facts}</ul><ul class="ticks">{inc}</ul>
+    <div class="back-foot"><a class="btn btn-primary" href="{x.url('book')}?experience={key}" tabindex="-1">{e(x.c['reserve'])}</a>
+    <a class="btn btn-ghost" href="{x.url('experiences')}#{key}" tabindex="-1">{e(x.c['experiences']['how'])}</a></div>
+    <button type="button" class="flip-btn back-btn" tabindex="-1">{FLIP_IC}<span>{e(x.c['flip_back'])}</span></button>
+  </div>
+</div></article>"""
+
+def cta(x):
+    t = x.c["cta"]
+    return f"""<section class="cta"><div class="wrap narrow reveal">
+<p class="eyebrow">{e(t['eyebrow'])}</p><h2>{e(t['title'])}</h2><p class="lead">{e(t['text'])}</p>
+<div class="btn-row center"><a class="btn btn-primary" href="{x.url('book')}">{e(x.c['reserve_long'])}</a><a class="btn btn-ghost" href="{x.url('experiences')}">{e(t['secondary'])}</a></div>
+<p class="fine">{e(t['fine'])}</p></div></section>"""
+
+def gallery(x, items):
+    return '<div class="strip">' + "".join(f'<figure class="photo reveal">{x.img(s, a, sizes="(max-width: 820px) 75vw, 25vw")}</figure>' for s, a in items) + "</div>"
+
+# ---------------- pages ----------------
+ICONS = [
+  '<svg viewBox="0 0 24 24"><path d="M3 9V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6Z"/><path d="M14 5v14" stroke-dasharray="2 2"/></svg>',
+  '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15Z"/><path d="M5 19 13 11"/></svg>',
+  '<svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M12 7v6h5l2 6M12 10h4M9 11a6 6 0 1 0 7 8"/></svg>',
+]
+
+def marquee(x):
+    words = "".join(f"<span>{e(w)}</span><i aria-hidden='true'>✦</i>" for w in x.c["marquee"])
+    return f'<div class="marquee" aria-hidden="true"><div class="marquee-track">{words}{words}{words}{words}</div></div>'
+
+def mate_feature(x, uid):
+    m = x.c["mate3d"]
+    return f"""<section class="mate-feature"><div class="wrap mate-feature-grid">
+  <div class="mate-feature-text reveal"><p class="eyebrow">{e(m['eyebrow'])}</p><h2>{e(m['title'])}</h2><p class="lead">{e(m['text'])}</p>
+  <div class="btn-row"><a class="btn btn-light" href="{x.url('experiences')}#mate">{e(m['button'])} {ARROW}</a></div></div>
+  {mate3d(x, uid)}
+</div></section>"""
+
+def home(x):
+    h = x.c["home"]
+    trust = "".join(f"<li>{e(t)}</li>" for t in h["trust"])
+    quotes = "".join(f'<figure class="quote reveal"><span class="qmark" aria-hidden="true">“</span><blockquote>{e(q)}</blockquote><figcaption><b>{e(n)}</b><span>{e(w)}</span></figcaption></figure>' for q, n, w in h["quotes"])
+    easy = "".join(f'<li class="reveal"><span class="icon" aria-hidden="true">{ICONS[i]}</span><h3>{e(t)}</h3><p>{e(p)}</p></li>' for i, (t, p) in enumerate(h["easy"]))
+    return f"""
+<section class="hero-full">
+  <div class="hero-bg" data-parallax="0.25">{x.img(*h['hero_photo'], eager=True, sizes="100vw")}</div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="wrap hero-content">
+    <p class="eyebrow reveal">{e(h['eyebrow'])}</p>
+    <h1 data-words>{e(h['h1'])}</h1>
+    <p class="lead reveal">{e(h['lead'])}</p>
+    <div class="btn-row reveal"><a class="btn btn-primary magnetic" href="{x.url('book')}">{e(x.c['reserve_long'])}</a><a class="btn btn-glass" href="{x.url('experiences')}">{e(h['primary'])}</a></div>
+    <ul class="trust reveal">{trust}</ul>
+  </div>
+  <a class="scroll-cue" href="#experiences" aria-label="{e(h['scroll'])}"><span></span>{e(h['scroll'])}</a>
+</section>
+{marquee(x)}
+
+<section class="sec" id="experiences"><div class="wrap">
+  <div class="head reveal"><p class="eyebrow">{e(h['exp_eyebrow'])}</p><h2>{e(h['exp_title'])}</h2><p class="lead">{e(h['exp_text'])}</p></div>
+  <div class="flips">{flip_card(x, 'empanada')}{flip_card(x, 'mate')}</div>
+</div></section>
+
+{mate_feature(x, 'h')}
+
+<section class="sec"><div class="wrap story">
+  <div class="photo tall zoom reveal" data-parallax="-0.08">{x.img(*h['story_photo'])}</div>
+  <div class="reveal"><p class="eyebrow">{e(h['story_eyebrow'])}</p><h2>{e(h['story_title'])}</h2><p class="lead">{e(h['story_text'])}</p>
+  <blockquote class="pull">{e(h['story_quote'])}<cite>{e(h['story_sign'])}</cite></blockquote>
+  <a class="text-link" href="{x.url('about')}">{e(h['story_link'])} {ARROW}</a></div>
+</div></section>
+
+<section class="sec tint"><div class="wrap">
+  <div class="head reveal"><p class="eyebrow">{e(h['guests_eyebrow'])}</p><h2>{e(h['guests_title'])}</h2></div>
+  <div class="quotes">{quotes}</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head reveal"><p class="eyebrow">{e(h['easy_eyebrow'])}</p><h2>{e(h['easy_title'])}</h2></div>
+  <ul class="easy">{easy}</ul>
+</div></section>
+{cta(x)}"""
+
+def exp_section(x, key, visual):
+    c = x.c; ex = c["exp"][key]; t = c["experiences"]
+    inc = "".join(f"<li>{e(i)}</li>" for i in ex["included"])
+    det = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in t["details"])
+    return f"""<section class="sec exp" id="{key}"><div class="wrap">
+  <div class="head reveal"><span class="tag {key}">{e(ex['tag'])}</span><h2>{e(ex['title'])}</h2><p class="lead">{e(ex['intro'])}</p></div>
+  {visual}
+  <div class="exp-info">
+    <div class="reveal"><h3>{e(t['included'])}</h3><ul class="ticks">{inc}</ul></div>
+    <div class="price-box reveal"><p class="big-price">${ex['price']} <small>{e(c['per_person'])}</small></p><dl>{det}</dl>
+      <a class="btn btn-primary wide" href="{x.url('book')}?experience={key}">{e(c['reserve_long'])}</a><p class="fine">{e(t['free'])}</p></div>
+  </div>
+  {gallery(x, ex['gallery'])}
+</div></section>"""
+
+def experiences(x):
+    t = x.c["experiences"]; m = x.c["exp"]["mate"]
+    jump = "".join(f'<a class="chip" href="#{k}">{e(l)}</a>' for k, l in t["jump"])
+    mate_steps = "".join(f'<li><span class="n">{i + 1}</span><div><h3>{e(a)}</h3><p>{e(b)}</p></div></li>' for i, (a, b) in enumerate(m["steps"]))
+    mate_visual = f"""<div class="mate-split"><div class="mate-dark reveal">{mate3d(x, 'e')}</div>
+<div class="reveal"><h3 class="small-head">{e(t['how'])}</h3><ol class="steps">{mate_steps}</ol></div></div>"""
+    fold_visual = f'<h3 class="small-head reveal">{e(t["how"])}</h3>{fold_scene(x)}'
+    return f"""
+<section class="hero short"><div class="wrap narrow">
+  <p class="eyebrow reveal">{e(t['eyebrow'])}</p><h1 data-words>{e(t['h1'])}</h1><p class="lead reveal">{e(t['lead'])}</p>
+  <nav class="jump reveal">{jump}</nav>
+</div></section>
+{exp_section(x, 'empanada', fold_visual)}
+<div class="divider"></div>
+{exp_section(x, 'mate', mate_visual)}
+{cta(x)}"""
+
+def about(x):
+    a = x.c["about"]
+    vals = "".join(f'<li class="reveal"><h3>{e(t)}</h3><p>{e(p)}</p></li>' for t, p in a["values"])
+    return f"""
+<section class="hero short"><div class="wrap narrow"><p class="eyebrow reveal">{e(a['eyebrow'])}</p><h1 data-words>{e(a['h1'])}</h1></div></section>
+<section class="sec pt0"><div class="wrap story top">
+  <figure class="reveal"><div class="photo zoom" data-tilt>{x.img(*x.c['home']['story_photo'], eager=True)}</div><figcaption class="fine">{e(a['caption'])}</figcaption></figure>
+  <div class="prose reveal">{''.join(f'<p>{e(p)}</p>' for p in a['paras'])}
+  <blockquote class="pull">{e(a['quote'])}<cite>{e(a['sign'])}</cite></blockquote></div>
+</div></section>
+<section class="sec tint"><div class="wrap"><div class="head reveal"><p class="eyebrow">{e(a['values_eyebrow'])}</p><h2>{e(a['values_title'])}</h2></div><ul class="easy three">{vals}</ul></div></section>
+<section class="sec"><div class="wrap story">
+  <div class="place reveal" data-tilt><span>Buenos Aires</span><strong>Caballito<br>Parque Centenario</strong></div>
+  <div class="reveal"><p class="eyebrow">{e(a['hood_eyebrow'])}</p><h2>{e(a['hood_title'])}</h2><p>{e(a['hood_text'])}</p></div>
+</div></section>
+{cta(x)}"""
+
+def book(x):
+    b = x.c["book"]; ex = x.c["exp"]
+    steps = "".join(f'<li><span class="n">{i + 1}</span><div><b>{e(t)}</b><span>{e(p)}</span></div></li>' for i, (t, p) in enumerate(b["steps"]))
+    diet = "".join(f'<label><input type="checkbox" name="{n}" value="{e(l)}"> {e(l)}</label>' for n, l in b["diet"])
+    pills = "".join(f"<li>{e(p)}</li>" for p in x.c["pay_methods"])
+    guest_opts = "".join(f'<option value="{i}"{" selected" if i == 2 else ""}>{i}</option>' for i in range(1, 13))
+    js = {k: b[k] for k in ["guest", "guests_word", "guests_hint_shared", "guests_hint_private", "estimate_label", "estimate_note", "estimate_private",
+                            "estimate_private_note", "err_date", "err_date_past", "err_monday", "err_send", "err_send_link", "sending", "ok_text",
+                            "wa_intro", "wa_date", "wa_guests", "wa_name", "wa_prepare"]}
+    js["lang"] = x.c["lang"]
+    return f"""
+<section class="hero short"><div class="wrap narrow"><p class="eyebrow reveal">{e(b['eyebrow'])}</p><h1 data-words>{e(b['h1'])}</h1><p class="lead reveal">{e(b['lead'])}</p>
+<ol class="mini-steps reveal">{steps}</ol></div></section>
+<section class="sec pt0"><div class="wrap book-grid">
+<div class="form-card reveal">
+<form id="booking-form" name="booking" method="POST" action="{x.url('book/thanks/')}" data-netlify="true" netlify-honeypot="company" data-whatsapp="{WA}" novalidate>
+  <input type="hidden" name="form-name" value="booking"><input type="hidden" name="language" value="{x.c['lang']}">
+  <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+  <script type="application/json" id="form-text">{json.dumps(js, ensure_ascii=False)}</script>
+  <fieldset><legend>{e(b['legend1'])}</legend>
+    <div class="field"><span class="label">{e(b['experience'])}</span><div class="choices">
+      <label class="choice"><input type="radio" name="experience" id="exp-empanada" value="{e(ex['empanada']['title'])}" data-price="{ex['empanada']['price']}" checked><span>{e(ex['empanada']['title'])}<small>${ex['empanada']['price']} {e(x.c['per_person'])}</small></span></label>
+      <label class="choice"><input type="radio" name="experience" id="exp-mate" value="{e(ex['mate']['title'])}" data-price="{ex['mate']['price']}"><span>{e(ex['mate']['title'])}<small>${ex['mate']['price']} {e(x.c['per_person'])}</small></span></label>
+    </div></div>
+    <div class="field"><span class="label">{e(b['format'])}</span><div class="choices">
+      <label class="choice"><input type="radio" name="format" id="fmt-shared" value="shared" checked><span>{e(b['shared'])}<small>{e(b['shared_sub'])}</small></span></label>
+      <label class="choice"><input type="radio" name="format" id="fmt-private" value="private"><span>{e(b['private'])}<small>{e(b['private_sub'])}</small></span></label>
+    </div></div>
+    <div class="two">
+      <div class="field"><label for="date">{e(b['date'])}</label><input type="date" id="date" name="date" required><p class="hint">{e(b['date_hint'])}</p><p class="err">{e(b['err_date'])}</p></div>
+      <div class="field"><label for="guests">{e(b['guests'])}</label><select id="guests" name="guests">{guest_opts}</select><p class="hint" id="guests-hint">{e(b['guests_hint_shared'])}</p></div>
+    </div>
+    <div class="estimate" id="estimate" aria-live="polite"><span class="label">{e(b['estimate_label'])}</span><strong>$80 USD</strong><p>{e(b['estimate_note'])}</p></div>
+  </fieldset>
+  <fieldset><legend>{e(b['legend2'])}</legend>
+    <div class="two">
+      <div class="field"><label for="name">{e(b['name'])}</label><input type="text" id="name" name="name" autocomplete="name" required><p class="err">{e(b['err_name'])}</p></div>
+      <div class="field"><label for="email">{e(b['email'])}</label><input type="email" id="email" name="email" autocomplete="email" required><p class="err">{e(b['err_email'])}</p></div>
+    </div>
+    <div class="field"><label for="phone">{e(b['phone'])} <span class="opt">{e(b['optional'])}</span></label><input type="tel" id="phone" name="whatsapp" autocomplete="tel" placeholder="{e(b['phone_placeholder'])}" dir="ltr"></div>
+    <div class="field"><span class="label">{e(b['prepare'])}</span><div class="checks">{diet}</div></div>
+    <div class="field"><label for="message">{e(b['message'])} <span class="opt">{e(b['optional'])}</span></label><textarea id="message" name="message" placeholder="{e(b['message_placeholder'])}"></textarea></div>
+  </fieldset>
+  <button class="btn btn-primary wide" type="submit">{e(b['submit'])}</button>
+  <div class="form-status" id="form-status" role="alert"></div>
+  <p class="fine">{e(b['fine'])}</p>
+</form>
+<div class="success" id="form-success" role="status" aria-live="polite">
+  <div class="mark">✓</div><h2>{e(b['ok_title'])}</h2><p class="lead" data-ok></p><p class="muted" data-summary></p><p class="fine">{e(b['ok_note'])}</p>
+  <div class="btn-row center"><a class="btn btn-ghost" data-wa target="_blank" rel="noopener" href="{wa()}">{WA_ICON} {e(b['ok_wa'])}</a></div>
+</div>
+</div>
+<aside class="side">
+  <div class="side-box reveal"><h3>{e(b['pay_title'])}</h3><ul class="pills">{pills}</ul><p>{e(b['pay_text'])}</p></div>
+  <div class="side-box reveal"><h3>{e(b['cancel_title'])}</h3><p>{e(b['cancel_text'])}</p></div>
+  <div class="side-box reveal"><h3>{e(b['tonight_title'])}</h3><p>{e(b['tonight_text'])} <a class="text-link" href="{wa(b['tonight_wa'])}" target="_blank" rel="noopener">{e(b['tonight_link'])}</a></p></div>
+</aside>
+</div></section>"""
+
+def thanks(x):
+    b = x.c["book"]
+    return f"""<section class="hero short"><div class="wrap narrow center-text"><div class="mark">✓</div><h1>{e(b['ok_title'])}</h1><p class="lead">{e(b['thanks_text'])}</p>
+<div class="btn-row center"><a class="btn btn-primary" href="{x.url('home')}">{e(b['thanks_home'])}</a><a class="btn btn-ghost" href="{wa()}" target="_blank" rel="noopener">{WA_ICON} WhatsApp</a></div></div></section>"""
+
+def notfound(x):
+    n = x.c["notfound"]
+    return f"""<section class="hero short"><div class="wrap narrow center-text"><p class="eyebrow">{e(n['eyebrow'])}</p><h1>{e(n['title'])}</h1><p class="lead">{e(n['text'])}</p>
+<div class="btn-row center"><a class="btn btn-primary" href="/en/">{e(n['home'])}</a></div></div></section>"""
+
+# ---------------- page shell ----------------
+def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=False):
+    depth = path.count("/")
+    x = Ctx(c, depth)
+    f = c["footer"]
+    canonical = SITE_URL + "/" + path.replace("index.html", "")
+    nav = "".join(f'<a href="{x.url(k)}"{" aria-current=page" if k == key else ""}>{e(l)}</a>' for k, l in c["nav"])
+    alts = "".join(f'<link rel="alternate" hreflang="{l["lang"]}" href="{SITE_URL}/{l["lang"]}/{PAGE_PATHS.get(key, "")}">' for l in langs) if key in PAGE_PATHS else ""
+    switch = ""
+    if len(langs) > 1 and key in PAGE_PATHS:
+        switch = '<div class="lang">' + "".join(
+            f'<a href="{x.url(key, l["lang"])}" lang="{l["lang"]}"{" aria-current=true" if l["lang"] == c["lang"] else ""}>{l["lang"].upper()}</a>' for l in langs) + "</div>"
+    faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in c["faq"])
+    email = f'<li><a href="mailto:{EMAIL}">{EMAIL}</a></li>' if EMAIL else ""
+    robots = '<meta name="robots" content="noindex">\n' if (noindex or PREVIEW) else ""
+    bar = "" if key == "book" else f"""<div class="mbar"><span>{e(c['bar_note'])}</span><a class="btn btn-primary btn-sm" href="{x.url('book')}">{e(c['reserve'])}</a><a class="mbar-wa" href="{wa(c['wa_hello'])}" target="_blank" rel="noopener" aria-label="{e(c['wa_label'])}">{WA_ICON}</a></div>"""
+    flag = "<script>window.FELIX_PREVIEW=true</script>\n" if PREVIEW else ""
+    fonts = ("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..400"
+             "&family=Inter:wght@400;500;600" + ("&family=Frank+Ruhl+Libre:wght@400;500&family=Assistant:wght@400;500;600" if c["dir"] == "rtl" else "") + "&display=swap")
+    doc = f"""<!DOCTYPE html>
+<html lang="{c['lang']}" dir="{c['dir']}" class="no-js" data-assets="{x.url('assets/')}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{canonical}">
+{alts}
+{robots}<meta property="og:type" content="website"><meta property="og:site_name" content="Felix Experiences">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{canonical}"><meta property="og:image" content="{OG_IMAGE}"><meta property="og:locale" content="{c['locale']}">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FBF8F3">
+<link rel="icon" href="{x.url('favicon.svg')}" type="image/svg+xml">
+<link rel="preconnect" href="https://felixexperiences.netlify.app"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="{fonts}" rel="stylesheet">
+<link rel="stylesheet" href="{x.url('assets/site.css')}">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+{extra_head}{flag}</head>
+<body class="page-{key}">
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">{e(c['skip'])}</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="{x.url('home')}" aria-label="{e(c['logo_label'])}"><span class="l1">Felix</span><span class="l2">Experiences</span></a>
+    <nav class="nav" aria-label="Main">{nav}</nav>
+    <div class="header-actions">{switch}<a class="btn btn-primary btn-sm hide-m" href="{x.url('book')}">{e(c['reserve'])}</a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="mnav" data-open="{e(c['menu'])}" data-close="{e(c['close'])}"><span class="burger" aria-hidden="true"></span><span class="sr">{e(c['menu'])}</span></button></div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Mobile">{nav}<a class="btn btn-primary wide" href="{x.url('book')}">{e(c['reserve_long'])}</a></nav>
+</header>
+<main id="main">
+{body_fn(x)}
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="foot-faq" id="questions"><h2>{e(f['faq_title'])}</h2><div class="faq">{faq}</div></div>
+    <div class="foot-contact" id="contact">
+      <a class="logo" href="{x.url('home')}"><span class="l1">Felix</span><span class="l2">Experiences</span></a>
+      <h2>{e(f['contact_title'])}</h2><p>{e(f['contact_text'])}</p>
+      <ul class="contact-list"><li><a href="{wa(c['wa_hello'])}" target="_blank" rel="noopener" dir="ltr">{WA_ICON} {WA_DISPLAY}</a></li>{email}<li><a href="https://instagram.com/{IG}" target="_blank" rel="noopener" dir="ltr">@{IG}</a></li></ul>
+      <p class="fine">{e(f['where'])}<br>{e(f['hours'])}</p>
+    </div>
+  </div>
+  <div class="wrap foot-base"><span>{e(f['copyright'])}</span><em>{e(f['dedication'])}</em></div>
+</footer>
+{bar}
+<script src="{x.url('assets/site.js')}" defer></script>
+</body>
+</html>
+"""
+    full = os.path.join(OUT, path)
+    os.makedirs(os.path.dirname(full) or OUT, exist_ok=True)
+    with open(full, "w", encoding="utf-8") as fh:
+        fh.write(doc)
+
+def business_ld(c):
+    d = {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Felix Experiences",
+         "description": c["home"]["description"], "url": f"{SITE_URL}/{c['lang']}/", "image": OG_IMAGE,
+         "telephone": "+5491125816767", "priceRange": "$30–$40",
+         "address": {"@type": "PostalAddress", "addressLocality": "Caballito, Buenos Aires", "addressCountry": "AR"},
+         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "18:00", "closes": "22:00"}],
+         "sameAs": [f"https://instagram.com/{IG}"]}
+    if EMAIL: d["email"] = EMAIL
+    faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in c["faq"]]}
+    return f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>\n<script type="application/ld+json">{json.dumps(faq, ensure_ascii=False)}</script>\n'
+
+# ---------------- build ----------------
+if os.path.exists(OUT): shutil.rmtree(OUT)
+os.makedirs(os.path.join(OUT, "assets"))
+for f in ("site.css", "site.js", "mate3d.js"):
+    shutil.copy(os.path.join(HERE, f), os.path.join(OUT, "assets", f))
+with open(os.path.join(OUT, "favicon.svg"), "w") as fh:
+    fh.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#A8511F"/><text x="32" y="45" font-family="Georgia,serif" font-size="38" text-anchor="middle" fill="#FBF8F3">F</text></svg>')
+
+LANGS = load_langs()
+for c in LANGS:
+    L = c["lang"]
+    shell(c, LANGS, "home", f"{L}/index.html", c["home"]["title"], c["home"]["description"], home, business_ld(c))
+    shell(c, LANGS, "experiences", f"{L}/experiences/index.html", c["experiences"]["title"], c["experiences"]["description"], experiences)
+    shell(c, LANGS, "about", f"{L}/about/index.html", c["about"]["title"], c["about"]["description"], about)
+    shell(c, LANGS, "book", f"{L}/book/index.html", c["book"]["title"], c["book"]["description"], book)
+    shell(c, LANGS, "thanks", f"{L}/book/thanks/index.html", c["book"]["ok_title"] + " · Felix Experiences", c["book"]["ok_note"], thanks, noindex=True)
+EN = LANGS[0]
+shell(EN, LANGS, "404", "404.html", EN["notfound"]["title"] + " · Felix Experiences", EN["notfound"]["text"], notfound, noindex=True)
+
+if PREVIEW:
+    shell(EN, LANGS, "home", "index.html", EN["home"]["title"], EN["home"]["description"], home)
+else:
+    today = date.today().isoformat()
+    with open(os.path.join(OUT, "sitemap.xml"), "w") as fh:
+        fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        for c in LANGS:
+            for k, p in PAGE_PATHS.items():
+                fh.write(f"  <url><loc>{SITE_URL}/{c['lang']}/{p}</loc><lastmod>{today}</lastmod></url>\n")
+        fh.write("</urlset>\n")
+    with open(os.path.join(OUT, "robots.txt"), "w") as fh:
+        fh.write(f"User-agent: *\nAllow: /\nDisallow: /*/book/thanks/\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+    built = {c["lang"] for c in LANGS}
+    with open(os.path.join(OUT, "_redirects"), "w") as fh:
+        fh.write("/                                      /en/                      301\n")
+        for c in LANGS:
+            L = c["lang"]
+            for old_path, new_path in ((f"experiences/empanada-workshop", "experiences/#empanada"), ("experiences/mate-workshop", "experiences/#mate"),
+                                       ("faq", "#questions"), ("contact", "#contact")):
+                fh.write(f"/{L}/{old_path}    /{L}/{new_path}    301\n/{L}/{old_path}/*    /{L}/{new_path}    301\n")
+        for L in ("es", "fr", "he", "ru"):
+            if L not in built:
+                fh.write(f"/{L}/*                                 /en/:splat                302\n")
+    with open(os.path.join(OUT, "_headers"), "w") as fh:
+        fh.write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/assets/*\n  Cache-Control: public, max-age=3600\n")
+
+print("built", OUT, "| languages:", ",".join(c["lang"] for c in LANGS), "| preview" if PREVIEW else "", "| email shown:", bool(EMAIL))
