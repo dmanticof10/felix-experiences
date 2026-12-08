@@ -374,7 +374,8 @@ button[disabled]{opacity:.6;cursor:wait}
 /* moving word banner */
 .marquee{background:var(--terra);color:var(--bone);overflow:hidden;padding:18px 0;border-block:1px solid var(--terra-deep)}
 .marquee-track{display:flex;width:max-content;gap:28px;align-items:center;animation:marquee 38s linear infinite;font-family:var(--serif);font-size:clamp(1.3rem,2.6vw,2rem);font-style:italic;white-space:nowrap}
-[dir=rtl] .marquee-track{animation-direction:reverse}
+[dir=rtl] .marquee-track{animation-name:marquee-rtl}
+@keyframes marquee-rtl{to{transform:translateX(50%)}}
 .marquee i{font-style:normal;font-size:.7em;opacity:.7}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
