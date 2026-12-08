@@ -193,7 +193,7 @@ C = {
     "shared": "Shared evening", "shared_sub": "Join a small group",
     "private": "Private evening", "private_sub": "Just your group, 2 to 20",
     "date": "Preferred date", "date_hint": "We host Tuesday to Sunday, from 18:00.",
-    "guests": "Number of guests", "guest": "guest", "guests_word": "guests",
+    "guests": "Number of guests", "guest_one": "1 guest", "guest": "guest", "guests_word": "guests",
     "guests_hint_shared": "Up to 12 guests on a shared evening.",
     "guests_hint_private": "Private evenings are 2 to 20 guests. We'll send the price with your confirmation.",
     "estimate_label": "Estimated total, paid on the evening",

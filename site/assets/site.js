@@ -176,7 +176,7 @@
 
   function checked(name) { return $('[name="' + name + '"]:checked', form); }
   function isPrivate() { return checked('format').value === 'private'; }
-  function guestWord(n) { return n + ' ' + (n == 1 ? T.guest : T.guests_word); }
+  function guestWord(n) { return n == 1 ? (T.guest_one || '1 ' + T.guest) : n + ' ' + T.guests_word; }
 
   function fillGuests() {
     var min = isPrivate() ? 2 : 1, max = isPrivate() ? 20 : 12;

@@ -288,7 +288,7 @@ def book(x):
     diet = "".join(f'<label><input type="checkbox" name="{n}" value="{e(l)}"> {e(l)}</label>' for n, l in b["diet"])
     pills = "".join(f"<li>{e(p)}</li>" for p in x.c["pay_methods"])
     guest_opts = "".join(f'<option value="{i}"{" selected" if i == 2 else ""}>{i}</option>' for i in range(1, 13))
-    js = {k: b[k] for k in ["guest", "guests_word", "estimate_fmt", "guests_hint_shared", "guests_hint_private", "estimate_label", "estimate_note", "estimate_private",
+    js = {k: b[k] for k in ["guest_one", "guest", "guests_word", "estimate_fmt", "guests_hint_shared", "guests_hint_private", "estimate_label", "estimate_note", "estimate_private",
                             "estimate_private_note", "err_date", "err_date_past", "err_monday", "err_send", "err_send_link", "sending", "ok_text",
                             "wa_intro", "wa_date", "wa_guests", "wa_name", "wa_prepare"]}
     js["lang"] = x.c["lang"]
