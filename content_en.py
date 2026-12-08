@@ -12,7 +12,7 @@ C = {
   "skip": "Skip to content",
   "logo_label": "Felix Experiences, home",
   "per_person": "per person",
-  "tap_flip": "Tap for details",
+  "tap_flip": "See details",
   "flip_back": "Back",
   "bar_note": "From $30 · Free to reserve",
   "wa_label": "Message us on WhatsApp",
@@ -91,16 +91,18 @@ C = {
     },
   },
 
-  # ---------- the paint-the-mate toy ----------
-  "paint": {
-    "eyebrow": "Try it", "title": "Paint your mate",
-    "text": "Pick a colour, then tap the cup. At the workshop you paint a real one, and it goes home with you.",
-    "colours_label": "Colour", "pattern_label": "Pattern",
-    "patterns": [("none", "Plain"), ("stripes", "Stripes"), ("dots", "Dots"), ("zigzag", "Zigzag")],
-    "reset": "Start again",
-    "cup_label": "A mate cup you can paint. Tap the top, middle or bottom of the cup to colour it.",
-    "colour_names": {"#A8511F": "Terracotta", "#4A5D46": "Mate green", "#6E2233": "Malbec", "#E08A54": "Apricot", "#3E6A8C": "River blue", "#F1E7DA": "Sand"},
+  # ---------- the 3D mate ----------
+  "mate3d": {
+    "eyebrow": "Signature ritual",
+    "title": "Mate is not a drink. It is a way of including someone.",
+    "text": "Paint your own cup, learn the rules nobody tells you, and share the first round from the cup you made.",
+    "button": "Discover the mate workshop",
+    "hint_mouse": "Move your mouse to turn it",
+    "hint_touch": "Drag to turn it",
+    "label": "A 3D mate cup with a silver bombilla, slowly turning",
   },
+
+  "marquee": ["Empanadas", "Mate", "Mendoza red", "Caballito", "Small groups", "Hosted by a local"],
 
   # ---------- HOME ----------
   "home": {
@@ -114,6 +116,7 @@ C = {
     "hero_photo": ("home/hero.jpg", "Daniel cooking with guests in his kitchen in Caballito, Buenos Aires, everyone laughing"),
     "exp_eyebrow": "The experiences", "exp_title": "Two evenings, one welcome",
     "exp_text": "Three to four hours in a small group, everything you eat and drink included.",
+    "scroll": "Scroll",
     "story_eyebrow": "Why Felix",
     "story_title": "Named after the man who taught me what a welcome feels like",
     "story_text": "I was born in Argentina and grew up in New Jersey. When I came back, the table always had one more chair. My grandfather Felix was the heart of that welcome. Felix Experiences exists so travellers get the same welcome I did, from someone who lives here.",

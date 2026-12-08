@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # ---------------- business settings ----------------
 SITE_URL = "https://felix-experiences.netlify.app"
-IMG = "https://felixexperiences.netlify.app/images"   # photos still served from the old site for now
+RESIZER = "https://felixexperiences.netlify.app/_next/image"   # photos come from the old site, resized and compressed on the fly
 OG_IMAGE = "https://felixexperiences.netlify.app/og.jpg"
 EMAIL = os.environ.get("FELIX_EMAIL", "").strip()
 WA = "5491125816767"
@@ -50,52 +50,36 @@ class Ctx:
         if PREVIEW and (full.endswith("/")):
             full += "index.html"
         return "../" * self.depth + full
-    def img(self, src, alt, eager=False, cls=""):
+    def img(self, src, alt, eager=False, cls="", sizes="(max-width: 820px) 100vw, 50vw"):
         if PREVIEW:
             return f'<div class="ph {cls}" role="img" aria-label="{e(alt)}"><span>{e(self.c["your_photo"])}: {e(alt)}</span></div>'
-        return f'<img class="{cls}" src="{IMG}/{src}" alt="{e(alt)}"{"" if eager else " loading=lazy"} decoding="async">'
+        q = urllib.parse.quote("/images/" + src, safe="")
+        srcset = ", ".join(f"{RESIZER}?url={q}&amp;w={w}&amp;q=75 {w}w" for w in (640, 1080, 1920))
+        lazy = ' fetchpriority="high"' if eager else ' loading="lazy"'
+        return (f'<img class="{cls}" src="{RESIZER}?url={q}&amp;w=1080&amp;q=75" srcset="{srcset}" sizes="{sizes}" '
+                f'alt="{e(alt)}"{lazy} decoding="async">')
 
 ARROW = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 FLIP_IC = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 WA_ICON = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>'
 
 # ---------------- interactive pieces ----------------
-def mate_toy(x, uid):
-    p = x.c["paint"]
-    swatches = "".join(
-        f'<button type="button" class="sw{" on" if i == 0 else ""}" style="--sw:{col}" data-colour="{col}" aria-pressed="{"true" if i == 0 else "false"}" aria-label="{e(name)}"></button>'
-        for i, (col, name) in enumerate(p["colour_names"].items()))
-    pats = "".join(
-        f'<button type="button" class="chip{" on" if i == 0 else ""}" data-pattern="{k}" aria-pressed="{"true" if i == 0 else "false"}">{e(label)}</button>'
-        for i, (k, label) in enumerate(p["patterns"]))
-    gourd = "M66 52 C60 86 24 104 24 162 C24 218 60 248 100 248 C140 248 176 218 176 162 C176 104 140 86 134 52 Z"
-    svg = f"""<svg viewBox="0 0 200 262" class="mate-svg" role="img" aria-label="{e(p['cup_label'])}">
-<defs>
-  <clipPath id="g{uid}"><path d="{gourd}"/></clipPath>
-  <pattern id="stripes{uid}" class="pat" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)"><rect width="16" height="6" fill="#FBF8F3" opacity=".85"/></pattern>
-  <pattern id="dots{uid}" class="pat" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="3.4" fill="#FBF8F3" opacity=".9"/></pattern>
-  <pattern id="zigzag{uid}" class="pat" width="24" height="14" patternUnits="userSpaceOnUse"><path d="M0 10 L6 3 L12 10 L18 3 L24 10" fill="none" stroke="#FBF8F3" stroke-width="2.6" opacity=".9"/></pattern>
-  <radialGradient id="sh{uid}" class="shade" cx="38%" cy="42%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1F1D1B" stop-opacity=".45"/></radialGradient>
-</defs>
-<g class="bombilla"><path d="M112 58 L152 6" stroke="#B9BDC2" stroke-width="6" stroke-linecap="round"/><path d="M112 58 L152 6" stroke="#E9ECEF" stroke-width="2" stroke-linecap="round"/><rect x="146" y="0" width="16" height="8" rx="3" fill="#C9A86A" transform="rotate(38 154 4)"/></g>
-<g clip-path="url(#g{uid})">
-  <rect class="band" data-band="0" x="0" y="40" width="200" height="58" fill="#E6D8C6"/>
-  <rect class="band" data-band="1" x="0" y="98" width="200" height="92" fill="#F1E7DA"/>
-  <rect class="band-pat" x="0" y="98" width="200" height="92" fill="none" pointer-events="none"/>
-  <rect class="band" data-band="2" x="0" y="190" width="200" height="72" fill="#E6D8C6"/>
-  <path d="M24 98 H176 M24 190 H176" stroke="#1F1D1B" stroke-opacity=".12" stroke-width="1.5"/>
-  <rect class="shade-layer" x="0" y="0" width="200" height="262" fill="url(#sh{uid})" pointer-events="none"/>
-</g>
-<path d="{gourd}" fill="none" stroke="#1F1D1B" stroke-opacity=".35" stroke-width="2"/>
-<ellipse cx="100" cy="52" rx="34" ry="8" fill="#5E6B3A"/><ellipse cx="100" cy="52" rx="34" ry="8" fill="none" stroke="#C9A86A" stroke-width="3"/>
+GOURD = "M66 52 C60 86 24 104 24 162 C24 218 60 248 100 248 C140 248 176 218 176 162 C176 104 140 86 134 52 Z"
+
+def mate3d(x, uid):
+    m = x.c["mate3d"]
+    still = f"""<svg viewBox="0 0 200 262" class="mate-still" aria-hidden="true">
+<defs><clipPath id="sg{uid}"><path d="{GOURD}"/></clipPath>
+<radialGradient id="ss{uid}" cx="36%" cy="40%" r="72%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+<pattern id="sz{uid}" width="24" height="14" patternUnits="userSpaceOnUse"><path d="M0 10 L6 3 L12 10 L18 3 L24 10" fill="none" stroke="#F1E7DA" stroke-width="2.4"/></pattern></defs>
+<path d="M112 58 L150 4" stroke="#D9C08A" stroke-width="6" stroke-linecap="round"/>
+<g clip-path="url(#sg{uid})"><rect width="200" height="262" fill="#5B3A24"/><rect y="118" width="200" height="56" fill="#A8511F"/><rect y="118" width="200" height="56" fill="url(#sz{uid})"/><rect width="200" height="262" fill="url(#ss{uid})"/></g>
+<ellipse cx="100" cy="52" rx="34" ry="8" fill="#6B7B3A"/><ellipse cx="100" cy="52" rx="35" ry="8.5" fill="none" stroke="#CFCFCF" stroke-width="4"/>
 </svg>"""
-    return f"""<div class="mate-toy" data-uid="{uid}">
-  <div class="mate-stage"><div class="mate-turn">{svg}</div><div class="mate-shadow"></div></div>
-  <div class="mate-controls">
-    <p class="ctl-label">{e(p['colours_label'])}</p><div class="swatches">{swatches}</div>
-    <p class="ctl-label">{e(p['pattern_label'])}</p><div class="chips">{pats}</div>
-    <button type="button" class="link-btn reset">{e(p['reset'])}</button>
-  </div>
+    return f"""<div class="mate3d" data-mate3d role="img" aria-label="{e(m['label'])}">
+  <div class="mate3d-glow" aria-hidden="true"></div>
+  {still}
+  <p class="mate3d-hint" data-mouse="{e(m['hint_mouse'])}" data-touch="{e(m['hint_touch'])}" aria-hidden="true"></p>
 </div>"""
 
 def repulgue_path(cx=160, cy=88, r=84, n=22, bump=9):
@@ -166,40 +150,58 @@ def cta(x):
 <p class="fine">{e(t['fine'])}</p></div></section>"""
 
 def gallery(x, items):
-    return '<div class="strip">' + "".join(f'<figure class="photo reveal">{x.img(s, a)}</figure>' for s, a in items) + "</div>"
+    return '<div class="strip">' + "".join(f'<figure class="photo reveal">{x.img(s, a, sizes="(max-width: 820px) 75vw, 25vw")}</figure>' for s, a in items) + "</div>"
 
 # ---------------- pages ----------------
+ICONS = [
+  '<svg viewBox="0 0 24 24"><path d="M3 9V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6Z"/><path d="M14 5v14" stroke-dasharray="2 2"/></svg>',
+  '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15Z"/><path d="M5 19 13 11"/></svg>',
+  '<svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M12 7v6h5l2 6M12 10h4M9 11a6 6 0 1 0 7 8"/></svg>',
+]
+
+def marquee(x):
+    words = "".join(f"<span>{e(w)}</span><i aria-hidden='true'>✦</i>" for w in x.c["marquee"])
+    return f'<div class="marquee" aria-hidden="true"><div class="marquee-track">{words}{words}{words}{words}</div></div>'
+
+def mate_feature(x, uid):
+    m = x.c["mate3d"]
+    return f"""<section class="mate-feature"><div class="wrap mate-feature-grid">
+  <div class="mate-feature-text reveal"><p class="eyebrow">{e(m['eyebrow'])}</p><h2>{e(m['title'])}</h2><p class="lead">{e(m['text'])}</p>
+  <div class="btn-row"><a class="btn btn-light" href="{x.url('experiences')}#mate">{e(m['button'])} {ARROW}</a></div></div>
+  {mate3d(x, uid)}
+</div></section>"""
+
 def home(x):
     h = x.c["home"]
     trust = "".join(f"<li>{e(t)}</li>" for t in h["trust"])
-    quotes = "".join(f'<figure class="quote reveal"><blockquote>“{e(q)}”</blockquote><figcaption><b>{e(n)}</b> · {e(w)}</figcaption></figure>' for q, n, w in h["quotes"])
-    easy = "".join(f'<li class="reveal"><h3>{e(t)}</h3><p>{e(p)}</p></li>' for t, p in h["easy"])
-    p = x.c["paint"]
+    quotes = "".join(f'<figure class="quote reveal"><span class="qmark" aria-hidden="true">“</span><blockquote>{e(q)}</blockquote><figcaption><b>{e(n)}</b><span>{e(w)}</span></figcaption></figure>' for q, n, w in h["quotes"])
+    easy = "".join(f'<li class="reveal"><span class="icon" aria-hidden="true">{ICONS[i]}</span><h3>{e(t)}</h3><p>{e(p)}</p></li>' for i, (t, p) in enumerate(h["easy"]))
     return f"""
-<section class="hero"><div class="wrap hero-grid">
-  <div class="hero-text">
+<section class="hero-full">
+  <div class="hero-bg" data-parallax="0.25">{x.img(*h['hero_photo'], eager=True, sizes="100vw")}</div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="wrap hero-content">
     <p class="eyebrow reveal">{e(h['eyebrow'])}</p>
     <h1 data-words>{e(h['h1'])}</h1>
     <p class="lead reveal">{e(h['lead'])}</p>
-    <div class="btn-row reveal"><a class="btn btn-primary" href="{x.url('book')}">{e(x.c['reserve_long'])}</a><a class="btn btn-ghost" href="{x.url('experiences')}">{e(h['primary'])}</a></div>
+    <div class="btn-row reveal"><a class="btn btn-primary magnetic" href="{x.url('book')}">{e(x.c['reserve_long'])}</a><a class="btn btn-glass" href="{x.url('experiences')}">{e(h['primary'])}</a></div>
     <ul class="trust reveal">{trust}</ul>
   </div>
-  <div class="hero-media" data-tilt><div class="photo kenburns">{x.img(*h['hero_photo'], eager=True)}</div></div>
-</div></section>
+  <a class="scroll-cue" href="#experiences" aria-label="{e(h['scroll'])}"><span></span>{e(h['scroll'])}</a>
+</section>
+{marquee(x)}
 
-<section class="sec"><div class="wrap">
+<section class="sec" id="experiences"><div class="wrap">
   <div class="head reveal"><p class="eyebrow">{e(h['exp_eyebrow'])}</p><h2>{e(h['exp_title'])}</h2><p class="lead">{e(h['exp_text'])}</p></div>
   <div class="flips">{flip_card(x, 'empanada')}{flip_card(x, 'mate')}</div>
 </div></section>
 
-<section class="sec tint-green"><div class="wrap paint-grid">
-  <div class="head reveal"><p class="eyebrow">{e(p['eyebrow'])}</p><h2>{e(p['title'])}</h2><p class="lead">{e(p['text'])}</p></div>
-  <div class="reveal">{mate_toy(x, 'h')}</div>
-</div></section>
+{mate_feature(x, 'h')}
 
 <section class="sec"><div class="wrap story">
-  <div class="photo zoom reveal">{x.img(*h['story_photo'])}</div>
-  <div class="reveal"><p class="eyebrow">{e(h['story_eyebrow'])}</p><h2>{e(h['story_title'])}</h2><p>{e(h['story_text'])}</p>
+  <div class="photo tall zoom reveal" data-parallax="-0.08">{x.img(*h['story_photo'])}</div>
+  <div class="reveal"><p class="eyebrow">{e(h['story_eyebrow'])}</p><h2>{e(h['story_title'])}</h2><p class="lead">{e(h['story_text'])}</p>
   <blockquote class="pull">{e(h['story_quote'])}<cite>{e(h['story_sign'])}</cite></blockquote>
   <a class="text-link" href="{x.url('about')}">{e(h['story_link'])} {ARROW}</a></div>
 </div></section>
@@ -234,7 +236,7 @@ def experiences(x):
     t = x.c["experiences"]; m = x.c["exp"]["mate"]
     jump = "".join(f'<a class="chip" href="#{k}">{e(l)}</a>' for k, l in t["jump"])
     mate_steps = "".join(f'<li><span class="n">{i + 1}</span><div><h3>{e(a)}</h3><p>{e(b)}</p></div></li>' for i, (a, b) in enumerate(m["steps"]))
-    mate_visual = f"""<div class="mate-split"><div class="reveal">{mate_toy(x, 'e')}</div>
+    mate_visual = f"""<div class="mate-split"><div class="mate-dark reveal">{mate3d(x, 'e')}</div>
 <div class="reveal"><h3 class="small-head">{e(t['how'])}</h3><ol class="steps">{mate_steps}</ol></div></div>"""
     fold_visual = f'<h3 class="small-head reveal">{e(t["how"])}</h3>{fold_scene(x)}'
     return f"""
@@ -353,7 +355,7 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
     fonts = ("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..400"
              "&family=Inter:wght@400;500;600" + ("&family=Frank+Ruhl+Libre:wght@400;500&family=Assistant:wght@400;500;600" if c["dir"] == "rtl" else "") + "&display=swap")
     doc = f"""<!DOCTYPE html>
-<html lang="{c['lang']}" dir="{c['dir']}" class="no-js">
+<html lang="{c['lang']}" dir="{c['dir']}" class="no-js" data-assets="{x.url('assets/')}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -366,12 +368,13 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
 <meta property="og:url" content="{canonical}"><meta property="og:image" content="{OG_IMAGE}"><meta property="og:locale" content="{c['locale']}">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FBF8F3">
 <link rel="icon" href="{x.url('favicon.svg')}" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://felixexperiences.netlify.app"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{fonts}" rel="stylesheet">
 <link rel="stylesheet" href="{x.url('assets/site.css')}">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 {extra_head}{flag}</head>
 <body class="page-{key}">
+<div class="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">{e(c['skip'])}</a>
 <header class="site-header">
   <div class="wrap header-inner">
@@ -421,7 +424,7 @@ def business_ld(c):
 # ---------------- build ----------------
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(os.path.join(OUT, "assets"))
-for f in ("site.css", "site.js"):
+for f in ("site.css", "site.js", "mate3d.js"):
     shutil.copy(os.path.join(HERE, f), os.path.join(OUT, "assets", f))
 with open(os.path.join(OUT, "favicon.svg"), "w") as fh:
     fh.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#A8511F"/><text x="32" y="45" font-family="Georgia,serif" font-size="38" text-anchor="middle" fill="#FBF8F3">F</text></svg>')
