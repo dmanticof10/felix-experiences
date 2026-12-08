@@ -6,7 +6,7 @@ Small-group empanada and mate workshops in Caballito, Buenos Aires.
 - `content_en.py`: every word on the English site. A Hebrew file (`content_he.py`) will sit next to it.
 - `site.css`: colours, fonts and layout.
 - `site.js`: animations, flip cards, the empanada fold and the booking form.
-- `mate3d.js`: the 3D mate cup.
+- `mate3d.js`: the 3D mate cup (turns slowly, follows the mouse, spins with a finger).
 - `build.py`: turns the files above into the finished website (the `site` folder).
 - `netlify.toml`: tells Netlify how to build it.
 
