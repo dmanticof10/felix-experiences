@@ -29,6 +29,7 @@ ASSET_VERSION = hashlib.sha1(b"".join(open(os.path.join(HERE, f), "rb").read() f
 PAGE_PATHS = {"home": "", "experiences": "experiences/", "about": "about/", "book": "book/"}
 
 def load_langs():
+    sys.path.insert(0, HERE)          # lets content_xx.py files reuse photos and prices from content_en.py
     langs = []
     for f in sorted(os.listdir(HERE)):
         if f.startswith("content_") and f.endswith(".py"):
@@ -189,7 +190,8 @@ def mate_feature(x, uid):
 def home(x):
     h = x.c["home"]
     trust = "".join(f"<li>{e(t)}</li>" for t in h["trust"])
-    quotes = "".join(f'<figure class="quote reveal"><span class="qmark" aria-hidden="true">“</span><blockquote>{e(q)}</blockquote><figcaption><b>{e(n)}</b><span>{e(w)}</span></figcaption></figure>' for q, n, w in h["quotes"])
+    note = f'<span class="qnote">{e(h["quote_note"])}</span>' if h.get("quote_note") else ""
+    quotes = "".join(f'<figure class="quote reveal"><span class="qmark" aria-hidden="true">“</span><blockquote>{e(q)}</blockquote><figcaption><b dir="auto">{e(n)}</b><span>{e(w)}</span>{note}</figcaption></figure>' for q, n, w in h["quotes"])
     easy = "".join(f'<li class="reveal"><span class="icon" aria-hidden="true">{ICONS[i]}</span><h3>{e(t)}</h3><p>{e(p)}</p></li>' for i, (t, p) in enumerate(h["easy"]))
     return f"""
 <section class="hero-full">

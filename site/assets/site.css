@@ -446,3 +446,7 @@ button[disabled]{opacity:.6;cursor:wait}
   .hero-content h1{max-width:min(11ch,50%)}
   .scroll-cue{inset-inline-end:auto;inset-inline-start:max(4vw,calc((100vw - 1240px) / 2 + 32px))}
 }
+.qnote{font-size:.75rem!important;color:var(--ink-faint);margin-top:4px}
+[dir=rtl] .qmark{content:"”"}
+[dir=rtl] body{font-size:18px}
+[dir=rtl] .marquee-track{font-style:normal}
