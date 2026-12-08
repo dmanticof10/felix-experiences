@@ -1,0 +1,13 @@
+/                                      /en/                      301
+/en/experiences/empanada-workshop    /en/experiences/#empanada    301
+/en/experiences/empanada-workshop/*    /en/experiences/#empanada    301
+/en/experiences/mate-workshop    /en/experiences/#mate    301
+/en/experiences/mate-workshop/*    /en/experiences/#mate    301
+/en/faq    /en/#questions    301
+/en/faq/*    /en/#questions    301
+/en/contact    /en/#contact    301
+/en/contact/*    /en/#contact    301
+/es/*                                 /en/:splat                302
+/fr/*                                 /en/:splat                302
+/he/*                                 /en/:splat                302
+/ru/*                                 /en/:splat                302

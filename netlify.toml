@@ -1,7 +1,5 @@
-# Netlify builds the site from these files on every change.
+# The finished website is built by build.py and stored in the "site" folder.
+# Netlify only publishes that folder; it does not need to run anything.
 [build]
-  command = "python3 build.py site"
   publish = "site"
-
-[build.environment]
-  PYTHON_VERSION = "3.12"
+  command = "echo 'Publishing the ready-made site folder'"

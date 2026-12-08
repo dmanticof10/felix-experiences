@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /*/book/thanks/
+
+Sitemap: https://felix-experiences.netlify.app/sitemap.xml
