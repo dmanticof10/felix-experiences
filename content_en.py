@@ -17,7 +17,10 @@ C = {
   "bar_note": "From $30 · Free to reserve",
   "wa_label": "Message us on WhatsApp",
   "wa_hello": "Hi Daniel! I have a question about Felix Experiences.",
+  "whatsapp": "WhatsApp",
   "your_photo": "Your photo",
+  "place_city": "Buenos Aires",
+  "place_name": "Caballito<br>Parque Centenario",
 
   "cta": {
     "eyebrow": "Come over", "title": "There is always one more chair",
@@ -194,6 +197,7 @@ C = {
     "guests_hint_shared": "Up to 12 guests on a shared evening.",
     "guests_hint_private": "Private evenings are 2 to 20 guests. We'll send the price with your confirmation.",
     "estimate_label": "Estimated total, paid on the evening",
+    "estimate_fmt": "${n} USD",
     "estimate_note": "Nothing is charged now. You pay when you arrive.",
     "estimate_private": "Priced on request",
     "estimate_private_note": "We'll send the price for your private evening with your confirmation.",

@@ -277,7 +277,7 @@ def about(x):
 </div></section>
 <section class="sec tint"><div class="wrap"><div class="head reveal"><p class="eyebrow">{e(a['values_eyebrow'])}</p><h2>{e(a['values_title'])}</h2></div><ul class="easy three">{vals}</ul></div></section>
 <section class="sec"><div class="wrap story">
-  <div class="place reveal" data-tilt><span>Buenos Aires</span><strong>Caballito<br>Parque Centenario</strong></div>
+  <div class="place reveal" data-tilt><span>{e(x.c['place_city'])}</span><strong>{x.c['place_name']}</strong></div>
   <div class="reveal"><p class="eyebrow">{e(a['hood_eyebrow'])}</p><h2>{e(a['hood_title'])}</h2><p>{e(a['hood_text'])}</p></div>
 </div></section>
 {cta(x)}"""
@@ -288,7 +288,7 @@ def book(x):
     diet = "".join(f'<label><input type="checkbox" name="{n}" value="{e(l)}"> {e(l)}</label>' for n, l in b["diet"])
     pills = "".join(f"<li>{e(p)}</li>" for p in x.c["pay_methods"])
     guest_opts = "".join(f'<option value="{i}"{" selected" if i == 2 else ""}>{i}</option>' for i in range(1, 13))
-    js = {k: b[k] for k in ["guest", "guests_word", "guests_hint_shared", "guests_hint_private", "estimate_label", "estimate_note", "estimate_private",
+    js = {k: b[k] for k in ["guest", "guests_word", "estimate_fmt", "guests_hint_shared", "guests_hint_private", "estimate_label", "estimate_note", "estimate_private",
                             "estimate_private_note", "err_date", "err_date_past", "err_monday", "err_send", "err_send_link", "sending", "ok_text",
                             "wa_intro", "wa_date", "wa_guests", "wa_name", "wa_prepare"]}
     js["lang"] = x.c["lang"]
@@ -299,7 +299,7 @@ def book(x):
 <div class="form-card reveal">
 <form id="booking-form" name="booking" method="POST" action="{x.url('book/thanks/')}" data-netlify="true" netlify-honeypot="company" data-whatsapp="{WA}" novalidate>
   <input type="hidden" name="form-name" value="booking"><input type="hidden" name="language" value="{x.c['lang']}">
-  <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+  <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
   <script type="application/json" id="form-text">{json.dumps(js, ensure_ascii=False)}</script>
   <fieldset><legend>{e(b['legend1'])}</legend>
     <div class="field"><span class="label">{e(b['experience'])}</span><div class="choices">
@@ -314,7 +314,7 @@ def book(x):
       <div class="field"><label for="date">{e(b['date'])}</label><input type="date" id="date" name="date" required><p class="hint">{e(b['date_hint'])}</p><p class="err">{e(b['err_date'])}</p></div>
       <div class="field"><label for="guests">{e(b['guests'])}</label><select id="guests" name="guests">{guest_opts}</select><p class="hint" id="guests-hint">{e(b['guests_hint_shared'])}</p></div>
     </div>
-    <div class="estimate" id="estimate" aria-live="polite"><span class="label">{e(b['estimate_label'])}</span><strong>$80 USD</strong><p>{e(b['estimate_note'])}</p></div>
+    <div class="estimate" id="estimate" aria-live="polite"><span class="label">{e(b['estimate_label'])}</span><strong>{e(b.get('estimate_fmt', '${n} USD').replace('{n}', str(ex['empanada']['price'] * 2)))}</strong><p>{e(b['estimate_note'])}</p></div>
   </fieldset>
   <fieldset><legend>{e(b['legend2'])}</legend>
     <div class="two">
@@ -344,7 +344,7 @@ def book(x):
 def thanks(x):
     b = x.c["book"]
     return f"""<section class="hero short"><div class="wrap narrow center-text"><div class="mark">✓</div><h1>{e(b['ok_title'])}</h1><p class="lead">{e(b['thanks_text'])}</p>
-<div class="btn-row center"><a class="btn btn-primary" href="{x.url('home')}">{e(b['thanks_home'])}</a><a class="btn btn-ghost" href="{wa()}" target="_blank" rel="noopener">{WA_ICON} WhatsApp</a></div></div></section>"""
+<div class="btn-row center"><a class="btn btn-primary" href="{x.url('home')}">{e(b['thanks_home'])}</a><a class="btn btn-ghost" href="{wa()}" target="_blank" rel="noopener">{WA_ICON} {e(x.c.get("whatsapp", "WhatsApp"))}</a></div></div></section>"""
 
 def notfound(x):
     n = x.c["notfound"]

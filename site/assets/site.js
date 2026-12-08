@@ -190,7 +190,7 @@
   function estimate() {
     var strong, note;
     if (isPrivate()) { strong = T.estimate_private; note = T.estimate_private_note; }
-    else { strong = '$' + (parseInt(checked('experience').dataset.price, 10) * parseInt(guests.value, 10)) + ' USD'; note = T.estimate_note; }
+    else { strong = (T.estimate_fmt || '${n} USD').replace('{n}', parseInt(checked('experience').dataset.price, 10) * parseInt(guests.value, 10)); note = T.estimate_note; }
     est.innerHTML = '<span class="label">' + esc(T.estimate_label) + '</span><strong>' + esc(strong) + '</strong><p>' + esc(note) + '</p>';
     var s = $('strong', est); s.classList.add('bump'); setTimeout(function () { s.classList.remove('bump'); }, 250);
   }
