@@ -24,6 +24,8 @@ WA_DISPLAY = "+54 9 11 2581-6767"
 IG = "felixexperiences"
 
 e = html.escape
+import hashlib
+ASSET_VERSION = hashlib.sha1(b"".join(open(os.path.join(HERE, f), "rb").read() for f in ("site.css", "site.js", "mate3d.js") if os.path.exists(os.path.join(HERE, f)))).hexdigest()[:10]
 PAGE_PATHS = {"home": "", "experiences": "experiences/", "about": "about/", "book": "book/"}
 
 def load_langs():
@@ -47,6 +49,8 @@ class Ctx:
         lang = lang or self.c["lang"]
         path = PAGE_PATHS.get(key_or_path, key_or_path)
         full = f"{lang}/{path}" if not path.startswith(("assets/", "favicon")) else path
+        if path.startswith("assets/") and path.endswith((".css", ".js")):
+            full += "?v=" + ASSET_VERSION      # new version number whenever the file changes, so browsers never show an old look
         if PREVIEW and (full.endswith("/")):
             full += "index.html"
         return "../" * self.depth + full

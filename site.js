@@ -106,7 +106,7 @@
     var mo = new IntersectionObserver(function (en) {
       if (started || !en.some(function (x) { return x.isIntersecting; })) return;
       started = true; mo.disconnect();
-      import(document.documentElement.dataset.assets + 'mate3d.js')
+      import(document.documentElement.dataset.assets.split('?')[0] + 'mate3d.js?' + (document.querySelector('script[src*="site.js"]').src.split('?')[1] || ''))
         .then(function (mod) { mates.forEach(function (m) { mod.start(m, { reduce: reduce, fine: finePointer }); }); })
         .catch(function () { /* the still picture stays */ });
     }, { rootMargin: '400px 0px' });
