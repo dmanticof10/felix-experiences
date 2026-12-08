@@ -353,7 +353,7 @@ button[disabled]{opacity:.6;cursor:wait}
 /* full-screen hero */
 .hero-full{position:relative;min-height:calc(100svh - 70px);display:flex;align-items:flex-end;overflow:hidden;color:#fff;isolation:isolate}
 .hero-bg{position:absolute;inset:-6% 0 0;z-index:-2;will-change:transform}
-.hero-bg img,.hero-bg .ph,.hero-bg video{width:100%;height:100%;object-fit:cover;object-position:42% 62%;animation:kb 2.6s var(--ease) both}
+.hero-bg img,.hero-bg .ph,.hero-bg video{width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:kb 2.6s var(--ease) both}
 .hero-bg picture{display:contents}
 .hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,16,13,.82) 0%,rgba(20,16,13,.55) 42%,rgba(20,16,13,.05) 75%),linear-gradient(0deg,rgba(20,16,13,.55),transparent 45%)}
 [dir=rtl] .hero-shade{background:linear-gradient(270deg,rgba(20,16,13,.82) 0%,rgba(20,16,13,.55) 42%,rgba(20,16,13,.05) 75%),linear-gradient(0deg,rgba(20,16,13,.55),transparent 45%)}
@@ -434,3 +434,15 @@ button[disabled]{opacity:.6;cursor:wait}
 
 .photo picture{display:contents}
 .bg-video{display:block}
+
+/* laptop and desktop: the whole photo, framed on the right, on a warm dark background */
+@media (min-width:821px){
+  .hero-full{align-items:center;background:radial-gradient(circle at 78% 40%,#4a3426 0%,#1f1712 60%,#15100d 100%)}
+  .hero-bg{inset:auto;top:clamp(28px,7vh,72px);bottom:clamp(28px,7vh,72px);inset-inline-end:max(4vw,calc((100vw - 1240px) / 2 + 32px));
+    aspect-ratio:4/5;border-radius:26px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);outline:1px solid rgba(255,255,255,.08)}
+  .hero-bg img,.hero-bg video{object-position:50% 50%}
+  .hero-shade{display:none}
+  .hero-content>*{max-width:min(620px,50%)}
+  .hero-content h1{max-width:min(11ch,50%)}
+  .scroll-cue{inset-inline-end:auto;inset-inline-start:max(4vw,calc((100vw - 1240px) / 2 + 32px))}
+}
