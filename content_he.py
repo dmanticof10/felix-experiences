@@ -8,6 +8,11 @@ from content_en import C as EN   # photos and prices stay identical to English
 C = {
   "lang": "he", "dir": "rtl", "locale": "he_IL", "lang_name": "עברית",
 
+  # Prices are in US dollars; Hebrew pages also show an approximate shekel amount.
+  # The rate is fetched live in the visitor's browser (official European Central Bank rate),
+  # with this fallback if that fails. Fallback = rate on 8 Dec 2026.
+  "fx": {"to": "ILS", "fallback": 3.27, "fmt": "(כ־{n} ₪)"},
+
   # ---------- משותף ----------
   "nav": [("home", "בית"), ("experiences", "הסדנאות"), ("about", "הסיפור שלנו")],
   "reserve": "להזמנה",
@@ -159,7 +164,7 @@ C = {
     "how": "איך הערב מתנהל",
     "included": "מה כלול",
     "details": [("ימים", "שלישי עד ראשון, החל מ־18:00"), ("משך", "3–4 שעות"), ("שפת ההנחיה", "אנגלית או ספרדית")],
-    "free": "ההזמנה ללא תשלום, בלי כרטיס אשראי",
+    "free": "ההזמנה ללא תשלום, בלי כרטיס אשראי. המחיר בשקלים הוא הערכה לפי שער היום; התשלום עצמו בדולרים או בפסו.",
   },
 
   # ---------- הסיפור ----------
@@ -203,7 +208,7 @@ C = {
     "guests_hint_private": "ערב פרטי מיועד ל־2 עד 20 משתתפים. את המחיר נשלח יחד עם האישור.",
     "estimate_label": "סכום משוער, לתשלום בערב עצמו",
     "estimate_fmt": "{n} דולר",
-    "estimate_note": "אין שום חיוב עכשיו. משלמים כשמגיעים.",
+    "estimate_note": "אין שום חיוב עכשיו. משלמים כשמגיעים, בדולרים או בפסו. הסכום בשקלים הוא הערכה לפי שער היום.",
     "estimate_private": "המחיר לפי הצעה",
     "estimate_private_note": "את המחיר לערב הפרטי נשלח יחד עם האישור.",
     "name": "השם שלכם", "email": "אימייל", "phone": "מספר וואטסאפ", "optional": "(לא חובה)",

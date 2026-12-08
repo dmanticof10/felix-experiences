@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" class="no-js" data-assets="../../assets/">
+<html lang="he" dir="rtl" class="no-js" data-assets="../../assets/" data-fx='{"to": "ILS", "fallback": 3.27, "fmt": "(כ־{n} ₪)"}'>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,7 +14,7 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://felixexperiences.netlify.app"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..400&family=Inter:wght@400;500;600&family=Frank+Ruhl+Libre:wght@400;500&family=Assistant:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=7decede546">
+<link rel="stylesheet" href="../../assets/site.css?v=6e9405fdc2">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
 <body class="page-book">
@@ -38,7 +38,7 @@
 <form id="booking-form" name="booking" method="POST" action="../../he/book/thanks/" data-netlify="true" netlify-honeypot="company" data-whatsapp="5491125816767" novalidate>
   <input type="hidden" name="form-name" value="booking"><input type="hidden" name="language" value="he">
   <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
-  <script type="application/json" id="form-text">{"guest_one": "משתתף אחד", "guest": "משתתף", "guests_word": "משתתפים", "estimate_fmt": "{n} דולר", "guests_hint_shared": "עד 12 משתתפים בערב משותף.", "guests_hint_private": "ערב פרטי מיועד ל־2 עד 20 משתתפים. את המחיר נשלח יחד עם האישור.", "estimate_label": "סכום משוער, לתשלום בערב עצמו", "estimate_note": "אין שום חיוב עכשיו. משלמים כשמגיעים.", "estimate_private": "המחיר לפי הצעה", "estimate_private_note": "את המחיר לערב הפרטי נשלח יחד עם האישור.", "err_date": "נא לבחור תאריך.", "err_date_past": "נא לבחור את התאריך של היום או תאריך מאוחר יותר.", "err_monday": "בימי שני אנחנו לא מארחים. נא לבחור יום בין שלישי לראשון.", "err_send": "השליחה נכשלה, והבקשה לא הגיעה אלינו.", "err_send_link": "שלחו אותה בוואטסאפ", "sending": "שולחים…", "ok_text": "תודה, {name}! הבקשה הגיעה לדניאל, והוא יחזור אליכם בעצמו באימייל או בוואטסאפ, בדרך כלל תוך כמה שעות.", "wa_intro": "היי דניאל! אשמח להזמין מקום:", "wa_date": "תאריך", "wa_guests": "משתתפים", "wa_name": "שם", "wa_prepare": "חשוב לדעת", "lang": "he"}</script>
+  <script type="application/json" id="form-text">{"guest_one": "משתתף אחד", "guest": "משתתף", "guests_word": "משתתפים", "estimate_fmt": "{n} דולר", "guests_hint_shared": "עד 12 משתתפים בערב משותף.", "guests_hint_private": "ערב פרטי מיועד ל־2 עד 20 משתתפים. את המחיר נשלח יחד עם האישור.", "estimate_label": "סכום משוער, לתשלום בערב עצמו", "estimate_note": "אין שום חיוב עכשיו. משלמים כשמגיעים, בדולרים או בפסו. הסכום בשקלים הוא הערכה לפי שער היום.", "estimate_private": "המחיר לפי הצעה", "estimate_private_note": "את המחיר לערב הפרטי נשלח יחד עם האישור.", "err_date": "נא לבחור תאריך.", "err_date_past": "נא לבחור את התאריך של היום או תאריך מאוחר יותר.", "err_monday": "בימי שני אנחנו לא מארחים. נא לבחור יום בין שלישי לראשון.", "err_send": "השליחה נכשלה, והבקשה לא הגיעה אלינו.", "err_send_link": "שלחו אותה בוואטסאפ", "sending": "שולחים…", "ok_text": "תודה, {name}! הבקשה הגיעה לדניאל, והוא יחזור אליכם בעצמו באימייל או בוואטסאפ, בדרך כלל תוך כמה שעות.", "wa_intro": "היי דניאל! אשמח להזמין מקום:", "wa_date": "תאריך", "wa_guests": "משתתפים", "wa_name": "שם", "wa_prepare": "חשוב לדעת", "lang": "he"}</script>
   <fieldset><legend>הערב</legend>
     <div class="field"><span class="label">בחירת סדנה</span><div class="choices">
       <label class="choice"><input type="radio" name="experience" id="exp-empanada" value="סדנת אמפנדות" data-price="40" checked><span>סדנת אמפנדות<small>$40 לאדם</small></span></label>
@@ -52,7 +52,7 @@
       <div class="field"><label for="date">תאריך מבוקש</label><input type="date" id="date" name="date" required><p class="hint">אנחנו מארחים בימים שלישי עד ראשון, החל מ־18:00.</p><p class="err">נא לבחור תאריך.</p></div>
       <div class="field"><label for="guests">מספר משתתפים</label><select id="guests" name="guests"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select><p class="hint" id="guests-hint">עד 12 משתתפים בערב משותף.</p></div>
     </div>
-    <div class="estimate" id="estimate" aria-live="polite"><span class="label">סכום משוער, לתשלום בערב עצמו</span><strong>80 דולר</strong><p>אין שום חיוב עכשיו. משלמים כשמגיעים.</p></div>
+    <div class="estimate" id="estimate" aria-live="polite"><span class="label">סכום משוער, לתשלום בערב עצמו</span><strong>80 דולר</strong><p>אין שום חיוב עכשיו. משלמים כשמגיעים, בדולרים או בפסו. הסכום בשקלים הוא הערכה לפי שער היום.</p></div>
   </fieldset>
   <fieldset><legend>הפרטים שלכם</legend>
     <div class="two">
@@ -92,6 +92,6 @@
   <div class="wrap foot-base"><span>© 2026 Felix Experiences. בואנוס איירס, ארגנטינה.</span><em>על שם פליקס, שמעולם לא נתן לאף אחד להרגיש זר.</em></div>
 </footer>
 
-<script src="../../assets/site.js?v=7decede546" defer></script>
+<script src="../../assets/site.js?v=6e9405fdc2" defer></script>
 </body>
 </html>

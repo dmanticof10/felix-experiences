@@ -156,6 +156,55 @@
     update();
   });
 
+  // ---------- prices in the visitor's currency (Hebrew pages: shekels) ----------
+  var FX = null;
+  try { FX = JSON.parse(document.documentElement.dataset.fx || 'null'); } catch (e) {}
+  var fxRate = FX ? FX.fallback : 0;
+  var DOLLARS = /(\$\s?(\d[\d,]*)|(\d[\d,]*)\s?דולר)/g;
+  function addShekels(root) {
+    if (!FX || !root) return;
+    var walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+    while ((n = walk.nextNode())) {
+      var p = n.parentNode;
+      if (!p || p.closest('script,style,title,option,.fx,[data-nofx]')) continue;
+      if (DOLLARS.test(n.nodeValue)) nodes.push(n);
+      DOLLARS.lastIndex = 0;
+    }
+    nodes.forEach(function (node) {
+      var frag = document.createDocumentFragment(), text = node.nodeValue, last = 0, m;
+      DOLLARS.lastIndex = 0;
+      while ((m = DOLLARS.exec(text))) {
+        var usd = parseInt((m[2] || m[3]).replace(/,/g, ''), 10);
+        frag.appendChild(document.createTextNode(text.slice(last, m.index + m[0].length)));
+        var span = document.createElement('span');
+        span.className = 'fx'; span.dataset.usd = usd;
+        span.textContent = ' ' + FX.fmt.replace('{n}', Math.round(usd * fxRate).toLocaleString('he-IL'));
+        frag.appendChild(span);
+        last = m.index + m[0].length;
+      }
+      frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+  function refreshShekels() {
+    $$('.fx').forEach(function (s) { s.textContent = ' ' + FX.fmt.replace('{n}', Math.round(s.dataset.usd * fxRate).toLocaleString('he-IL')); });
+  }
+  if (FX) {
+    addShekels(document.body);
+    var cacheKey = 'felix-fx-' + FX.to, cached = null;
+    try { cached = JSON.parse(localStorage.getItem(cacheKey) || 'null'); } catch (e) {}
+    if (cached && Date.now() - cached.t < 6 * 3600 * 1000) { fxRate = cached.r; refreshShekels(); }
+    else fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=' + FX.to)
+      .then(function (r) { return r.json(); })
+      .then(function (j) { return j.rates[FX.to]; })
+      .catch(function () { return fetch('https://open.er-api.com/v6/latest/USD').then(function (r) { return r.json(); }).then(function (j) { return j.rates[FX.to]; }); })
+      .then(function (rate) {
+        if (!rate) return;
+        fxRate = rate; refreshShekels();
+        try { localStorage.setItem(cacheKey, JSON.stringify({ r: rate, t: Date.now() })); } catch (e) {}
+      }).catch(function () { /* keep the fallback rate */ });
+  }
+
   // ---------- booking form ----------
   var form = $('#booking-form');
   if (!form) return;
@@ -192,6 +241,7 @@
     if (isPrivate()) { strong = T.estimate_private; note = T.estimate_private_note; }
     else { strong = (T.estimate_fmt || '${n} USD').replace('{n}', parseInt(checked('experience').dataset.price, 10) * parseInt(guests.value, 10)); note = T.estimate_note; }
     est.innerHTML = '<span class="label">' + esc(T.estimate_label) + '</span><strong>' + esc(strong) + '</strong><p>' + esc(note) + '</p>';
+    addShekels(est);
     var s = $('strong', est); s.classList.add('bump'); setTimeout(function () { s.classList.remove('bump'); }, 250);
   }
   $$('[name=experience],[name=format]', form).forEach(function (r) { r.addEventListener('change', fillGuests); });

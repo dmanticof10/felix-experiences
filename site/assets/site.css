@@ -451,3 +451,5 @@ button[disabled]{opacity:.6;cursor:wait}
 [dir=rtl] .qmark{content:"”"}
 [dir=rtl] body{font-size:18px}
 [dir=rtl] .marquee-track{font-style:normal}
+.fx{font-family:var(--sans);font-size:.62em;font-weight:400;color:var(--ink-muted);white-space:nowrap}
+.trust .fx,.mbar .fx,.estimate p .fx,.facts .fx,.fine .fx,.faq .fx{font-size:1em;color:inherit}

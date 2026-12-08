@@ -355,6 +355,7 @@ def notfound(x):
 def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=False):
     depth = path.count("/")
     x = Ctx(c, depth)
+    fx_attr = f" data-fx='{json.dumps(c['fx'], ensure_ascii=False)}'" if c.get("fx") else ""
     f = c["footer"]
     canonical = SITE_URL + "/" + path.replace("index.html", "")
     nav = "".join(f'<a href="{x.url(k)}"{" aria-current=page" if k == key else ""}>{e(l)}</a>' for k, l in c["nav"])
@@ -371,7 +372,7 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
     fonts = ("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..400"
              "&family=Inter:wght@400;500;600" + ("&family=Frank+Ruhl+Libre:wght@400;500&family=Assistant:wght@400;500;600" if c["dir"] == "rtl" else "") + "&display=swap")
     doc = f"""<!DOCTYPE html>
-<html lang="{c['lang']}" dir="{c['dir']}" class="no-js" data-assets="{x.url('assets/')}">
+<html lang="{c['lang']}" dir="{c['dir']}" class="no-js" data-assets="{x.url('assets/')}"{fx_attr}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
