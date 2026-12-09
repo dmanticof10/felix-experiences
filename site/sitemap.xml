@@ -1,7 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://felix-experiences.netlify.app/en/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://felix-experiences.netlify.app/en/experiences/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://felix-experiences.netlify.app/en/about/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://felix-experiences.netlify.app/en/book/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://felix-experiences.netlify.app/en/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://felix-experiences.netlify.app/en/experiences/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://felix-experiences.netlify.app/en/about/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://felix-experiences.netlify.app/en/book/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://felix-experiences.netlify.app/fr/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://felix-experiences.netlify.app/fr/experiences/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://felix-experiences.netlify.app/fr/about/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://felix-experiences.netlify.app/fr/book/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://felix-experiences.netlify.app/he/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://felix-experiences.netlify.app/he/experiences/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://felix-experiences.netlify.app/he/about/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://felix-experiences.netlify.app/he/book/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://felix-experiences.netlify.app/ru/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://felix-experiences.netlify.app/ru/experiences/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://felix-experiences.netlify.app/ru/about/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://felix-experiences.netlify.app/ru/book/</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>

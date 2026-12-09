@@ -68,73 +68,50 @@
     $('.photo', front).addEventListener('click', function () { set(true); });
   });
 
-  // ---------- paint the mate ----------
-  $$('.mate-toy').forEach(function (toy) {
-    var uid = toy.dataset.uid, svg = $('svg', toy), turn = $('.mate-turn', toy);
-    var bands = $$('.band', svg), patRect = $('.band-pat', svg), shade = $('#sh' + uid, svg);
-    var defaults = bands.map(function (b) { return b.getAttribute('fill'); });
-    var colour = $('.sw.on', toy).dataset.colour;
-    var NS = 'http://www.w3.org/2000/svg';
+  // ---------- scroll progress + parallax ----------
+  var progress = $('.progress'), par = $$('[data-parallax]');
+  function frame() {
+    var y = window.scrollY, h = document.documentElement.scrollHeight - window.innerHeight;
+    if (progress) progress.style.setProperty('--p', h > 0 ? (y / h).toFixed(4) : 0);
+    if (!reduce) par.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
+      var k = parseFloat(el.dataset.parallax) || 0.2;
+      var off = (r.top + r.height / 2 - window.innerHeight / 2) * k;
+      var target = el.classList.contains('hero-bg') ? el : (el.querySelector('img') || el);
+      target.style.transform = 'translate3d(0,' + (-off).toFixed(1) + 'px,0)';
+    });
+  }
+  var queued = false;
+  window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; frame(); }); } }, { passive: true });
+  frame();
 
-    $$('.sw', toy).forEach(function (sw) {
-      sw.addEventListener('click', function () {
-        $$('.sw', toy).forEach(function (s) { s.classList.remove('on'); s.setAttribute('aria-pressed', 'false'); });
-        sw.classList.add('on'); sw.setAttribute('aria-pressed', 'true'); colour = sw.dataset.colour;
-      });
+  // ---------- magnetic buttons (mouse only) ----------
+  if (finePointer && !reduce) $$('.magnetic').forEach(function (b) {
+    b.addEventListener('pointermove', function (ev) {
+      var r = b.getBoundingClientRect();
+      b.style.transform = 'translate(' + ((ev.clientX - r.left - r.width / 2) * 0.25) + 'px,' + ((ev.clientY - r.top - r.height / 2) * 0.35) + 'px)';
     });
-    function paint(band, x, y) {
-      band.setAttribute('fill', colour);
-      if (reduce) return;
-      var c = document.createElementNS(NS, 'circle');
-      c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 14);
-      c.setAttribute('fill', colour); c.setAttribute('class', 'splash'); c.setAttribute('pointer-events', 'none');
-      band.parentNode.insertBefore(c, patRect.nextSibling);
-      setTimeout(function () { c.remove(); }, 650);
-    }
-    svg.addEventListener('click', function (ev) {
-      var pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
-      var p = pt.matrixTransform(svg.getScreenCTM().inverse());
-      var band = ev.target.classList && ev.target.classList.contains('band') ? ev.target
-        : bands[p.y < 98 ? 0 : p.y < 190 ? 1 : 2];
-      paint(band, p.x, p.y);
-    });
-    // keyboard: Enter/Space paints the middle band
-    svg.setAttribute('tabindex', '0');
-    svg.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); paint(bands[1], 100, 140); }
-    });
-    $$('.chip[data-pattern]', toy).forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        $$('.chip[data-pattern]', toy).forEach(function (c) { c.classList.remove('on'); c.setAttribute('aria-pressed', 'false'); });
-        chip.classList.add('on'); chip.setAttribute('aria-pressed', 'true');
-        var k = chip.dataset.pattern;
-        patRect.setAttribute('fill', k === 'none' ? 'none' : 'url(#' + k + uid + ')');
-      });
-    });
-    $('.reset', toy).addEventListener('click', function () {
-      bands.forEach(function (b, i) { b.setAttribute('fill', defaults[i]); });
-      patRect.setAttribute('fill', 'none');
-      $('.chip[data-pattern="none"]', toy).click();
-    });
-
-    // the cup turns: sway + the pattern and the light slide, so it looks round
-    if (reduce) return;
-    turn.style.animation = 'none';
-    var visible = false;
-    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) requestAnimationFrame(loop); }).observe(toy);
-    var pats = $$('pattern.pat', svg);
-    function loop(t) {
-      if (!visible) return;
-      var a = Math.sin(t / 1100) * 16;
-      turn.style.transform = 'rotateY(' + a + 'deg) rotateZ(' + (a / 10) + 'deg)';
-      pats.forEach(function (p) {
-        var base = p.id.indexOf('stripes') === 0 ? ' rotate(-20)' : '';
-        p.setAttribute('patternTransform', 'translate(' + (-a * 1.6) + ' 0)' + base);
-      });
-      if (shade) shade.setAttribute('cx', (38 - a * 0.9) + '%');
-      requestAnimationFrame(loop);
-    }
+    b.addEventListener('pointerleave', function () { b.style.transform = ''; });
   });
+
+  // ---------- 3D mate: load only when it is about to be seen ----------
+  var mates = $$('[data-mate3d]');
+  mates.forEach(function (m) {
+    var hint = $('.mate3d-hint', m);
+    if (hint) hint.textContent = finePointer ? hint.dataset.mouse : hint.dataset.touch;
+  });
+  if (mates.length && 'IntersectionObserver' in window) {
+    var started = false;
+    var mo = new IntersectionObserver(function (en) {
+      if (started || !en.some(function (x) { return x.isIntersecting; })) return;
+      started = true; mo.disconnect();
+      import(document.documentElement.dataset.assets.split('?')[0] + 'mate3d.js?' + (document.querySelector('script[src*="site.js"]').src.split('?')[1] || ''))
+        .then(function (mod) { mates.forEach(function (m) { mod.start(m, { reduce: reduce, fine: finePointer }); }); })
+        .catch(function () { /* the still picture stays */ });
+    }, { rootMargin: '400px 0px' });
+    mates.forEach(function (m) { mo.observe(m); });
+  }
 
   // ---------- empanada folds as you scroll ----------
   $$('[data-fold]').forEach(function (fold) {
@@ -179,6 +156,55 @@
     update();
   });
 
+  // ---------- prices in the visitor's currency (Hebrew pages: shekels) ----------
+  var FX = null;
+  try { FX = JSON.parse(document.documentElement.dataset.fx || 'null'); } catch (e) {}
+  var fxRate = FX ? FX.fallback : 0;
+  var DOLLARS = /(\$\s?(\d[\d,]*)|(\d[\d,]*)\s?(?:\$|דולר))/g;
+  function addShekels(root) {
+    if (!FX || !root) return;
+    var walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+    while ((n = walk.nextNode())) {
+      var p = n.parentNode;
+      if (!p || p.closest('script,style,title,option,.fx,[data-nofx]')) continue;
+      if (DOLLARS.test(n.nodeValue)) nodes.push(n);
+      DOLLARS.lastIndex = 0;
+    }
+    nodes.forEach(function (node) {
+      var frag = document.createDocumentFragment(), text = node.nodeValue, last = 0, m;
+      DOLLARS.lastIndex = 0;
+      while ((m = DOLLARS.exec(text))) {
+        var usd = parseInt((m[2] || m[3]).replace(/,/g, ''), 10);
+        frag.appendChild(document.createTextNode(text.slice(last, m.index + m[0].length)));
+        var span = document.createElement('span');
+        span.className = 'fx'; span.dataset.usd = usd;
+        span.textContent = ' ' + FX.fmt.replace('{n}', Math.round(usd * fxRate).toLocaleString(FX.locale || 'he-IL'));
+        frag.appendChild(span);
+        last = m.index + m[0].length;
+      }
+      frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+  function refreshShekels() {
+    $$('.fx').forEach(function (s) { s.textContent = ' ' + FX.fmt.replace('{n}', Math.round(s.dataset.usd * fxRate).toLocaleString(FX.locale || 'he-IL')); });
+  }
+  if (FX) {
+    addShekels(document.body);
+    var cacheKey = 'felix-fx-' + FX.to, cached = null;
+    try { cached = JSON.parse(localStorage.getItem(cacheKey) || 'null'); } catch (e) {}
+    if (cached && Date.now() - cached.t < 6 * 3600 * 1000) { fxRate = cached.r; refreshShekels(); }
+    else fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=' + FX.to)
+      .then(function (r) { return r.json(); })
+      .then(function (j) { return j.rates[FX.to]; })
+      .catch(function () { return fetch('https://open.er-api.com/v6/latest/USD').then(function (r) { return r.json(); }).then(function (j) { return j.rates[FX.to]; }); })
+      .then(function (rate) {
+        if (!rate) return;
+        fxRate = rate; refreshShekels();
+        try { localStorage.setItem(cacheKey, JSON.stringify({ r: rate, t: Date.now() })); } catch (e) {}
+      }).catch(function () { /* keep the fallback rate */ });
+  }
+
   // ---------- booking form ----------
   var form = $('#booking-form');
   if (!form) return;
@@ -199,7 +225,14 @@
 
   function checked(name) { return $('[name="' + name + '"]:checked', form); }
   function isPrivate() { return checked('format').value === 'private'; }
-  function guestWord(n) { return n + ' ' + (n == 1 ? T.guest : T.guests_word); }
+  function guestWord(n) {
+    n = parseInt(n, 10);
+    if (T.guest_forms && window.Intl && Intl.PluralRules) {
+      var form = new Intl.PluralRules(T.lang).select(n);
+      return n + ' ' + (T.guest_forms[form] || T.guest_forms.other);
+    }
+    return n == 1 ? (T.guest_one || '1 ' + T.guest) : n + ' ' + T.guests_word;
+  }
 
   function fillGuests() {
     var min = isPrivate() ? 2 : 1, max = isPrivate() ? 20 : 12;
@@ -213,8 +246,9 @@
   function estimate() {
     var strong, note;
     if (isPrivate()) { strong = T.estimate_private; note = T.estimate_private_note; }
-    else { strong = '$' + (parseInt(checked('experience').dataset.price, 10) * parseInt(guests.value, 10)) + ' USD'; note = T.estimate_note; }
+    else { strong = (T.estimate_fmt || '${n} USD').replace('{n}', parseInt(checked('experience').dataset.price, 10) * parseInt(guests.value, 10)); note = T.estimate_note; }
     est.innerHTML = '<span class="label">' + esc(T.estimate_label) + '</span><strong>' + esc(strong) + '</strong><p>' + esc(note) + '</p>';
+    addShekels(est);
     var s = $('strong', est); s.classList.add('bump'); setTimeout(function () { s.classList.remove('bump'); }, 250);
   }
   $$('[name=experience],[name=format]', form).forEach(function (r) { r.addEventListener('change', fillGuests); });
@@ -231,7 +265,7 @@
     var first = null, d = dateIn.value, msg = T.err_date, bad = !d;
     if (d) {
       if (d < dateIn.min) { bad = true; msg = T.err_date_past; }
-      else if (new Date(d + 'T12:00:00').getDay() === 1) { bad = true; msg = T.err_monday; }
+      else if (new Date(d + 'T12:00:00').getDay() === 6) { bad = true; msg = T.err_monday; }
     }
     if (flag('date', bad, msg)) first = dateIn;
     var name = $('#name', form), email = $('#email', form);
