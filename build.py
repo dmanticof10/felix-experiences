@@ -437,7 +437,7 @@ def business_ld(c):
          "description": c["home"]["description"], "url": f"{SITE_URL}/{c['lang']}/", "image": OG_IMAGE,
          "telephone": "+5491125816767", "priceRange": "$30–$40",
          "address": {"@type": "PostalAddress", "addressLocality": "Caballito, Buenos Aires", "addressCountry": "AR"},
-         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "18:00", "closes": "22:00"}],
+         
          "sameAs": [f"https://instagram.com/{IG}"]}
     if EMAIL: d["email"] = EMAIL
     faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in c["faq"]]}

@@ -265,7 +265,7 @@
     var first = null, d = dateIn.value, msg = T.err_date, bad = !d;
     if (d) {
       if (d < dateIn.min) { bad = true; msg = T.err_date_past; }
-      else if (new Date(d + 'T12:00:00').getDay() === 1) { bad = true; msg = T.err_monday; }
+      else if (new Date(d + 'T12:00:00').getDay() === 6) { bad = true; msg = T.err_monday; }
     }
     if (flag('date', bad, msg)) first = dateIn;
     var name = $('#name', form), email = $('#email', form);
