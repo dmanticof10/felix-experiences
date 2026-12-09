@@ -195,8 +195,8 @@ h3{font-size:1.3rem;line-height:1.25}
 .steps h3,.fold-steps h3{font-size:1.12rem;margin:4px 0 2px}
 .steps p,.fold-steps p{margin:0;color:var(--ink-muted);font-size:.95rem}
 .mate-split{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,56px);align-items:center}
-.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.strip .photo{margin:0;aspect-ratio:3/4}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px}
+.strip .photo{margin:0;aspect-ratio:4/3}
 
 /* empanada fold (scroll-driven) */
 .fold{--d1:#F7E7C8;--d2:#EBCF9F;--d3:#C9A06A;height:280vh;position:relative}

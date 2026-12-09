@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # ---------------- business settings ----------------
 SITE_URL = "https://felix-experiences.netlify.app"
 RESIZER = "https://felixexperiences.netlify.app/_next/image"   # photos come from the old site, resized and compressed on the fly
-OG_IMAGE = "https://felixexperiences.netlify.app/og.jpg"
+OG_IMAGE = SITE_URL + "/media/og.jpg"   # link preview for WhatsApp, Facebook etc. (made from Daniel's mate cup photo)
 EMAIL = os.environ.get("FELIX_EMAIL", "").strip()
 WA = "5491125816767"
 WA_DISPLAY = "+54 9 11 2581-6767"
@@ -363,6 +363,8 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
     canonical = SITE_URL + "/" + path.replace("index.html", "")
     nav = "".join(f'<a href="{x.url(k)}"{" aria-current=page" if k == key else ""}>{e(l)}</a>' for k, l in c["nav"])
     alts = "".join(f'<link rel="alternate" hreflang="{l["lang"]}" href="{SITE_URL}/{l["lang"]}/{PAGE_PATHS.get(key, "")}">' for l in langs) if key in PAGE_PATHS else ""
+    if alts:
+        alts += f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/en/{PAGE_PATHS.get(key, "")}">'
     switch = ""
     if len(langs) > 1 and key in PAGE_PATHS:
         switch = '<div class="lang">' + "".join(
@@ -385,7 +387,7 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
 {alts}
 {robots}<meta property="og:type" content="website"><meta property="og:site_name" content="Felix Experiences">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{canonical}"><meta property="og:image" content="{OG_IMAGE}"><meta property="og:locale" content="{c['locale']}">
+<meta property="og:url" content="{canonical}"><meta property="og:image" content="{OG_IMAGE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="{c['locale']}">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FBF8F3">
 <link rel="icon" href="{x.url('favicon.svg')}" type="image/svg+xml">
 <link rel="preconnect" href="https://felixexperiences.netlify.app"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
