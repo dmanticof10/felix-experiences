@@ -42,14 +42,14 @@ C = {
     "where": "Caballito, à deux rues du Parque Centenario",
     "faq_title": "Questions fréquentes",
     "contact_title": "Écrivez directement à Daniel",
-    "contact_text": "Pas de centre d'appels, pas de service de réservation. Vos messages arrivent directement chez votre hôte, qui répond en hébreu, en anglais ou en espagnol, en général en quelques heures.",
+    "contact_text": "Pas de centre d'appels, pas de service de réservation. Vos messages arrivent directement chez votre hôte, qui répond en anglais ou en espagnol, en général en quelques heures.",
     "hours": "Du dimanche au vendredi, environ 2 à 3" + NB + "heures",
     "copyright": "© 2026 Felix Experiences. Buenos Aires, Argentine.",
     "dedication": "En hommage à Felix, qui n'a jamais laissé personne se sentir étranger.",
   },
 
   "faq": [
-    ("Dans quelle langue se déroule la soirée" + NB + "?", "En hébreu, en anglais ou en espagnol, au choix. Indiquez-le simplement lors de la réservation. Daniel parle aussi un peu français."),
+    ("Dans quelle langue se déroule la soirée" + NB + "?", "En anglais ou en espagnol, au choix. Indiquez-le simplement lors de la réservation. Daniel parle aussi un peu français."),
     ("Faut-il payer à la réservation" + NB + "?", "Non. La réservation est gratuite et ne demande aucune carte bancaire. Vous réglez sur place le soir même, par carte, en espèces (pesos ou dollars), avec Mercado Pago ou PayPal."),
     ("Combien de participants y aura-t-il" + NB + "?", "Les soirées partagées accueillent jusqu'à douze personnes, souvent moins. Chaque atelier peut aussi se réserver en privé, de 2 à 20 personnes."),
     ("Des options végétariennes, sans gluten ou sans alcool" + NB + "?", "Bien sûr. Les versions végétarienne et sans gluten sont préparées avec le même soin, et il y a de vrais accords sans alcool. Précisez-le simplement lors de la réservation."),
@@ -159,7 +159,7 @@ C = {
     "jump": [("empanada", "Empanadas"), ("mate", "Maté")],
     "how": "Le déroulé de la soirée",
     "included": "Ce qui est compris",
-    "details": [("Jours", "Du dimanche au vendredi"), ("Durée", "Environ 2 à 3" + NB + "heures"), ("Langue", "Hébreu, anglais ou espagnol")],
+    "details": [("Jours", "Du dimanche au vendredi"), ("Durée", "Environ 2 à 3" + NB + "heures"), ("Langue", "Anglais ou espagnol")],
     "free": "Réservation gratuite, sans carte bancaire. Le montant en euros est indicatif, au taux du jour ; le paiement se fait en dollars ou en pesos.",
   },
 
