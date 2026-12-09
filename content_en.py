@@ -34,14 +34,14 @@ C = {
     "where": "Caballito, two blocks from Parque Centenario",
     "faq_title": "Quick answers",
     "contact_title": "Talk to Daniel",
-    "contact_text": "No call centre, no booking desk. Messages go straight to your host, in English or Spanish, usually answered within a few hours.",
+    "contact_text": "No call centre, no booking desk. Messages go straight to your host, in Hebrew, English or Spanish, usually answered within a few hours.",
     "hours": "Sunday to Friday, about 2 to 3 hours",
     "copyright": "© 2026 Felix Experiences. Buenos Aires, Argentina.",
     "dedication": "Named after Felix, who never let anybody feel like a stranger.",
   },
 
   "faq": [
-    ("What language are the evenings in?", "English or Spanish, your choice. Tell us which when you reserve."),
+    ("What language are the evenings in?", "Hebrew, English or Spanish, your choice. Tell us which when you reserve."),
     ("Do I pay when I reserve?", "No. Reserving is free and needs no card. You pay on the evening by card, cash (pesos or dollars), Mercado Pago or PayPal."),
     ("How many people will be there?", "Shared evenings have up to twelve guests, often fewer. Any experience can also be booked privately, from 2 up to 20 guests."),
     ("I'm vegetarian, gluten-free or not drinking.", "No problem. Vegetarian and gluten-free versions are made properly, and there are full alcohol-free pairings. Just tell us when you reserve."),
@@ -150,7 +150,7 @@ C = {
     "jump": [("empanada", "Empanadas"), ("mate", "Mate")],
     "how": "How the evening goes",
     "included": "What is included",
-    "details": [("Days", "Sunday to Friday"), ("Duration", "About 2 to 3 hours"), ("Hosted in", "English or Spanish")],
+    "details": [("Days", "Sunday to Friday"), ("Duration", "About 2 to 3 hours"), ("Hosted in", "Hebrew, English or Spanish")],
     "free": "Free to reserve, no card needed",
   },
 
