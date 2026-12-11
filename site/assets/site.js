@@ -205,6 +205,39 @@
       }).catch(function () { /* keep the fallback rate */ });
   }
 
+  // ---------- review form ----------
+  (function () {
+    var rf = $('#review-form');
+    if (!rf) return;
+    var RT = JSON.parse($('#review-text').textContent);
+    var rst = $('#review-status'), rok = $('#review-success'), rbtn = $('button[type=submit]', rf);
+    function bad(el, isBad) { var f = el.closest('.field'); f.classList.toggle('invalid', isBad); return isBad; }
+    rf.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      rst.classList.remove('show');
+      var first = null;
+      if (bad($('.stars', rf), !$('[name=rating]:checked', rf))) first = first || $('#star5', rf);
+      var txt = $('#review-text-in', rf), nm = $('#r-name', rf);
+      if (bad(txt, txt.value.trim().length < 10)) first = first || txt;
+      if (bad(nm, !nm.value.trim())) first = first || nm;
+      if (first) { first.focus(); return; }
+      rbtn.disabled = true; var label = rbtn.textContent; rbtn.textContent = RT.sending;
+      if (!$('[name=may_publish]', rf).checked) rf.appendChild(Object.assign(document.createElement('input'), { type: 'hidden', name: 'may_publish', value: 'no' }));
+      var data = new URLSearchParams(new FormData(rf));
+      var send = window.FELIX_PREVIEW
+        ? new Promise(function (r) { setTimeout(function () { r({ ok: true }); }, 700); })
+        : fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() });
+      send.then(function (res) {
+        if (!res.ok) throw new Error(res.status);
+        $('[data-ok]', rok).textContent = RT.ok_text.replace('{name}', nm.value.trim().split(' ')[0]);
+        rf.style.display = 'none'; rok.classList.add('show');
+        rok.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }).catch(function () {
+        rst.textContent = RT.err_send; rst.classList.add('show');
+      }).then(function () { rbtn.disabled = false; rbtn.textContent = label; });
+    });
+  })();
+
   // ---------- booking form ----------
   var form = $('#booking-form');
   if (!form) return;
@@ -221,10 +254,12 @@
   dateIn.min = baToday();
   var q = new URLSearchParams(location.search);
   if (q.get('experience') === 'mate') $('#exp-mate', form).checked = true;
+  if (q.get('experience') === 'night') $('#exp-night', form).checked = true;
   if (q.get('format') === 'private') $('#fmt-private', form).checked = true;
 
   function checked(name) { return $('[name="' + name + '"]:checked', form); }
   function isPrivate() { return checked('format').value === 'private'; }
+  function anyDay() { return !!checked('experience').dataset.anyday; }
   function guestWord(n) {
     n = parseInt(n, 10);
     if (T.guest_forms && window.Intl && Intl.PluralRules) {
@@ -241,6 +276,7 @@
     for (var i = min; i <= max; i++) { var o = document.createElement('option'); o.value = i; o.textContent = guestWord(i); guests.appendChild(o); }
     guests.value = clamp(cur, min, max);
     hint.textContent = isPrivate() ? T.guests_hint_private : T.guests_hint_shared;
+    var dh = $('#date-hint', form); if (dh) dh.textContent = anyDay() ? (T.date_hint_night || T.date_hint) : T.date_hint;
     estimate();
   }
   function estimate() {
@@ -265,7 +301,7 @@
     var first = null, d = dateIn.value, msg = T.err_date, bad = !d;
     if (d) {
       if (d < dateIn.min) { bad = true; msg = T.err_date_past; }
-      else if (new Date(d + 'T12:00:00').getDay() === 6) { bad = true; msg = T.err_monday; }
+      else if (!anyDay() && new Date(d + 'T12:00:00').getDay() === 6) { bad = true; msg = T.err_monday; }
     }
     if (flag('date', bad, msg)) first = dateIn;
     var name = $('#name', form), email = $('#email', form);
