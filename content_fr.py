@@ -232,3 +232,59 @@ C = {
 
   "notfound": {"eyebrow": "Page introuvable", "title": "Cette chaise est vide", "text": "La page que vous cherchez n'est pas ici, mais la table, si.", "home": "Retour à l'accueil"},
 }
+
+# ---------- soirée secrète (ajoutée en décembre 2026) ----------
+C["exp"]["night"] = {
+  "tag": "Vie nocturne locale", "title": "Soirée secrète", "price": 90,
+  "intro": "À Buenos Aires, on sort tard, et on sort pour de bon. Voici la nuit qu'un ami porteño vous offrirait" + NB + ": les bars où nous allons vraiment, dans l'ordre où nous y allons, pour finir dans un endroit que la plupart des touristes ne trouvent jamais.",
+  "how": "Le déroulé de la nuit",
+  "steps": [
+    ("Rendez-vous", "On se retrouve en ville, on fait connaissance et la nuit commence ensemble."),
+    ("La previa", "C'est ainsi que les Argentins appellent l'apéro d'avant-soirée. On la fait dans quelques bars où boivent les gens du quartier, pas ceux des guides."),
+    ("Le club secret", "Puis direction un club que seuls les locaux connaissent. Entrée rapide, sans longue file d'attente, et une boisson incluse."),
+    ("Votre nuit, votre rythme", "Restez danser aussi longtemps que vous voulez. Avant de nous quitter, on s'assure que vous savez comment rentrer en toute sécurité."),
+  ],
+  "secret": "Les adresses restent secrètes jusqu'au soir même.",
+  "included": ["Daniel à vos côtés toute la nuit", "La previa dans des bars de quartier", "Entrée rapide dans un club réservé aux locaux", "Une boisson incluse"],
+  "details": [("Soirs", "Demandez-nous les soirs prévus cette semaine"), ("Début", "Tard, comme on le fait à Buenos Aires"), ("Pour qui", "18" + NB + "ans et plus, avec passeport ou pièce d'identité")],
+  "fine": "Réservation gratuite, sans carte bancaire",
+}
+C["night_feature"] = {
+  "badge": "Nouveau", "eyebrow": "Soirée secrète",
+  "title": "La nuit de Buenos Aires que les touristes ne trouvent jamais",
+  "text": "Oubliez les bars à touristes. On commence par la previa dans de vrais bars argentins, puis on file dans un club où ne vont que les locaux, pour vivre la nuit porteña de l'intérieur.",
+  "points": ["La previa dans quelques bars de quartier", "Un club secret que les touristes ne connaissent pas", "Entrée rapide et une boisson incluse"],
+  "button": "Découvrir la soirée",
+}
+C["marquee"] = C["marquee"] + ["Soirées secrètes"]
+C["experiences"]["h1"] = "Trois façons de passer la soirée comme un Porteño"
+C["experiences"]["lead"] = "Deux ateliers à la maison, à Caballito, à deux rues du Parque Centenario, et une soirée secrète à travers la ville. Le tout avec Daniel, en petits groupes."
+C["experiences"]["jump"] = C["experiences"]["jump"] + [("night", "Soirée secrète")]
+C["experiences"]["title"] = "Ateliers empanadas et maté, et soirée secrète · Felix Experiences"
+C["experiences"]["description"] = "Un atelier empanadas avec du vin de Mendoza (40" + NB + "$), un atelier maté où vous peignez votre propre calebasse (30" + NB + "$) et une soirée secrète entre bars de quartier et club réservé aux locaux (90" + NB + "$). En petits groupes à Buenos Aires."
+C["book"]["date_hint_night"] = "Soirée secrète" + NB + ": indiquez votre date, nous vous confirmerons les soirs prévus."
+C["faq"] = C["faq"] + [("Qui peut participer à la soirée secrète" + NB + "?", "Toute personne de 18" + NB + "ans ou plus. Apportez votre passeport ou une pièce d'identité, car les clubs contrôlent à l'entrée. Les adresses restent secrètes jusqu'au soir même.")]
+
+# ---------- avis ----------
+C["review"] = {
+  "title": "Laisser un avis · Felix Experiences",
+  "description": "Vous avez participé à une soirée Felix Experiences" + NB + "? Racontez-nous comment c'était. Daniel lit chaque avis.",
+  "eyebrow": "Avis", "h1": "Comment s'est passée votre soirée" + NB + "?",
+  "lead": "Quelques lignes sincères aident d'autres voyageurs à se décider, et nous aident à rendre la prochaine soirée encore meilleure. Daniel les lit toutes.",
+  "which": "À quelle expérience avez-vous participé" + NB + "?",
+  "rating": "Votre note",
+  "text": "Votre avis", "text_placeholder": "Qu'avez-vous aimé" + NB + "? Que pourrions-nous améliorer" + NB + "?",
+  "name": "Votre prénom", "from": "D'où venez-vous" + NB + "?", "from_placeholder": "ex. Lyon, France",
+  "email": "E-mail", "email_hint": "Seulement pour que Daniel puisse vous remercier. Jamais affiché sur le site.",
+  "consent": "Felix Experiences peut publier mon avis sur le site, avec mon prénom et ma ville ou mon pays.",
+  "submit": "Envoyer mon avis", "sending": "Envoi…",
+  "fine": "Nous lisons chaque avis avant sa publication, et nous ne changeons jamais ce que vous avez écrit.",
+  "err_rating": "Veuillez choisir une note.", "err_text": "Veuillez écrire quelques mots.", "err_name": "Veuillez indiquer votre prénom.",
+  "err_send": "L'envoi a échoué. Réessayez, ou envoyez votre avis à Daniel sur WhatsApp.",
+  "ok_title": "Merci" + NB + "!",
+  "ok_text": "Merci, {name}. Votre avis est bien arrivé chez Daniel. Pour une petite entreprise comme la nôtre, cela compte énormément.",
+  "ok_plain": "Votre avis est bien arrivé chez Daniel. Pour une petite entreprise comme la nôtre, cela compte énormément.",
+  "home_text": "Vous avez passé une soirée avec nous" + NB + "? Nous aimerions savoir comment c'était.",
+  "home_button": "Laisser un avis",
+  "footer_link": "Laisser un avis",
+}

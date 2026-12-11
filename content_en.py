@@ -223,3 +223,59 @@ C = {
 
   "notfound": {"eyebrow": "Page not found", "title": "This chair is empty", "text": "The page you were looking for is not here, but the table is.", "home": "Go to the homepage"},
 }
+
+# ---------- secret night out (added Dec 2026) ----------
+C["exp"]["night"] = {
+  "tag": "Local nightlife", "title": "Secret night out", "price": 90,
+  "intro": "Buenos Aires goes out late, and it goes out properly. This is the night a porteño friend would give you: the bars we actually go to, in the order we actually go, ending somewhere most tourists never find.",
+  "how": "How the night goes",
+  "steps": [
+    ("Meet your host", "We meet in the city, say hello and get the night started together."),
+    ("The previa", "Argentines call the pregame la previa. We do it at a couple of bars where locals drink, not the ones in the guidebooks."),
+    ("The secret club", "Then on to a club that only locals know. Quick entry, no long queue, and a drink included."),
+    ("Your night, your pace", "Stay and dance as long as you like. Before we go, we make sure you know how to get home safely."),
+  ],
+  "secret": "Where we go stays a secret until the night.",
+  "included": ["Daniel as your host for the whole night", "The previa at local bars", "Quick entry to a locals-only club", "A drink included"],
+  "details": [("Nights", "Ask which nights are on this week"), ("Starts", "Late, the way Buenos Aires does it"), ("Who", "18+, bring your passport or ID")],
+  "fine": "Free to reserve, no card needed",
+}
+C["night_feature"] = {
+  "badge": "New", "eyebrow": "Secret night out",
+  "title": "The Buenos Aires night tourists never find",
+  "text": "Skip the tourist bars. Start with the previa at real Argentine bars, then head to a club only locals go to, and see the city's nightlife the way porteños live it.",
+  "points": ["The previa at a couple of local bars", "A secret club tourists don't know", "Quick entry and a drink included"],
+  "button": "See the night",
+}
+C["marquee"] = C["marquee"] + ["Secret nights"]
+C["experiences"]["h1"] = "Three ways to spend an evening like a porteño"
+C["experiences"]["lead"] = "Two workshops at home in Caballito, two blocks from Parque Centenario, and one secret night out across the city. All hosted by Daniel, in small groups."
+C["experiences"]["jump"] = C["experiences"]["jump"] + [("night", "Secret night out")]
+C["experiences"]["title"] = "Empanada and mate workshops, and a secret night out · Felix Experiences"
+C["experiences"]["description"] = "An empanada workshop with Mendoza wine ($40), a mate workshop where you paint your own cup ($30), and a secret night out with local bars and a locals-only club ($90). Small groups in Buenos Aires."
+C["book"]["date_hint_night"] = "Secret nights: tell us your date and we'll confirm which nights are on."
+C["faq"] = C["faq"] + [("Who can join the secret night out?", "Anyone 18 or over. Bring your passport or ID, because clubs check at the door. The places stay a secret until the night.")]
+
+# ---------- reviews ----------
+C["review"] = {
+  "title": "Leave a review · Felix Experiences",
+  "description": "Been to a Felix Experiences evening? Tell us how it was. Every review is read by Daniel.",
+  "eyebrow": "Reviews", "h1": "How was your evening?",
+  "lead": "A few honest lines help other travellers decide, and help us make the next evening even better. Daniel reads every one.",
+  "which": "Which experience did you join?",
+  "rating": "Your rating",
+  "text": "Your review", "text_placeholder": "What did you enjoy? Anything we could do better?",
+  "name": "Your first name", "from": "Where are you from?", "from_placeholder": "e.g. Tel Aviv, Israel",
+  "email": "Email", "email_hint": "Only so Daniel can thank you. Never shown on the site.",
+  "consent": "Felix Experiences may show my review on the website, with my first name and where I'm from.",
+  "submit": "Send my review", "sending": "Sending…",
+  "fine": "Reviews are read before they appear on the site. We never change what you wrote.",
+  "err_rating": "Please choose a rating.", "err_text": "Please write a few words.", "err_name": "Please enter your first name.",
+  "err_send": "Sending failed. Please try again, or send your review to Daniel on WhatsApp.",
+  "ok_title": "Thank you!",
+  "ok_text": "Thank you, {name}. Your review has reached Daniel. It means a lot to a small business like ours.",
+  "ok_plain": "Your review has reached Daniel. It means a lot to a small business like ours.",
+  "home_text": "Been to an evening with us? We'd love to hear how it was.",
+  "home_button": "Leave a review",
+  "footer_link": "Leave a review",
+}

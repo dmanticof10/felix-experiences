@@ -26,7 +26,7 @@ IG = "felixexperiences"
 e = html.escape
 import hashlib
 ASSET_VERSION = hashlib.sha1(b"".join(open(os.path.join(HERE, f), "rb").read() for f in ("site.css", "site.js", "mate3d.js") if os.path.exists(os.path.join(HERE, f)))).hexdigest()[:10]
-PAGE_PATHS = {"home": "", "experiences": "experiences/", "about": "about/", "book": "book/"}
+PAGE_PATHS = {"home": "", "experiences": "experiences/", "about": "about/", "book": "book/", "review": "review/"}
 
 def load_langs():
     sys.path.insert(0, HERE)          # lets content_xx.py files reuse photos and prices from content_en.py
@@ -190,6 +190,25 @@ def mate_feature(x, uid):
   {mate3d(x, uid)}
 </div></section>"""
 
+NIGHT_ART = """<svg class="night-svg" viewBox="0 0 400 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  <defs><radialGradient id="ng1" cx="70%" cy="30%" r="60%"><stop offset="0" stop-color="#C2662E" stop-opacity=".55"/><stop offset="1" stop-color="#C2662E" stop-opacity="0"/></radialGradient>
+  <radialGradient id="ng2" cx="20%" cy="85%" r="55%"><stop offset="0" stop-color="#6B4BA3" stop-opacity=".45"/><stop offset="1" stop-color="#6B4BA3" stop-opacity="0"/></radialGradient></defs>
+  <rect width="400" height="300" fill="#15161C"/><rect width="400" height="300" fill="url(#ng1)"/><rect width="400" height="300" fill="url(#ng2)"/>
+  <g fill="#FBF8F3">""" + "".join(f'<circle class="tw" cx="{(i * 97) % 400}" cy="{(i * 53) % 170 + 8}" r="{1 + (i % 3) * .6}" style="animation-delay:{(i % 7) * .45}s"/>' for i in range(1, 34)) + """</g>
+  <path d="M0 300V232h22v-30h16v18h14v-44h20v26h12v-12h18v40h10v-58h24v34h14v-20h16v46h12v-28h22v18h16v-52h18v30h14v-16h20v38h12v-24h16v42h18v-34h20v26h14v-14h18v32h10V300Z" fill="#0D0E12"/>
+  <g fill="#E9B872" opacity=".85">""" + "".join(f'<rect class="win" x="{x}" y="{y}" width="4" height="5" style="animation-delay:{(x + y) % 9 * .7}s"/>' for x, y in [(28,212),(60,190),(84,214),(118,236),(140,196),(168,214),(196,246),(222,222),(246,198),(272,226),(298,216),(326,240),(350,232),(372,252),(44,252),(150,240),(232,250),(310,262)]) + """</g>
+  <g class="kh" transform="translate(200 118)" fill="none" stroke="#FBF8F3" stroke-width="3"><circle r="44" opacity=".25"/><circle r="18"/><path d="M-9 14 -15 52H15L9 14"/></g>
+</svg>"""
+
+def night_feature(x):
+    n = x.c["night_feature"]; ex = x.c["exp"]["night"]
+    return f"""<section class="night-feature"><div class="night-bg">{NIGHT_ART}</div><div class="wrap night-grid">
+  <div class="reveal"><p class="eyebrow"><span class="new-badge">{e(n['badge'])}</span>{e(n['eyebrow'])}</p><h2>{e(n['title'])}</h2><p class="lead">{e(n['text'])}</p>
+  <ul class="night-points">{''.join(f"<li>{e(p)}</li>" for p in n['points'])}</ul>
+  <p class="night-price">{money(x, ex['price'])} <small>{e(x.c['per_person'])}</small></p>
+  <div class="btn-row"><a class="btn btn-primary" href="{x.url('book')}?experience=night">{e(x.c['reserve_long'])}</a><a class="btn btn-light" href="{x.url('experiences')}#night">{e(n['button'])} {ARROW}</a></div></div>
+</div></section>"""
+
 def home(x):
     h = x.c["home"]
     trust = "".join(f"<li>{e(t)}</li>" for t in h["trust"])
@@ -225,9 +244,12 @@ def home(x):
   <a class="text-link" href="{x.url('about')}">{e(h['story_link'])} {ARROW}</a></div>
 </div></section>
 
+{night_feature(x)}
+
 <section class="sec tint"><div class="wrap">
   <div class="head reveal"><p class="eyebrow">{e(h['guests_eyebrow'])}</p><h2>{e(h['guests_title'])}</h2></div>
   <div class="quotes">{quotes}</div>
+  <div class="review-cta reveal"><p>{e(x.c['review']['home_text'])}</p><a class="btn btn-ghost" href="{x.url('review')}">{STAR_IC} {e(x.c['review']['home_button'])}</a></div>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -239,16 +261,16 @@ def home(x):
 def exp_section(x, key, visual):
     c = x.c; ex = c["exp"][key]; t = c["experiences"]
     inc = "".join(f"<li>{e(i)}</li>" for i in ex["included"])
-    det = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in t["details"])
+    det = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in ex.get("details", t["details"]))
     return f"""<section class="sec exp" id="{key}"><div class="wrap">
   <div class="head reveal"><span class="tag {key}">{e(ex['tag'])}</span><h2>{e(ex['title'])}</h2><p class="lead">{e(ex['intro'])}</p></div>
   {visual}
   <div class="exp-info">
     <div class="reveal"><h3>{e(t['included'])}</h3><ul class="ticks">{inc}</ul></div>
     <div class="price-box reveal"><p class="big-price">{money(x, ex['price'])} <small>{e(c['per_person'])}</small></p><dl>{det}</dl>
-      <a class="btn btn-primary wide" href="{x.url('book')}?experience={key}">{e(c['reserve_long'])}</a><p class="fine">{e(t['free'])}</p></div>
+      <a class="btn btn-primary wide" href="{x.url('book')}?experience={key}">{e(c['reserve_long'])}</a><p class="fine">{e(ex.get('fine', t['free']))}</p></div>
   </div>
-  {gallery(x, ex['gallery'])}
+  {gallery(x, ex['gallery']) if ex.get('gallery') else ''}
 </div></section>"""
 
 def experiences(x):
@@ -258,6 +280,10 @@ def experiences(x):
     mate_visual = f"""<div class="mate-split"><div class="mate-dark reveal">{mate3d(x, 'e')}</div>
 <div class="reveal"><h3 class="small-head">{e(t['how'])}</h3><ol class="steps">{mate_steps}</ol></div></div>"""
     fold_visual = f'<h3 class="small-head reveal">{e(t["how"])}</h3>{fold_scene(x)}'
+    nx = x.c["exp"]["night"]
+    night_steps = "".join(f'<li><span class="n">{i + 1}</span><div><h3>{e(a)}</h3><p>{e(b)}</p></div></li>' for i, (a, b) in enumerate(nx["steps"]))
+    night_visual = f"""<div class="mate-split"><div class="night-panel reveal">{NIGHT_ART}<p class="night-secret">{e(nx['secret'])}</p></div>
+<div class="reveal"><h3 class="small-head">{e(nx['how'])}</h3><ol class="steps">{night_steps}</ol></div></div>"""
     return f"""
 <section class="hero short"><div class="wrap narrow">
   <p class="eyebrow reveal">{e(t['eyebrow'])}</p><h1 data-words>{e(t['h1'])}</h1><p class="lead reveal">{e(t['lead'])}</p>
@@ -266,6 +292,8 @@ def experiences(x):
 {exp_section(x, 'empanada', fold_visual)}
 <div class="divider"></div>
 {exp_section(x, 'mate', mate_visual)}
+<div class="divider"></div>
+{exp_section(x, 'night', night_visual)}
 {cta(x)}"""
 
 def about(x):
@@ -292,7 +320,7 @@ def book(x):
     pills = "".join(f"<li>{e(p)}</li>" for p in x.c["pay_methods"])
     guest_opts = "".join(f'<option value="{i}"{" selected" if i == 2 else ""}>{i}</option>' for i in range(1, 13))
     js = {k: b.get(k) for k in ["guest_forms", "guest_one", "guest", "guests_word", "estimate_fmt", "guests_hint_shared", "guests_hint_private", "estimate_label", "estimate_note", "estimate_private",
-                            "estimate_private_note", "err_date", "err_date_past", "err_monday", "err_send", "err_send_link", "sending", "ok_text",
+                            "estimate_private_note", "err_date", "err_date_past", "err_monday", "date_hint", "date_hint_night", "err_send", "err_send_link", "sending", "ok_text",
                             "wa_intro", "wa_date", "wa_guests", "wa_name", "wa_prepare"]}
     js["lang"] = x.c["lang"]
     return f"""
@@ -305,16 +333,17 @@ def book(x):
   <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
   <script type="application/json" id="form-text">{json.dumps(js, ensure_ascii=False)}</script>
   <fieldset><legend>{e(b['legend1'])}</legend>
-    <div class="field"><span class="label">{e(b['experience'])}</span><div class="choices">
+    <div class="field"><span class="label">{e(b['experience'])}</span><div class="choices three">
       <label class="choice"><input type="radio" name="experience" id="exp-empanada" value="{e(ex['empanada']['title'])}" data-price="{ex['empanada']['price']}" checked><span>{e(ex['empanada']['title'])}<small>{money(x, ex['empanada']['price'])} {e(x.c['per_person'])}</small></span></label>
       <label class="choice"><input type="radio" name="experience" id="exp-mate" value="{e(ex['mate']['title'])}" data-price="{ex['mate']['price']}"><span>{e(ex['mate']['title'])}<small>{money(x, ex['mate']['price'])} {e(x.c['per_person'])}</small></span></label>
+      <label class="choice"><input type="radio" name="experience" id="exp-night" value="{e(ex['night']['title'])}" data-price="{ex['night']['price']}" data-anyday="1"><span>{e(ex['night']['title'])}<small>{money(x, ex['night']['price'])} {e(x.c['per_person'])}</small></span></label>
     </div></div>
     <div class="field"><span class="label">{e(b['format'])}</span><div class="choices">
       <label class="choice"><input type="radio" name="format" id="fmt-shared" value="shared" checked><span>{e(b['shared'])}<small>{e(b['shared_sub'])}</small></span></label>
       <label class="choice"><input type="radio" name="format" id="fmt-private" value="private"><span>{e(b['private'])}<small>{e(b['private_sub'])}</small></span></label>
     </div></div>
     <div class="two">
-      <div class="field"><label for="date">{e(b['date'])}</label><input type="date" id="date" name="date" required><p class="hint">{e(b['date_hint'])}</p><p class="err">{e(b['err_date'])}</p></div>
+      <div class="field"><label for="date">{e(b['date'])}</label><input type="date" id="date" name="date" required><p class="hint" id="date-hint">{e(b['date_hint'])}</p><p class="err">{e(b['err_date'])}</p></div>
       <div class="field"><label for="guests">{e(b['guests'])}</label><select id="guests" name="guests">{guest_opts}</select><p class="hint" id="guests-hint">{e(b['guests_hint_shared'])}</p></div>
     </div>
     <div class="estimate" id="estimate" aria-live="polite"><span class="label">{e(b['estimate_label'])}</span><strong>{e(b.get('estimate_fmt', '${n} USD').replace('{n}', str(ex['empanada']['price'] * 2)))}</strong><p>{e(b['estimate_note'])}</p></div>
@@ -343,6 +372,45 @@ def book(x):
   <div class="side-box reveal"><h3>{e(b['tonight_title'])}</h3><p>{e(b['tonight_text'])} <a class="text-link" href="{wa(b['tonight_wa'])}" target="_blank" rel="noopener">{e(b['tonight_link'])}</a></p></div>
 </aside>
 </div></section>"""
+
+STAR_IC = '<svg class="star-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg>'
+
+def review(x):
+    r = x.c["review"]; ex = x.c["exp"]
+    opts = "".join(f'<label class="choice"><input type="radio" name="experience" value="{e(ex[k]["title"])}"{" checked" if k == "empanada" else ""}><span>{e(ex[k]["title"])}</span></label>' for k in ("empanada", "mate", "night"))
+    stars = "".join(f'<input type="radio" id="star{i}" name="rating" value="{i}"{" required" if i == 5 else ""}><label for="star{i}" title="{i}/5">{STAR_IC}<span class="sr">{i}/5</span></label>' for i in range(5, 0, -1))
+    js = {k: r[k] for k in ("err_rating", "err_text", "err_name", "sending", "err_send", "ok_text")}
+    return f"""
+<section class="hero short"><div class="wrap narrow"><p class="eyebrow reveal">{e(r['eyebrow'])}</p><h1 data-words>{e(r['h1'])}</h1><p class="lead reveal">{e(r['lead'])}</p></div></section>
+<section class="sec pt0"><div class="wrap narrow">
+<div class="form-card reveal">
+<form id="review-form" name="review" method="POST" action="{x.url('review/thanks/')}" data-netlify="true" netlify-honeypot="company" novalidate>
+  <input type="hidden" name="form-name" value="review"><input type="hidden" name="language" value="{x.c['lang']}">
+  <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+  <script type="application/json" id="review-text">{json.dumps(js, ensure_ascii=False)}</script>
+  <div class="field"><span class="label">{e(r['which'])}</span><div class="choices three">{opts}</div></div>
+  <div class="field" id="rating-field"><span class="label">{e(r['rating'])}</span><div class="stars" role="radiogroup" aria-label="{e(r['rating'])}">{stars}</div><p class="err">{e(r['err_rating'])}</p></div>
+  <div class="field"><label for="review-text-in">{e(r['text'])}</label><textarea id="review-text-in" name="review" rows="6" placeholder="{e(r['text_placeholder'])}" required></textarea><p class="err">{e(r['err_text'])}</p></div>
+  <div class="two">
+    <div class="field"><label for="r-name">{e(r['name'])}</label><input type="text" id="r-name" name="name" autocomplete="given-name" required><p class="err">{e(r['err_name'])}</p></div>
+    <div class="field"><label for="r-from">{e(r['from'])} <span class="opt">{e(x.c['book']['optional'])}</span></label><input type="text" id="r-from" name="from" autocomplete="country-name" placeholder="{e(r['from_placeholder'])}"></div>
+  </div>
+  <div class="field"><label for="r-email">{e(r['email'])} <span class="opt">{e(x.c['book']['optional'])}</span></label><input type="email" id="r-email" name="email" autocomplete="email" dir="ltr"><p class="hint">{e(r['email_hint'])}</p></div>
+  <div class="field"><label class="consent"><input type="checkbox" name="may_publish" value="yes" checked> {e(r['consent'])}</label></div>
+  <button class="btn btn-primary wide" type="submit">{e(r['submit'])}</button>
+  <div class="form-status" id="review-status" role="alert"></div>
+  <p class="fine">{e(r['fine'])}</p>
+</form>
+<div class="success" id="review-success" role="status" aria-live="polite">
+  <div class="mark">✓</div><h2>{e(r['ok_title'])}</h2><p class="lead" data-ok></p>
+  <div class="btn-row center"><a class="btn btn-ghost" href="{x.url('home')}">{e(x.c['book']['thanks_home'])}</a></div>
+</div>
+</div></div></section>"""
+
+def review_thanks(x):
+    r = x.c["review"]
+    return f"""<section class="hero short"><div class="wrap narrow center-text"><div class="mark">✓</div><h1>{e(r['ok_title'])}</h1><p class="lead">{e(r['ok_plain'])}</p>
+<div class="btn-row center"><a class="btn btn-primary" href="{x.url('home')}">{e(x.c['book']['thanks_home'])}</a></div></div></section>"""
 
 def thanks(x):
     b = x.c["book"]
@@ -416,7 +484,7 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
     <div class="foot-contact" id="contact">
       <a class="logo" href="{x.url('home')}"><span class="l1">Felix</span><span class="l2">Experiences</span></a>
       <h2>{e(f['contact_title'])}</h2><p>{e(f['contact_text'])}</p>
-      <ul class="contact-list"><li><a href="{wa(c['wa_hello'])}" target="_blank" rel="noopener" dir="ltr">{WA_ICON} {WA_DISPLAY}</a></li>{email}<li><a href="https://instagram.com/{IG}" target="_blank" rel="noopener" dir="ltr">@{IG}</a></li></ul>
+      <ul class="contact-list"><li><a href="{wa(c['wa_hello'])}" target="_blank" rel="noopener" dir="ltr">{WA_ICON} {WA_DISPLAY}</a></li>{email}<li><a href="https://instagram.com/{IG}" target="_blank" rel="noopener" dir="ltr">@{IG}</a></li><li><a href="{x.url('review')}">{STAR_IC} {e(c['review']['footer_link'])}</a></li></ul>
       <p class="fine">{e(f['where'])}<br>{e(f['hours'])}</p>
     </div>
   </div>
@@ -435,7 +503,7 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
 def business_ld(c):
     d = {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Felix Experiences",
          "description": c["home"]["description"], "url": f"{SITE_URL}/{c['lang']}/", "image": OG_IMAGE,
-         "telephone": "+5491125816767", "priceRange": "$30–$40",
+         "telephone": "+5491125816767", "priceRange": "$30–$90",
          "address": {"@type": "PostalAddress", "addressLocality": "Caballito, Buenos Aires", "addressCountry": "AR"},
          
          "sameAs": [f"https://instagram.com/{IG}"]}
@@ -461,6 +529,8 @@ for c in LANGS:
     shell(c, LANGS, "about", f"{L}/about/index.html", c["about"]["title"], c["about"]["description"], about)
     shell(c, LANGS, "book", f"{L}/book/index.html", c["book"]["title"], c["book"]["description"], book)
     shell(c, LANGS, "thanks", f"{L}/book/thanks/index.html", c["book"]["ok_title"] + " · Felix Experiences", c["book"]["ok_note"], thanks, noindex=True)
+    shell(c, LANGS, "review", f"{L}/review/index.html", c["review"]["title"], c["review"]["description"], review)
+    shell(c, LANGS, "review_thanks", f"{L}/review/thanks/index.html", c["review"]["ok_title"] + " · Felix Experiences", c["review"]["ok_plain"], review_thanks, noindex=True)
 EN = LANGS[0]
 shell(EN, LANGS, "404", "404.html", EN["notfound"]["title"] + " · Felix Experiences", EN["notfound"]["text"], notfound, noindex=True)
 
@@ -475,7 +545,7 @@ else:
                 fh.write(f"  <url><loc>{SITE_URL}/{c['lang']}/{p}</loc><lastmod>{today}</lastmod></url>\n")
         fh.write("</urlset>\n")
     with open(os.path.join(OUT, "robots.txt"), "w") as fh:
-        fh.write(f"User-agent: *\nAllow: /\nDisallow: /*/book/thanks/\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+        fh.write(f"User-agent: *\nAllow: /\nDisallow: /*/book/thanks/\nDisallow: /*/review/thanks/\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     built = {c["lang"] for c in LANGS}
     with open(os.path.join(OUT, "_redirects"), "w") as fh:
         fh.write("/                                      /en/                      301\n")
