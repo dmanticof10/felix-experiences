@@ -676,3 +676,10 @@ body.page-concierge{background:var(--lux-bg);color:var(--lux-text)}
 .tips-strip-link{color:var(--terra);font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 [dir=rtl] .tips-strip-link .ic{transform:scaleX(-1)}
 @media (max-width:600px){.tips-strip-in{flex-wrap:wrap}.tips-strip-link{width:100%;padding-inline-start:60px}}
+
+/* concierge: club tables note */
+.lux-note{display:flex;gap:18px;align-items:flex-start;margin-top:22px;padding:22px 24px;border-radius:22px;border:1px solid var(--gold);background:linear-gradient(135deg,rgba(201,164,92,.16),rgba(201,164,92,.04))}
+.lux-note h3{color:#fff;font-size:1.3rem;margin:0 0 6px}
+.lux-note p{color:#D8CFC2;margin:0}
+.lux-note-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;flex:none;color:var(--gold-l);background:rgba(201,164,92,.12)}
+.lux-note-ic .svc-ic{width:26px;height:26px}

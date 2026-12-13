@@ -366,3 +366,62 @@ C["tips"] = {
 
 # menu order: the story goes last
 C["nav"] = [n for n in C["nav"] if n[0] != "about"] + [n for n in C["nav"] if n[0] == "about"]
+
+# ---------- 13 dic. 2026: pago por adelantado, sin días, sin barrio, concierge 24/7 ----------
+C["bar_note"] = "Desde US$" + NB + "30 · Grupos chicos"
+C["place_name"] = "Argentina"
+C["cta"]["fine"] = "Se paga por adelantado para confirmar tu lugar · Cancelación sin cargo hasta 24 horas antes"
+C["footer"]["tagline"] = "Experiencias culturales argentinas en grupos chicos, en Buenos Aires. Con un anfitrión local y el nombre de un abuelo."
+C["footer"]["where"] = "Buenos Aires, Argentina"
+C["footer"]["hours"] = "Abierto 24/7 · Talleres de unas 2 a 3 horas"
+C["faq"][1] = ("¿Se paga por adelantado?", "Sí. Todo se paga por adelantado, así los ingredientes, los materiales y las salidas están listos para vos. Daniel te manda un link de pago que acepta cualquier medio de pago, y también se puede coordinar el pago en efectivo antes.")
+C["faq"][4] = ("¿Dónde es y es accesible?", "En Buenos Aires. La dirección exacta te llega por WhatsApp cuando se confirma tu lugar. Planta baja, sin escalones, accesible en silla de ruedas.")
+C["faq"][5] = ("¿Y si tengo que cancelar?", "Si cancelás hasta 24 horas antes, te devolvemos todo. Con menos tiempo, las compras para tu grupo ya están hechas, así que avisanos lo antes posible.")
+C["pay_methods"] = ["Link de pago", "Visa", "Mastercard", "American Express", "PayPal", "Mercado Pago", "Efectivo, coordinado antes"]
+for _k in ("empanada", "mate"):
+    C["exp"][_k]["facts"] = ["Unas 2 a 3 horas", "Hasta 12 personas, o en privado desde 2"]
+C["marquee"] = ["Buenos Aires" if m == "Caballito" else m for m in C["marquee"]]
+C["home"]["description"] = "Talleres en grupos chicos en una casa de Buenos Aires. Hacé empanadas con vino de Mendoza, o pintá tu propio mate y aprendé el ritual. Desde US$" + NB + "30."
+C["home"]["eyebrow"] = "Buenos Aires · Grupos chicos"
+C["home"]["trust"] = ["Grupos chicos", "Con un anfitrión local", "Desde US$" + NB + "30"]
+C["home"]["hero_photo"] = (C["home"]["hero_photo"][0], "Daniel cocinando con invitados en su cocina de Buenos Aires, todos riéndose")
+C["home"]["easy"][0] = ("Fácil de reservar", "Mandás un pedido. Daniel confirma por WhatsApp y te manda un link de pago.")
+C["home"]["easy"][1] = ("Pago por adelantado", "Con cualquier medio de pago por link, o en efectivo coordinado antes. Cancelación sin cargo hasta 24 horas antes.")
+C["experiences"]["description"] = "Dos noches en una casa de Buenos Aires: un taller de empanadas con vino de Mendoza (US$" + NB + "40) y un taller de mate donde pintás tu propio mate (US$" + NB + "30). Grupos chicos."
+C["experiences"]["lead"] = "Unas dos a tres horas, con todo lo que comés y tomás incluido, con Daniel en su casa de Buenos Aires. Experiencias compartidas de hasta 12 personas, o privadas de 2 a 20."
+C["experiences"]["details"] = [("Duración", "Unas 2 a 3 horas"), ("Idioma", "Español o inglés")]
+C["experiences"]["free"] = "Se paga por adelantado para confirmar tu lugar"
+C["about"]["caption"] = "Daniel, tu anfitrión. Los talleres se hacen en su cocina de Buenos Aires."
+C["book"]["description"] = "Pedí tu experiencia en menos de un minuto. Daniel confirma personalmente por WhatsApp y te manda un link de pago."
+C["book"]["lead"] = "Menos de un minuto, y sin datos de tarjeta en esta página. Daniel confirma personalmente y te manda un link de pago."
+C["book"]["steps"] = [("Mandás tu pedido", "Todavía no se cobra nada."), ("Confirmamos por WhatsApp", "Con un link de pago, en general en pocas horas."), ("Pagás por adelantado", "Con cualquier medio de pago por link, o en efectivo coordinado antes. Y tu lugar queda confirmado.")]
+C["book"]["date_hint"] = "Elegí cualquier día. Te confirmamos por WhatsApp."
+C["book"]["date_hint_night"] = "Elegí cualquier noche. Te confirmamos por WhatsApp."
+C["book"]["estimate_label"] = "Total estimado, se paga por adelantado"
+C["book"]["estimate_note"] = "No se cobra nada ahora. Daniel te manda un link de pago con la confirmación."
+C["book"]["ok_note"] = "Todavía no se cobró nada. Daniel te va a mandar un link de pago para confirmar tu lugar."
+C["book"]["fine"] = "Mandar un pedido no cuesta nada. Confirmamos por email o WhatsApp con un link de pago, y podés cancelar con reintegro total hasta 24 horas antes."
+C["book"]["pay_title"] = "Cómo se paga"
+C["book"]["pay_text"] = "Por adelantado, así todo está listo para vos: los ingredientes, los materiales y las salidas. Daniel te manda un link de pago seguro que acepta cualquier medio de pago, o se puede coordinar el efectivo antes. Nunca te pedimos datos de tarjeta en este sitio."
+C["book"]["cancel_text"] = "Reintegro total hasta 24 horas antes. Con menos tiempo, avisanos lo antes posible."
+C["book"]["thanks_text"] = "Gracias. Tu pedido le llegó a Daniel, que te va a responder personalmente por email o WhatsApp con un link de pago, en general en pocas horas."
+C["exp"]["night"]["details"] = [("Noches", "Cualquier noche, consultanos"), ("Arranca", "Tarde, como se sale en Buenos Aires"), ("Quiénes", "Mayores de 18, con pasaporte o DNI")]
+C["exp"]["night"]["fine"] = "Se paga por adelantado para confirmar tu lugar"
+q = C["concierge"]
+q["eyebrow"] = "Felix Concierge · Buenos Aires · 24/7"
+q["how"][1] = ("Te mandamos opciones", "Con precios, antes de reservar nada. Cuando decís que sí y pagás, queda confirmado.")
+q["how"][2] = ("Lo disfrutás", "Estamos a un mensaje de distancia, 24/7, durante toda tu estadía en Buenos Aires.")
+q["fine"] = "El pedido es gratis y no te compromete a nada. Cada precio lo confirmamos primero con vos y se paga por adelantado, antes de reservar. Los vuelos, los paseos en helicóptero y los barcos dependen de la disponibilidad y del clima."
+q["bar_note"] = "Felix Concierge · 24/7"
+q["tables_note"] = {"title": "Mesas en boliches: reservá con tiempo", "text": "Siempre podemos conseguirte una mesa a último momento, pero si reservás con tiempo te conseguimos las mejores ubicaciones, las mejores promos y el mejor servicio en los boliches top de la ciudad."}
+_t = {k: (k, a, b) for k, a, b in C["tips"]["items"]}
+_t.update({
+  "dinner": ("dinner", "Se cena tarde", "Los porteños cenan a eso de las 21 o 22, y los boliches se llenan recién después de la 1 o las 2 de la mañana. Guardá energía para una noche larga."),
+  "kiss": ("kiss", "El saludo es con beso", "Entre amigos se saluda con un beso en la mejilla, también entre hombres. No te sorprendas y sumate."),
+  "taxi": ("taxi", "Taxis de noche", "De noche, pedí un viaje por app, como Uber o Cabify, en vez de parar un taxi en la calle."),
+  "phone": ("phone", "El celular, siempre cerca", "En la calle y en las mesas de afuera de los bares, tené el celular en la mano o en el bolsillo, no arriba de la mesa."),
+})
+C["tips"]["items"] = [_t[k] for k in ("patience", "tip", "dress", "dinner", "kiss", "smile", "taxi", "phone", "cash")]
+C["tips"]["h1"] = "Reglas locales para Buenos Aires"
+C["tips"]["description"] = "Las reglas locales de Daniel para Buenos Aires: paciencia, propina para que te atiendan rápido, vestirse bien de noche, cenar tarde, saludar con beso, sonreír, taxis por app de noche, el celular cerca y siempre algo de efectivo."
+C["tips"]["strip"] = "¿Primera vez en Buenos Aires? Algunas reglas locales que conviene conocer."

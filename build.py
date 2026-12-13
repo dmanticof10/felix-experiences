@@ -21,7 +21,7 @@ OG_IMAGE = SITE_URL + "/media/og.jpg"   # link preview for WhatsApp, Facebook et
 EMAIL = os.environ.get("FELIX_EMAIL", "").strip()
 WA = "5491125816767"
 WA_DISPLAY = "+54 9 11 2581-6767"
-IG = "felixexperiences"
+IG = "dannymantic"
 
 e = html.escape
 import hashlib
@@ -326,6 +326,7 @@ def concierge(x):
 <section class="lux-sec" id="services"><div class="wrap">
   <div class="svc-head-row"><div class="head reveal"><p class="eyebrow gold">{e(q['services_eyebrow'])}</p><h2>{e(q['services_title'])}</h2><p class="lead">{e(q['services_text'])}</p></div>{night_card(x)}</div>
   <div class="svc-grid">{cards}</div>
+  <div class="lux-note reveal"><span class="lux-note-ic">{svc_icon('tables')}</span><div><h3>{e(q['tables_note']['title'])}</h3><p>{e(q['tables_note']['text'])}</p></div></div>
 </div></section>
 
 <section class="lux-sec lux-how"><div class="wrap">
@@ -375,6 +376,10 @@ TIP_ICONS = {
   "dress": '<path d="M8.5 3.5 12 6l3.5-2.5L20 6l1.5 5-3 1v8.5h-13V12l-3-1L4 6Z"/><path d="M12 6v14.5M10.5 9h.01M10.5 12.5h.01M10.5 16h.01"/>',
   "smile": '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5v.5M15 9.5v.5"/>',
   "cash": '<rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 10v4M18 10v4"/>',
+  "dinner": '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/><path d="M15.5 3.5v3M14 5h3"/>',
+  "kiss": '<path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/>',
+  "taxi": '<path d="M9 3.5h6l.8 3H8.2Z"/><path d="M3 17V13.5l2-5.5A2 2 0 0 1 6.9 6.5h10.2A2 2 0 0 1 19 8l2 5.5V17"/><path d="M3 13.5h18M3 17h18v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-2M7 17v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2"/>',
+  "phone": '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
 }
 
 def tip_icon(k):
@@ -468,10 +473,6 @@ def about(x):
   <blockquote class="pull">{e(a['quote'])}<cite>{e(a['sign'])}</cite></blockquote></div>
 </div></section>
 <section class="sec tint"><div class="wrap"><div class="head reveal"><p class="eyebrow">{e(a['values_eyebrow'])}</p><h2>{e(a['values_title'])}</h2></div><ul class="easy three">{vals}</ul></div></section>
-<section class="sec"><div class="wrap story">
-  <div class="place reveal" data-tilt><span>{e(x.c['place_city'])}</span><strong>{x.c['place_name']}</strong></div>
-  <div class="reveal"><p class="eyebrow">{e(a['hood_eyebrow'])}</p><h2>{e(a['hood_title'])}</h2><p>{e(a['hood_text'])}</p></div>
-</div></section>
 {cta(x)}"""
 
 def book(x):
@@ -481,7 +482,7 @@ def book(x):
     pills = "".join(f"<li>{e(p)}</li>" for p in x.c["pay_methods"])
     guest_opts = "".join(f'<option value="{i}"{" selected" if i == 2 else ""}>{i}</option>' for i in range(1, 13))
     js = {k: b.get(k) for k in ["guest_forms", "guest_one", "guest", "guests_word", "estimate_fmt", "guests_hint_shared", "guests_hint_private", "estimate_label", "estimate_note", "estimate_private",
-                            "estimate_private_note", "err_date", "err_date_past", "err_monday", "date_hint", "date_hint_night", "err_send", "err_send_link", "sending", "ok_text",
+                            "estimate_private_note", "err_date", "err_date_past", "date_hint", "date_hint_night", "err_send", "err_send_link", "sending", "ok_text",
                             "wa_intro", "wa_date", "wa_guests", "wa_name", "wa_prepare"]}
     js["lang"] = x.c["lang"]
     return f"""
@@ -669,7 +670,7 @@ def business_ld(c):
     d = {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Felix Experiences",
          "description": c["home"]["description"], "url": f"{SITE_URL}/{c['lang']}/", "image": OG_IMAGE,
          "telephone": "+5491125816767", "priceRange": "$30–$90",
-         "address": {"@type": "PostalAddress", "addressLocality": "Caballito, Buenos Aires", "addressCountry": "AR"},
+         "address": {"@type": "PostalAddress", "addressLocality": "Buenos Aires", "addressCountry": "AR"},
          
          "sameAs": [f"https://instagram.com/{IG}"]}
     if EMAIL: d["email"] = EMAIL
