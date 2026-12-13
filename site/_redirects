@@ -7,6 +7,14 @@
 /en/faq/*    /en/#questions    301
 /en/contact    /en/#contact    301
 /en/contact/*    /en/#contact    301
+/es/experiences/empanada-workshop    /es/experiences/#empanada    301
+/es/experiences/empanada-workshop/*    /es/experiences/#empanada    301
+/es/experiences/mate-workshop    /es/experiences/#mate    301
+/es/experiences/mate-workshop/*    /es/experiences/#mate    301
+/es/faq    /es/#questions    301
+/es/faq/*    /es/#questions    301
+/es/contact    /es/#contact    301
+/es/contact/*    /es/#contact    301
 /fr/experiences/empanada-workshop    /fr/experiences/#empanada    301
 /fr/experiences/empanada-workshop/*    /fr/experiences/#empanada    301
 /fr/experiences/mate-workshop    /fr/experiences/#mate    301
@@ -31,4 +39,3 @@
 /ru/faq/*    /ru/#questions    301
 /ru/contact    /ru/#contact    301
 /ru/contact/*    /ru/#contact    301
-/es/*                                 /en/:splat                302
