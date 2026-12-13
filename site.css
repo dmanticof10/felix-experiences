@@ -551,10 +551,10 @@ body.page-concierge{background:var(--lux-bg);color:var(--lux-text)}
 .ring-stage{position:relative;height:clamp(380px,46vw,520px);perspective:1100px;perspective-origin:50% 40%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .ring-stage.dragging{cursor:grabbing}
 .ring{position:absolute;left:50%;top:46%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
-.ring-card{position:absolute;width:168px;height:208px;margin:-104px 0 0 -84px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:18px 14px;text-align:center;
-  background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 60%),#16171E;border:1px solid var(--lux-line);color:var(--lux-text);font-size:.98rem;font-weight:500;line-height:1.25;
+.ring-card{position:absolute;width:var(--cw,168px);height:calc(var(--cw,168px) * 1.24);margin:calc(var(--cw,168px) * -.62) 0 0 calc(var(--cw,168px) * -.5);border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:18px 14px;text-align:center;
+  background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 60%),#16171E;border:1px solid var(--lux-line);color:var(--lux-text);font-size:clamp(.78rem,calc(var(--cw,168px) * .088),.98rem);font-weight:500;line-height:1.25;
   box-shadow:0 30px 60px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.08);transition:border-color .4s,box-shadow .4s}
-.ring-card .svc-ic{width:46px;height:46px;color:var(--gold-l);stroke-width:1.3}
+.ring-card .svc-ic{width:calc(var(--cw,168px) * .27);height:calc(var(--cw,168px) * .27);color:var(--gold-l);stroke-width:1.3}
 .ring-card.front{border-color:var(--gold);box-shadow:0 30px 70px -24px rgba(201,164,92,.55),inset 0 1px 0 rgba(255,255,255,.14)}
 .ring-glow{position:absolute;left:50%;top:46%;width:60%;height:60%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(232,205,142,.35),transparent);filter:blur(30px);animation:breathe 6s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.55;transform:translate(-50%,-50%) scale(1.12)}}
@@ -632,8 +632,6 @@ body.page-concierge{background:var(--lux-bg);color:var(--lux-text)}
 @media (max-width:640px){
   .svc-grid{grid-template-columns:1fr}
   .svc-checks{grid-template-columns:1fr 1fr}
-  .ring-card{width:124px;height:156px;margin:-78px 0 0 -62px;font-size:.88rem;gap:12px}
-  .ring-card .svc-ic{width:38px;height:38px}
   .lux-chips li{min-height:96px;font-size:.82rem}
 }
 @media (prefers-reduced-motion:reduce){.lux-dust,.ring-glow,.lux-chips li{animation:none}}

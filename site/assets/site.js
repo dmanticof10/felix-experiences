@@ -212,7 +212,7 @@
     var ring = $('.ring', stage), cards = $$('.ring-card', stage), n = cards.length, step = 360 / n;
     var angle = 0, base = reduce ? 0 : (rtl ? -0.14 : 0.14), vel = base, drag = false, lastX = 0, moved = 0;
     var tilt = -10, tiltTarget = -10, visible = true, R = 0;
-    function radius() { var w = stage.clientWidth; R = Math.round(clamp(w * (w < 560 ? 0.36 : 0.5), 120, 340)); }
+    function radius() { var w = stage.clientWidth, cw = Math.round(clamp(w * 0.27, 96, 168)); stage.style.setProperty('--cw', cw + 'px'); R = Math.round(cw * 1.52); }
     radius(); window.addEventListener('resize', radius);
     function render() {
       ring.style.transform = 'translateZ(' + (-R) + 'px) rotateX(' + tilt.toFixed(2) + 'deg) rotateY(' + angle.toFixed(2) + 'deg)';
