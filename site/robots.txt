@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /*/book/thanks/
 Disallow: /*/review/thanks/
+Disallow: /*/concierge/thanks/
 
 Sitemap: https://felix-experiences.netlify.app/sitemap.xml

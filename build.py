@@ -26,7 +26,7 @@ IG = "felixexperiences"
 e = html.escape
 import hashlib
 ASSET_VERSION = hashlib.sha1(b"".join(open(os.path.join(HERE, f), "rb").read() for f in ("site.css", "site.js", "mate3d.js") if os.path.exists(os.path.join(HERE, f)))).hexdigest()[:10]
-PAGE_PATHS = {"home": "", "experiences": "experiences/", "about": "about/", "book": "book/", "review": "review/"}
+PAGE_PATHS = {"home": "", "experiences": "experiences/", "about": "about/", "book": "book/", "review": "review/", "concierge": "concierge/"}
 
 def load_langs():
     sys.path.insert(0, HERE)          # lets content_xx.py files reuse photos and prices from content_en.py
@@ -256,7 +256,117 @@ def home(x):
   <div class="head reveal"><p class="eyebrow">{e(h['easy_eyebrow'])}</p><h2>{e(h['easy_title'])}</h2></div>
   <ul class="easy">{easy}</ul>
 </div></section>
+{concierge_teaser(x)}
 {cta(x)}"""
+
+# ---------------- Felix Concierge ----------------
+SVC_ICONS = {
+  "transfers": '<path d="M3 16.5V13l2-5.2A2 2 0 0 1 6.9 6.5h10.2a2 2 0 0 1 1.9 1.3L21 13v3.5"/><path d="M3 13h18M3 16.5h18v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><circle cx="7" cy="15" r=".6"/><circle cx="17" cy="15" r=".6"/>',
+  "restaurants": '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2.2 1.3-3.5 4-3.5 7.5V13H17"/>',
+  "entry": '<path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15.5v-2a2.5 2.5 0 0 0 0-5Z"/><path d="m12.6 7.5-2.4 4.2h3.4l-2.4 4.3"/>',
+  "tables": '<path d="M8 3h4l-.4 5.2a1.6 1.6 0 0 1-3.2 0Z"/><path d="M10 9.8V17M7.5 17h5"/><path d="M14.5 6.5l3.8 1-1.8 4.8a1.6 1.6 0 0 1-3-.8Z"/><path d="m15 12.3-1.9 6.6M11.4 18.4l3.4 1"/>',
+  "nightlife": '<circle cx="12" cy="13" r="6.5"/><path d="M12 3v3.5M5.5 13h13M12 6.5c-2 1.8-2.8 4-2.8 6.5s.8 4.7 2.8 6.5M12 6.5c2 1.8 2.8 4 2.8 6.5s-.8 4.7-2.8 6.5M6.8 9.5h10.4M6.8 16.5h10.4"/>',
+  "flights": '<path d="M21 15.5 13.5 11V5.5a1.5 1.5 0 0 0-3 0V11L3 15.5V17l7.5-2.2V19l-2 1.5V21l3.5-1 3.5 1v-.5l-2-1.5v-4.2L21 17Z"/>',
+  "helicopter": '<path d="M3 5h14M10 5v3"/><path d="M6 12a4 4 0 0 1 4-4h3.5a4.5 4.5 0 0 1 0 9H10a4 4 0 0 1-4-4Z"/><path d="M18 12.5h3.5M21.5 10.5v4M8 20h9M10 17l-.8 3M15 17l.8 3"/>',
+  "boats": '<path d="M3 17.5 5.5 21h13l2.5-3.5Z"/><path d="M12 3v14M12 4l6 10h-6M12 7 7.5 14H12"/>',
+  "tours": '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8Z"/>',
+}
+SVC_KEYS = ["transfers", "restaurants", "entry", "tables", "nightlife", "flights", "helicopter", "boats", "tours"]
+
+def svc_icon(k):
+    return f'<svg class="svc-ic" viewBox="0 0 24 24" aria-hidden="true">{SVC_ICONS[k]}</svg>'
+
+def svc_ring(x):
+    q = x.c["concierge"]
+    names = {k: t for k, t, _ in q["services"]}
+    cards = "".join(f'<div class="ring-card" style="--i:{i}">{svc_icon(k)}<span>{e(names[k])}</span></div>' for i, k in enumerate(SVC_KEYS))
+    return (f'<div class="ring-stage" data-ring role="img" aria-label="{e(q["ring_label"])}">'
+            f'<div class="ring-glow" aria-hidden="true"></div>'
+            f'<div class="ring" style="--n:{len(SVC_KEYS)}">{cards}</div>'
+            f'<div class="ring-floor" aria-hidden="true"></div>'
+            f'<p class="ring-hint" aria-hidden="true">{e(q["hint"])}</p></div>')
+
+def concierge_teaser(x):
+    q = x.c["concierge"]; t = q["teaser"]
+    chips = "".join(f'<li>{svc_icon(k)}<span>{e(n)}</span></li>' for k, n, _ in q["services"])
+    return f"""<section class="lux-teaser"><div class="lux-dust" aria-hidden="true"></div><div class="wrap lux-teaser-grid">
+  <div class="reveal"><p class="eyebrow gold">{e(t['eyebrow'])}</p><h2>{e(t['title'])}</h2><p class="lead">{e(t['text'])}</p>
+  <div class="btn-row"><a class="btn btn-gold magnetic" href="{x.url('concierge')}">{e(t['button'])} {ARROW}</a></div></div>
+  <ul class="lux-chips reveal">{chips}</ul>
+</div></section>"""
+
+def svc_card(x, i, k, t, p):
+    q = x.c["concierge"]
+    num = str(i + 1).zfill(2)
+    return (f'<article class="svc reveal" data-tilt style="--d:{i % 3}" id="svc-{k}">'
+            f'<div class="svc-top">{svc_icon(k)}<span class="svc-n">{num}</span></div>'
+            f'<h3>{e(t)}</h3><p>{e(p)}</p>'
+            f'<a class="svc-ask" href="#request" data-service="{k}">{e(q["ask"])} {ARROW}</a></article>')
+
+def concierge(x):
+    q = x.c["concierge"]; b = x.c["book"]
+    cards = "".join(svc_card(x, i, k, t, p) for i, (k, t, p) in enumerate(q["services"]))
+    how = "".join(f'<li class="reveal"><span class="n">{i + 1}</span><h3>{e(a)}</h3><p>{e(p)}</p></li>' for i, (a, p) in enumerate(q["how"]))
+    checks = "".join(f'<label class="svc-check"><input type="checkbox" name="services" value="{e(t)}" data-key="{k}"><span>{svc_icon(k)}{e(t)}</span></label>' for k, t, _ in q["services"])
+    people = "".join(f'<option value="{v}"{" selected" if v == "2" else ""}>{v}</option>' for v in [str(i) for i in range(1, 13)] + ["13+"])
+    js = {k: q[k] for k in ("err_details", "err_name", "err_contact", "sending", "err_send", "ok_text")}
+    return f"""
+<section class="lux-hero"><div class="lux-dust" aria-hidden="true"></div>
+  <div class="wrap lux-hero-grid">
+    <div class="lux-hero-text">
+      <p class="eyebrow gold reveal">{e(q['eyebrow'])}</p>
+      <h1 data-words>{e(q['h1'])}</h1>
+      <p class="lead reveal">{e(q['lead'])}</p>
+      <div class="btn-row reveal"><a class="btn btn-gold magnetic" href="#request">{e(q['primary'])}</a><a class="btn btn-glass" href="{wa(q['wa_text'])}" target="_blank" rel="noopener">{WA_ICON} {e(q['wa'])}</a></div>
+    </div>
+    {svc_ring(x)}
+  </div>
+</section>
+
+<section class="lux-sec" id="services"><div class="wrap">
+  <div class="head reveal"><p class="eyebrow gold">{e(q['services_eyebrow'])}</p><h2>{e(q['services_title'])}</h2><p class="lead">{e(q['services_text'])}</p></div>
+  <div class="svc-grid">{cards}</div>
+</div></section>
+
+<section class="lux-sec lux-how"><div class="wrap">
+  <div class="head reveal"><p class="eyebrow gold">{e(q['how_eyebrow'])}</p><h2>{e(q['how_title'])}</h2></div>
+  <ol class="lux-steps">{how}</ol>
+</div></section>
+
+<section class="lux-sec lux-form-sec" id="request"><div class="wrap narrow">
+  <div class="head reveal"><p class="eyebrow gold">{e(q['form_eyebrow'])}</p><h2>{e(q['form_title'])}</h2><p class="lead">{e(q['form_text'])}</p></div>
+  <div class="form-card lux-card reveal">
+  <form id="concierge-form" name="concierge" method="POST" action="{x.url('concierge/thanks/')}" data-netlify="true" netlify-honeypot="company" novalidate>
+    <input type="hidden" name="form-name" value="concierge"><input type="hidden" name="language" value="{x.c['lang']}">
+    <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+    <script type="application/json" id="concierge-text">{json.dumps(js, ensure_ascii=False)}</script>
+    <div class="field"><span class="label">{e(q['f_services'])}</span><div class="svc-checks">{checks}</div></div>
+    <div class="two">
+      <div class="field"><label for="c-date">{e(q['f_date'])} <span class="opt">{e(b['optional'])}</span></label><input type="date" id="c-date" name="date"></div>
+      <div class="field"><label for="c-people">{e(q['f_people'])}</label><select id="c-people" name="people">{people}</select></div>
+    </div>
+    <div class="field"><label for="c-details">{e(q['f_details'])}</label><textarea id="c-details" name="details" rows="5" placeholder="{e(q['f_details_ph'])}" required></textarea><p class="err">{e(q['err_details'])}</p></div>
+    <div class="field"><label for="c-name">{e(b['name'])}</label><input type="text" id="c-name" name="name" autocomplete="name" required><p class="err">{e(q['err_name'])}</p></div>
+    <div class="two" id="c-contact">
+      <div class="field"><label for="c-email">{e(b['email'])}</label><input type="email" id="c-email" name="email" autocomplete="email" dir="ltr"></div>
+      <div class="field"><label for="c-phone">{e(b['phone'])}</label><input type="tel" id="c-phone" name="whatsapp" autocomplete="tel" placeholder="{e(b['phone_placeholder'])}" dir="ltr"></div>
+    </div>
+    <p class="hint">{e(q['f_contact_hint'])}</p><p class="err" id="c-contact-err">{e(q['err_contact'])}</p>
+    <button class="btn btn-gold wide" type="submit">{e(q['submit'])}</button>
+    <div class="form-status" id="concierge-status" role="alert"></div>
+    <p class="fine">{e(q['fine'])}</p>
+  </form>
+  <div class="success" id="concierge-success" role="status" aria-live="polite">
+    <div class="mark">✓</div><h2>{e(q['ok_title'])}</h2><p class="lead" data-ok></p>
+    <div class="btn-row center"><a class="btn btn-ghost" href="{wa(q['wa_text'])}" target="_blank" rel="noopener">{WA_ICON} {e(q['wa'])}</a></div>
+  </div>
+  </div>
+</div></section>"""
+
+def concierge_thanks(x):
+    q = x.c["concierge"]
+    return f"""<section class="hero short"><div class="wrap narrow center-text"><div class="mark">✓</div><h1>{e(q['ok_title'])}</h1><p class="lead">{e(q['ok_plain'])}</p>
+<div class="btn-row center"><a class="btn btn-primary" href="{x.url('home')}">{e(x.c['book']['thanks_home'])}</a></div></div></section>"""
 
 def exp_section(x, key, visual):
     c = x.c; ex = c["exp"][key]; t = c["experiences"]
@@ -440,7 +550,11 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in c["faq"])
     email = f'<li><a href="mailto:{EMAIL}">{EMAIL}</a></li>' if EMAIL else ""
     robots = '<meta name="robots" content="noindex">\n' if (noindex or PREVIEW) else ""
-    bar = "" if key == "book" else f"""<div class="mbar"><span>{e(c['bar_note'])}</span><a class="btn btn-primary btn-sm" href="{x.url('book')}">{e(c['reserve'])}</a><a class="mbar-wa" href="{wa(c['wa_hello'])}" target="_blank" rel="noopener" aria-label="{e(c['wa_label'])}">{WA_ICON}</a></div>"""
+    if key == "concierge":
+        bar_left = f"""<div class="mbar lux-bar"><span>{e(c['concierge']['bar_note'])}</span><a class="btn btn-gold btn-sm" href="#request">{e(c['concierge']['bar_button'])}</a>"""
+    else:
+        bar_left = f"""<div class="mbar"><span>{e(c['bar_note'])}</span><a class="btn btn-primary btn-sm" href="{x.url('book')}">{e(c['reserve'])}</a>"""
+    bar = "" if key == "book" else bar_left + f"""<a class="mbar-wa" href="{wa(c['wa_hello'])}" target="_blank" rel="noopener" aria-label="{e(c['wa_label'])}">{WA_ICON}</a></div>"""
     flag = "<script>window.FELIX_PREVIEW=true</script>\n" if PREVIEW else ""
     fonts = ("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..400"
              "&family=Inter:wght@400;500;600" + ("&family=Frank+Ruhl+Libre:wght@400;500&family=Assistant:wght@400;500;600" if c["dir"] == "rtl" else "") + "&display=swap")
@@ -484,7 +598,7 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
     <div class="foot-contact" id="contact">
       <a class="logo" href="{x.url('home')}"><span class="l1">Felix</span><span class="l2">Experiences</span></a>
       <h2>{e(f['contact_title'])}</h2><p>{e(f['contact_text'])}</p>
-      <ul class="contact-list"><li><a href="{wa(c['wa_hello'])}" target="_blank" rel="noopener" dir="ltr">{WA_ICON} {WA_DISPLAY}</a></li>{email}<li><a href="https://instagram.com/{IG}" target="_blank" rel="noopener" dir="ltr">@{IG}</a></li><li><a href="{x.url('review')}">{STAR_IC} {e(c['review']['footer_link'])}</a></li></ul>
+      <ul class="contact-list"><li><a href="{wa(c['wa_hello'])}" target="_blank" rel="noopener" dir="ltr">{WA_ICON} {WA_DISPLAY}</a></li>{email}<li><a href="https://instagram.com/{IG}" target="_blank" rel="noopener" dir="ltr">@{IG}</a></li><li><a href="{x.url('review')}">{STAR_IC} {e(c['review']['footer_link'])}</a></li><li><a href="{x.url('concierge')}">✦ {e(c['concierge']['footer_link'])}</a></li></ul>
       <p class="fine">{e(f['where'])}<br>{e(f['hours'])}</p>
     </div>
   </div>
@@ -530,6 +644,8 @@ for c in LANGS:
     shell(c, LANGS, "book", f"{L}/book/index.html", c["book"]["title"], c["book"]["description"], book)
     shell(c, LANGS, "thanks", f"{L}/book/thanks/index.html", c["book"]["ok_title"] + " · Felix Experiences", c["book"]["ok_note"], thanks, noindex=True)
     shell(c, LANGS, "review", f"{L}/review/index.html", c["review"]["title"], c["review"]["description"], review)
+    shell(c, LANGS, "concierge", f"{L}/concierge/index.html", c["concierge"]["title"], c["concierge"]["description"], concierge)
+    shell(c, LANGS, "concierge_thanks", f"{L}/concierge/thanks/index.html", c["concierge"]["ok_title"] + " · Felix Concierge", c["concierge"]["ok_plain"], concierge_thanks, noindex=True)
     shell(c, LANGS, "review_thanks", f"{L}/review/thanks/index.html", c["review"]["ok_title"] + " · Felix Experiences", c["review"]["ok_plain"], review_thanks, noindex=True)
 EN = LANGS[0]
 shell(EN, LANGS, "404", "404.html", EN["notfound"]["title"] + " · Felix Experiences", EN["notfound"]["text"], notfound, noindex=True)
@@ -545,7 +661,7 @@ else:
                 fh.write(f"  <url><loc>{SITE_URL}/{c['lang']}/{p}</loc><lastmod>{today}</lastmod></url>\n")
         fh.write("</urlset>\n")
     with open(os.path.join(OUT, "robots.txt"), "w") as fh:
-        fh.write(f"User-agent: *\nAllow: /\nDisallow: /*/book/thanks/\nDisallow: /*/review/thanks/\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+        fh.write(f"User-agent: *\nAllow: /\nDisallow: /*/book/thanks/\nDisallow: /*/review/thanks/\nDisallow: /*/concierge/thanks/\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     built = {c["lang"] for c in LANGS}
     with open(os.path.join(OUT, "_redirects"), "w") as fh:
         fh.write("/                                      /en/                      301\n")

@@ -205,6 +205,97 @@
       }).catch(function () { /* keep the fallback rate */ });
   }
 
+  // ---------- Felix Concierge: 3D ring of services ----------
+  (function () {
+    var stage = $('[data-ring]');
+    if (!stage) return;
+    var ring = $('.ring', stage), cards = $$('.ring-card', stage), n = cards.length, step = 360 / n;
+    var angle = 0, base = reduce ? 0 : (rtl ? -0.14 : 0.14), vel = base, drag = false, lastX = 0, moved = 0;
+    var tilt = -10, tiltTarget = -10, visible = true, R = 0;
+    function radius() { var w = stage.clientWidth, cw = Math.round(clamp(w * 0.27, 96, 168)); stage.style.setProperty('--cw', cw + 'px'); R = Math.round(cw * 1.52); }
+    radius(); window.addEventListener('resize', radius);
+    function render() {
+      ring.style.transform = 'translateZ(' + (-R) + 'px) rotateX(' + tilt.toFixed(2) + 'deg) rotateY(' + angle.toFixed(2) + 'deg)';
+      for (var i = 0; i < n; i++) {
+        var a = (i * step + angle) * Math.PI / 180, facing = Math.cos(a);
+        var c = cards[i];
+        c.style.transform = 'rotateY(' + (i * step) + 'deg) translateZ(' + R + 'px)';
+        c.style.opacity = (0.18 + 0.82 * clamp((facing + 0.35) / 1.35, 0, 1)).toFixed(3);
+        c.classList.toggle('front', facing > 0.94);
+      }
+    }
+    function frame() {
+      if (visible) {
+        if (!drag) { vel += (base - vel) * 0.03; angle += vel; }
+        tilt += (tiltTarget - tilt) * 0.06;
+        render();
+      }
+      requestAnimationFrame(frame);
+    }
+    render();
+    if (reduce) return;
+    stage.addEventListener('pointerdown', function (ev) { drag = true; moved = 0; lastX = ev.clientX; stage.setPointerCapture(ev.pointerId); stage.classList.add('dragging'); });
+    stage.addEventListener('pointermove', function (ev) {
+      var r = stage.getBoundingClientRect();
+      tiltTarget = -10 + ((ev.clientY - r.top) / r.height - 0.5) * 14;
+      if (!drag) return;
+      var dx = ev.clientX - lastX; lastX = ev.clientX; moved += Math.abs(dx);
+      vel = dx * 0.35; angle += vel;
+    });
+    function end() { if (!drag) return; drag = false; stage.classList.remove('dragging'); }
+    stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+    stage.addEventListener('pointerleave', function () { tiltTarget = -10; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(stage);
+    requestAnimationFrame(frame);
+  })();
+
+  // light that follows the mouse over each service card
+  if (finePointer) $$('.svc').forEach(function (el) {
+    el.addEventListener('pointermove', function (ev) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (ev.clientX - r.left) + 'px'); el.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+    });
+  });
+
+  // ---------- Felix Concierge: request form ----------
+  (function () {
+    var cf = $('#concierge-form');
+    if (!cf) return;
+    var CT = JSON.parse($('#concierge-text').textContent);
+    var cst = $('#concierge-status'), cok = $('#concierge-success'), cbtn = $('button[type=submit]', cf);
+    function pick(key) {
+      var box = $('input[data-key="' + key + '"]', cf);
+      if (box) { box.checked = true; box.closest('.svc-check').classList.add('pulse'); setTimeout(function () { box.closest('.svc-check').classList.remove('pulse'); }, 900); }
+    }
+    $$('[data-service]').forEach(function (a) { a.addEventListener('click', function () { pick(a.dataset.service); }); });
+    var qs = new URLSearchParams(location.search).get('service'); if (qs) pick(qs);
+    function bad(el, isBad) { el.closest('.field').classList.toggle('invalid', isBad); return isBad; }
+    cf.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      cst.classList.remove('show');
+      var first = null, det = $('#c-details', cf), nm = $('#c-name', cf), em = $('#c-email', cf), ph = $('#c-phone', cf);
+      if (bad(det, det.value.trim().length < 5)) first = first || det;
+      if (bad(nm, !nm.value.trim())) first = first || nm;
+      var noContact = !em.value.trim() && !ph.value.trim();
+      $('#c-contact-err').style.display = noContact ? 'block' : '';
+      if (noContact) first = first || em;
+      if (first) { first.focus(); return; }
+      cbtn.disabled = true; var label = cbtn.textContent; cbtn.textContent = CT.sending;
+      var data = new URLSearchParams(new FormData(cf));
+      var send = window.FELIX_PREVIEW
+        ? new Promise(function (r) { setTimeout(function () { r({ ok: true }); }, 700); })
+        : fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() });
+      send.then(function (res) {
+        if (!res.ok) throw new Error(res.status);
+        $('[data-ok]', cok).textContent = CT.ok_text.replace('{name}', nm.value.trim().split(' ')[0]);
+        cf.style.display = 'none'; cok.classList.add('show');
+        cok.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }).catch(function () {
+        cst.textContent = CT.err_send; cst.classList.add('show');
+      }).then(function () { cbtn.disabled = false; cbtn.textContent = label; });
+    });
+  })();
+
   // ---------- review form ----------
   (function () {
     var rf = $('#review-form');
