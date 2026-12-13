@@ -26,7 +26,7 @@ IG = "felixexperiences"
 e = html.escape
 import hashlib
 ASSET_VERSION = hashlib.sha1(b"".join(open(os.path.join(HERE, f), "rb").read() for f in ("site.css", "site.js", "mate3d.js") if os.path.exists(os.path.join(HERE, f)))).hexdigest()[:10]
-PAGE_PATHS = {"home": "", "experiences": "experiences/", "about": "about/", "book": "book/", "review": "review/", "concierge": "concierge/"}
+PAGE_PATHS = {"home": "", "experiences": "experiences/", "about": "about/", "book": "book/", "review": "review/", "concierge": "concierge/", "tips": "tips/"}
 
 def load_langs():
     sys.path.insert(0, HERE)          # lets content_xx.py files reuse photos and prices from content_en.py
@@ -244,7 +244,6 @@ def home(x):
   <a class="text-link" href="{x.url('about')}">{e(h['story_link'])} {ARROW}</a></div>
 </div></section>
 
-{night_feature(x)}
 
 <section class="sec tint"><div class="wrap">
   <div class="head reveal"><p class="eyebrow">{e(h['guests_eyebrow'])}</p><h2>{e(h['guests_title'])}</h2></div>
@@ -256,6 +255,7 @@ def home(x):
   <div class="head reveal"><p class="eyebrow">{e(h['easy_eyebrow'])}</p><h2>{e(h['easy_title'])}</h2></div>
   <ul class="easy">{easy}</ul>
 </div></section>
+{tips_strip(x)}
 {concierge_teaser(x)}
 {cta(x)}"""
 
@@ -324,7 +324,7 @@ def concierge(x):
 </section>
 
 <section class="lux-sec" id="services"><div class="wrap">
-  <div class="head reveal"><p class="eyebrow gold">{e(q['services_eyebrow'])}</p><h2>{e(q['services_title'])}</h2><p class="lead">{e(q['services_text'])}</p></div>
+  <div class="svc-head-row"><div class="head reveal"><p class="eyebrow gold">{e(q['services_eyebrow'])}</p><h2>{e(q['services_title'])}</h2><p class="lead">{e(q['services_text'])}</p></div>{night_card(x)}</div>
   <div class="svc-grid">{cards}</div>
 </div></section>
 
@@ -368,6 +368,59 @@ def concierge_thanks(x):
     return f"""<section class="hero short"><div class="wrap narrow center-text"><div class="mark">✓</div><h1>{e(q['ok_title'])}</h1><p class="lead">{e(q['ok_plain'])}</p>
 <div class="btn-row center"><a class="btn btn-primary" href="{x.url('home')}">{e(x.c['book']['thanks_home'])}</a></div></div></section>"""
 
+# ---------------- Buenos Aires tips ----------------
+TIP_ICONS = {
+  "patience": '<path d="M4 8.5h12v4.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c0 1 1 1.3 1 2.3M12 3.5c0 1 1 1.3 1 2.3M4.5 21h11"/>',
+  "tip": '<circle cx="15.5" cy="6.5" r="3.5"/><path d="M15.5 5v3M2.5 14h3l3.5 1.5h4a1.5 1.5 0 0 1 0 3H9.5M5.5 13.5V21M2.5 21h3M13.5 18.5l5-2.3a1.6 1.6 0 0 1 1.5 2.8L14 22H9"/>',
+  "dress": '<path d="M8.5 3.5 12 6l3.5-2.5L20 6l1.5 5-3 1v8.5h-13V12l-3-1L4 6Z"/><path d="M12 6v14.5M10.5 9h.01M10.5 12.5h.01M10.5 16h.01"/>',
+  "smile": '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5v.5M15 9.5v.5"/>',
+  "cash": '<rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 10v4M18 10v4"/>',
+}
+
+def tip_icon(k):
+    return f'<svg class="svc-ic" viewBox="0 0 24 24" aria-hidden="true">{TIP_ICONS[k]}</svg>'
+
+def tips_strip(x):
+    t = x.c["tips"]
+    return f"""<section class="tips-strip"><div class="wrap"><a class="tips-strip-in reveal" href="{x.url('tips')}">
+  <span class="tips-strip-ic">{tip_icon('smile')}</span><span class="tips-strip-text">{e(t['strip'])}</span><span class="tips-strip-link">{e(t['strip_link'])} {ARROW}</span>
+</a></div></section>"""
+
+def tips(x):
+    t = x.c["tips"]
+    first, rest = t["items"][0], t["items"][1:]
+    def card(i, item, big=False):
+        k, title, text = item[0], item[1], item[2]
+        nofx = ' data-nofx' if k == "tip" else ''
+        return (f'<article class="tip{" tip-big" if big else ""} reveal" style="--d:{i % 2}">'
+                f'<div class="tip-top"><span class="tip-ic">{tip_icon(k)}</span><span class="tip-n">{str(i + 1).zfill(2)}</span></div>'
+                f'<h2>{e(title)}</h2><p{nofx}>{e(text)}</p></article>')
+    cards = "".join(card(i + 1, it) for i, it in enumerate(rest))
+    return f"""
+<section class="hero short"><div class="wrap"><p class="eyebrow reveal">{e(t['eyebrow'])}</p><h1 data-words>{e(t['h1'])}</h1><p class="lead reveal">{e(t['lead'])}</p></div></section>
+<section class="sec pt0"><div class="wrap">
+  {card(0, first, big=True)}
+  <div class="tips-grid">{cards}</div>
+  <p class="tips-note reveal">{e(t['note'])} <a href="{wa(x.c['wa_hello'])}" target="_blank" rel="noopener">{WA_ICON} {e(x.c['whatsapp'])}</a></p>
+</div></section>
+{cta(x)}"""
+
+def night_card(x):
+    n = x.c["night_feature"]; ex = x.c["exp"]["night"]
+    pts = "".join(f"<li>{e(p)}</li>" for p in n["points"])
+    who = ex["details"][-1][1]
+    return f"""<aside class="night-card reveal" id="night">
+  <div class="night-card-art">{NIGHT_ART}</div>
+  <div class="night-card-body">
+    <p class="eyebrow gold"><span class="new-badge">{e(n['badge'])}</span> {e(ex['title'])}</p>
+    <h3>{e(n['title'])}</h3>
+    <ul class="night-points">{pts}</ul>
+    <p class="night-price">{money(x, ex['price'])} <small>{e(x.c['per_person'])}</small></p>
+    <p class="night-who">{e(who)}</p>
+    <a class="btn btn-gold wide" href="{x.url('book')}?experience=night">{e(x.c['reserve_long'])}</a>
+  </div>
+</aside>"""
+
 def exp_section(x, key, visual):
     c = x.c; ex = c["exp"][key]; t = c["experiences"]
     inc = "".join(f"<li>{e(i)}</li>" for i in ex["included"])
@@ -402,8 +455,6 @@ def experiences(x):
 {exp_section(x, 'empanada', fold_visual)}
 <div class="divider"></div>
 {exp_section(x, 'mate', mate_visual)}
-<div class="divider"></div>
-{exp_section(x, 'night', night_visual)}
 {cta(x)}"""
 
 def about(x):
@@ -598,7 +649,7 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
     <div class="foot-contact" id="contact">
       <a class="logo" href="{x.url('home')}"><span class="l1">Felix</span><span class="l2">Experiences</span></a>
       <h2>{e(f['contact_title'])}</h2><p>{e(f['contact_text'])}</p>
-      <ul class="contact-list"><li><a href="{wa(c['wa_hello'])}" target="_blank" rel="noopener" dir="ltr">{WA_ICON} {WA_DISPLAY}</a></li>{email}<li><a href="https://instagram.com/{IG}" target="_blank" rel="noopener" dir="ltr">@{IG}</a></li><li><a href="{x.url('review')}">{STAR_IC} {e(c['review']['footer_link'])}</a></li><li><a href="{x.url('concierge')}">✦ {e(c['concierge']['footer_link'])}</a></li></ul>
+      <ul class="contact-list"><li><a href="{wa(c['wa_hello'])}" target="_blank" rel="noopener" dir="ltr">{WA_ICON} {WA_DISPLAY}</a></li>{email}<li><a href="https://instagram.com/{IG}" target="_blank" rel="noopener" dir="ltr">@{IG}</a></li><li><a href="{x.url('review')}">{STAR_IC} {e(c['review']['footer_link'])}</a></li><li><a href="{x.url('concierge')}">✦ {e(c['concierge']['footer_link'])}</a></li><li><a href="{x.url('tips')}">{e(c['tips']['footer_link'])}</a></li></ul>
       <p class="fine">{e(f['where'])}<br>{e(f['hours'])}</p>
     </div>
   </div>
@@ -646,6 +697,7 @@ for c in LANGS:
     shell(c, LANGS, "review", f"{L}/review/index.html", c["review"]["title"], c["review"]["description"], review)
     shell(c, LANGS, "concierge", f"{L}/concierge/index.html", c["concierge"]["title"], c["concierge"]["description"], concierge)
     shell(c, LANGS, "concierge_thanks", f"{L}/concierge/thanks/index.html", c["concierge"]["ok_title"] + " · Felix Concierge", c["concierge"]["ok_plain"], concierge_thanks, noindex=True)
+    shell(c, LANGS, "tips", f"{L}/tips/index.html", c["tips"]["title"], c["tips"]["description"], tips)
     shell(c, LANGS, "review_thanks", f"{L}/review/thanks/index.html", c["review"]["ok_title"] + " · Felix Experiences", c["review"]["ok_plain"], review_thanks, noindex=True)
 EN = LANGS[0]
 shell(EN, LANGS, "404", "404.html", EN["notfound"]["title"] + " · Felix Experiences", EN["notfound"]["text"], notfound, noindex=True)

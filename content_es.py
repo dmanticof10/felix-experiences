@@ -125,7 +125,7 @@ C = {
     "label": "Un mate de madera en 3D con bombilla de acero, girando despacio",
   },
 
-  "marquee": ["Empanadas", "Mate", "Tinto de Mendoza", "Caballito", "Grupos chicos", "Con un anfitrión local", "Noches secretas"],
+  "marquee": ["Empanadas", "Mate", "Tinto de Mendoza", "Caballito", "Grupos chicos", "Con un anfitrión local"],
 
   # ---------- INICIO ----------
   "home": {
@@ -166,12 +166,12 @@ C = {
 
   # ---------- EXPERIENCIAS ----------
   "experiences": {
-    "title": "Talleres de empanadas y mate, y una noche secreta · Felix Experiences",
-    "description": "Un taller de empanadas con vino de Mendoza (US$" + NB + "40), un taller de mate donde pintás tu propio mate (US$" + NB + "30) y una noche secreta por bares de barrio y un boliche solo para locales (US$" + NB + "90). Grupos chicos en Buenos Aires.",
+    "title": "Talleres de empanadas y mate · Felix Experiences",
+    "description": "Un taller de empanadas con vino de Mendoza (US$" + NB + "40) y un taller de mate donde pintás tu propio mate (US$" + NB + "30). Grupos chicos en una casa de Caballito, Buenos Aires.",
     "eyebrow": "Experiencias",
-    "h1": "Tres formas de vivir una noche como un porteño",
-    "lead": "Dos talleres en casa, en Caballito, a dos cuadras del Parque Centenario, y una noche secreta por la ciudad. Todo con Daniel, en grupos chicos.",
-    "jump": [("empanada", "Empanadas"), ("mate", "Mate"), ("night", "Noche secreta")],
+    "h1": "Dos formas de vivir una noche como un porteño",
+    "lead": "Los dos son en casa, en Caballito, a dos cuadras del Parque Centenario. Grupos chicos, con Daniel como anfitrión.",
+    "jump": [("empanada", "Empanadas"), ("mate", "Mate")],
     "how": "Cómo es la experiencia",
     "included": "Qué incluye",
     "details": [("Días", "De domingo a viernes"), ("Duración", "Unas 2 a 3 horas"), ("Idioma", "Español o inglés")],
@@ -342,3 +342,27 @@ C = {
     },
   },
 }
+
+# ---------- consejos para Buenos Aires (agregado en diciembre 2026) ----------
+C["nav"] = C["nav"] + [("tips", "Consejos")]
+C["tips"] = {
+  "title": "Consejos para Buenos Aires · Felix Experiences",
+  "description": "Cinco reglas locales para Buenos Aires, de parte de Daniel: paciencia, propina para que te atiendan rápido, vestirse bien de noche, sonreír y siempre tener algo de efectivo.",
+  "eyebrow": "Consejos para Buenos Aires",
+  "h1": "Cinco reglas locales para Buenos Aires",
+  "lead": "Cosas chiquitas que los porteños sabemos, de parte de Daniel. Leelas una vez y la ciudad se te va a hacer más fácil desde el primer día.",
+  "items": [
+    ("patience", "Regla número uno: paciencia", "La ciudad nunca duerme y parece que todos están apurados, pero cuando pedís un café en un bar, puede tardar hasta diez minutos en llegar. Relajate y disfrutalo: ese es el ritmo de acá."),
+    ("tip", "Una propina cambia todo", "Si querés que te atiendan rápido y bien, dejá propina desde el principio: entre US$" + NB + "2 y US$" + NB + "10. Vas a ver qué rápido y qué bien cambia la atención."),
+    ("dress", "Vestite bien para salir", "Andá elegante: camisa oscura abotonada y zapatos oscuros. En los boliches top de Buenos Aires no les gustan los zapatos blancos, así que dejá las zapatillas blancas para el día."),
+    ("smile", "Sonreí y saludá", "Argentina es un país alegre y la gente tiene curiosidad por saber quién sos y de dónde venís. Sonreí, charlá y tratá a todos como te gusta que te traten."),
+    ("cash", "Siempre con algo de efectivo", "Se puede pagar con tarjeta casi en todos lados, pero llevá siempre algo de efectivo para emergencias, por si pasa algo."),
+  ],
+  "note": "¿Tenés más preguntas sobre la ciudad? Preguntale a Daniel, te ayuda con gusto:",
+  "strip": "¿Primera vez en Buenos Aires? Cinco reglas locales que conviene conocer.",
+  "strip_link": "Ver los consejos",
+  "footer_link": "Consejos para Buenos Aires",
+}
+
+# menu order: the story goes last
+C["nav"] = [n for n in C["nav"] if n[0] != "about"] + [n for n in C["nav"] if n[0] == "about"]

@@ -256,12 +256,6 @@ C["night_feature"] = {
   "points": ["La previa dans quelques bars de quartier", "Un club secret que les touristes ne connaissent pas", "Entrée rapide et une boisson incluse"],
   "button": "Découvrir la soirée",
 }
-C["marquee"] = C["marquee"] + ["Soirées secrètes"]
-C["experiences"]["h1"] = "Trois façons de passer la soirée comme un Porteño"
-C["experiences"]["lead"] = "Deux ateliers à la maison, à Caballito, à deux rues du Parque Centenario, et une soirée secrète à travers la ville. Le tout avec Daniel, en petits groupes."
-C["experiences"]["jump"] = C["experiences"]["jump"] + [("night", "Soirée secrète")]
-C["experiences"]["title"] = "Ateliers empanadas et maté, et soirée secrète · Felix Experiences"
-C["experiences"]["description"] = "Un atelier empanadas avec du vin de Mendoza (40" + NB + "$), un atelier maté où vous peignez votre propre calebasse (30" + NB + "$) et une soirée secrète entre bars de quartier et club réservé aux locaux (90" + NB + "$). En petits groupes à Buenos Aires."
 C["book"]["date_hint_night"] = "Soirée secrète" + NB + ": indiquez votre date, nous vous confirmerons les soirs prévus."
 C["faq"] = C["faq"] + [("Qui peut participer à la soirée secrète" + NB + "?", "Toute personne de 18" + NB + "ans ou plus. Apportez votre passeport ou une pièce d'identité, car les clubs contrôlent à l'entrée. Les adresses restent secrètes jusqu'au soir même.")]
 
@@ -350,3 +344,27 @@ C["concierge"] = {
     "button": "Découvrir Felix Concierge",
   },
 }
+
+# ---------- conseils pour Buenos Aires (ajouté en décembre 2026) ----------
+C["nav"] = C["nav"] + [("tips", "Conseils")]
+C["tips"] = {
+  "title": "Conseils pour Buenos Aires · Felix Experiences",
+  "description": "Cinq règles locales pour Buenos Aires, par Daniel" + NB + ": la patience, le pourboire pour un service rapide, une tenue élégante le soir, le sourire et toujours un peu d'espèces.",
+  "eyebrow": "Conseils pour Buenos Aires",
+  "h1": "Cinq règles locales pour Buenos Aires",
+  "lead": "Des petites choses que savent les locaux, de la part de Daniel. Lisez-les une fois, et la ville vous paraîtra plus simple dès le premier jour.",
+  "items": [
+    ("patience", "Règle numéro un" + NB + ": la patience", "La ville ne dort jamais et tout le monde semble pressé, mais quand vous commandez un café en terrasse, il peut mettre jusqu'à dix minutes à arriver. Détendez-vous et profitez" + NB + ": c'est le rythme d'ici."),
+    ("tip", "Un pourboire change tout", "Pour un service rapide et attentionné, laissez un pourboire dès le début, entre 2 et 10" + NB + "$ (environ 2 à 9" + NB + "€). Vous verrez à quel point le service devient rapide et efficace."),
+    ("dress", "Habillez-vous pour sortir", "Misez sur l'élégance" + NB + ": une chemise foncée et des chaussures foncées. Les clubs haut de gamme de Buenos Aires n'aiment pas les chaussures blanches, alors gardez vos baskets blanches pour la journée."),
+    ("smile", "Souriez et dites bonjour", "L'Argentine est un pays joyeux, et les gens sont curieux de savoir qui vous êtes et d'où vous venez. Souriez, discutez, et traitez chacun comme vous aimeriez être traité."),
+    ("cash", "Ayez toujours un peu d'espèces", "On peut payer par carte presque partout, mais gardez toujours un peu d'argent liquide sur vous pour les urgences, au cas où."),
+  ],
+  "note": "D'autres questions sur la ville" + NB + "? Demandez à Daniel, il se fera un plaisir de vous aider" + NB + ":",
+  "strip": "Première fois à Buenos Aires" + NB + "? Cinq règles locales à connaître.",
+  "strip_link": "Lire les conseils",
+  "footer_link": "Conseils pour Buenos Aires",
+}
+
+# menu order: the story goes last
+C["nav"] = [n for n in C["nav"] if n[0] != "about"] + [n for n in C["nav"] if n[0] == "about"]

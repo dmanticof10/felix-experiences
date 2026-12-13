@@ -247,12 +247,6 @@ C["night_feature"] = {
   "points": ["The previa at a couple of local bars", "A secret club tourists don't know", "Quick entry and a drink included"],
   "button": "See the night",
 }
-C["marquee"] = C["marquee"] + ["Secret nights"]
-C["experiences"]["h1"] = "Three ways to spend an evening like a porteño"
-C["experiences"]["lead"] = "Two workshops at home in Caballito, two blocks from Parque Centenario, and one secret night out across the city. All hosted by Daniel, in small groups."
-C["experiences"]["jump"] = C["experiences"]["jump"] + [("night", "Secret night out")]
-C["experiences"]["title"] = "Empanada and mate workshops, and a secret night out · Felix Experiences"
-C["experiences"]["description"] = "An empanada workshop with Mendoza wine ($40), a mate workshop where you paint your own cup ($30), and a secret night out with local bars and a locals-only club ($90). Small groups in Buenos Aires."
 C["book"]["date_hint_night"] = "Secret nights: tell us your date and we'll confirm which nights are on."
 C["faq"] = C["faq"] + [("Who can join the secret night out?", "Anyone 18 or over. Bring your passport or ID, because clubs check at the door. The places stay a secret until the night.")]
 
@@ -341,3 +335,27 @@ C["concierge"] = {
     "button": "Discover Felix Concierge",
   },
 }
+
+# ---------- Buenos Aires tips (added Dec 2026) ----------
+C["nav"] = C["nav"] + [("tips", "Tips")]
+C["tips"] = {
+  "title": "Buenos Aires tips · Felix Experiences",
+  "description": "Five local rules for Buenos Aires from Daniel: be patient, tip for fast service, dress up at night, smile, and always carry some cash.",
+  "eyebrow": "Buenos Aires tips",
+  "h1": "Five local rules for Buenos Aires",
+  "lead": "Little things locals know, from Daniel. Read them once and the city will feel easier from your first day.",
+  "items": [
+    ("patience", "Rule number one: be patient", "The city never sleeps and everyone seems to be in a rush, but when you order a coffee at a café, it can take up to ten minutes to arrive. Relax and enjoy it: that's the rhythm here."),
+    ("tip", "A tip gets you attention", "If you want fast, attentive service, tip early: anywhere from US$2 to US$10. You'll see how quickly and how well the service changes."),
+    ("dress", "Dress up when you go out", "Go elegant: a dark button-down shirt and dark shoes. High-end clubs in Buenos Aires don't like white shoes, so save the white sneakers for the daytime."),
+    ("smile", "Smile and say hello", "Argentina is a happy country, and people are curious about who you are and where you're from. Smile, chat, and treat everyone the way you'd like to be treated."),
+    ("cash", "Always carry some cash", "Paying by card is fine almost everywhere, but always keep some emergency cash with you, in case anything happens."),
+  ],
+  "note": "Any other questions about the city? Ask Daniel, he's happy to help:",
+  "strip": "First time in Buenos Aires? Five local rules worth knowing.",
+  "strip_link": "Read the tips",
+  "footer_link": "Buenos Aires tips",
+}
+
+# menu order: the story goes last
+C["nav"] = [n for n in C["nav"] if n[0] != "about"] + [n for n in C["nav"] if n[0] == "about"]
