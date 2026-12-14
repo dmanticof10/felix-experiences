@@ -1,0 +1,147 @@
+{
+ "lang": "es",
+ "dir": "ltr",
+ "locale": "es_AR",
+ "skip": "Ir al contenido",
+ "menu": "Menú",
+ "close": "Cerrar",
+ "wa_label": "Escribinos por WhatsApp",
+ "contact_title": "Hablá con Daniel",
+ "contact_text": "Sin call center ni mostrador de reservas. Los mensajes le llegan directo a tu anfitrión, en español o en inglés, y en general responde en pocas horas.",
+ "form": {
+  "name": "Tu nombre",
+  "email": "Email",
+  "phone": "Número de WhatsApp",
+  "phone_placeholder": "+54 9 11 1234 5678",
+  "optional": "(opcional)",
+  "thanks_home": "Volver al inicio"
+ },
+ "notfound": {
+  "eyebrow": "Página no encontrada",
+  "title": "Esta silla está vacía",
+  "text": "La página que buscabas no está, pero la mesa sí.",
+  "home": "Ir al inicio"
+ },
+ "concierge": {
+  "title": "Felix Concierge · Traslados privados, mesas, vuelos y más en Buenos Aires",
+  "description": "Traslados privados, reservas en restaurantes, entrada rápida, mesas VIP, noche, vuelos privados, paseos en helicóptero, alquiler de barcos y tours privados en Buenos Aires. Contale a Daniel qué necesitás y él lo organiza.",
+  "eyebrow": "Felix Concierge · Buenos Aires · 24/7",
+  "h1": "Tu Buenos Aires, resuelto a la perfección",
+  "lead": "Traslados privados, la mesa indicada, entrar sin hacer fila, el cielo y el río. Contanos qué tenés en mente y nosotros nos ocupamos de todo lo demás.",
+  "primary": "Contanos qué necesitás",
+  "wa": "Consultá por WhatsApp",
+  "wa_text": "¡Hola Daniel! Quisiera ayuda con Felix Concierge.",
+  "ring_label": "Los servicios de concierge girando en 3D: traslados privados, reservas en restaurantes, entrada rápida, mesas VIP, noche, vuelos privados, paseos en helicóptero, alquiler de barcos y tours privados.",
+  "hint": "Arrastrá para girar",
+  "services_eyebrow": "Qué organizamos",
+  "services_title": "Un mensaje. Todo resuelto.",
+  "services_text": "Desde que aterrizás hasta la última canción de la noche. Cada pedido es personal, y cada precio lo confirmamos con vos antes.",
+  "services": [
+   [
+    "transfers",
+    "Traslados privados",
+    "Te buscamos en el aeropuerto y tenés chofer privado para el día o la noche, puerta a puerta."
+   ],
+   [
+    "restaurants",
+    "Reservas en restaurantes",
+    "La parrilla de la que todos hablan, la mesa difícil de conseguir, el lugar tranquilo que aman los porteños."
+   ],
+   [
+    "entry",
+    "Entrada rápida",
+    "Sin hacer fila en los boliches y lugares de la ciudad: entrás directo."
+   ],
+   [
+    "tables",
+    "Mesas VIP",
+    "Una mesa reservada en el boliche, con servicio de botellas y vista a la pista."
+   ],
+   [
+    "nightlife",
+    "Noche",
+    "Bares, boliches y fiestas pensados para vos, en los mejores lugares de la ciudad."
+   ],
+   [
+    "flights",
+    "Vuelos privados",
+    "Aviones privados a Iguazú, la Patagonia, Mendoza o Uruguay, en tus horarios."
+   ],
+   [
+    "helicopter",
+    "Paseos en helicóptero",
+    "Buenos Aires y el río desde arriba, en un vuelo al atardecer o para un momento especial."
+   ],
+   [
+    "boats",
+    "Alquiler de barcos",
+    "Un barco o un yate privado en el Río de la Plata o por el delta del Tigre."
+   ],
+   [
+    "tours",
+    "Tours privados",
+    "La ciudad, una estancia, un día de vinos o un partido de fútbol, con guía privado."
+   ]
+  ],
+  "ask": "Consultar",
+  "how_eyebrow": "Cómo funciona",
+  "how_title": "Simple, personal y discreto",
+  "how": [
+   [
+    "Contanos qué necesitás",
+    "Un mensaje por WhatsApp o el formulario de abajo: el plan, la fecha y cuántos son."
+   ],
+   [
+    "Te mandamos opciones",
+    "Con precios, antes de reservar nada. Cuando decís que sí y pagás, queda confirmado."
+   ],
+   [
+    "Lo disfrutás",
+    "Estamos a un mensaje de distancia, 24/7, durante toda tu estadía en Buenos Aires."
+   ]
+  ],
+  "form_eyebrow": "Tu pedido",
+  "form_title": "¿Qué te organizamos?",
+  "form_text": "Elegí uno o más servicios y contanos un poco de tus planes. Daniel responde personalmente, en general en pocas horas.",
+  "f_services": "¿Qué te interesa?",
+  "f_date": "Fecha",
+  "f_people": "¿Cuántas personas?",
+  "f_details": "Contanos más",
+  "f_details_ph": "Por ejemplo: que nos busquen en el aeropuerto el 20, somos cuatro, después una cena en un lugar especial y una mesa en un boliche.",
+  "f_contact_hint": "Dejá un email o un número de WhatsApp, lo que te quede más cómodo.",
+  "submit": "Enviar mi pedido",
+  "sending": "Enviando…",
+  "fine": "El pedido es gratis y no te compromete a nada. Cada precio lo confirmamos primero con vos y se paga por adelantado, antes de reservar. Los vuelos, los paseos en helicóptero y los barcos dependen de la disponibilidad y del clima.",
+  "err_details": "Contanos en pocas palabras qué necesitás.",
+  "err_name": "Escribí tu nombre.",
+  "err_contact": "Dejá un email o un número de WhatsApp para que podamos responderte.",
+  "err_send": "No se pudo enviar. Probá de nuevo, o escribile a Daniel por WhatsApp.",
+  "ok_title": "Pedido recibido",
+  "ok_text": "Gracias, {name}. Daniel te va a responder personalmente con opciones y precios, en general en pocas horas.",
+  "ok_plain": "Daniel te va a responder personalmente con opciones y precios, en general en pocas horas.",
+  "bar_note": "Felix Concierge · 24/7",
+  "bar_button": "Consultar",
+  "tables_note": {
+   "title": "Mesas en boliches: reservá con tiempo",
+   "text": "Siempre podemos conseguirte una mesa a último momento, pero si reservás con tiempo te conseguimos las mejores ubicaciones, las mejores promos y el mejor servicio en los boliches top de la ciudad."
+  }
+ },
+ "nav": [
+  [
+   "services",
+   "Servicios"
+  ],
+  [
+   "how",
+   "Cómo funciona"
+  ],
+  [
+   "request",
+   "Pedido"
+  ]
+ ],
+ "logo_label": "Felix Concierge, inicio de la página",
+ "hours": "Disponible 24/7",
+ "copyright": "© 2026 Felix Concierge. Buenos Aires, Argentina.",
+ "tagline": "Traslados privados, reservas en restaurantes, entrada rápida, mesas VIP, noche, vuelos privados, paseos en helicóptero, barcos y tours privados en Buenos Aires."
+}

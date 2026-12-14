@@ -1,0 +1,21 @@
+/* Felix Concierge: additions on top of the shared site.css */
+.concierge-site .site-footer.lux-footer{background:#0A0B0E;color:var(--lux-text);border-top:1px solid var(--lux-line);padding:clamp(56px,8vw,90px) 0 calc(24px + env(safe-area-inset-bottom))}
+.lux-foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px);align-items:start}
+.lux-footer h2{color:#fff;font-size:1.5rem;margin:0 0 .5em}
+.lux-footer p{color:var(--lux-muted)}
+.lux-footer .logo .l1{color:#fff}
+.lux-footer .logo .l2{color:var(--gold-l);border-top-color:var(--lux-line)}
+.lux-foot-tag{max-width:420px;margin-top:18px}
+.lux-footer .contact-list a{color:var(--lux-text)}
+.lux-footer .contact-list a:hover{color:var(--gold-l)}
+.lux-footer .fine{color:var(--lux-muted)}
+.lux-footer .foot-base{border-top:1px solid rgba(255,255,255,.08);color:#7E776C;margin-top:40px;padding-top:20px}
+.concierge-site .logo .l2{color:var(--gold-l)}
+.lux-hero.short{min-height:min(70vh,640px);text-align:center}
+.lux-hero.short h1{color:#fff;font-size:clamp(2.4rem,5vw,4rem)}
+.lux-hero.short .lead{color:#CFC7BA;margin-inline:auto}
+.lux-hero.short .wrap{position:relative}
+.gold-mark{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 22px;border-radius:50%;border:1px solid var(--gold);color:var(--gold-l);font-size:1.6rem;background:rgba(201,164,92,.12)}
+html{scroll-behavior:smooth}
+.concierge-site section[id]{scroll-margin-top:80px}
+@media (max-width:760px){.lux-foot-grid{grid-template-columns:1fr}}
