@@ -145,7 +145,7 @@ C = {
     "story_eyebrow": "Por qué Felix",
     "story_title": "Lleva el nombre del hombre que me enseñó lo que es recibir a alguien",
     "story_text": "Nací en Argentina y crecí en New Jersey. Cuando volví, en la mesa siempre había una silla más. Mi abuelo Felix era el corazón de esa bienvenida. Felix Experiences existe para que los viajeros reciban la misma bienvenida que recibí yo, de alguien que vive acá.",
-    "story_quote": "Feliz significa happy en inglés. Mi abuelo se llamaba Felix. Esa es toda la idea.",
+    "story_quote": "Felix suena a feliz. Así se llamaba mi abuelo. Esa es toda la idea.",
     "story_sign": "Daniel, fundador y anfitrión",
     "story_link": "Leé la historia completa",
     "story_photo": (EN["home"]["story_photo"][0], "Daniel, fundador y anfitrión de Felix Experiences, en Buenos Aires"),
@@ -425,3 +425,7 @@ C["tips"]["items"] = [_t[k] for k in ("patience", "tip", "dress", "dinner", "kis
 C["tips"]["h1"] = "Reglas locales para Buenos Aires"
 C["tips"]["description"] = "Las reglas locales de Daniel para Buenos Aires: paciencia, propina para que te atiendan rápido, vestirse bien de noche, cenar tarde, saludar con beso, sonreír, taxis por app de noche, el celular cerca y siempre algo de efectivo."
 C["tips"]["strip"] = "¿Primera vez en Buenos Aires? Algunas reglas locales que conviene conocer."
+
+# mate photo (13 Dec 2026): photo B as the main picture, photo C in the gallery
+C["exp"]["mate"]["photo"] = ("media:mate-b", 'Un mate de madera con su bombilla, potecitos de pintura y pinceles sobre la mesa del taller')
+C["exp"]["mate"]["gallery"][1] = ("media:mate-c", 'Un mate de madera sobre la mesa del taller, con las pinturas desenfocadas atrás')

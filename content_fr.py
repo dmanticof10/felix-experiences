@@ -427,3 +427,7 @@ C["tips"]["items"] = [_t[k] for k in ("patience", "tip", "dress", "dinner", "kis
 C["tips"]["h1"] = "Les règles locales de Buenos Aires"
 C["tips"]["description"] = "Les règles locales de Daniel pour Buenos Aires" + NB + ": la patience, le pourboire pour un service rapide, une tenue élégante le soir, dîner tard, la bise, le sourire, le taxi par application la nuit, le téléphone bien gardé et toujours un peu d'espèces."
 C["tips"]["strip"] = "Première fois à Buenos Aires" + NB + "? Quelques règles locales à connaître."
+
+# mate photo (13 Dec 2026): photo B as the main picture, photo C in the gallery
+C["exp"]["mate"]["photo"] = ("media:mate-b", "Une calebasse en bois avec sa bombilla, des petits pots de peinture et des pinceaux sur la table de l'atelier")
+C["exp"]["mate"]["gallery"][1] = ("media:mate-c", "Une calebasse en bois sur la table de l'atelier, avec les peintures floues en arrière-plan")

@@ -428,3 +428,10 @@ C["tips"]["items"] = [_t[k] for k in ("patience", "tip", "dress", "dinner", "kis
 C["tips"]["h1"] = "כללים מקומיים לבואנוס איירס"
 C["tips"]["description"] = "הכללים המקומיים של דניאל לבואנוס איירס: סבלנות, טיפ בשביל שירות מהיר, להתלבש יפה בלילה, לאכול מאוחר, שלום עם נשיקה, לחייך, מוניות דרך אפליקציה בלילה, טלפון קרוב, ותמיד קצת מזומן."
 C["tips"]["strip"] = "פעם ראשונה בבואנוס איירס? כמה כללים מקומיים שכדאי להכיר."
+
+# mate photo (13 Dec 2026): photo B as the main picture, photo C in the gallery
+C["exp"]["mate"]["photo"] = ("media:mate-b", 'כוס מאטה מעץ עם הבומבייה, קופסאות צבע קטנות ומכחולים על שולחן הסדנה')
+C["exp"]["mate"]["gallery"][1] = ("media:mate-c", 'כוס מאטה מעץ על שולחן הסדנה, והצבעים מטושטשים מאחוריה')
+
+# prices in Hebrew written like the flyers: "40 דולר"
+C["price_fmt"] = "{n} דולר"
