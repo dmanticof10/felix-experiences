@@ -125,7 +125,7 @@ C = {
     "label": "Un mate de madera en 3D con bombilla de acero, girando despacio",
   },
 
-  "marquee": ["Empanadas", "Mate", "Tinto de Mendoza", "Caballito", "Grupos chicos", "Con un anfitrión local", "Noches secretas"],
+  "marquee": ["Empanadas", "Mate", "Tinto de Mendoza", "Caballito", "Grupos chicos", "Con un anfitrión local"],
 
   # ---------- INICIO ----------
   "home": {
@@ -145,7 +145,7 @@ C = {
     "story_eyebrow": "Por qué Felix",
     "story_title": "Lleva el nombre del hombre que me enseñó lo que es recibir a alguien",
     "story_text": "Nací en Argentina y crecí en New Jersey. Cuando volví, en la mesa siempre había una silla más. Mi abuelo Felix era el corazón de esa bienvenida. Felix Experiences existe para que los viajeros reciban la misma bienvenida que recibí yo, de alguien que vive acá.",
-    "story_quote": "Feliz significa happy en inglés. Mi abuelo se llamaba Felix. Esa es toda la idea.",
+    "story_quote": "Felix suena a feliz. Así se llamaba mi abuelo. Esa es toda la idea.",
     "story_sign": "Daniel, fundador y anfitrión",
     "story_link": "Leé la historia completa",
     "story_photo": (EN["home"]["story_photo"][0], "Daniel, fundador y anfitrión de Felix Experiences, en Buenos Aires"),
@@ -166,12 +166,12 @@ C = {
 
   # ---------- EXPERIENCIAS ----------
   "experiences": {
-    "title": "Talleres de empanadas y mate, y una noche secreta · Felix Experiences",
-    "description": "Un taller de empanadas con vino de Mendoza (US$" + NB + "40), un taller de mate donde pintás tu propio mate (US$" + NB + "30) y una noche secreta por bares de barrio y un boliche solo para locales (US$" + NB + "90). Grupos chicos en Buenos Aires.",
+    "title": "Talleres de empanadas y mate · Felix Experiences",
+    "description": "Un taller de empanadas con vino de Mendoza (US$" + NB + "40) y un taller de mate donde pintás tu propio mate (US$" + NB + "30). Grupos chicos en una casa de Caballito, Buenos Aires.",
     "eyebrow": "Experiencias",
-    "h1": "Tres formas de vivir una noche como un porteño",
-    "lead": "Dos talleres en casa, en Caballito, a dos cuadras del Parque Centenario, y una noche secreta por la ciudad. Todo con Daniel, en grupos chicos.",
-    "jump": [("empanada", "Empanadas"), ("mate", "Mate"), ("night", "Noche secreta")],
+    "h1": "Dos formas de vivir una noche como un porteño",
+    "lead": "Los dos son en casa, en Caballito, a dos cuadras del Parque Centenario. Grupos chicos, con Daniel como anfitrión.",
+    "jump": [("empanada", "Empanadas"), ("mate", "Mate")],
     "how": "Cómo es la experiencia",
     "included": "Qué incluye",
     "details": [("Días", "De domingo a viernes"), ("Duración", "Unas 2 a 3 horas"), ("Idioma", "Español o inglés")],
@@ -342,3 +342,90 @@ C = {
     },
   },
 }
+
+# ---------- consejos para Buenos Aires (agregado en diciembre 2026) ----------
+C["nav"] = C["nav"] + [("tips", "Consejos")]
+C["tips"] = {
+  "title": "Consejos para Buenos Aires · Felix Experiences",
+  "description": "Cinco reglas locales para Buenos Aires, de parte de Daniel: paciencia, propina para que te atiendan rápido, vestirse bien de noche, sonreír y siempre tener algo de efectivo.",
+  "eyebrow": "Consejos para Buenos Aires",
+  "h1": "Cinco reglas locales para Buenos Aires",
+  "lead": "Cosas chiquitas que los porteños sabemos, de parte de Daniel. Leelas una vez y la ciudad se te va a hacer más fácil desde el primer día.",
+  "items": [
+    ("patience", "Regla número uno: paciencia", "La ciudad nunca duerme y parece que todos están apurados, pero cuando pedís un café en un bar, puede tardar hasta diez minutos en llegar. Relajate y disfrutalo: ese es el ritmo de acá."),
+    ("tip", "Una propina cambia todo", "Si querés que te atiendan rápido y bien, dejá propina desde el principio: entre US$" + NB + "2 y US$" + NB + "10. Vas a ver qué rápido y qué bien cambia la atención."),
+    ("dress", "Vestite bien para salir", "Andá elegante: camisa oscura abotonada y zapatos oscuros. En los boliches top de Buenos Aires no les gustan los zapatos blancos, así que dejá las zapatillas blancas para el día."),
+    ("smile", "Sonreí y saludá", "Argentina es un país alegre y la gente tiene curiosidad por saber quién sos y de dónde venís. Sonreí, charlá y tratá a todos como te gusta que te traten."),
+    ("cash", "Siempre con algo de efectivo", "Se puede pagar con tarjeta casi en todos lados, pero llevá siempre algo de efectivo para emergencias, por si pasa algo."),
+  ],
+  "note": "¿Tenés más preguntas sobre la ciudad? Preguntale a Daniel, te ayuda con gusto:",
+  "strip": "¿Primera vez en Buenos Aires? Cinco reglas locales que conviene conocer.",
+  "strip_link": "Ver los consejos",
+  "footer_link": "Consejos para Buenos Aires",
+}
+
+# menu order: the story goes last
+C["nav"] = [n for n in C["nav"] if n[0] != "about"] + [n for n in C["nav"] if n[0] == "about"]
+
+# ---------- 13 dic. 2026: pago por adelantado, sin días, sin barrio, concierge 24/7 ----------
+C["bar_note"] = "Desde US$" + NB + "30 · Grupos chicos"
+C["place_name"] = "Argentina"
+C["cta"]["fine"] = "Se paga por adelantado para confirmar tu lugar · Cancelación sin cargo hasta 24 horas antes"
+C["footer"]["tagline"] = "Experiencias culturales argentinas en grupos chicos, en Buenos Aires. Con un anfitrión local y el nombre de un abuelo."
+C["footer"]["where"] = "Buenos Aires, Argentina"
+C["footer"]["hours"] = "Abierto 24/7 · Talleres de unas 2 a 3 horas"
+C["faq"][1] = ("¿Se paga por adelantado?", "Sí. Todo se paga por adelantado, así los ingredientes, los materiales y las salidas están listos para vos. Daniel te manda un link de pago que acepta cualquier medio de pago, y también se puede coordinar el pago en efectivo antes.")
+C["faq"][4] = ("¿Dónde es y es accesible?", "En Buenos Aires. La dirección exacta te llega por WhatsApp cuando se confirma tu lugar. Planta baja, sin escalones, accesible en silla de ruedas.")
+C["faq"][5] = ("¿Y si tengo que cancelar?", "Si cancelás hasta 24 horas antes, te devolvemos todo. Con menos tiempo, las compras para tu grupo ya están hechas, así que avisanos lo antes posible.")
+C["pay_methods"] = ["Link de pago", "Visa", "Mastercard", "American Express", "PayPal", "Mercado Pago", "Efectivo, coordinado antes"]
+for _k in ("empanada", "mate"):
+    C["exp"][_k]["facts"] = ["Unas 2 a 3 horas", "Hasta 12 personas, o en privado desde 2"]
+C["marquee"] = ["Buenos Aires" if m == "Caballito" else m for m in C["marquee"]]
+C["home"]["description"] = "Talleres en grupos chicos en una casa de Buenos Aires. Hacé empanadas con vino de Mendoza, o pintá tu propio mate y aprendé el ritual. Desde US$" + NB + "30."
+C["home"]["eyebrow"] = "Buenos Aires · Grupos chicos"
+C["home"]["trust"] = ["Grupos chicos", "Con un anfitrión local", "Desde US$" + NB + "30"]
+C["home"]["hero_photo"] = (C["home"]["hero_photo"][0], "Daniel cocinando con invitados en su cocina de Buenos Aires, todos riéndose")
+C["home"]["easy"][0] = ("Fácil de reservar", "Mandás un pedido. Daniel confirma por WhatsApp y te manda un link de pago.")
+C["home"]["easy"][1] = ("Pago por adelantado", "Con cualquier medio de pago por link, o en efectivo coordinado antes. Cancelación sin cargo hasta 24 horas antes.")
+C["experiences"]["description"] = "Dos noches en una casa de Buenos Aires: un taller de empanadas con vino de Mendoza (US$" + NB + "40) y un taller de mate donde pintás tu propio mate (US$" + NB + "30). Grupos chicos."
+C["experiences"]["lead"] = "Unas dos a tres horas, con todo lo que comés y tomás incluido, con Daniel en su casa de Buenos Aires. Experiencias compartidas de hasta 12 personas, o privadas de 2 a 20."
+C["experiences"]["details"] = [("Duración", "Unas 2 a 3 horas"), ("Idioma", "Español o inglés")]
+C["experiences"]["free"] = "Se paga por adelantado para confirmar tu lugar"
+C["about"]["caption"] = "Daniel, tu anfitrión. Los talleres se hacen en su cocina de Buenos Aires."
+C["book"]["description"] = "Pedí tu experiencia en menos de un minuto. Daniel confirma personalmente por WhatsApp y te manda un link de pago."
+C["book"]["lead"] = "Menos de un minuto, y sin datos de tarjeta en esta página. Daniel confirma personalmente y te manda un link de pago."
+C["book"]["steps"] = [("Mandás tu pedido", "Todavía no se cobra nada."), ("Confirmamos por WhatsApp", "Con un link de pago, en general en pocas horas."), ("Pagás por adelantado", "Con cualquier medio de pago por link, o en efectivo coordinado antes. Y tu lugar queda confirmado.")]
+C["book"]["date_hint"] = "Elegí cualquier día. Te confirmamos por WhatsApp."
+C["book"]["date_hint_night"] = "Elegí cualquier noche. Te confirmamos por WhatsApp."
+C["book"]["estimate_label"] = "Total estimado, se paga por adelantado"
+C["book"]["estimate_note"] = "No se cobra nada ahora. Daniel te manda un link de pago con la confirmación."
+C["book"]["ok_note"] = "Todavía no se cobró nada. Daniel te va a mandar un link de pago para confirmar tu lugar."
+C["book"]["fine"] = "Mandar un pedido no cuesta nada. Confirmamos por email o WhatsApp con un link de pago, y podés cancelar con reintegro total hasta 24 horas antes."
+C["book"]["pay_title"] = "Cómo se paga"
+C["book"]["pay_text"] = "Por adelantado, así todo está listo para vos: los ingredientes, los materiales y las salidas. Daniel te manda un link de pago seguro que acepta cualquier medio de pago, o se puede coordinar el efectivo antes. Nunca te pedimos datos de tarjeta en este sitio."
+C["book"]["cancel_text"] = "Reintegro total hasta 24 horas antes. Con menos tiempo, avisanos lo antes posible."
+C["book"]["thanks_text"] = "Gracias. Tu pedido le llegó a Daniel, que te va a responder personalmente por email o WhatsApp con un link de pago, en general en pocas horas."
+C["exp"]["night"]["details"] = [("Noches", "Cualquier noche, consultanos"), ("Arranca", "Tarde, como se sale en Buenos Aires"), ("Quiénes", "Mayores de 18, con pasaporte o DNI")]
+C["exp"]["night"]["fine"] = "Se paga por adelantado para confirmar tu lugar"
+q = C["concierge"]
+q["eyebrow"] = "Felix Concierge · Buenos Aires · 24/7"
+q["how"][1] = ("Te mandamos opciones", "Con precios, antes de reservar nada. Cuando decís que sí y pagás, queda confirmado.")
+q["how"][2] = ("Lo disfrutás", "Estamos a un mensaje de distancia, 24/7, durante toda tu estadía en Buenos Aires.")
+q["fine"] = "El pedido es gratis y no te compromete a nada. Cada precio lo confirmamos primero con vos y se paga por adelantado, antes de reservar. Los vuelos, los paseos en helicóptero y los barcos dependen de la disponibilidad y del clima."
+q["bar_note"] = "Felix Concierge · 24/7"
+q["tables_note"] = {"title": "Mesas en boliches: reservá con tiempo", "text": "Siempre podemos conseguirte una mesa a último momento, pero si reservás con tiempo te conseguimos las mejores ubicaciones, las mejores promos y el mejor servicio en los boliches top de la ciudad."}
+_t = {k: (k, a, b) for k, a, b in C["tips"]["items"]}
+_t.update({
+  "dinner": ("dinner", "Se cena tarde", "Los porteños cenan a eso de las 21 o 22, y los boliches se llenan recién después de la 1 o las 2 de la mañana. Guardá energía para una noche larga."),
+  "kiss": ("kiss", "El saludo es con beso", "Entre amigos se saluda con un beso en la mejilla, también entre hombres. No te sorprendas y sumate."),
+  "taxi": ("taxi", "Taxis de noche", "De noche, pedí un viaje por app, como Uber o Cabify, en vez de parar un taxi en la calle."),
+  "phone": ("phone", "El celular, siempre cerca", "En la calle y en las mesas de afuera de los bares, tené el celular en la mano o en el bolsillo, no arriba de la mesa."),
+})
+C["tips"]["items"] = [_t[k] for k in ("patience", "tip", "dress", "dinner", "kiss", "smile", "taxi", "phone", "cash")]
+C["tips"]["h1"] = "Reglas locales para Buenos Aires"
+C["tips"]["description"] = "Las reglas locales de Daniel para Buenos Aires: paciencia, propina para que te atiendan rápido, vestirse bien de noche, cenar tarde, saludar con beso, sonreír, taxis por app de noche, el celular cerca y siempre algo de efectivo."
+C["tips"]["strip"] = "¿Primera vez en Buenos Aires? Algunas reglas locales que conviene conocer."
+
+# mate photo (13 Dec 2026): photo B as the main picture, photo C in the gallery
+C["exp"]["mate"]["photo"] = ("media:mate-b", 'Un mate de madera con su bombilla, potecitos de pintura y pinceles sobre la mesa del taller')
+C["exp"]["mate"]["gallery"][1] = ("media:mate-c", 'Un mate de madera sobre la mesa del taller, con las pinturas desenfocadas atrás')

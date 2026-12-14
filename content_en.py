@@ -247,12 +247,6 @@ C["night_feature"] = {
   "points": ["The previa at a couple of local bars", "A secret club tourists don't know", "Quick entry and a drink included"],
   "button": "See the night",
 }
-C["marquee"] = C["marquee"] + ["Secret nights"]
-C["experiences"]["h1"] = "Three ways to spend an evening like a porteño"
-C["experiences"]["lead"] = "Two workshops at home in Caballito, two blocks from Parque Centenario, and one secret night out across the city. All hosted by Daniel, in small groups."
-C["experiences"]["jump"] = C["experiences"]["jump"] + [("night", "Secret night out")]
-C["experiences"]["title"] = "Empanada and mate workshops, and a secret night out · Felix Experiences"
-C["experiences"]["description"] = "An empanada workshop with Mendoza wine ($40), a mate workshop where you paint your own cup ($30), and a secret night out with local bars and a locals-only club ($90). Small groups in Buenos Aires."
 C["book"]["date_hint_night"] = "Secret nights: tell us your date and we'll confirm which nights are on."
 C["faq"] = C["faq"] + [("Who can join the secret night out?", "Anyone 18 or over. Bring your passport or ID, because clubs check at the door. The places stay a secret until the night.")]
 
@@ -341,3 +335,90 @@ C["concierge"] = {
     "button": "Discover Felix Concierge",
   },
 }
+
+# ---------- Buenos Aires tips (added Dec 2026) ----------
+C["nav"] = C["nav"] + [("tips", "Tips")]
+C["tips"] = {
+  "title": "Buenos Aires tips · Felix Experiences",
+  "description": "Five local rules for Buenos Aires from Daniel: be patient, tip for fast service, dress up at night, smile, and always carry some cash.",
+  "eyebrow": "Buenos Aires tips",
+  "h1": "Five local rules for Buenos Aires",
+  "lead": "Little things locals know, from Daniel. Read them once and the city will feel easier from your first day.",
+  "items": [
+    ("patience", "Rule number one: be patient", "The city never sleeps and everyone seems to be in a rush, but when you order a coffee at a café, it can take up to ten minutes to arrive. Relax and enjoy it: that's the rhythm here."),
+    ("tip", "A tip gets you attention", "If you want fast, attentive service, tip early: anywhere from US$2 to US$10. You'll see how quickly and how well the service changes."),
+    ("dress", "Dress up when you go out", "Go elegant: a dark button-down shirt and dark shoes. High-end clubs in Buenos Aires don't like white shoes, so save the white sneakers for the daytime."),
+    ("smile", "Smile and say hello", "Argentina is a happy country, and people are curious about who you are and where you're from. Smile, chat, and treat everyone the way you'd like to be treated."),
+    ("cash", "Always carry some cash", "Paying by card is fine almost everywhere, but always keep some emergency cash with you, in case anything happens."),
+  ],
+  "note": "Any other questions about the city? Ask Daniel, he's happy to help:",
+  "strip": "First time in Buenos Aires? Five local rules worth knowing.",
+  "strip_link": "Read the tips",
+  "footer_link": "Buenos Aires tips",
+}
+
+# menu order: the story goes last
+C["nav"] = [n for n in C["nav"] if n[0] != "about"] + [n for n in C["nav"] if n[0] == "about"]
+
+# ---------- 13 Dec 2026: pay in advance, no days, no neighbourhood, concierge 24/7 ----------
+C["bar_note"] = "From $30 · Small groups"
+C["place_name"] = "Argentina"
+C["cta"]["fine"] = "Paid in advance to confirm your place · Free cancellation up to 24 hours before"
+C["footer"]["tagline"] = "Small-group Argentine cultural experiences in Buenos Aires. Hosted by a local, named after a grandfather."
+C["footer"]["where"] = "Buenos Aires, Argentina"
+C["footer"]["hours"] = "Open 24/7 · Workshops about 2 to 3 hours"
+C["faq"][1] = ("Do I pay in advance?", "Yes. Everything is paid in advance, so the ingredients, materials and nights out are ready for you. Daniel sends a payment link that accepts any payment method, or cash can be arranged beforehand.")
+C["faq"][4] = ("Where is it, and is it accessible?", "In Buenos Aires. The exact address comes by WhatsApp once your place is confirmed. Ground floor, no stairs, wheelchair accessible.")
+C["faq"][5] = ("What if I need to cancel?", "Cancel up to 24 hours before and you get a full refund. With less notice, the shopping for your group is already done, so please tell us as soon as you can.")
+C["pay_methods"] = ["Payment link", "Visa", "Mastercard", "American Express", "PayPal", "Mercado Pago", "Cash, arranged in advance"]
+for _k in ("empanada", "mate"):
+    C["exp"][_k]["facts"] = ["About 2 to 3 hours", "Up to 12 guests, or private from 2"]
+C["marquee"] = ["Empanadas", "Mate", "Mendoza red", "Buenos Aires", "Small groups", "Hosted by a local"]
+C["home"]["description"] = "Small-group workshops in a Buenos Aires home. Fold empanadas with Mendoza wine, or paint your own mate cup and learn the ritual. From $30."
+C["home"]["eyebrow"] = "Buenos Aires · Small groups"
+C["home"]["trust"] = ["Small groups", "Hosted by a local", "From $30"]
+C["home"]["hero_photo"] = (C["home"]["hero_photo"][0], "Daniel cooking with guests in his kitchen in Buenos Aires, everyone laughing")
+C["home"]["easy"][0] = ("Easy to book", "Send a request. Daniel confirms by WhatsApp and sends you a payment link.")
+C["home"]["easy"][1] = ("Paid in advance", "Any payment method by link, or cash arranged beforehand. Free cancellation up to 24 hours before.")
+C["experiences"]["description"] = "Two evenings in a Buenos Aires home: an empanada workshop with Mendoza wine ($40) and a mate workshop where you paint your own cup ($30). Small groups."
+C["experiences"]["lead"] = "About two to three hours, everything you eat and drink included, hosted by Daniel in his Buenos Aires home. Shared evenings of up to 12, or private from 2 to 20."
+C["experiences"]["details"] = [("Duration", "About 2 to 3 hours"), ("Hosted in", "English or Spanish")]
+C["experiences"]["free"] = "Paid in advance to confirm your place"
+C["about"]["caption"] = "Daniel, your host. The workshops happen in his kitchen in Buenos Aires."
+C["book"]["description"] = "Request your evening in under a minute. Daniel confirms personally by WhatsApp and sends you a payment link."
+C["book"]["lead"] = "Under a minute, and no card details on this page. Daniel confirms personally and sends you a payment link."
+C["book"]["steps"] = [("You send a request", "Nothing is charged yet."), ("We confirm by WhatsApp", "With a payment link, usually within a few hours."), ("You pay in advance", "Any payment method by link, or cash arranged beforehand. Then your place is confirmed.")]
+C["book"]["date_hint"] = "Choose any day. We confirm by WhatsApp."
+C["book"]["date_hint_night"] = "Choose any night. We confirm by WhatsApp."
+C["book"]["estimate_label"] = "Estimated total, paid in advance"
+C["book"]["estimate_note"] = "Nothing is charged now. Daniel sends a payment link with your confirmation."
+C["book"]["ok_note"] = "Nothing has been charged yet. Daniel will send you a payment link to confirm your place."
+C["book"]["fine"] = "Sending a request costs nothing. We confirm by email or WhatsApp with a payment link, and you can cancel for a full refund up to 24 hours before."
+C["book"]["pay_title"] = "How you pay"
+C["book"]["pay_text"] = "In advance, so everything is ready for you: the ingredients, the materials and the nights out. Daniel sends a secure payment link that accepts any payment method, or cash can be arranged beforehand. We never ask for card details on this site."
+C["book"]["cancel_text"] = "Full refund up to 24 hours before. With less notice, please tell us as soon as you can."
+C["book"]["thanks_text"] = "Thank you. Your request has reached Daniel, who will reply personally by email or WhatsApp with a payment link, usually within a few hours."
+C["exp"]["night"]["details"] = [("Nights", "Any night, just ask"), ("Starts", "Late, the way Buenos Aires does it"), ("Who", "18+, bring your passport or ID")]
+C["exp"]["night"]["fine"] = "Paid in advance to confirm your place"
+q = C["concierge"]
+q["eyebrow"] = "Felix Concierge · Buenos Aires · 24/7"
+q["how"][1] = ("We send you options", "With prices, before anything is booked. Once you say yes and pay, it's confirmed.")
+q["how"][2] = ("You enjoy it", "We're one message away, 24/7, for your whole stay in Buenos Aires.")
+q["fine"] = "A request is free and commits you to nothing. Every price is confirmed with you first and paid in advance, before anything is booked. Flights, helicopter rides and boats depend on availability and weather."
+q["bar_note"] = "Felix Concierge · 24/7"
+q["tables_note"] = {"title": "Club tables: book in advance", "text": "We can always find you a table at the last minute, but when you book in advance we can get you the best spots, the best offers and the best service in the city's high-end clubs."}
+_t = {k: (k, a, b) for k, a, b in C["tips"]["items"]}
+_t.update({
+  "dinner": ("dinner", "Dinner is late", "Locals have dinner around 21:00 or 22:00, and clubs only fill up after 1 or 2 in the morning. Save your energy for a long night."),
+  "kiss": ("kiss", "Hello with a kiss", "Friends greet each other with one kiss on the cheek, men included. Don't be surprised, and feel free to join in."),
+  "taxi": ("taxi", "Taxis at night", "At night, order a ride through an app like Uber or Cabify instead of hailing a taxi on the street."),
+  "phone": ("phone", "Keep your phone close", "On the street and at outdoor café tables, keep your phone in your hand or pocket, not on the table."),
+})
+C["tips"]["items"] = [_t[k] for k in ("patience", "tip", "dress", "dinner", "kiss", "smile", "taxi", "phone", "cash")]
+C["tips"]["h1"] = "Local rules for Buenos Aires"
+C["tips"]["description"] = "Daniel's local rules for Buenos Aires: be patient, tip for fast service, dress up at night, eat late, greet with a kiss, smile, take app taxis at night, keep your phone close and carry some cash."
+C["tips"]["strip"] = "First time in Buenos Aires? A few local rules worth knowing."
+
+# mate photo (13 Dec 2026): photo B as the main picture, photo C in the gallery
+C["exp"]["mate"]["photo"] = ("media:mate-b", 'A wooden mate cup with its bombilla, little pots of paint and brushes on the workshop table')
+C["exp"]["mate"]["gallery"][1] = ("media:mate-c", 'A wooden mate cup on the workshop table, with the paints blurred behind it')
