@@ -435,3 +435,9 @@ C["exp"]["mate"]["gallery"][1] = ("media:mate-c", 'כוס מאטה מעץ על �
 
 # prices in Hebrew written like the flyers: "40 דולר"
 C["price_fmt"] = "{n} דולר"
+
+# 14 Dec 2026: workshops only (the concierge is its own website; no night out)
+C["nav"] = [n for n in C["nav"] if n[0] != "concierge"]
+C["faq"] = [qa for qa in C["faq"] if qa is not C["faq"][-1]] if len(C["faq"]) == 8 else C["faq"]
+C["faq"][1] = (C["faq"][1][0], 'כן. הכול משולם מראש, כדי שהמצרכים והחומרים יהיו מוכנים בשבילכם. דניאל שולח קישור לתשלום שמקבל כל אמצעי תשלום, ואפשר גם לסדר תשלום במזומן מראש.')
+C["book"]["pay_text"] = 'מראש, כדי שהכול יהיה מוכן בשבילכם: המצרכים והחומרים. דניאל שולח קישור מאובטח לתשלום שמקבל כל אמצעי תשלום, ואפשר גם לסדר מזומן מראש. אנחנו אף פעם לא מבקשים פרטי אשראי באתר.'
