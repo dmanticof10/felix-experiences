@@ -132,12 +132,12 @@
    "Services"
   ],
   [
-   "plans",
-   "Plans"
+   "clubs",
+   "Clubs"
   ],
   [
-   "how",
-   "How it works"
+   "plans",
+   "Plans"
   ],
   [
    "reviews",
@@ -361,6 +361,91 @@
     "People are curious and friendly. Treat everyone well.",
     false
    ]
+  ]
+ },
+ "clubs": {
+  "eyebrow": "Nightlife",
+  "title": "The clubs we book",
+  "text": "From the most exclusive tables in the city to easygoing nights. Tell Daniel which one, and he takes care of the table, the entry and the ride.",
+  "button": "Ask for a table",
+  "prefill": "I'd like a table at {club}.",
+  "note": "Felix Concierge is independent and not affiliated with these clubs. Each venue sets its own door policy, prices and nights.",
+  "tiers": [
+   {
+    "key": "top",
+    "label": "Top tier",
+    "price": "$$$",
+    "clubs": [
+     {
+      "id": "caramelo",
+      "name": "Caramelo",
+      "area": "Costanera Norte",
+      "line": "The newest name on the Costanera: gold details, big dance floors and reggaeton until sunrise."
+     },
+     {
+      "id": "costa7070",
+      "name": "Costa 7070",
+      "area": "Costanera Norte",
+      "line": "Restaurant, bar and disco in one, on the river. Named by TIME one of the World's Greatest Places 2025."
+     }
+    ]
+   },
+   {
+    "key": "mid",
+    "label": "Mid range",
+    "price": "$$",
+    "clubs": [
+     {
+      "id": "tequila",
+      "name": "Tequila",
+      "area": "Costanera Norte",
+      "line": "A Costanera legend since the 90s, where celebrities dance among lights, mirrors, pop and reggaeton."
+     },
+     {
+      "id": "jet",
+      "name": "Jet",
+      "area": "Costanera Norte",
+      "line": "Sleek club with river views: cocktails and sushi early, top DJs and a fashion crowd later."
+     },
+     {
+      "id": "bananna",
+      "name": "Bananna",
+      "area": "",
+      "line": "Big, high-energy nights with electronic and Latin sounds."
+     },
+     {
+      "id": "afrika",
+      "name": "Afrika",
+      "area": "Recoleta",
+      "line": "A Recoleta classic with a selective door, loved by visitors for a long, upscale night."
+     }
+    ]
+   },
+   {
+    "key": "easy",
+    "label": "Easier on the wallet",
+    "price": "$",
+    "clubs": [
+     {
+      "id": "moscu",
+      "name": "Moscú",
+      "area": "Costanera Norte",
+      "line": "House and electronic nights on the Costanera, with international DJs."
+     },
+     {
+      "id": "cruza",
+      "name": "Cruza Polo",
+      "area": "Palermo",
+      "line": "A polo-themed bar at the Argentine Polo Ground that turns into a dance floor at night."
+     },
+     {
+      "id": "hundred",
+      "name": "100 Buenos Aires",
+      "area": "Puerto Madero",
+      "line": "Puerto Madero's ephemeral club, built to last only 100 nights: art, immersive design and electronic music."
+     }
+    ]
+   }
   ]
  }
 }

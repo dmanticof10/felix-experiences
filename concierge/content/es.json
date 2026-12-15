@@ -132,12 +132,12 @@
    "Servicios"
   ],
   [
-   "plans",
-   "Planes"
+   "clubs",
+   "Boliches"
   ],
   [
-   "how",
-   "Cómo funciona"
+   "plans",
+   "Planes"
   ],
   [
    "reviews",
@@ -361,6 +361,91 @@
     "La gente es curiosa y amable. Tratá bien a todos.",
     false
    ]
+  ]
+ },
+ "clubs": {
+  "eyebrow": "Noche",
+  "title": "Los boliches donde reservamos",
+  "text": "Desde las mesas más exclusivas de la ciudad hasta noches más relajadas. Decile a Daniel cuál, y él se ocupa de la mesa, la entrada y el traslado.",
+  "button": "Pedir una mesa",
+  "prefill": "Quiero una mesa en {club}.",
+  "note": "Felix Concierge es independiente y no está asociado a estos boliches. Cada lugar define su política de puerta, sus precios y sus noches.",
+  "tiers": [
+   {
+    "key": "top",
+    "label": "Lo más top",
+    "price": "$$$",
+    "clubs": [
+     {
+      "id": "caramelo",
+      "name": "Caramelo",
+      "area": "Costanera Norte",
+      "line": "Lo más nuevo de la Costanera: detalles dorados, pistas enormes y reggaetón hasta que sale el sol."
+     },
+     {
+      "id": "costa7070",
+      "name": "Costa 7070",
+      "area": "Costanera Norte",
+      "line": "Restaurante, bar y disco frente al río. Elegido por TIME entre los World's Greatest Places 2025."
+     }
+    ]
+   },
+   {
+    "key": "mid",
+    "label": "Rango medio",
+    "price": "$$",
+    "clubs": [
+     {
+      "id": "tequila",
+      "name": "Tequila",
+      "area": "Costanera Norte",
+      "line": "Un clásico de la Costanera desde los 90: famosos, luces, espejos, pop y reggaetón."
+     },
+     {
+      "id": "jet",
+      "name": "Jet",
+      "area": "Costanera Norte",
+      "line": "Club elegante con vista al río: tragos y sushi temprano, grandes DJs y público fashion después."
+     },
+     {
+      "id": "bananna",
+      "name": "Bananna",
+      "area": "",
+      "line": "Noches grandes y con mucha energía, con sonidos electrónicos y latinos."
+     },
+     {
+      "id": "afrika",
+      "name": "Afrika",
+      "area": "Recoleta",
+      "line": "Un clásico de Recoleta con puerta selectiva, elegido por los visitantes para una noche larga y top."
+     }
+    ]
+   },
+   {
+    "key": "easy",
+    "label": "Más accesibles",
+    "price": "$",
+    "clubs": [
+     {
+      "id": "moscu",
+      "name": "Moscú",
+      "area": "Costanera Norte",
+      "line": "Noches de house y electrónica en la Costanera, con DJs internacionales."
+     },
+     {
+      "id": "cruza",
+      "name": "Cruza Polo",
+      "area": "Palermo",
+      "line": "Bar temático de polo en el Campo Argentino de Polo que de noche se vuelve pista de baile."
+     },
+     {
+      "id": "hundred",
+      "name": "100 Buenos Aires",
+      "area": "Puerto Madero",
+      "line": "El boliche efímero de Puerto Madero, pensado para durar solo 100 noches: arte, diseño inmersivo y electrónica."
+     }
+    ]
+   }
   ]
  }
 }

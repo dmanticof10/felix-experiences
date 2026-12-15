@@ -11,6 +11,7 @@ from datetime import date
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from icons import ARROW, WA_ICON, SVC_ICONS
+from clubs_art import ART as CLUB_ART
 
 OUT = sys.argv[1]
 SAMPLE = "--sample-reviews" in sys.argv   # only for a labelled screenshot of the design; never published
@@ -152,6 +153,32 @@ def reviews(c):
   </div>
 </div></section>"""
 
+def clubs(c):
+    k = c["clubs"]; tiers = []
+    for t in k["tiers"]:
+        cards = []
+        for i, cl in enumerate(t["clubs"]):
+            art, accent = CLUB_ART[cl["id"]]
+            prefill = k["prefill"].replace("{club}", cl["name"])
+            area = f'<span class="club-area">{e(cl["area"])}</span>' if cl["area"] else ""
+            cards.append(f"""<article class="club reveal tier-{t['key']}" style="--d:{i};--accent:{accent}" data-club>
+  <div class="club-in">
+    <div class="club-art">{art()}<span class="club-glare" aria-hidden="true"></span></div>
+    <div class="club-name"><h4>{e(cl['name'])}</h4><span class="club-price" aria-label="{e(t['label'])}">{t['price']}</span></div>
+    <div class="club-body">{area}<p>{e(cl['line'])}</p>
+      <a class="club-ask plan-ask" href="#request" data-services="tables" data-prefill="{e(prefill)}">{e(k['button'])} <span aria-hidden="true">→</span></a></div>
+  </div>
+</article>""")
+        tiers.append(f"""<div class="club-tier tier-{t['key']}">
+  <div class="club-tier-head reveal"><span class="club-tier-price">{t['price']}</span><h3>{e(t['label'])}</h3><span class="club-tier-line" aria-hidden="true"></span></div>
+  <div class="club-row">{"".join(cards)}</div>
+</div>""")
+    return f"""<section class="lux-sec lux-clubs" id="clubs"><div class="lux-dust" aria-hidden="true"></div><div class="wrap">
+  <div class="head reveal"><p class="eyebrow gold">{e(k['eyebrow'])}</p><h2>{e(k['title'])}</h2><p class="lead">{e(k['text'])}</p></div>
+  {"".join(tiers)}
+  <p class="club-note reveal">{e(k['note'])}</p>
+</div></section>"""
+
 def city_tips(c):
     t = c["tips"]
     cards = "".join(f"""<li class="ctip reveal" style="--d:{i % 3}"><span class="ctip-ic">{tip_icon(k)}</span><div><h3>{e(title)}{(' <span class="ctip-tag">' + e(t['night']) + '</span>') if night else ''}</h3><p>{e(text)}</p></div></li>""" for i, (k, title, text, night) in enumerate(t["items"]))
@@ -211,6 +238,7 @@ def page(c):
   <div class="head reveal"><p class="eyebrow gold">{e(q['how_eyebrow'])}</p><h2>{e(q['how_title'])}</h2></div>
   <ol class="lux-steps">{how}</ol>
 </div></section>
+{clubs(c)}
 {plans(c)}
 
 <section class="lux-sec lux-form-sec" id="request"><div class="wrap narrow">

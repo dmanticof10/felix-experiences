@@ -53,6 +53,23 @@
     });
   });
 
+
+  // ---------- clubs: 3D tilt with moving glare ----------
+  $$('[data-club]').forEach(function (card) {
+    if (!fine || reduce) return;
+    var inner = $('.club-in', card);
+    card.addEventListener('pointermove', function (ev) {
+      var r = card.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width - 0.5, y = (ev.clientY - r.top) / r.height - 0.5;
+      card.style.setProperty('--rx', (y * -12).toFixed(2) + 'deg'); card.style.setProperty('--ry', (x * 14).toFixed(2) + 'deg');
+      card.style.setProperty('--gx', ((x + 0.5) * 100).toFixed(1) + '%'); card.style.setProperty('--gy', ((y + 0.5) * 100).toFixed(1) + '%');
+    });
+    card.addEventListener('pointerleave', function () { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
+  });
+  // pause club animations while off screen
+  if ('IntersectionObserver' in window) {
+    var cs = $('#clubs');
+    if (cs) new IntersectionObserver(function (es) { cs.classList.toggle('paused', !es[0].isIntersecting); }, { rootMargin: '200px' }).observe(cs);
+  }
   // ---------- reviews: open the form, stars, send ----------
   var openBtn = $('[data-open-review]'), box = $('#review-box');
   if (openBtn && box) openBtn.addEventListener('click', function () {
