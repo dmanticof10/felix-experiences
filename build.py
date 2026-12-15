@@ -583,7 +583,7 @@ def thanks(x):
 def notfound(x):
     n = x.c["notfound"]
     return f"""<section class="hero short"><div class="wrap narrow center-text"><p class="eyebrow">{e(n['eyebrow'])}</p><h1>{e(n['title'])}</h1><p class="lead">{e(n['text'])}</p>
-<div class="btn-row center"><a class="btn btn-primary" href="/en/">{e(n['home'])}</a></div></div></section>"""
+<div class="btn-row center"><a class="btn btn-primary" href="/{x.c['lang']}/">{e(n['home'])}</a></div></div></section>"""
 
 # ---------------- page shell ----------------
 def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=False):

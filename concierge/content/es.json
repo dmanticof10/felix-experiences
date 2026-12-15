@@ -132,16 +132,162 @@
    "Servicios"
   ],
   [
+   "plans",
+   "Planes"
+  ],
+  [
    "how",
    "Cómo funciona"
   ],
   [
-   "request",
-   "Pedido"
+   "reviews",
+   "Reseñas"
   ]
  ],
  "logo_label": "Felix Concierge, inicio de la página",
  "hours": "Disponible 24/7",
  "copyright": "© 2026 Felix Concierge. Buenos Aires, Argentina.",
- "tagline": "Traslados privados, reservas en restaurantes, entrada rápida, mesas VIP, noche, vuelos privados, paseos en helicóptero, barcos y tours privados en Buenos Aires."
+ "tagline": "Traslados privados, reservas en restaurantes, entrada rápida, mesas VIP, noche, vuelos privados, paseos en helicóptero, barcos y tours privados en Buenos Aires.",
+ "strip": [
+  [
+   "clock",
+   "24/7 por WhatsApp"
+  ],
+  [
+   "shield",
+   "Cada precio confirmado antes de reservar"
+  ],
+  [
+   "card",
+   "Pago por adelantado, con link seguro"
+  ],
+  [
+   "chat",
+   "Español e inglés"
+  ]
+ ],
+ "plans": {
+  "eyebrow": "Planes destacados",
+  "title": "Algunas ideas para tu estadía",
+  "text": "Ejemplos para inspirarte. Cada plan se arma a tu medida, con tus fechas y tu grupo.",
+  "hint": "Ver el plan",
+  "back": "Quiero este plan",
+  "prefill": "Me interesa el plan: {title}.",
+  "items": [
+   [
+    "Una noche porteña",
+    "Cena, mesa VIP y un chofer esperándote afuera.",
+    [
+     "Te buscamos en tu hotel",
+     "Cena en una parrilla que aman los porteños",
+     "Entrada rápida y mesa VIP en un boliche top",
+     "Tu chofer te lleva de vuelta"
+    ],
+    [
+     "transfers",
+     "restaurants",
+     "entry",
+     "tables"
+    ]
+   ],
+   [
+    "Cielo y río",
+    "La ciudad desde arriba y el atardecer sobre el agua.",
+    [
+     "Vuelo en helicóptero sobre Buenos Aires",
+     "Barco privado por el delta del Tigre al atardecer",
+     "Cena reservada en un lugar especial",
+     "Traslados puerta a puerta"
+    ],
+    [
+     "helicopter",
+     "boats",
+     "restaurants",
+     "transfers"
+    ]
+   ],
+   [
+    "Llegá como VIP",
+    "Del avión a tu primera gran cena, sin preocuparte por nada.",
+    [
+     "Te buscamos en el aeropuerto con chofer privado",
+     "Mesa reservada para tu primera noche",
+     "Tour privado por la ciudad con guía",
+     "Daniel a un mensaje de distancia, 24/7"
+    ],
+    [
+     "transfers",
+     "restaurants",
+     "tours"
+    ]
+   ]
+  ]
+ },
+ "reviews": {
+  "eyebrow": "Reseñas",
+  "title": "Lo que dicen nuestros clientes",
+  "text": "Reseñas reales de clientes reales. Leemos cada una y nunca cambiamos lo que escribiste.",
+  "empty_title": "Sé de las primeras reseñas",
+  "empty_text": "Felix Concierge es nuevo. Si te organizamos algo, contales a otros cómo te fue.",
+  "button": "Dejá tu reseña",
+  "form_title": "Dejá tu reseña",
+  "which": "¿Qué servicio usaste?",
+  "other": "Otra cosa",
+  "rating": "Tu puntuación",
+  "text_label": "Tu reseña",
+  "text_ph": "¿Cómo te fue? ¿Qué fue lo mejor?",
+  "name": "Tu nombre",
+  "from": "¿De dónde sos?",
+  "from_ph": "Por ejemplo: Córdoba, Argentina",
+  "email": "Email",
+  "email_hint": "Solo para que Daniel pueda agradecerte. Nunca se muestra en el sitio.",
+  "consent": "Felix Concierge puede mostrar mi reseña en este sitio, con mi nombre y de dónde soy.",
+  "submit": "Enviar mi reseña",
+  "sending": "Enviando…",
+  "fine": "Leemos cada reseña antes de publicarla. Nunca cambiamos lo que escribiste.",
+  "err_rating": "Elegí una puntuación.",
+  "err_text": "Escribí algunas palabras.",
+  "err_name": "Escribí tu nombre.",
+  "err_send": "No se pudo enviar. Probá de nuevo, o mandale tu reseña a Daniel por WhatsApp.",
+  "ok_title": "¡Gracias!",
+  "ok_text": "Gracias, {name}. Tu reseña le llegó a Daniel.",
+  "ok_plain": "Tu reseña le llegó a Daniel. Gracias por tomarte el tiempo.",
+  "example": "Ejemplo",
+  "list": []
+ },
+ "faq": {
+  "eyebrow": "Preguntas",
+  "title": "Bueno saber",
+  "items": [
+   [
+    "¿Consultar tiene costo?",
+    "No. El pedido es gratis y no te compromete a nada. Solo pagás cuando viste las opciones y dijiste que sí."
+   ],
+   [
+    "¿Cómo se paga?",
+    "Por adelantado, antes de reservar nada. Daniel te manda un link de pago seguro que acepta cualquier medio de pago, o se puede coordinar el efectivo antes."
+   ],
+   [
+    "¿Qué tan rápido responden?",
+    "Daniel responde personalmente, en general en pocas horas, y está a un mensaje de WhatsApp durante toda tu estadía."
+   ],
+   [
+    "¿Pueden organizar algo a último momento?",
+    "Muchas veces sí. Para las mesas en boliches, reservar con tiempo te asegura las mejores ubicaciones, promos y servicio, pero siempre podemos conseguir algo a último momento."
+   ],
+   [
+    "¿Y si cambian mis planes?",
+    "Las condiciones de cancelación dependen del lugar o del proveedor, así que te las confirmamos antes de que pagues."
+   ],
+   [
+    "¿En qué idiomas atienden?",
+    "En español y en inglés."
+   ]
+  ]
+ },
+ "cta": {
+  "title": "Contanos qué tenés en mente",
+  "text": "Con un mensaje alcanza. Daniel te responde con opciones y precios.",
+  "primary": "Enviar un pedido"
+ }
 }
