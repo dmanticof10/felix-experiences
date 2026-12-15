@@ -15,7 +15,9 @@ PREVIEW = "--preview" in sys.argv
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # ---------------- business settings ----------------
-SITE_URL = "https://felix-experiences.netlify.app"
+SITE_URL = os.environ.get("FELIX_SITE_URL", "https://felix-experiences.netlify.app")   # the Hebrew-only site sets its own address
+ONLY_LANGS = [l for l in os.environ.get("FELIX_LANGS", "").split(",") if l]            # e.g. "en,es,fr,ru" or "he"; empty = every content file
+HE_SITE = os.environ.get("FELIX_HE_SITE", "")                                          # where /he/ links go when Hebrew lives on its own site
 RESIZER = "https://felixexperiences.netlify.app/_next/image"   # photos come from the old site, resized and compressed on the fly
 OG_IMAGE = SITE_URL + "/media/og.jpg"   # link preview for WhatsApp, Facebook etc. (made from Daniel's mate cup photo)
 EMAIL = os.environ.get("FELIX_EMAIL", "").strip()
@@ -35,7 +37,8 @@ def load_langs():
         if f.startswith("content_") and f.endswith(".py"):
             spec = importlib.util.spec_from_file_location(f[:-3], os.path.join(HERE, f))
             m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-            langs.append(m.C)
+            if not ONLY_LANGS or m.C["lang"] in ONLY_LANGS:
+                langs.append(m.C)
     langs.sort(key=lambda c: c["lang"] != "en")   # English first
     return langs
 
@@ -592,7 +595,7 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
     nav = "".join(f'<a href="{x.url(k)}"{" aria-current=page" if k == key else ""}>{e(l)}</a>' for k, l in c["nav"])
     alts = "".join(f'<link rel="alternate" hreflang="{l["lang"]}" href="{SITE_URL}/{l["lang"]}/{PAGE_PATHS.get(key, "")}">' for l in langs) if key in PAGE_PATHS else ""
     if alts:
-        alts += f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/en/{PAGE_PATHS.get(key, "")}">'
+        alts += f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/{langs[0]['lang']}/{PAGE_PATHS.get(key, "")}">'
     switch = ""
     if len(langs) > 1 and key in PAGE_PATHS:
         switch = '<div class="lang">' + "".join(
@@ -713,16 +716,19 @@ else:
         fh.write(f"User-agent: *\nAllow: /\nDisallow: /*/book/thanks/\nDisallow: /*/review/thanks/\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     built = {c["lang"] for c in LANGS}
     with open(os.path.join(OUT, "_redirects"), "w") as fh:
-        fh.write("/                                      /en/                      301\n")
+        fh.write(f"/                                      /{LANGS[0]['lang']}/                      301\n")
         for c in LANGS:
             L = c["lang"]
             for old_path, new_path in ((f"experiences/empanada-workshop", "experiences/#empanada"), ("experiences/mate-workshop", "experiences/#mate"),
                                        ("faq", "#questions"), ("contact", "#contact")):
                 fh.write(f"/{L}/{old_path}    /{L}/{new_path}    301\n/{L}/{old_path}/*    /{L}/{new_path}    301\n")
             fh.write(f"/{L}/concierge    /{L}/    301\n/{L}/concierge/*    /{L}/    301\n")
-        for L in ("es", "fr", "he", "ru"):
-            if L not in built:
-                fh.write(f"/{L}/*                                 /en/:splat                302\n")
+        if HE_SITE and "he" not in built:      # Hebrew moved to its own site: keep old links (flyers, WhatsApp posts) working
+            fh.write(f"/he    {HE_SITE}/he/    301\n/he/*    {HE_SITE}/he/:splat    301\n")
+        if "en" in built:
+            for L in ("es", "fr", "he", "ru"):
+                if L not in built and not (L == "he" and HE_SITE):
+                    fh.write(f"/{L}/*                                 /en/:splat                302\n")
     with open(os.path.join(OUT, "_headers"), "w") as fh:
         fh.write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/assets/*\n  Cache-Control: public, max-age=3600\n")
 
