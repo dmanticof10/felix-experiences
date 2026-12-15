@@ -7,7 +7,7 @@
  "close": "Fermer",
  "wa_label": "Nous écrire sur WhatsApp",
  "contact_title": "Écrivez directement à Daniel",
- "contact_text": "Pas de centre d'appels, pas de service de réservation. Vos messages arrivent directement chez votre hôte, qui répond en anglais ou en espagnol, en général en quelques heures.",
+ "contact_text": "Vos messages arrivent directement à Daniel, qui vous répond le plus vite possible.",
  "form": {
   "name": "Votre nom",
   "email": "E-mail",
@@ -102,7 +102,7 @@
   ],
   "form_eyebrow": "Votre demande",
   "form_title": "Que pouvons-nous organiser pour vous ?",
-  "form_text": "Choisissez un ou plusieurs services et parlez-nous un peu de vos projets. Daniel répond personnellement, en général en quelques heures.",
+  "form_text": "Choisissez un ou plusieurs services et parlez-nous un peu de vos projets. Daniel répond personnellement le plus vite possible.",
   "f_services": "Qu'est-ce qui vous intéresse ?",
   "f_date": "Date",
   "f_people": "Combien de personnes ?",
@@ -117,8 +117,8 @@
   "err_contact": "Laissez un e-mail ou un numéro WhatsApp pour que nous puissions vous répondre.",
   "err_send": "L'envoi a échoué. Réessayez, ou écrivez à Daniel sur WhatsApp.",
   "ok_title": "Demande reçue",
-  "ok_text": "Merci, {name}. Daniel vous répondra personnellement avec des options et des prix, en général en quelques heures.",
-  "ok_plain": "Daniel vous répondra personnellement avec des options et des prix, en général en quelques heures.",
+  "ok_text": "Merci, {name}. Daniel vous répondra personnellement avec des options et des prix le plus vite possible.",
+  "ok_plain": "Daniel vous répondra personnellement avec des options et des prix le plus vite possible.",
   "bar_note": "Felix Concierge · 24/7",
   "bar_button": "Demander",
   "tables_note": {
@@ -132,12 +132,12 @@
    "Services"
   ],
   [
-   "plans",
-   "Idées"
+   "clubs",
+   "Clubs"
   ],
   [
-   "how",
-   "Comment ça marche"
+   "plans",
+   "Idées"
   ],
   [
    "reviews",
@@ -280,7 +280,7 @@
    ],
    [
     "En combien de temps répondez-vous ?",
-    "Daniel répond personnellement, en général en quelques heures, et reste à un message WhatsApp de vous pendant tout votre séjour."
+    "Daniel répond personnellement le plus vite possible, et reste à un message WhatsApp de vous pendant tout votre séjour."
    ],
    [
     "Pouvez-vous organiser quelque chose à la dernière minute ?",
@@ -300,5 +300,152 @@
   "title": "Dites-nous ce que vous avez en tête",
   "text": "Un message suffit. Daniel vous répond avec des options et des prix.",
   "primary": "Envoyer une demande"
+ },
+ "tips": {
+  "eyebrow": "Bon à savoir avant de sortir",
+  "title": "Buenos Aires, comme un local",
+  "text": "Neuf règles rapides de Daniel, en commençant par la nuit.",
+  "night": "Nuit",
+  "items": [
+   [
+    "dress",
+    "Élégant le soir",
+    "Chemise et chaussures foncées. Les clubs haut de gamme n'aiment pas les chaussures blanches.",
+    true
+   ],
+   [
+    "dinner",
+    "On dîne tard",
+    "Dîner vers 21 h ou 22 h. Les clubs se remplissent après 1 h ou 2 h.",
+    true
+   ],
+   [
+    "tip",
+    "Un pourboire dès le début",
+    "2 à 10 $ et le service devient rapide et attentionné.",
+    true
+   ],
+   [
+    "taxi",
+    "Le soir, taxi par application",
+    "Uber ou Cabify, plutôt qu'un taxi arrêté dans la rue.",
+    true
+   ],
+   [
+    "cash",
+    "Un peu d'espèces",
+    "La carte passe presque partout, mais gardez du liquide pour les urgences.",
+    false
+   ],
+   [
+    "phone",
+    "Téléphone bien gardé",
+    "À la main ou en poche, jamais posé sur une table en terrasse.",
+    false
+   ],
+   [
+    "patience",
+    "La patience",
+    "Un café peut prendre dix minutes : c'est le rythme d'ici.",
+    false
+   ],
+   [
+    "kiss",
+    "La bise",
+    "Une seule bise sur la joue, hommes compris.",
+    false
+   ],
+   [
+    "smile",
+    "Souriez",
+    "Les gens sont curieux et chaleureux. Traitez chacun avec gentillesse.",
+    false
+   ]
+  ]
+ },
+ "clubs": {
+  "eyebrow": "La nuit",
+  "title": "Les clubs où nous réservons",
+  "text": "Des tables les plus exclusives de la ville aux soirées plus décontractées. Dites à Daniel lequel, il s'occupe de la table, de l'entrée et du trajet.",
+  "button": "Demander une table",
+  "prefill": "Je voudrais une table : {club}.",
+  "note": "Felix Concierge est indépendant et n'est affilié à aucun de ces clubs. Chaque établissement fixe sa politique d'entrée, ses prix et ses soirées.",
+  "tiers": [
+   {
+    "key": "top",
+    "label": "Haut de gamme",
+    "price": "$$$",
+    "clubs": [
+     {
+      "id": "caramelo",
+      "name": "Caramelo",
+      "area": "Costanera Norte",
+      "line": "Le nouveau nom de la Costanera : détails dorés, grandes pistes et reggaeton jusqu'au lever du soleil."
+     },
+     {
+      "id": "costa7070",
+      "name": "Costa 7070",
+      "area": "Costanera Norte",
+      "line": "Restaurant, bar et club face au fleuve. Classé par TIME parmi les World's Greatest Places 2025."
+     }
+    ]
+   },
+   {
+    "key": "mid",
+    "label": "Milieu de gamme",
+    "price": "$$",
+    "clubs": [
+     {
+      "id": "tequila",
+      "name": "Tequila",
+      "area": "Costanera Norte",
+      "line": "Un classique de la Costanera depuis les années 90 : célébrités, lumières, miroirs, pop et reggaeton."
+     },
+     {
+      "id": "jet",
+      "name": "Jet",
+      "area": "Costanera Norte",
+      "line": "Club élégant avec vue sur le fleuve : cocktails et sushis en début de soirée, grands DJ et public branché ensuite."
+     },
+     {
+      "id": "bananna",
+      "name": "Bananna (BNN)",
+      "area": "Costanera Norte",
+      "line": "De grandes soirées pleines d'énergie sur la Costanera, entre électro et rythmes latinos."
+     },
+     {
+      "id": "afrika",
+      "name": "Afrika",
+      "area": "Recoleta",
+      "line": "Un classique de Recoleta à l'entrée sélective, prisé des visiteurs pour une longue nuit chic."
+     }
+    ]
+   },
+   {
+    "key": "easy",
+    "label": "Plus abordables",
+    "price": "$",
+    "clubs": [
+     {
+      "id": "moscu",
+      "name": "Moscú",
+      "area": "Costanera Norte",
+      "line": "Des nuits house et électro sur la Costanera, avec des DJ internationaux."
+     },
+     {
+      "id": "cruza",
+      "name": "Cruza Polo",
+      "area": "Palermo",
+      "line": "Un bar sur le thème du polo, au Campo Argentino de Polo, qui se transforme en piste de danse la nuit."
+     },
+     {
+      "id": "mobydick",
+      "name": "Moby Dick",
+      "area": "Costanera Norte",
+      "line": "Une adresse de la Costanera pour des sessions au coucher du soleil, avec des DJ house jusque tard dans la nuit."
+     }
+    ]
+   }
+  ]
  }
 }

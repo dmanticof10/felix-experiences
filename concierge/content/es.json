@@ -7,7 +7,7 @@
  "close": "Cerrar",
  "wa_label": "Escribinos por WhatsApp",
  "contact_title": "Hablá con Daniel",
- "contact_text": "Sin call center ni mostrador de reservas. Los mensajes le llegan directo a tu anfitrión, en español o en inglés, y en general responde en pocas horas.",
+ "contact_text": "Tus mensajes le llegan directo a Daniel, y te responde lo más rápido posible.",
  "form": {
   "name": "Tu nombre",
   "email": "Email",
@@ -102,7 +102,7 @@
   ],
   "form_eyebrow": "Tu pedido",
   "form_title": "¿Qué te organizamos?",
-  "form_text": "Elegí uno o más servicios y contanos un poco de tus planes. Daniel responde personalmente, en general en pocas horas.",
+  "form_text": "Elegí uno o más servicios y contanos un poco de tus planes. Daniel responde personalmente lo más rápido posible.",
   "f_services": "¿Qué te interesa?",
   "f_date": "Fecha",
   "f_people": "¿Cuántas personas?",
@@ -117,8 +117,8 @@
   "err_contact": "Dejá un email o un número de WhatsApp para que podamos responderte.",
   "err_send": "No se pudo enviar. Probá de nuevo, o escribile a Daniel por WhatsApp.",
   "ok_title": "Pedido recibido",
-  "ok_text": "Gracias, {name}. Daniel te va a responder personalmente con opciones y precios, en general en pocas horas.",
-  "ok_plain": "Daniel te va a responder personalmente con opciones y precios, en general en pocas horas.",
+  "ok_text": "Gracias, {name}. Daniel te va a responder personalmente con opciones y precios lo más rápido posible.",
+  "ok_plain": "Daniel te va a responder personalmente con opciones y precios lo más rápido posible.",
   "bar_note": "Felix Concierge · 24/7",
   "bar_button": "Consultar",
   "tables_note": {
@@ -132,12 +132,12 @@
    "Servicios"
   ],
   [
-   "plans",
-   "Planes"
+   "clubs",
+   "Boliches"
   ],
   [
-   "how",
-   "Cómo funciona"
+   "plans",
+   "Planes"
   ],
   [
    "reviews",
@@ -280,7 +280,7 @@
    ],
    [
     "¿Qué tan rápido responden?",
-    "Daniel responde personalmente, en general en pocas horas, y está a un mensaje de WhatsApp durante toda tu estadía."
+    "Daniel responde personalmente lo más rápido posible, y está a un mensaje de WhatsApp durante toda tu estadía."
    ],
    [
     "¿Pueden organizar algo a último momento?",
@@ -300,5 +300,152 @@
   "title": "Contanos qué tenés en mente",
   "text": "Con un mensaje alcanza. Daniel te responde con opciones y precios.",
   "primary": "Enviar un pedido"
+ },
+ "tips": {
+  "eyebrow": "Antes de salir",
+  "title": "Buenos Aires, a la porteña",
+  "text": "Nueve reglas rápidas de Daniel, empezando por la noche.",
+  "night": "Noche",
+  "items": [
+   [
+    "dress",
+    "Vestite bien de noche",
+    "Camisa y zapatos oscuros. En los boliches top no gustan los zapatos blancos.",
+    true
+   ],
+   [
+    "dinner",
+    "Se cena tarde",
+    "Cena a las 21 o 22. Los boliches se llenan después de la 1 o las 2.",
+    true
+   ],
+   [
+    "tip",
+    "Propina desde el principio",
+    "Entre US$ 2 y US$ 10 y la atención cambia al instante.",
+    true
+   ],
+   [
+    "taxi",
+    "De noche, taxi por app",
+    "Pedí Uber o Cabify. No pares taxis en la calle.",
+    true
+   ],
+   [
+    "cash",
+    "Llevá algo de efectivo",
+    "Con tarjeta pagás casi todo, pero tené efectivo para emergencias.",
+    false
+   ],
+   [
+    "phone",
+    "El celular, siempre cerca",
+    "En la mano o en el bolsillo, nunca sobre una mesa de afuera.",
+    false
+   ],
+   [
+    "patience",
+    "Paciencia",
+    "Un café puede tardar diez minutos. Ese es el ritmo de acá.",
+    false
+   ],
+   [
+    "kiss",
+    "El saludo es con beso",
+    "Un beso en la mejilla, también entre hombres.",
+    false
+   ],
+   [
+    "smile",
+    "Sonreí y saludá",
+    "La gente es curiosa y amable. Tratá bien a todos.",
+    false
+   ]
+  ]
+ },
+ "clubs": {
+  "eyebrow": "Noche",
+  "title": "Los boliches donde reservamos",
+  "text": "Desde las mesas más exclusivas de la ciudad hasta noches más relajadas. Decile a Daniel cuál, y él se ocupa de la mesa, la entrada y el traslado.",
+  "button": "Pedir una mesa",
+  "prefill": "Quiero una mesa en {club}.",
+  "note": "Felix Concierge es independiente y no está asociado a estos boliches. Cada lugar define su política de puerta, sus precios y sus noches.",
+  "tiers": [
+   {
+    "key": "top",
+    "label": "Lo más top",
+    "price": "$$$",
+    "clubs": [
+     {
+      "id": "caramelo",
+      "name": "Caramelo",
+      "area": "Costanera Norte",
+      "line": "Lo más nuevo de la Costanera: detalles dorados, pistas enormes y reggaetón hasta que sale el sol."
+     },
+     {
+      "id": "costa7070",
+      "name": "Costa 7070",
+      "area": "Costanera Norte",
+      "line": "Restaurante, bar y disco frente al río. Elegido por TIME entre los World's Greatest Places 2025."
+     }
+    ]
+   },
+   {
+    "key": "mid",
+    "label": "Rango medio",
+    "price": "$$",
+    "clubs": [
+     {
+      "id": "tequila",
+      "name": "Tequila",
+      "area": "Costanera Norte",
+      "line": "Un clásico de la Costanera desde los 90: famosos, luces, espejos, pop y reggaetón."
+     },
+     {
+      "id": "jet",
+      "name": "Jet",
+      "area": "Costanera Norte",
+      "line": "Club elegante con vista al río: tragos y sushi temprano, grandes DJs y público fashion después."
+     },
+     {
+      "id": "bananna",
+      "name": "Bananna (BNN)",
+      "area": "Costanera Norte",
+      "line": "Noches grandes y con mucha energía en la Costanera, con sonidos electrónicos y latinos."
+     },
+     {
+      "id": "afrika",
+      "name": "Afrika",
+      "area": "Recoleta",
+      "line": "Un clásico de Recoleta con puerta selectiva, elegido por los visitantes para una noche larga y top."
+     }
+    ]
+   },
+   {
+    "key": "easy",
+    "label": "Más accesibles",
+    "price": "$",
+    "clubs": [
+     {
+      "id": "moscu",
+      "name": "Moscú",
+      "area": "Costanera Norte",
+      "line": "Noches de house y electrónica en la Costanera, con DJs internacionales."
+     },
+     {
+      "id": "cruza",
+      "name": "Cruza Polo",
+      "area": "Palermo",
+      "line": "Bar temático de polo en el Campo Argentino de Polo que de noche se vuelve pista de baile."
+     },
+     {
+      "id": "mobydick",
+      "name": "Moby Dick",
+      "area": "Costanera Norte",
+      "line": "Un clásico de la Costanera para sesiones al atardecer con DJs de house que siguen hasta la noche."
+     }
+    ]
+   }
+  ]
  }
 }

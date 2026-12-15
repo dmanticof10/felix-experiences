@@ -37,6 +37,21 @@ UI_ICONS = {
 }
 STAR = '<svg class="star-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg>'
 
+TIP_ICONS = {
+  "patience": '<path d="M4 8.5h12v4.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c0 1 1 1.3 1 2.3M12 3.5c0 1 1 1.3 1 2.3M4.5 21h11"/>',
+  "tip": '<circle cx="15.5" cy="6.5" r="3.5"/><path d="M15.5 5v3M2.5 14h3l3.5 1.5h4a1.5 1.5 0 0 1 0 3H9.5M5.5 13.5V21M2.5 21h3M13.5 18.5l5-2.3a1.6 1.6 0 0 1 1.5 2.8L14 22H9"/>',
+  "dress": '<path d="M8.5 3.5 12 6l3.5-2.5L20 6l1.5 5-3 1v8.5h-13V12l-3-1L4 6Z"/><path d="M12 6v14.5M10.5 9h.01M10.5 12.5h.01M10.5 16h.01"/>',
+  "smile": '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5v.5M15 9.5v.5"/>',
+  "cash": '<rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 10v4M18 10v4"/>',
+  "dinner": '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/><path d="M15.5 3.5v3M14 5h3"/>',
+  "kiss": '<path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/>',
+  "taxi": '<path d="M9 3.5h6l.8 3H8.2Z"/><path d="M3 17V13.5l2-5.5A2 2 0 0 1 6.9 6.5h10.2A2 2 0 0 1 19 8l2 5.5V17"/><path d="M3 13.5h18M3 17h18v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-2M7 17v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2"/>',
+  "phone": '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
+}
+
+def tip_icon(k):
+    return f'<svg class="svc-ic" viewBox="0 0 24 24" aria-hidden="true">{TIP_ICONS[k]}</svg>'
+
 def ui_icon(k):
     return f'<svg class="svc-ic" viewBox="0 0 24 24" aria-hidden="true">{UI_ICONS[k]}</svg>'
 
@@ -137,6 +152,42 @@ def reviews(c):
   </div>
 </div></section>"""
 
+CLUB_COLORS = {"caramelo": "#8A5A1C", "costa7070": "#8C4A3A", "tequila": "#7A2348", "jet": "#1F4E6B", "bananna": "#5E5E1E",
+               "afrika": "#7A4A2A", "moscu": "#3D3A7A", "cruza": "#1F5A3D", "mobydick": "#24525C"}
+
+def clubs(c):
+    k = c["clubs"]; tiers = []
+    for t in k["tiers"]:
+        cards = []
+        for cl in t["clubs"]:
+            prefill = k["prefill"].replace("{club}", cl["name"])
+            area = f'<span class="club-area">{e(cl["area"])}</span>' if cl["area"] else ""
+            cards.append(f"""<article class="club reveal">
+  <span class="club-tile" style="--c:{CLUB_COLORS[cl['id']]}" aria-hidden="true">{e(cl['name'][0])}</span>
+  <div class="club-text">
+    <div class="club-top"><h4>{e(cl['name'])}</h4><span class="club-price">{t['price']}</span></div>
+    {area}<p>{e(cl['line'])}</p>
+    <a class="club-ask plan-ask" href="#request" data-services="tables" data-prefill="{e(prefill)}">{e(k['button'])} <span aria-hidden="true">→</span></a>
+  </div>
+</article>""")
+        tiers.append(f"""<div class="club-tier tier-{t['key']}">
+  <div class="club-tier-head reveal"><span class="club-tier-price">{t['price']}</span><h3>{e(t['label'])}</h3><span class="club-tier-line" aria-hidden="true"></span></div>
+  <div class="club-row">{"".join(cards)}</div>
+</div>""")
+    return f"""<section class="lux-sec lux-clubs" id="clubs"><div class="wrap">
+  <div class="head reveal"><p class="eyebrow gold">{e(k['eyebrow'])}</p><h2>{e(k['title'])}</h2><p class="lead">{e(k['text'])}</p></div>
+  {"".join(tiers)}
+  <p class="club-note reveal">{e(k['note'])}</p>
+</div></section>"""
+
+def city_tips(c):
+    t = c["tips"]
+    cards = "".join(f"""<li class="ctip reveal" style="--d:{i % 3}"><span class="ctip-ic">{tip_icon(k)}</span><div><h3>{e(title)}{(' <span class="ctip-tag">' + e(t['night']) + '</span>') if night else ''}</h3><p>{e(text)}</p></div></li>""" for i, (k, title, text, night) in enumerate(t["items"]))
+    return f"""<section class="lux-sec lux-tips" id="tips"><div class="wrap">
+  <div class="head reveal"><p class="eyebrow gold">{e(t['eyebrow'])}</p><h2>{e(t['title'])}</h2><p class="lead">{e(t['text'])}</p></div>
+  <ul class="ctips">{cards}</ul>
+</div></section>"""
+
 def faq(c):
     f = c["faq"]
     items = "".join(f'<details class="reveal"><summary>{e(q)}<span aria-hidden="true">+</span></summary><p>{e(a)}</p></details>' for q, a in f["items"])
@@ -188,6 +239,7 @@ def page(c):
   <div class="head reveal"><p class="eyebrow gold">{e(q['how_eyebrow'])}</p><h2>{e(q['how_title'])}</h2></div>
   <ol class="lux-steps">{how}</ol>
 </div></section>
+{clubs(c)}
 {plans(c)}
 
 <section class="lux-sec lux-form-sec" id="request"><div class="wrap narrow">
@@ -220,6 +272,7 @@ def page(c):
   </div>
 </div></section>
 {reviews(c)}
+{city_tips(c)}
 {faq(c)}
 {final_cta(c)}"""
 

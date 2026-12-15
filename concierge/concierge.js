@@ -53,6 +53,7 @@
     });
   });
 
+
   // ---------- reviews: open the form, stars, send ----------
   var openBtn = $('[data-open-review]'), box = $('#review-box');
   if (openBtn && box) openBtn.addEventListener('click', function () {
