@@ -26,7 +26,7 @@ IG = "dannymantic"
 e = html.escape
 import hashlib
 ASSET_VERSION = hashlib.sha1(b"".join(open(os.path.join(HERE, f), "rb").read() for f in ("site.css", "site.js", "mate3d.js") if os.path.exists(os.path.join(HERE, f)))).hexdigest()[:10]
-PAGE_PATHS = {"home": "", "experiences": "experiences/", "about": "about/", "book": "book/", "review": "review/", "concierge": "concierge/", "tips": "tips/"}
+PAGE_PATHS = {"home": "", "experiences": "experiences/", "about": "about/", "book": "book/", "review": "review/", "tips": "tips/"}
 
 def load_langs():
     sys.path.insert(0, HERE)          # lets content_xx.py files reuse photos and prices from content_en.py
@@ -256,7 +256,6 @@ def home(x):
   <ul class="easy">{easy}</ul>
 </div></section>
 {tips_strip(x)}
-{concierge_teaser(x)}
 {cta(x)}"""
 
 # ---------------- Felix Concierge ----------------
@@ -495,10 +494,9 @@ def book(x):
   <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
   <script type="application/json" id="form-text">{json.dumps(js, ensure_ascii=False)}</script>
   <fieldset><legend>{e(b['legend1'])}</legend>
-    <div class="field"><span class="label">{e(b['experience'])}</span><div class="choices three">
+    <div class="field"><span class="label">{e(b['experience'])}</span><div class="choices">
       <label class="choice"><input type="radio" name="experience" id="exp-empanada" value="{e(ex['empanada']['title'])}" data-price="{ex['empanada']['price']}" checked><span>{e(ex['empanada']['title'])}<small>{money(x, ex['empanada']['price'])} {e(x.c['per_person'])}</small></span></label>
       <label class="choice"><input type="radio" name="experience" id="exp-mate" value="{e(ex['mate']['title'])}" data-price="{ex['mate']['price']}"><span>{e(ex['mate']['title'])}<small>{money(x, ex['mate']['price'])} {e(x.c['per_person'])}</small></span></label>
-      <label class="choice"><input type="radio" name="experience" id="exp-night" value="{e(ex['night']['title'])}" data-price="{ex['night']['price']}" data-anyday="1"><span>{e(ex['night']['title'])}<small>{money(x, ex['night']['price'])} {e(x.c['per_person'])}</small></span></label>
     </div></div>
     <div class="field"><span class="label">{e(b['format'])}</span><div class="choices">
       <label class="choice"><input type="radio" name="format" id="fmt-shared" value="shared" checked><span>{e(b['shared'])}<small>{e(b['shared_sub'])}</small></span></label>
@@ -539,7 +537,7 @@ STAR_IC = '<svg class="star-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="
 
 def review(x):
     r = x.c["review"]; ex = x.c["exp"]
-    opts = "".join(f'<label class="choice"><input type="radio" name="experience" value="{e(ex[k]["title"])}"{" checked" if k == "empanada" else ""}><span>{e(ex[k]["title"])}</span></label>' for k in ("empanada", "mate", "night"))
+    opts = "".join(f'<label class="choice"><input type="radio" name="experience" value="{e(ex[k]["title"])}"{" checked" if k == "empanada" else ""}><span>{e(ex[k]["title"])}</span></label>' for k in ("empanada", "mate"))
     stars = "".join(f'<input type="radio" id="star{i}" name="rating" value="{i}"{" required" if i == 5 else ""}><label for="star{i}" title="{i}/5">{STAR_IC}<span class="sr">{i}/5</span></label>' for i in range(5, 0, -1))
     js = {k: r[k] for k in ("err_rating", "err_text", "err_name", "sending", "err_send", "ok_text")}
     return f"""
@@ -550,7 +548,7 @@ def review(x):
   <input type="hidden" name="form-name" value="review"><input type="hidden" name="language" value="{x.c['lang']}">
   <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
   <script type="application/json" id="review-text">{json.dumps(js, ensure_ascii=False)}</script>
-  <div class="field"><span class="label">{e(r['which'])}</span><div class="choices three">{opts}</div></div>
+  <div class="field"><span class="label">{e(r['which'])}</span><div class="choices">{opts}</div></div>
   <div class="field" id="rating-field"><span class="label">{e(r['rating'])}</span><div class="stars" role="radiogroup" aria-label="{e(r['rating'])}">{stars}</div><p class="err">{e(r['err_rating'])}</p></div>
   <div class="field"><label for="review-text-in">{e(r['text'])}</label><textarea id="review-text-in" name="review" rows="6" placeholder="{e(r['text_placeholder'])}" required></textarea><p class="err">{e(r['err_text'])}</p></div>
   <div class="two">
@@ -650,7 +648,7 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
     <div class="foot-contact" id="contact">
       <a class="logo" href="{x.url('home')}"><span class="l1">Felix</span><span class="l2">Experiences</span></a>
       <h2>{e(f['contact_title'])}</h2><p>{e(f['contact_text'])}</p>
-      <ul class="contact-list"><li><a href="{wa(c['wa_hello'])}" target="_blank" rel="noopener" dir="ltr">{WA_ICON} {WA_DISPLAY}</a></li>{email}<li><a href="https://instagram.com/{IG}" target="_blank" rel="noopener" dir="ltr">@{IG}</a></li><li><a href="{x.url('review')}">{STAR_IC} {e(c['review']['footer_link'])}</a></li><li><a href="{x.url('concierge')}">✦ {e(c['concierge']['footer_link'])}</a></li><li><a href="{x.url('tips')}">{e(c['tips']['footer_link'])}</a></li></ul>
+      <ul class="contact-list"><li><a href="{wa(c['wa_hello'])}" target="_blank" rel="noopener" dir="ltr">{WA_ICON} {WA_DISPLAY}</a></li>{email}<li><a href="https://instagram.com/{IG}" target="_blank" rel="noopener" dir="ltr">@{IG}</a></li><li><a href="{x.url('review')}">{STAR_IC} {e(c['review']['footer_link'])}</a></li><li><a href="{x.url('tips')}">{e(c['tips']['footer_link'])}</a></li></ul>
       <p class="fine">{e(f['where'])}<br>{e(f['hours'])}</p>
     </div>
   </div>
@@ -669,7 +667,7 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
 def business_ld(c):
     d = {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Felix Experiences",
          "description": c["home"]["description"], "url": f"{SITE_URL}/{c['lang']}/", "image": OG_IMAGE,
-         "telephone": "+5491125816767", "priceRange": "$30–$90",
+         "telephone": "+5491125816767", "priceRange": "$30–$40",
          "address": {"@type": "PostalAddress", "addressLocality": "Buenos Aires", "addressCountry": "AR"},
          
          "sameAs": [f"https://instagram.com/{IG}"]}
@@ -696,8 +694,6 @@ for c in LANGS:
     shell(c, LANGS, "book", f"{L}/book/index.html", c["book"]["title"], c["book"]["description"], book)
     shell(c, LANGS, "thanks", f"{L}/book/thanks/index.html", c["book"]["ok_title"] + " · Felix Experiences", c["book"]["ok_note"], thanks, noindex=True)
     shell(c, LANGS, "review", f"{L}/review/index.html", c["review"]["title"], c["review"]["description"], review)
-    shell(c, LANGS, "concierge", f"{L}/concierge/index.html", c["concierge"]["title"], c["concierge"]["description"], concierge)
-    shell(c, LANGS, "concierge_thanks", f"{L}/concierge/thanks/index.html", c["concierge"]["ok_title"] + " · Felix Concierge", c["concierge"]["ok_plain"], concierge_thanks, noindex=True)
     shell(c, LANGS, "tips", f"{L}/tips/index.html", c["tips"]["title"], c["tips"]["description"], tips)
     shell(c, LANGS, "review_thanks", f"{L}/review/thanks/index.html", c["review"]["ok_title"] + " · Felix Experiences", c["review"]["ok_plain"], review_thanks, noindex=True)
 EN = LANGS[0]
@@ -714,7 +710,7 @@ else:
                 fh.write(f"  <url><loc>{SITE_URL}/{c['lang']}/{p}</loc><lastmod>{today}</lastmod></url>\n")
         fh.write("</urlset>\n")
     with open(os.path.join(OUT, "robots.txt"), "w") as fh:
-        fh.write(f"User-agent: *\nAllow: /\nDisallow: /*/book/thanks/\nDisallow: /*/review/thanks/\nDisallow: /*/concierge/thanks/\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+        fh.write(f"User-agent: *\nAllow: /\nDisallow: /*/book/thanks/\nDisallow: /*/review/thanks/\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     built = {c["lang"] for c in LANGS}
     with open(os.path.join(OUT, "_redirects"), "w") as fh:
         fh.write("/                                      /en/                      301\n")
@@ -723,6 +719,7 @@ else:
             for old_path, new_path in ((f"experiences/empanada-workshop", "experiences/#empanada"), ("experiences/mate-workshop", "experiences/#mate"),
                                        ("faq", "#questions"), ("contact", "#contact")):
                 fh.write(f"/{L}/{old_path}    /{L}/{new_path}    301\n/{L}/{old_path}/*    /{L}/{new_path}    301\n")
+            fh.write(f"/{L}/concierge    /{L}/    301\n/{L}/concierge/*    /{L}/    301\n")
         for L in ("es", "fr", "he", "ru"):
             if L not in built:
                 fh.write(f"/{L}/*                                 /en/:splat                302\n")

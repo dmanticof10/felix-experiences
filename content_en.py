@@ -422,3 +422,9 @@ C["tips"]["strip"] = "First time in Buenos Aires? A few local rules worth knowin
 # mate photo (13 Dec 2026): photo B as the main picture, photo C in the gallery
 C["exp"]["mate"]["photo"] = ("media:mate-b", 'A wooden mate cup with its bombilla, little pots of paint and brushes on the workshop table')
 C["exp"]["mate"]["gallery"][1] = ("media:mate-c", 'A wooden mate cup on the workshop table, with the paints blurred behind it')
+
+# 14 Dec 2026: workshops only (the concierge is its own website; no night out)
+C["nav"] = [n for n in C["nav"] if n[0] != "concierge"]
+C["faq"] = [qa for qa in C["faq"] if qa is not C["faq"][-1]] if len(C["faq"]) == 8 else C["faq"]
+C["faq"][1] = (C["faq"][1][0], 'Yes. Everything is paid in advance, so the ingredients and materials are ready for you. Daniel sends a payment link that accepts any payment method, or cash can be arranged beforehand.')
+C["book"]["pay_text"] = 'In advance, so everything is ready for you: the ingredients and the materials. Daniel sends a secure payment link that accepts any payment method, or cash can be arranged beforehand. We never ask for card details on this site.'
