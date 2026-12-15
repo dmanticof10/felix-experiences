@@ -300,5 +300,67 @@
   "title": "Tell us what you have in mind",
   "text": "One message is enough. Daniel will come back with options and prices.",
   "primary": "Send a request"
+ },
+ "tips": {
+  "eyebrow": "Know before you go",
+  "title": "Buenos Aires, the local way",
+  "text": "Nine quick rules from Daniel, starting with the night.",
+  "night": "Nightlife",
+  "items": [
+   [
+    "dress",
+    "Dress up at night",
+    "Dark shirt, dark shoes. Top clubs don't like white shoes.",
+    true
+   ],
+   [
+    "dinner",
+    "Dinner is late",
+    "Dinner at 21–22h. Clubs fill after 1–2 am.",
+    true
+   ],
+   [
+    "tip",
+    "Tip early",
+    "US$2–10 up front gets you fast, attentive service.",
+    true
+   ],
+   [
+    "taxi",
+    "Taxis by app at night",
+    "Use Uber or Cabify. Don't hail on the street.",
+    true
+   ],
+   [
+    "cash",
+    "Carry some cash",
+    "Cards work almost everywhere. Keep cash for emergencies.",
+    false
+   ],
+   [
+    "phone",
+    "Keep your phone close",
+    "In your hand or pocket, never on an outdoor table.",
+    false
+   ],
+   [
+    "patience",
+    "Be patient",
+    "A coffee can take ten minutes. That's the rhythm here.",
+    false
+   ],
+   [
+    "kiss",
+    "Hello with a kiss",
+    "One kiss on the cheek, men included.",
+    false
+   ],
+   [
+    "smile",
+    "Smile and say hello",
+    "People are curious and friendly. Treat everyone well.",
+    false
+   ]
+  ]
  }
 }

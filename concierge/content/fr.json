@@ -300,5 +300,67 @@
   "title": "Dites-nous ce que vous avez en tête",
   "text": "Un message suffit. Daniel vous répond avec des options et des prix.",
   "primary": "Envoyer une demande"
+ },
+ "tips": {
+  "eyebrow": "Bon à savoir avant de sortir",
+  "title": "Buenos Aires, comme un local",
+  "text": "Neuf règles rapides de Daniel, en commençant par la nuit.",
+  "night": "Nuit",
+  "items": [
+   [
+    "dress",
+    "Élégant le soir",
+    "Chemise et chaussures foncées. Les clubs haut de gamme n'aiment pas les chaussures blanches.",
+    true
+   ],
+   [
+    "dinner",
+    "On dîne tard",
+    "Dîner vers 21 h ou 22 h. Les clubs se remplissent après 1 h ou 2 h.",
+    true
+   ],
+   [
+    "tip",
+    "Un pourboire dès le début",
+    "2 à 10 $ et le service devient rapide et attentionné.",
+    true
+   ],
+   [
+    "taxi",
+    "Le soir, taxi par application",
+    "Uber ou Cabify, plutôt qu'un taxi arrêté dans la rue.",
+    true
+   ],
+   [
+    "cash",
+    "Un peu d'espèces",
+    "La carte passe presque partout, mais gardez du liquide pour les urgences.",
+    false
+   ],
+   [
+    "phone",
+    "Téléphone bien gardé",
+    "À la main ou en poche, jamais posé sur une table en terrasse.",
+    false
+   ],
+   [
+    "patience",
+    "La patience",
+    "Un café peut prendre dix minutes : c'est le rythme d'ici.",
+    false
+   ],
+   [
+    "kiss",
+    "La bise",
+    "Une seule bise sur la joue, hommes compris.",
+    false
+   ],
+   [
+    "smile",
+    "Souriez",
+    "Les gens sont curieux et chaleureux. Traitez chacun avec gentillesse.",
+    false
+   ]
+  ]
  }
 }

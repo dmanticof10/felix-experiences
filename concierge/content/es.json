@@ -300,5 +300,67 @@
   "title": "Contanos qué tenés en mente",
   "text": "Con un mensaje alcanza. Daniel te responde con opciones y precios.",
   "primary": "Enviar un pedido"
+ },
+ "tips": {
+  "eyebrow": "Antes de salir",
+  "title": "Buenos Aires, a la porteña",
+  "text": "Nueve reglas rápidas de Daniel, empezando por la noche.",
+  "night": "Noche",
+  "items": [
+   [
+    "dress",
+    "Vestite bien de noche",
+    "Camisa y zapatos oscuros. En los boliches top no gustan los zapatos blancos.",
+    true
+   ],
+   [
+    "dinner",
+    "Se cena tarde",
+    "Cena a las 21 o 22. Los boliches se llenan después de la 1 o las 2.",
+    true
+   ],
+   [
+    "tip",
+    "Propina desde el principio",
+    "Entre US$ 2 y US$ 10 y la atención cambia al instante.",
+    true
+   ],
+   [
+    "taxi",
+    "De noche, taxi por app",
+    "Pedí Uber o Cabify. No pares taxis en la calle.",
+    true
+   ],
+   [
+    "cash",
+    "Llevá algo de efectivo",
+    "Con tarjeta pagás casi todo, pero tené efectivo para emergencias.",
+    false
+   ],
+   [
+    "phone",
+    "El celular, siempre cerca",
+    "En la mano o en el bolsillo, nunca sobre una mesa de afuera.",
+    false
+   ],
+   [
+    "patience",
+    "Paciencia",
+    "Un café puede tardar diez minutos. Ese es el ritmo de acá.",
+    false
+   ],
+   [
+    "kiss",
+    "El saludo es con beso",
+    "Un beso en la mejilla, también entre hombres.",
+    false
+   ],
+   [
+    "smile",
+    "Sonreí y saludá",
+    "La gente es curiosa y amable. Tratá bien a todos.",
+    false
+   ]
+  ]
  }
 }
