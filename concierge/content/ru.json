@@ -226,7 +226,7 @@
  "reviews": {
   "eyebrow": "Отзывы",
   "title": "Что говорят наши клиенты",
-  "text": "Настоящие отзывы настоящих клиентов. Мы читаем каждый и никогда не меняем то, что вы написали.",
+  "text": "Настоящие отзывы настоящих клиентов. Мы читаем каждый перед публикацией.",
   "empty_title": "Оставьте один из первых отзывов",
   "empty_text": "Felix Concierge только начинает работу. Если мы что-то для вас организовали, расскажите другим, как всё прошло.",
   "button": "Оставить отзыв",
@@ -244,7 +244,7 @@
   "consent": "Felix Concierge может опубликовать мой отзыв на этом сайте с моим именем и городом или страной.",
   "submit": "Отправить отзыв",
   "sending": "Отправляем…",
-  "fine": "Мы читаем каждый отзыв перед публикацией и никогда не меняем то, что вы написали.",
+  "fine": "Мы читаем каждый отзыв перед публикацией. Можем исправить опечатки, но никогда не меняем смысл.",
   "err_rating": "Пожалуйста, выберите оценку.",
   "err_text": "Пожалуйста, напишите несколько слов.",
   "err_name": "Пожалуйста, укажите имя.",
@@ -253,7 +253,18 @@
   "ok_text": "Спасибо, {name}! Ваш отзыв дошёл до Даниэля.",
   "ok_plain": "Ваш отзыв дошёл до Даниэля. Спасибо, что нашли время.",
   "example": "Пример",
-  "list": []
+  "list": [
+   {
+    "name": "Michael",
+    "text": "Daniel has every connection and a great way of communicating. Very easy going, very organized and always on time. He worries about everyone in the group and makes sure that everyone is taken care of.",
+    "date": "2025"
+   },
+   {
+    "name": "Susan",
+    "text": "We came to Buenos Aires for the weekend and a friend of ours recommended Daniel. He booked restaurants and organized fun nights for my friends and me. He makes friends quickly and really understands this city that never sleeps. I really recommend him!",
+    "date": "2025"
+   }
+  ]
  },
  "faq": {
   "eyebrow": "Вопросы",

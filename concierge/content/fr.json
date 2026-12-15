@@ -226,7 +226,7 @@
  "reviews": {
   "eyebrow": "Avis",
   "title": "Ce que disent nos clients",
-  "text": "De vrais avis de vrais clients. Nous les lisons tous et ne changeons jamais ce que vous écrivez.",
+  "text": "De vrais avis de vrais clients. Nous lisons chacun avant de le publier.",
   "empty_title": "Soyez parmi les premiers avis",
   "empty_text": "Felix Concierge est tout nouveau. Si nous avons organisé quelque chose pour vous, racontez aux autres comment ça s'est passé.",
   "button": "Laisser un avis",
@@ -244,7 +244,7 @@
   "consent": "Felix Concierge peut publier mon avis sur ce site, avec mon prénom et ma ville ou mon pays.",
   "submit": "Envoyer mon avis",
   "sending": "Envoi…",
-  "fine": "Nous lisons chaque avis avant sa publication, et nous ne changeons jamais ce que vous avez écrit.",
+  "fine": "Nous lisons chaque avis avant sa publication. Nous pouvons corriger l'orthographe, mais jamais le sens de vos mots.",
   "err_rating": "Veuillez choisir une note.",
   "err_text": "Veuillez écrire quelques mots.",
   "err_name": "Veuillez indiquer votre prénom.",
@@ -253,7 +253,18 @@
   "ok_text": "Merci, {name}. Votre avis est bien arrivé chez Daniel.",
   "ok_plain": "Votre avis est bien arrivé chez Daniel. Merci d'avoir pris le temps.",
   "example": "Exemple",
-  "list": []
+  "list": [
+   {
+    "name": "Michael",
+    "text": "Daniel has every connection and a great way of communicating. Very easy going, very organized and always on time. He worries about everyone in the group and makes sure that everyone is taken care of.",
+    "date": "2025"
+   },
+   {
+    "name": "Susan",
+    "text": "We came to Buenos Aires for the weekend and a friend of ours recommended Daniel. He booked restaurants and organized fun nights for my friends and me. He makes friends quickly and really understands this city that never sleeps. I really recommend him!",
+    "date": "2025"
+   }
+  ]
  },
  "faq": {
   "eyebrow": "Questions",

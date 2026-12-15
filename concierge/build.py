@@ -95,14 +95,15 @@ def stars(n):
 
 def reviews(c):
     r = c["reviews"]; fm = c["form"]
-    lst = [(x["rating"], x["text"], x["name"], x["from"], x.get("service", "")) for x in r["list"]]
+    lst = [(x.get("rating"), x["text"], x["name"], x.get("from", ""), x.get("service", ""), x.get("date", "")) for x in r["list"]]
     sample = SAMPLE and not lst
-    if sample: lst = SAMPLE_REVIEWS
+    if sample: lst = [x + ("",) for x in SAMPLE_REVIEWS]
     if lst:
-        cards = "".join(f"""<figure class="rev reveal" style="--d:{i % 3}">{'<span class="rev-example">' + e(r['example']) + '</span>' if sample else ''}{stars(n)}
-  <blockquote>“{e(t)}”</blockquote><figcaption><strong>{e(nm)}</strong><span>{e(fr)}</span>{('<em>' + e(sv) + '</em>') if sv else ''}</figcaption></figure>""" for i, (n, t, nm, fr, sv) in enumerate(lst))
-        avg = sum(x[0] for x in lst) / len(lst)
-        top = "" if sample else f'<p class="rev-avg">{stars(round(avg))} <span>{avg:.1f}/5 · {len(lst)}</span></p>'
+        cards = "".join(f"""<figure class="rev reveal" style="--d:{i % 3}">{'<span class="rev-example">' + e(r['example']) + '</span>' if sample else ''}{stars(n) if n else '<span class="rev-q" aria-hidden="true">“</span>'}
+  <blockquote lang="en">{("“" + e(t) + "”") if n else e(t)}</blockquote><figcaption><strong>{e(nm)}</strong><span>{e(fr)}</span>{('<time class="rev-date">' + e(dt) + '</time>') if dt else ''}{('<em>' + e(sv) + '</em>') if sv else ''}</figcaption></figure>""" for i, (n, t, nm, fr, sv, dt) in enumerate(lst))
+        rated = [x[0] for x in lst if x[0]]
+        avg = sum(rated) / len(rated) if rated else 0
+        top = "" if sample or not rated else f'<p class="rev-avg">{stars(round(avg))} <span>{avg:.1f}/5 · {len(rated)}</span></p>'
         body = f'{top}<div class="rev-grid">{cards}</div>'
     else:
         body = f"""<div class="rev-empty reveal"><span class="rev-empty-stars">{STAR * 5}</span><h3>{e(r['empty_title'])}</h3><p>{e(r['empty_text'])}</p></div>"""

@@ -226,7 +226,7 @@
  "reviews": {
   "eyebrow": "Reseñas",
   "title": "Lo que dicen nuestros clientes",
-  "text": "Reseñas reales de clientes reales. Leemos cada una y nunca cambiamos lo que escribiste.",
+  "text": "Reseñas reales de clientes reales. Leemos cada una antes de publicarla.",
   "empty_title": "Sé de las primeras reseñas",
   "empty_text": "Felix Concierge es nuevo. Si te organizamos algo, contales a otros cómo te fue.",
   "button": "Dejá tu reseña",
@@ -244,7 +244,7 @@
   "consent": "Felix Concierge puede mostrar mi reseña en este sitio, con mi nombre y de dónde soy.",
   "submit": "Enviar mi reseña",
   "sending": "Enviando…",
-  "fine": "Leemos cada reseña antes de publicarla. Nunca cambiamos lo que escribiste.",
+  "fine": "Leemos cada reseña antes de publicarla. Podemos corregir la ortografía, pero nunca cambiamos lo que quisiste decir.",
   "err_rating": "Elegí una puntuación.",
   "err_text": "Escribí algunas palabras.",
   "err_name": "Escribí tu nombre.",
@@ -253,7 +253,18 @@
   "ok_text": "Gracias, {name}. Tu reseña le llegó a Daniel.",
   "ok_plain": "Tu reseña le llegó a Daniel. Gracias por tomarte el tiempo.",
   "example": "Ejemplo",
-  "list": []
+  "list": [
+   {
+    "name": "Michael",
+    "text": "Daniel has every connection and a great way of communicating. Very easy going, very organized and always on time. He worries about everyone in the group and makes sure that everyone is taken care of.",
+    "date": "2025"
+   },
+   {
+    "name": "Susan",
+    "text": "We came to Buenos Aires for the weekend and a friend of ours recommended Daniel. He booked restaurants and organized fun nights for my friends and me. He makes friends quickly and really understands this city that never sleeps. I really recommend him!",
+    "date": "2025"
+   }
+  ]
  },
  "faq": {
   "eyebrow": "Preguntas",

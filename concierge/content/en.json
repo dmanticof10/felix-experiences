@@ -226,7 +226,7 @@
  "reviews": {
   "eyebrow": "Reviews",
   "title": "What our clients say",
-  "text": "Real reviews from real clients. We read every one, and we never change what you write.",
+  "text": "Real reviews from real clients. We read every one before it goes up.",
   "empty_title": "Be one of our first reviews",
   "empty_text": "Felix Concierge is new. If we've arranged something for you, tell others how it went.",
   "button": "Leave a review",
@@ -244,7 +244,7 @@
   "consent": "Felix Concierge may show my review on this website, with my first name and where I'm from.",
   "submit": "Send my review",
   "sending": "Sending…",
-  "fine": "Reviews are read before they appear. We never change what you wrote.",
+  "fine": "Reviews are read before they appear. We may correct spelling, but we never change what you mean.",
   "err_rating": "Please choose a rating.",
   "err_text": "Please write a few words.",
   "err_name": "Please enter your first name.",
@@ -253,7 +253,18 @@
   "ok_text": "Thank you, {name}. Your review has reached Daniel.",
   "ok_plain": "Your review has reached Daniel. Thank you for taking the time.",
   "example": "Example",
-  "list": []
+  "list": [
+   {
+    "name": "Michael",
+    "text": "Daniel has every connection and a great way of communicating. Very easy going, very organized and always on time. He worries about everyone in the group and makes sure that everyone is taken care of.",
+    "date": "2025"
+   },
+   {
+    "name": "Susan",
+    "text": "We came to Buenos Aires for the weekend and a friend of ours recommended Daniel. He booked restaurants and organized fun nights for my friends and me. He makes friends quickly and really understands this city that never sleeps. I really recommend him!",
+    "date": "2025"
+   }
+  ]
  },
  "faq": {
   "eyebrow": "Questions",
