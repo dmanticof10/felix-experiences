@@ -409,9 +409,9 @@
      },
      {
       "id": "bananna",
-      "name": "Bananna",
-      "area": "",
-      "line": "Big, high-energy nights with electronic and Latin sounds."
+      "name": "Bananna (BNN)",
+      "area": "Costanera Norte",
+      "line": "Big, high-energy nights on the Costanera with electronic and Latin sounds."
      },
      {
       "id": "afrika",
@@ -439,10 +439,10 @@
       "line": "A polo-themed bar at the Argentine Polo Ground that turns into a dance floor at night."
      },
      {
-      "id": "hundred",
-      "name": "100 Buenos Aires",
-      "area": "Puerto Madero",
-      "line": "Puerto Madero's ephemeral club, built to last only 100 nights: art, immersive design and electronic music."
+      "id": "mobydick",
+      "name": "Moby Dick",
+      "area": "Costanera Norte",
+      "line": "A Costanera favourite for sunset sessions with house DJs that carry on into the night."
      }
     ]
    }

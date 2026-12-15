@@ -409,9 +409,9 @@
      },
      {
       "id": "bananna",
-      "name": "Bananna",
-      "area": "",
-      "line": "De grandes soirées pleines d'énergie, entre électro et rythmes latinos."
+      "name": "Bananna (BNN)",
+      "area": "Costanera Norte",
+      "line": "De grandes soirées pleines d'énergie sur la Costanera, entre électro et rythmes latinos."
      },
      {
       "id": "afrika",
@@ -439,10 +439,10 @@
       "line": "Un bar sur le thème du polo, au Campo Argentino de Polo, qui se transforme en piste de danse la nuit."
      },
      {
-      "id": "hundred",
-      "name": "100 Buenos Aires",
-      "area": "Puerto Madero",
-      "line": "Le club éphémère de Puerto Madero, conçu pour ne durer que 100 nuits : art, design immersif et musique électronique."
+      "id": "mobydick",
+      "name": "Moby Dick",
+      "area": "Costanera Norte",
+      "line": "Une adresse de la Costanera pour des sessions au coucher du soleil, avec des DJ house jusque tard dans la nuit."
      }
     ]
    }

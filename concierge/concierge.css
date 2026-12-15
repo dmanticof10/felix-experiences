@@ -171,69 +171,26 @@ html.seen .lux-intro{display:none}
 @media (max-width:980px){.ctips{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.ctips{grid-template-columns:1fr}.ctip{padding:14px 16px}}
 
-/* ---------- clubs: 3D animated cards by price tier ---------- */
-.lux-clubs{position:relative;overflow:hidden;background:radial-gradient(70% 50% at 50% 0%,rgba(201,164,92,.12),transparent 70%),#0A0B0F}
-.club-tier{margin-top:clamp(34px,5vw,56px)}
-.club-tier-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
-.club-tier-head h3{margin:0;color:#fff;font:400 clamp(1.3rem,2.4vw,1.7rem)/1.2 var(--serif);white-space:nowrap}
-.club-tier-price{display:grid;place-items:center;min-width:52px;height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--gold);color:var(--gold-l);font:600 .85rem/1 var(--sans);letter-spacing:.08em}
+/* ---------- clubs: calm cards by price tier ---------- */
+.lux-clubs{background:#0B0C10}
+.club-tier{margin-top:clamp(30px,4.5vw,48px)}
+.club-tier-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.club-tier-head h3{margin:0;color:#fff;font:400 clamp(1.25rem,2.2vw,1.55rem)/1.2 var(--serif);white-space:nowrap}
+.club-tier-price{display:grid;place-items:center;min-width:52px;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--gold);color:var(--gold-l);font:600 .82rem/1 var(--sans);letter-spacing:.08em}
 .club-tier-line{flex:1;height:1px;background:linear-gradient(90deg,var(--lux-line),transparent)}
-.club-row{display:grid;gap:22px}
-.tier-top .club-row{grid-template-columns:repeat(2,minmax(0,1fr))}
-.tier-mid .club-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+.club-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .tier-easy .club-row{grid-template-columns:repeat(3,minmax(0,1fr))}
-.club{perspective:1100px;--rx:0deg;--ry:0deg}
-.club-in{position:relative;height:100%;display:flex;flex-direction:column;border-radius:24px;border:1px solid rgba(255,255,255,.09);background:#111218;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .6s var(--ease),border-color .4s,box-shadow .4s;box-shadow:0 30px 60px -40px rgba(0,0,0,.9)}
-.club:hover .club-in{transition:transform .15s ease-out,border-color .4s,box-shadow .4s;border-color:color-mix(in srgb,var(--accent) 55%,transparent);box-shadow:0 40px 80px -40px color-mix(in srgb,var(--accent) 45%,transparent)}
-.club-art{position:relative;aspect-ratio:16/10;border-radius:23px 23px 0 0;overflow:hidden;transform:translateZ(0)}
-.tier-top .club-art{aspect-ratio:16/8}
-.club-svg{display:block;width:100%;height:100%;transition:transform .8s var(--ease)}
-.club:hover .club-svg{transform:scale(1.06)}
-.club-glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(240px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.22),transparent 60%);opacity:0;transition:opacity .4s}
-.club:hover .club-glare{opacity:1}
-.club-name{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-30px 16px 0;padding:12px 16px;border-radius:16px;background:rgba(14,15,20,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);transform:translateZ(46px)}
-.club-name h4{margin:0;color:#fff;font:400 1.35rem/1.1 var(--serif)}
-.tier-top .club-name h4{font-size:clamp(1.6rem,2.6vw,2rem)}
-.club-price{flex:none;color:var(--accent);font:600 .9rem/1 var(--sans);letter-spacing:.06em}
-.club-body{display:flex;flex-direction:column;gap:8px;flex:1;padding:14px 20px 20px;transform:translateZ(24px)}
-.club-area{font:500 .7rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.club-body p{margin:0;color:var(--lux-muted);font-size:.92rem;line-height:1.5;flex:1}
-.club-ask{align-self:flex-start;margin-top:6px;color:var(--gold-l);font:600 .88rem/1.2 var(--sans);text-decoration:none;border-bottom:1px solid var(--lux-line);padding-bottom:3px;transition:color .3s,border-color .3s}
+@media (max-width:1000px){.tier-easy .club-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.club-row,.tier-easy .club-row{grid-template-columns:1fr}}
+.club{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:18px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);transition:border-color .3s,background .3s}
+.club:hover{border-color:var(--lux-line);background:rgba(201,164,92,.05)}
+.club-tile{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:14px;border:1px solid rgba(201,164,92,.55);background:linear-gradient(150deg,var(--c),color-mix(in srgb,var(--c) 45%,#07080B));color:#F4E7C8;font:400 1.7rem/1 var(--serif);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.club-text{min-width:0;display:flex;flex-direction:column;gap:5px;flex:1}
+.club-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.club-top h4{margin:0;color:#fff;font:400 1.25rem/1.2 var(--serif)}
+.club-price{flex:none;color:var(--gold-l);font:600 .82rem/1 var(--sans);letter-spacing:.06em}
+.club-area{font:500 .68rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.club-text p{margin:2px 0 0;color:var(--lux-muted);font-size:.9rem;line-height:1.5}
+.club-ask{align-self:flex-start;margin-top:6px;color:var(--gold-l);font:600 .86rem/1.2 var(--sans);text-decoration:none;border-bottom:1px solid var(--lux-line);padding-bottom:2px;transition:color .3s,border-color .3s}
 .club-ask:hover{color:#fff;border-color:var(--gold)}
-.tier-top .club-in{border-color:rgba(201,164,92,.35)}
-.tier-top .club-in{box-shadow:0 0 0 1px rgba(201,164,92,.12),0 40px 90px -50px rgba(201,164,92,.55)}
-.tier-top .club-art::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold-l),transparent);opacity:.8}
-.club-note{margin:34px 0 0;color:var(--lux-muted);font-size:.82rem;max-width:70ch}
-.js .club.reveal{transform:perspective(1000px) translateY(50px) rotateX(14deg);transition:opacity 1s var(--ease) calc(var(--d,0)*.12s),transform 1s var(--ease) calc(var(--d,0)*.12s)}
-.js .club.reveal.in{transform:none}
-/* scene animations */
-.club-svg .tw{animation:clubTw 3s ease-in-out infinite;animation-delay:var(--t,0s)}
-.club-svg .beam{animation:clubBeam 4s ease-in-out infinite;animation-delay:var(--t,0s);transform-origin:160px 18px}
-.club-svg .pulse{animation:clubPulse 3.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.club-svg .shim{animation:clubShim 3s ease-in-out infinite;animation-delay:var(--t,0s)}
-.club-svg .sway{animation:clubSway 6s ease-in-out infinite;animation-delay:var(--t,0s)}
-.club-svg .spin-wrap{animation:clubSpinGlow 2.4s ease-in-out infinite}
-.club-svg .streak{animation:clubStreak 5s linear infinite}
-.club-svg .fan{animation:clubFan 7s ease-in-out infinite}
-.club-svg .laser{animation:clubTw 1.6s ease-in-out infinite;animation-delay:var(--t,0s)}
-.club-svg .lit{opacity:.25;animation:clubLit 6s linear infinite;animation-delay:var(--t,0s)}
-@keyframes clubTw{0%,100%{opacity:.25}50%{opacity:1}}
-@keyframes clubBeam{0%,100%{opacity:.25;transform:rotate(-4deg)}50%{opacity:.9;transform:rotate(4deg)}}
-@keyframes clubPulse{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
-@keyframes clubShim{0%,100%{opacity:.2;transform:translateX(-6px)}50%{opacity:.9;transform:translateX(6px)}}
-@keyframes clubSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-@keyframes clubSpinGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
-@keyframes clubStreak{0%{transform:translateX(0)}60%,100%{transform:translateX(460px)}}
-@keyframes clubFan{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
-@keyframes clubLit{0%{opacity:.25}4%{opacity:1}30%{opacity:.6}100%{opacity:.25}}
-@media (max-width:1100px){.tier-mid .club-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){
-  .club-row,.tier-top .club-row,.tier-mid .club-row,.tier-easy .club-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;margin:0 -2px;scrollbar-width:none}
-  .club-row::-webkit-scrollbar{display:none}
-  .club{scroll-snap-align:start}
-  .tier-top .club-art{aspect-ratio:16/10}
-}
-@media (prefers-reduced-motion:reduce){
-  .club-svg *{animation:none!important}
-}
-.lux-clubs.paused .club-svg *{animation-play-state:paused!important}
+.club-note{margin:30px 0 0;color:var(--lux-muted);font-size:.82rem;max-width:70ch}

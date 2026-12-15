@@ -11,7 +11,6 @@ from datetime import date
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from icons import ARROW, WA_ICON, SVC_ICONS
-from clubs_art import ART as CLUB_ART
 
 OUT = sys.argv[1]
 SAMPLE = "--sample-reviews" in sys.argv   # only for a labelled screenshot of the design; never published
@@ -153,27 +152,29 @@ def reviews(c):
   </div>
 </div></section>"""
 
+CLUB_COLORS = {"caramelo": "#8A5A1C", "costa7070": "#8C4A3A", "tequila": "#7A2348", "jet": "#1F4E6B", "bananna": "#5E5E1E",
+               "afrika": "#7A4A2A", "moscu": "#3D3A7A", "cruza": "#1F5A3D", "mobydick": "#24525C"}
+
 def clubs(c):
     k = c["clubs"]; tiers = []
     for t in k["tiers"]:
         cards = []
-        for i, cl in enumerate(t["clubs"]):
-            art, accent = CLUB_ART[cl["id"]]
+        for cl in t["clubs"]:
             prefill = k["prefill"].replace("{club}", cl["name"])
             area = f'<span class="club-area">{e(cl["area"])}</span>' if cl["area"] else ""
-            cards.append(f"""<article class="club reveal tier-{t['key']}" style="--d:{i};--accent:{accent}" data-club>
-  <div class="club-in">
-    <div class="club-art">{art()}<span class="club-glare" aria-hidden="true"></span></div>
-    <div class="club-name"><h4>{e(cl['name'])}</h4><span class="club-price" aria-label="{e(t['label'])}">{t['price']}</span></div>
-    <div class="club-body">{area}<p>{e(cl['line'])}</p>
-      <a class="club-ask plan-ask" href="#request" data-services="tables" data-prefill="{e(prefill)}">{e(k['button'])} <span aria-hidden="true">→</span></a></div>
+            cards.append(f"""<article class="club reveal">
+  <span class="club-tile" style="--c:{CLUB_COLORS[cl['id']]}" aria-hidden="true">{e(cl['name'][0])}</span>
+  <div class="club-text">
+    <div class="club-top"><h4>{e(cl['name'])}</h4><span class="club-price">{t['price']}</span></div>
+    {area}<p>{e(cl['line'])}</p>
+    <a class="club-ask plan-ask" href="#request" data-services="tables" data-prefill="{e(prefill)}">{e(k['button'])} <span aria-hidden="true">→</span></a>
   </div>
 </article>""")
         tiers.append(f"""<div class="club-tier tier-{t['key']}">
   <div class="club-tier-head reveal"><span class="club-tier-price">{t['price']}</span><h3>{e(t['label'])}</h3><span class="club-tier-line" aria-hidden="true"></span></div>
   <div class="club-row">{"".join(cards)}</div>
 </div>""")
-    return f"""<section class="lux-sec lux-clubs" id="clubs"><div class="lux-dust" aria-hidden="true"></div><div class="wrap">
+    return f"""<section class="lux-sec lux-clubs" id="clubs"><div class="wrap">
   <div class="head reveal"><p class="eyebrow gold">{e(k['eyebrow'])}</p><h2>{e(k['title'])}</h2><p class="lead">{e(k['text'])}</p></div>
   {"".join(tiers)}
   <p class="club-note reveal">{e(k['note'])}</p>

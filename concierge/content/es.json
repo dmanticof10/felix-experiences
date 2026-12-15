@@ -409,9 +409,9 @@
      },
      {
       "id": "bananna",
-      "name": "Bananna",
-      "area": "",
-      "line": "Noches grandes y con mucha energía, con sonidos electrónicos y latinos."
+      "name": "Bananna (BNN)",
+      "area": "Costanera Norte",
+      "line": "Noches grandes y con mucha energía en la Costanera, con sonidos electrónicos y latinos."
      },
      {
       "id": "afrika",
@@ -439,10 +439,10 @@
       "line": "Bar temático de polo en el Campo Argentino de Polo que de noche se vuelve pista de baile."
      },
      {
-      "id": "hundred",
-      "name": "100 Buenos Aires",
-      "area": "Puerto Madero",
-      "line": "El boliche efímero de Puerto Madero, pensado para durar solo 100 noches: arte, diseño inmersivo y electrónica."
+      "id": "mobydick",
+      "name": "Moby Dick",
+      "area": "Costanera Norte",
+      "line": "Un clásico de la Costanera para sesiones al atardecer con DJs de house que siguen hasta la noche."
      }
     ]
    }
