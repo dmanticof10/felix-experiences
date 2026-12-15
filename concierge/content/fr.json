@@ -7,7 +7,7 @@
  "close": "Fermer",
  "wa_label": "Nous écrire sur WhatsApp",
  "contact_title": "Écrivez directement à Daniel",
- "contact_text": "Pas de centre d'appels, pas de service de réservation. Vos messages arrivent directement chez votre hôte, qui répond en anglais ou en espagnol, en général en quelques heures.",
+ "contact_text": "Vos messages arrivent directement à Daniel, qui vous répond le plus vite possible.",
  "form": {
   "name": "Votre nom",
   "email": "E-mail",
@@ -102,7 +102,7 @@
   ],
   "form_eyebrow": "Votre demande",
   "form_title": "Que pouvons-nous organiser pour vous ?",
-  "form_text": "Choisissez un ou plusieurs services et parlez-nous un peu de vos projets. Daniel répond personnellement, en général en quelques heures.",
+  "form_text": "Choisissez un ou plusieurs services et parlez-nous un peu de vos projets. Daniel répond personnellement le plus vite possible.",
   "f_services": "Qu'est-ce qui vous intéresse ?",
   "f_date": "Date",
   "f_people": "Combien de personnes ?",
@@ -117,8 +117,8 @@
   "err_contact": "Laissez un e-mail ou un numéro WhatsApp pour que nous puissions vous répondre.",
   "err_send": "L'envoi a échoué. Réessayez, ou écrivez à Daniel sur WhatsApp.",
   "ok_title": "Demande reçue",
-  "ok_text": "Merci, {name}. Daniel vous répondra personnellement avec des options et des prix, en général en quelques heures.",
-  "ok_plain": "Daniel vous répondra personnellement avec des options et des prix, en général en quelques heures.",
+  "ok_text": "Merci, {name}. Daniel vous répondra personnellement avec des options et des prix le plus vite possible.",
+  "ok_plain": "Daniel vous répondra personnellement avec des options et des prix le plus vite possible.",
   "bar_note": "Felix Concierge · 24/7",
   "bar_button": "Demander",
   "tables_note": {
@@ -280,7 +280,7 @@
    ],
    [
     "En combien de temps répondez-vous ?",
-    "Daniel répond personnellement, en général en quelques heures, et reste à un message WhatsApp de vous pendant tout votre séjour."
+    "Daniel répond personnellement le plus vite possible, et reste à un message WhatsApp de vous pendant tout votre séjour."
    ],
    [
     "Pouvez-vous organiser quelque chose à la dernière minute ?",

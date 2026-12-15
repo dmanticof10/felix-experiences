@@ -7,7 +7,7 @@
  "close": "Cerrar",
  "wa_label": "Escribinos por WhatsApp",
  "contact_title": "Hablá con Daniel",
- "contact_text": "Sin call center ni mostrador de reservas. Los mensajes le llegan directo a tu anfitrión, en español o en inglés, y en general responde en pocas horas.",
+ "contact_text": "Tus mensajes le llegan directo a Daniel, y te responde lo más rápido posible.",
  "form": {
   "name": "Tu nombre",
   "email": "Email",
@@ -102,7 +102,7 @@
   ],
   "form_eyebrow": "Tu pedido",
   "form_title": "¿Qué te organizamos?",
-  "form_text": "Elegí uno o más servicios y contanos un poco de tus planes. Daniel responde personalmente, en general en pocas horas.",
+  "form_text": "Elegí uno o más servicios y contanos un poco de tus planes. Daniel responde personalmente lo más rápido posible.",
   "f_services": "¿Qué te interesa?",
   "f_date": "Fecha",
   "f_people": "¿Cuántas personas?",
@@ -117,8 +117,8 @@
   "err_contact": "Dejá un email o un número de WhatsApp para que podamos responderte.",
   "err_send": "No se pudo enviar. Probá de nuevo, o escribile a Daniel por WhatsApp.",
   "ok_title": "Pedido recibido",
-  "ok_text": "Gracias, {name}. Daniel te va a responder personalmente con opciones y precios, en general en pocas horas.",
-  "ok_plain": "Daniel te va a responder personalmente con opciones y precios, en general en pocas horas.",
+  "ok_text": "Gracias, {name}. Daniel te va a responder personalmente con opciones y precios lo más rápido posible.",
+  "ok_plain": "Daniel te va a responder personalmente con opciones y precios lo más rápido posible.",
   "bar_note": "Felix Concierge · 24/7",
   "bar_button": "Consultar",
   "tables_note": {
@@ -280,7 +280,7 @@
    ],
    [
     "¿Qué tan rápido responden?",
-    "Daniel responde personalmente, en general en pocas horas, y está a un mensaje de WhatsApp durante toda tu estadía."
+    "Daniel responde personalmente lo más rápido posible, y está a un mensaje de WhatsApp durante toda tu estadía."
    ],
    [
     "¿Pueden organizar algo a último momento?",

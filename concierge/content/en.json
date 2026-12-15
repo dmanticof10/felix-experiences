@@ -7,7 +7,7 @@
  "close": "Close",
  "wa_label": "Message us on WhatsApp",
  "contact_title": "Talk to Daniel",
- "contact_text": "No call centre, no booking desk. Messages go straight to your host, in English or Spanish, usually answered within a few hours.",
+ "contact_text": "Your messages come straight to Daniel, and he replies as quickly as possible.",
  "form": {
   "name": "Your name",
   "email": "Email",
@@ -102,7 +102,7 @@
   ],
   "form_eyebrow": "Your request",
   "form_title": "What can we arrange for you?",
-  "form_text": "Choose one or more services and tell us a little about your plans. Daniel replies personally, usually within a few hours.",
+  "form_text": "Choose one or more services and tell us a little about your plans. Daniel replies personally as quickly as possible.",
   "f_services": "What are you interested in?",
   "f_date": "Date",
   "f_people": "How many people?",
@@ -117,8 +117,8 @@
   "err_contact": "Please leave an email or a WhatsApp number so we can reply.",
   "err_send": "Sending failed. Please try again, or message Daniel on WhatsApp.",
   "ok_title": "Request received",
-  "ok_text": "Thank you, {name}. Daniel will reply personally with options and prices, usually within a few hours.",
-  "ok_plain": "Daniel will reply personally with options and prices, usually within a few hours.",
+  "ok_text": "Thank you, {name}. Daniel will reply personally with options and prices as quickly as possible.",
+  "ok_plain": "Daniel will reply personally with options and prices as quickly as possible.",
   "bar_note": "Felix Concierge · 24/7",
   "bar_button": "Request",
   "tables_note": {
@@ -280,7 +280,7 @@
    ],
    [
     "How fast do you reply?",
-    "Daniel replies personally, usually within a few hours, and stays one WhatsApp message away for your whole stay."
+    "Daniel replies personally as quickly as possible, and stays one WhatsApp message away for your whole stay."
    ],
    [
     "Can you arrange things at the last minute?",
