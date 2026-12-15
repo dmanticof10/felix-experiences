@@ -132,16 +132,173 @@
    "Services"
   ],
   [
+   "plans",
+   "Plans"
+  ],
+  [
    "how",
    "How it works"
   ],
   [
-   "request",
-   "Request"
+   "reviews",
+   "Reviews"
   ]
  ],
  "logo_label": "Felix Concierge, top of page",
  "hours": "Available 24/7",
  "copyright": "© 2026 Felix Concierge. Buenos Aires, Argentina.",
- "tagline": "Private transfers, restaurant bookings, fast entry, VIP tables, nightlife, private flights, helicopter rides, boats and private tours in Buenos Aires."
+ "tagline": "Private transfers, restaurant bookings, fast entry, VIP tables, nightlife, private flights, helicopter rides, boats and private tours in Buenos Aires.",
+ "strip": [
+  [
+   "clock",
+   "24/7 on WhatsApp"
+  ],
+  [
+   "shield",
+   "Every price confirmed before booking"
+  ],
+  [
+   "card",
+   "Paid in advance, by secure link"
+  ],
+  [
+   "chat",
+   "English and Spanish"
+  ]
+ ],
+ "plans": {
+  "eyebrow": "Signature plans",
+  "title": "A few ways to spend your time here",
+  "text": "Examples to inspire you. Every plan is built around you, your dates and your group.",
+  "hint": "See the plan",
+  "back": "Ask for this plan",
+  "prefill": "I'd like the plan: {title}.",
+  "items": [
+   [
+    "A Buenos Aires night",
+    "Dinner, a VIP table and a driver waiting outside.",
+    [
+     "Private pickup at your hotel",
+     "Dinner at a parrilla locals love",
+     "Fast entry and a VIP table at a top club",
+     "Your driver takes you home"
+    ],
+    [
+     "transfers",
+     "restaurants",
+     "entry",
+     "tables"
+    ]
+   ],
+   [
+    "Sky and river",
+    "The city from above, then sunset on the water.",
+    [
+     "Helicopter flight over Buenos Aires",
+     "Private boat through the Tigre delta at sunset",
+     "Dinner booked somewhere special",
+     "Transfers door to door"
+    ],
+    [
+     "helicopter",
+     "boats",
+     "restaurants",
+     "transfers"
+    ]
+   ],
+   [
+    "Arrive like a VIP",
+    "From the plane to your first great dinner, without lifting a finger.",
+    [
+     "Airport pickup with a private driver",
+     "A table booked for your first night",
+     "A private city tour with a guide",
+     "Daniel one message away, 24/7"
+    ],
+    [
+     "transfers",
+     "restaurants",
+     "tours"
+    ]
+   ]
+  ]
+ },
+ "reviews": {
+  "eyebrow": "Reviews",
+  "title": "What our clients say",
+  "text": "Real reviews from real clients. We read every one before it goes up.",
+  "empty_title": "Be one of our first reviews",
+  "empty_text": "Felix Concierge is new. If we've arranged something for you, tell others how it went.",
+  "button": "Leave a review",
+  "form_title": "Leave a review",
+  "which": "Which service did you use?",
+  "other": "Something else",
+  "rating": "Your rating",
+  "text_label": "Your review",
+  "text_ph": "How was it? What stood out?",
+  "name": "Your first name",
+  "from": "Where are you from?",
+  "from_ph": "e.g. Madrid, Spain",
+  "email": "Email",
+  "email_hint": "Only so Daniel can thank you. Never shown on the site.",
+  "consent": "Felix Concierge may show my review on this website, with my first name and where I'm from.",
+  "submit": "Send my review",
+  "sending": "Sending…",
+  "fine": "Reviews are read before they appear. We may correct spelling, but we never change what you mean.",
+  "err_rating": "Please choose a rating.",
+  "err_text": "Please write a few words.",
+  "err_name": "Please enter your first name.",
+  "err_send": "Sending failed. Please try again, or send your review to Daniel on WhatsApp.",
+  "ok_title": "Thank you!",
+  "ok_text": "Thank you, {name}. Your review has reached Daniel.",
+  "ok_plain": "Your review has reached Daniel. Thank you for taking the time.",
+  "example": "Example",
+  "list": [
+   {
+    "name": "Susan",
+    "text": "We came to Buenos Aires for the weekend and a friend of ours recommended Daniel. He booked restaurants and organized fun nights for my friends and me. He makes friends quickly and really understands this city that never sleeps. I really recommend him!",
+    "date": "May 2026"
+   },
+   {
+    "name": "Michael",
+    "text": "Daniel has every connection and a great way of communicating. Very easy going, very organized and always on time. He worries about everyone in the group and makes sure that everyone is taken care of.",
+    "date": "March 2025"
+   }
+  ]
+ },
+ "faq": {
+  "eyebrow": "Questions",
+  "title": "Good to know",
+  "items": [
+   [
+    "Is there a fee for asking?",
+    "No. A request is free and commits you to nothing. You only pay once you've seen the options and said yes."
+   ],
+   [
+    "How do I pay?",
+    "In advance, before anything is booked. Daniel sends a secure payment link that accepts any payment method, or cash can be arranged beforehand."
+   ],
+   [
+    "How fast do you reply?",
+    "Daniel replies personally, usually within a few hours, and stays one WhatsApp message away for your whole stay."
+   ],
+   [
+    "Can you arrange things at the last minute?",
+    "Often, yes. For club tables, booking in advance gets you the best spots, offers and service, but we can always find something at the last minute."
+   ],
+   [
+    "What if my plans change?",
+    "Cancellation terms depend on the venue or operator, so we confirm them with you before you pay."
+   ],
+   [
+    "Which languages do you speak?",
+    "English and Spanish."
+   ]
+  ]
+ },
+ "cta": {
+  "title": "Tell us what you have in mind",
+  "text": "One message is enough. Daniel will come back with options and prices.",
+  "primary": "Send a request"
+ }
 }

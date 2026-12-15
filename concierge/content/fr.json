@@ -132,16 +132,173 @@
    "Services"
   ],
   [
+   "plans",
+   "Idées"
+  ],
+  [
    "how",
    "Comment ça marche"
   ],
   [
-   "request",
-   "Demande"
+   "reviews",
+   "Avis"
   ]
  ],
  "logo_label": "Felix Concierge, haut de la page",
  "hours": "Disponible 24/7",
  "copyright": "© 2026 Felix Concierge. Buenos Aires, Argentine.",
- "tagline": "Transferts privés, réservations de restaurants, entrée rapide, tables VIP, vie nocturne, vols privés, survols en hélicoptère, bateaux et visites privées à Buenos Aires."
+ "tagline": "Transferts privés, réservations de restaurants, entrée rapide, tables VIP, vie nocturne, vols privés, survols en hélicoptère, bateaux et visites privées à Buenos Aires.",
+ "strip": [
+  [
+   "clock",
+   "24/7 sur WhatsApp"
+  ],
+  [
+   "shield",
+   "Chaque prix confirmé avant réservation"
+  ],
+  [
+   "card",
+   "Paiement à l'avance, par lien sécurisé"
+  ],
+  [
+   "chat",
+   "Anglais et espagnol"
+  ]
+ ],
+ "plans": {
+  "eyebrow": "Idées signature",
+  "title": "Quelques façons de profiter de votre séjour",
+  "text": "Des exemples pour vous inspirer. Chaque programme est construit pour vous, selon vos dates et votre groupe.",
+  "hint": "Voir le programme",
+  "back": "Je veux ce programme",
+  "prefill": "Ce programme m'intéresse : {title}.",
+  "items": [
+   [
+    "Une nuit à Buenos Aires",
+    "Un dîner, une table VIP et un chauffeur qui vous attend.",
+    [
+     "Prise en charge privée à votre hôtel",
+     "Dîner dans une parrilla que les locaux adorent",
+     "Entrée rapide et table VIP dans un club haut de gamme",
+     "Votre chauffeur vous raccompagne"
+    ],
+    [
+     "transfers",
+     "restaurants",
+     "entry",
+     "tables"
+    ]
+   ],
+   [
+    "Ciel et fleuve",
+    "La ville vue du ciel, puis le coucher du soleil sur l'eau.",
+    [
+     "Survol de Buenos Aires en hélicoptère",
+     "Bateau privé dans le delta du Tigre au coucher du soleil",
+     "Dîner réservé dans un lieu d'exception",
+     "Transferts de porte à porte"
+    ],
+    [
+     "helicopter",
+     "boats",
+     "restaurants",
+     "transfers"
+    ]
+   ],
+   [
+    "Arrivez comme un VIP",
+    "De l'avion à votre premier grand dîner, sans vous soucier de rien.",
+    [
+     "Accueil à l'aéroport avec chauffeur privé",
+     "Une table réservée pour votre premier soir",
+     "Visite privée de la ville avec un guide",
+     "Daniel à un message de vous, 24/7"
+    ],
+    [
+     "transfers",
+     "restaurants",
+     "tours"
+    ]
+   ]
+  ]
+ },
+ "reviews": {
+  "eyebrow": "Avis",
+  "title": "Ce que disent nos clients",
+  "text": "De vrais avis de vrais clients. Nous lisons chacun avant de le publier.",
+  "empty_title": "Soyez parmi les premiers avis",
+  "empty_text": "Felix Concierge est tout nouveau. Si nous avons organisé quelque chose pour vous, racontez aux autres comment ça s'est passé.",
+  "button": "Laisser un avis",
+  "form_title": "Laisser un avis",
+  "which": "Quel service avez-vous utilisé ?",
+  "other": "Autre chose",
+  "rating": "Votre note",
+  "text_label": "Votre avis",
+  "text_ph": "Comment c'était ? Qu'avez-vous préféré ?",
+  "name": "Votre prénom",
+  "from": "D'où venez-vous ?",
+  "from_ph": "ex. Lyon, France",
+  "email": "E-mail",
+  "email_hint": "Seulement pour que Daniel puisse vous remercier. Jamais affiché sur le site.",
+  "consent": "Felix Concierge peut publier mon avis sur ce site, avec mon prénom et ma ville ou mon pays.",
+  "submit": "Envoyer mon avis",
+  "sending": "Envoi…",
+  "fine": "Nous lisons chaque avis avant sa publication. Nous pouvons corriger l'orthographe, mais jamais le sens de vos mots.",
+  "err_rating": "Veuillez choisir une note.",
+  "err_text": "Veuillez écrire quelques mots.",
+  "err_name": "Veuillez indiquer votre prénom.",
+  "err_send": "L'envoi a échoué. Réessayez, ou envoyez votre avis à Daniel sur WhatsApp.",
+  "ok_title": "Merci !",
+  "ok_text": "Merci, {name}. Votre avis est bien arrivé chez Daniel.",
+  "ok_plain": "Votre avis est bien arrivé chez Daniel. Merci d'avoir pris le temps.",
+  "example": "Exemple",
+  "list": [
+   {
+    "name": "Susan",
+    "text": "We came to Buenos Aires for the weekend and a friend of ours recommended Daniel. He booked restaurants and organized fun nights for my friends and me. He makes friends quickly and really understands this city that never sleeps. I really recommend him!",
+    "date": "Mai 2026"
+   },
+   {
+    "name": "Michael",
+    "text": "Daniel has every connection and a great way of communicating. Very easy going, very organized and always on time. He worries about everyone in the group and makes sure that everyone is taken care of.",
+    "date": "Mars 2025"
+   }
+  ]
+ },
+ "faq": {
+  "eyebrow": "Questions",
+  "title": "Bon à savoir",
+  "items": [
+   [
+    "Faire une demande est-il payant ?",
+    "Non. Une demande est gratuite et ne vous engage à rien. Vous ne payez qu'après avoir vu les options et dit oui."
+   ],
+   [
+    "Comment payer ?",
+    "À l'avance, avant toute réservation. Daniel vous envoie un lien de paiement sécurisé qui accepte tous les moyens de paiement, ou un paiement en espèces peut être organisé à l'avance."
+   ],
+   [
+    "En combien de temps répondez-vous ?",
+    "Daniel répond personnellement, en général en quelques heures, et reste à un message WhatsApp de vous pendant tout votre séjour."
+   ],
+   [
+    "Pouvez-vous organiser quelque chose à la dernière minute ?",
+    "Souvent, oui. Pour les tables en club, réserver à l'avance vous garantit les meilleurs emplacements, les meilleures offres et le meilleur service, mais nous trouvons toujours une solution à la dernière minute."
+   ],
+   [
+    "Et si mes projets changent ?",
+    "Les conditions d'annulation dépendent du lieu ou du prestataire : nous vous les confirmons avant le paiement."
+   ],
+   [
+    "Quelles langues parlez-vous ?",
+    "L'anglais et l'espagnol."
+   ]
+  ]
+ },
+ "cta": {
+  "title": "Dites-nous ce que vous avez en tête",
+  "text": "Un message suffit. Daniel vous répond avec des options et des prix.",
+  "primary": "Envoyer une demande"
+ }
 }
