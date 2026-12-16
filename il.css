@@ -381,3 +381,11 @@
 @media (prefers-reduced-motion:reduce){.pl-card{animation:none}}
 
 .pl-subs[hidden],.pl-note[hidden],.pl-none[hidden],.pl-card[hidden]{display:none!important}
+
+/* logo intro, Israeli colours: night sky, white letters, sky-blue ring and a little plane */
+.theme-il.intro-on .intro,.intro-on .theme-il .intro{background:radial-gradient(ellipse at 50% 35%,#163a66 0%,var(--navy2) 45%,var(--navy) 100%)}
+.theme-il .intro-ring circle{stroke:var(--sky);filter:drop-shadow(0 0 6px rgba(141,189,235,.7))}
+.theme-il .intro-l1 span{color:#fff}
+.theme-il .intro-rule{background:var(--sky)}
+.theme-il .intro-l2{color:#B9C8D8}
+.theme-il .intro-plane{fill:#fff;filter:drop-shadow(0 0 8px rgba(255,255,255,.8))}
