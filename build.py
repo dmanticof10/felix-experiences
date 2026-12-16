@@ -39,7 +39,7 @@ def load_langs():
             m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
             if not ONLY_LANGS or m.C["lang"] in ONLY_LANGS:
                 langs.append(m.C)
-    langs.sort(key=lambda c: c["lang"] != "en")   # English first
+    langs.sort(key=lambda c: c["lang"] != ("he" if IL else "en"))   # English first (Hebrew first on the Israeli site)
     return langs
 
 def wa(text=None):
@@ -590,7 +590,9 @@ def notfound(x):
 # ---------------- Israeli site (felixexperiences-il): own look, guide, nights out, Shabbat ----------------
 IL = os.environ.get("FELIX_THEME") == "il" or ONLY_LANGS == ["he"]
 if IL:
-    import il_guide as ILG
+    import il_guide as ILG_HE, il_guide_en as ILG_EN
+    IL_MODS = {"he": ILG_HE, "en": ILG_EN}   # Hebrew is the main language of the Israeli site; English is the second
+    ILG = ILG_HE
     PAGE_PATHS["guide"] = "guide/"
 
 def ilic(k, cls="il-ic"):
@@ -777,7 +779,7 @@ def gd_chapter(x, i, ch):
         em = ch["embassy"]
         lines = "".join(f'<div class="gd-emb-line"><span>{e(l)}</span><div class="gd-actions">{tel(disp, num)}{copybtn(disp)}</div></div>' for l, disp, num in em["lines"])
         body.append(f"""<div class="gd-embassy reveal"><div class="gd-emb-head">{ilic('pin', 'il-ic lg')}<div><h3>{e(em['title'])}</h3><a class="gd-place" href="{em['address'][1]}" target="_blank" rel="noopener">{e(em['address'][0])}</a></div></div>
-  {lines}<div class="gd-emb-line"><span>אימייל לחירום</span><div class="gd-actions"><a class="gd-tel" href="mailto:{em['email']}" dir="ltr">{e(em['email'])}</a>{copybtn(em['email'])}</div></div><p class="gd-note">{e(em['note'])}</p></div>""")
+  {lines}<div class="gd-emb-line"><span>{e(g["email_label"])}</span><div class="gd-actions"><a class="gd-tel" href="mailto:{em['email']}" dir="ltr">{e(em['email'])}</a>{copybtn(em['email'])}</div></div><p class="gd-note">{e(em['note'])}</p></div>""")
         body.append(f'<div class="gd-block"><h3 class="gd-sub">{e(ch["phrases_title"])}</h3>{gd_phrases(ch["phrases"])}</div>')
     if ch.get("memory"):
         m = ch["memory"]
@@ -821,6 +823,8 @@ def guide(x):
 
 # ---------------- page shell ----------------
 def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=False):
+    global ILG
+    if IL: ILG = IL_MODS.get(c["lang"], ILG_HE)
     depth = path.count("/")
     x = Ctx(c, depth)
     fx_attr = f" data-fx='{json.dumps(c['fx'], ensure_ascii=False)}'" if c.get("fx") else ""
@@ -934,7 +938,11 @@ with open(os.path.join(OUT, "favicon.svg"), "w") as fh:
 
 LANGS = load_langs()
 if IL:
-    for _c in LANGS: _c["marquee"] = ILG.IL_MARQUEE
+    for _c in LANGS:
+        _c["marquee"] = IL_MODS.get(_c["lang"], ILG_HE).IL_MARQUEE
+        if _c["lang"] == "en":   # English on the Israeli site: show shekels too, and an Israeli example in the review form
+            _c["fx"] = {"to": "ILS", "fallback": 3.27, "fmt": "(≈ ₪{n})", "locale": "en-US"}
+            _c["review"]["from_placeholder"] = "e.g. Tel Aviv, Israel"
 for c in LANGS:
     L = c["lang"]
     shell(c, LANGS, "home", f"{L}/index.html", c["home"]["title"], c["home"]["description"], home, business_ld(c))
