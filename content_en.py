@@ -259,7 +259,7 @@ C["review"] = {
   "which": "Which experience did you join?",
   "rating": "Your rating",
   "text": "Your review", "text_placeholder": "What did you enjoy? Anything we could do better?",
-  "name": "Your first name", "from": "Where are you from?", "from_placeholder": "e.g. Tel Aviv, Israel",
+  "name": "Your first name", "from": "Where are you from?", "from_placeholder": "e.g. London, UK",
   "email": "Email", "email_hint": "Only so Daniel can thank you. Never shown on the site.",
   "consent": "Felix Experiences may show my review on the website, with my first name and where I'm from.",
   "submit": "Send my review", "sending": "Sending…",
@@ -428,3 +428,10 @@ C["nav"] = [n for n in C["nav"] if n[0] != "concierge"]
 C["faq"] = [qa for qa in C["faq"] if qa is not C["faq"][-1]] if len(C["faq"]) == 8 else C["faq"]
 C["faq"][1] = (C["faq"][1][0], 'Yes. Everything is paid in advance, so the ingredients and materials are ready for you. Daniel sends a payment link that accepts any payment method, or cash can be arranged beforehand.')
 C["book"]["pay_text"] = 'In advance, so everything is ready for you: the ingredients and the materials. Daniel sends a secure payment link that accepts any payment method, or cash can be arranged beforehand. We never ask for card details on this site.'
+
+# 16 Dec 2026 review: messages go straight to Daniel, he replies as quickly as possible
+C["cta"]["text"] = "Tell us which evening you would like and how many of you there are. Your message comes straight to Daniel, and he replies as quickly as possible."
+C["footer"]["contact_text"] = "Your messages come straight to Daniel, and he replies as quickly as possible."
+C["book"]["steps"][1] = ("We confirm by WhatsApp", "With a payment link, as quickly as possible.")
+C["book"]["ok_text"] = "Thank you, {name}. Your request has reached Daniel, who will reply personally by email or WhatsApp as quickly as possible."
+C["book"]["thanks_text"] = "Thank you. Your request has reached Daniel, who will reply personally by email or WhatsApp with a payment link, as quickly as possible."

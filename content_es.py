@@ -435,3 +435,10 @@ C["nav"] = [n for n in C["nav"] if n[0] != "concierge"]
 C["faq"] = [qa for qa in C["faq"] if qa is not C["faq"][-1]] if len(C["faq"]) == 8 else C["faq"]
 C["faq"][1] = (C["faq"][1][0], 'Sí. Todo se paga por adelantado, así los ingredientes y los materiales están listos para vos. Daniel te manda un link de pago que acepta cualquier medio de pago, y también se puede coordinar el pago en efectivo antes.')
 C["book"]["pay_text"] = 'Por adelantado, así todo está listo para vos: los ingredientes y los materiales. Daniel te manda un link de pago seguro que acepta cualquier medio de pago, o se puede coordinar el efectivo antes. Nunca te pedimos datos de tarjeta en este sitio.'
+
+# 16 Dec 2026 review: los mensajes le llegan directo a Daniel
+C["cta"]["text"] = "Contanos qué experiencia te gustaría y cuántos van a ser. Tu mensaje le llega directo a Daniel, y te responde lo más rápido posible."
+C["footer"]["contact_text"] = "Tus mensajes le llegan directo a Daniel, y te responde lo más rápido posible."
+C["book"]["steps"][1] = ("Confirmamos por WhatsApp", "Con un link de pago, lo más rápido posible.")
+C["book"]["ok_text"] = "Gracias, {name}. Tu pedido le llegó a Daniel, que te va a responder personalmente por email o WhatsApp lo más rápido posible."
+C["book"]["thanks_text"] = "Gracias. Tu pedido le llegó a Daniel, que te va a responder personalmente por email o WhatsApp con un link de pago, lo más rápido posible."
