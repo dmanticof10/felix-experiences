@@ -267,3 +267,4 @@
 .gd-chip{flex:none}
 .gd-dress .gd-note{margin-top:16px}
 @media (max-width:760px){.gd-sos small{font-size:.78rem}.gd-sos span{font-size:.95rem}}
+@media (max-width:980px){.il-city{display:none}}
