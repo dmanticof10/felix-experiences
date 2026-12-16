@@ -39,7 +39,7 @@ def load_langs():
             m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
             if not ONLY_LANGS or m.C["lang"] in ONLY_LANGS:
                 langs.append(m.C)
-    langs.sort(key=lambda c: c["lang"] != "en")   # English first
+    langs.sort(key=lambda c: c["lang"] != ("he" if IL else "en"))   # English first (Hebrew first on the Israeli site)
     return langs
 
 def wa(text=None):
@@ -590,7 +590,9 @@ def notfound(x):
 # ---------------- Israeli site (felixexperiences-il): own look, guide, nights out, Shabbat ----------------
 IL = os.environ.get("FELIX_THEME") == "il" or ONLY_LANGS == ["he"]
 if IL:
-    import il_guide as ILG
+    import il_guide as ILG_HE, il_guide_en as ILG_EN
+    IL_MODS = {"he": ILG_HE, "en": ILG_EN}   # Hebrew is the main language of the Israeli site; English is the second
+    ILG = ILG_HE
     PAGE_PATHS["guide"] = "guide/"
 
 def ilic(k, cls="il-ic"):
@@ -702,11 +704,13 @@ def il_home(x):
     return f"""
 {il_hero(x)}
 {marquee(x)}
+{il_welcome(x)}
 <section class="sec" id="experiences"><div class="wrap">
   <div class="head reveal"><p class="eyebrow">{e(h['exp_eyebrow'])}</p><h2>{e(h['exp_title'])}</h2><p class="lead">{e(h['exp_text'])}</p></div>
   <div class="flips">{flip_card(x, 'empanada')}{flip_card(x, 'mate')}</div>
 </div></section>
 {il_extras(x)}
+{il_places_teaser(x)}
 {il_teaser(x)}
 {mate_feature(x, 'h')}
 <section class="sec"><div class="wrap story">
@@ -724,7 +728,6 @@ def il_home(x):
   <div class="head reveal"><p class="eyebrow">{e(h['easy_eyebrow'])}</p><h2>{e(h['easy_title'])}</h2></div>
   <ul class="easy">{easy}</ul>
 </div></section>
-{tips_strip(x)}
 {cta(x)}"""
 
 def gd_cards(x, cards):
@@ -777,7 +780,7 @@ def gd_chapter(x, i, ch):
         em = ch["embassy"]
         lines = "".join(f'<div class="gd-emb-line"><span>{e(l)}</span><div class="gd-actions">{tel(disp, num)}{copybtn(disp)}</div></div>' for l, disp, num in em["lines"])
         body.append(f"""<div class="gd-embassy reveal"><div class="gd-emb-head">{ilic('pin', 'il-ic lg')}<div><h3>{e(em['title'])}</h3><a class="gd-place" href="{em['address'][1]}" target="_blank" rel="noopener">{e(em['address'][0])}</a></div></div>
-  {lines}<div class="gd-emb-line"><span>אימייל לחירום</span><div class="gd-actions"><a class="gd-tel" href="mailto:{em['email']}" dir="ltr">{e(em['email'])}</a>{copybtn(em['email'])}</div></div><p class="gd-note">{e(em['note'])}</p></div>""")
+  {lines}<div class="gd-emb-line"><span>{e(g["email_label"])}</span><div class="gd-actions"><a class="gd-tel" href="mailto:{em['email']}" dir="ltr">{e(em['email'])}</a>{copybtn(em['email'])}</div></div><p class="gd-note">{e(em['note'])}</p></div>""")
         body.append(f'<div class="gd-block"><h3 class="gd-sub">{e(ch["phrases_title"])}</h3>{gd_phrases(ch["phrases"])}</div>')
     if ch.get("memory"):
         m = ch["memory"]
@@ -798,6 +801,10 @@ def gd_chapter(x, i, ch):
         body.append(gd_phrases(ch["phrases"]))
     if ch.get("link"):
         body.append(f'<p class="reveal"><a class="text-link" href="{x.url(ch["link"][1])}">{e(ch["link"][0])} {ARROW}</a></p>')
+    if ch["id"] in ("food", "kosher"):
+        t = ILG.PL; key = "kosher" if ch["id"] == "kosher" else ""
+        label = f'{t["teaser"]["button"]}: {t["cats"]["kosher"]}' if key else t["teaser"]["button"]
+        body.append(f'<a class="gd-places-link reveal" href="{x.url("places")}{"#" + key if key else ""}">{ilic("pin")}<span><b>{e(t["nav"])}</b><small>{e(label)}</small></span>{ARROW}</a>')
     return f"""<section class="gd-ch" id="{ch['id']}"><div class="wrap">
   <header class="gd-head reveal"><span class="gd-num">{i + 1:02d}</span><span class="gd-head-ic">{ilic(ch['icon'])}</span><div><h2>{e(ch['title'])}</h2><p class="lead">{e(ch['intro'])}</p></div></header>
   {''.join(body)}
@@ -819,8 +826,111 @@ def guide(x):
 {il_extras(x)}
 {cta(x)}"""
 
+# ---------------- Israeli site: where to eat, welcome block ----------------
+if IL:
+    import il_places_data
+    PAGE_PATHS["places"] = "places/"
+PL_CAT_ICON = {"kosher": "candles", "israeli": "bread", "local": "food", "italian": "food", "world": "map", "casual": "food", "cafe": "mate", "bars": "moon", "far": "car"}
+PL_CAT_ORDER = ["kosher", "israeli", "local", "italian", "world", "casual", "cafe", "bars", "far"]
+
+def pl_card(x, p):
+    t = ILG.PL
+    lang = x.c["lang"]
+    cat = p["cats"][0]
+    catlabel = t["cats"][cat] + (f' · {t["subs"][p["sub"]]}' if p.get("sub") else "")
+    desc = p["en"] if lang == "en" else p["he"]
+    tags = "".join(f"<li>{e(t['tags'][k])}</li>" for k in p["tags"])
+    acts = f'<a class="pl-btn pl-go" href="{e(p["maps"])}" target="_blank" rel="noopener">{ilic("pin", "il-ic sm")}<span>{e(t["nav_btn"])}</span></a>'
+    if p.get("book"):
+        kind, u = p["book"]
+        label = {"wa": t["wa"], "ig": t["ig"]}.get(kind, t["book_btn"])
+        icon = WA_ICON if kind == "wa" else ilic("ig" if kind == "ig" else "ext", "il-ic sm")
+        acts += f'<a class="pl-btn" href="{e(u)}" target="_blank" rel="noopener">{icon}<span>{e(label)}</span></a>'
+    if p.get("phone"):
+        num = "+" + "".join(ch for ch in p["phone"] if ch.isdigit())
+        acts += f'<a class="pl-btn" href="tel:{num}">{ilic("call", "il-ic sm")}<span dir="ltr">{e(p["phone"])}</span></a>'
+        if num.startswith("+549"):
+            acts += f'<a class="pl-btn pl-wa" href="https://wa.me/{num[1:]}" target="_blank" rel="noopener" aria-label="{e(t["wa"])} {e(p["name"])}">{WA_ICON}</a>'
+    cert = f'<p class="pl-cert">{ilic("shield", "il-ic sm")}<span>{e(t["cert"])}: <bdi>{e(p["cert"])}</bdi></span></p>' if p.get("cert") else ""
+    hood = t["hoods"][p["hood"]]
+    q = " ".join([p["name"], p["addr"], desc, hood, catlabel] + [t["tags"][k] for k in p["tags"]] + ([p["cert"]] if p.get("cert") else []))
+    return (f'<article class="pl-card" data-cats="{" ".join(p["cats"])}" data-sub="{p.get("sub") or ""}" data-hood="{p["hood"]}" data-q="{e(q.lower())}">'
+            f'<div class="pl-top"><span class="pl-cat pl-c-{cat}">{e(catlabel)}</span><span class="pl-where">{ilic("pin", "il-ic sm")}{e(hood)}</span></div>'
+            f'<h3 dir="ltr">{e(p["name"])}</h3><p class="pl-desc">{e(desc)}</p>{"<ul class=pl-tags>" + tags + "</ul>" if tags else ""}{cert}'
+            f'<p class="pl-addr" dir="ltr">{e(p["addr"])}</p><div class="pl-actions">{acts}</div></article>')
+
+def places(x):
+    t = ILG.PL
+    P = il_places_data.PLACES
+    counts = {c: sum(1 for p in P if c in p["cats"]) for c in PL_CAT_ORDER}
+    hoods = sorted({p["hood"] for p in P}, key=lambda h: list(t["hoods"]).index(h))
+    nums = [len(P), counts["kosher"], counts["israeli"], len([h for h in hoods if h != "far"])]
+    stats = "".join(f'<li><b data-count="{n}" dir="ltr">{n}</b><span>{e(l)}</span></li>' for n, l in zip(nums, t["stats"]))
+    before = "".join(f'<div class="pl-tip reveal" style="--d:{i % 3}"><span class="gd-card-ic">{ilic(ic)}</span><div><h3>{e(a)}</h3><p>{e(b)}</p></div></div>' for i, (ic, a, b) in enumerate(t["before"]))
+    chips = f'<button class="pl-chip on" type="button" data-cat="all">{e(t["all"])} <i>{len(P)}</i></button>' + "".join(
+        f'<button class="pl-chip" type="button" data-cat="{c}">{ilic(PL_CAT_ICON[c], "il-ic sm")}{e(t["cats"][c])} <i>{counts[c]}</i></button>' for c in PL_CAT_ORDER)
+    subs = f'<button class="pl-sub on" type="button" data-sub="all">{e(t["all"])}</button>' + "".join(
+        f'<button class="pl-sub" type="button" data-sub="{s}">{e(l)} <i>{sum(1 for p in P if p.get("sub") == s)}</i></button>' for s, l in t["subs"].items())
+    hood_opts = f'<option value="all">{e(t["hood_all"])}</option>' + "".join(f'<option value="{h}">{e(t["hoods"][h])}</option>' for h in hoods)
+    cards = "".join(pl_card(x, p) for p in P)
+    return f"""
+<section class="il-hero il-hero-short"><div class="il-hero-bg">{il_flight()}</div><div class="wrap">
+  <p class="eyebrow reveal">{ilic('food', 'il-ic sm')} {e(t['eyebrow'])}</p><h1 data-words>{e(t['h1'])}</h1><p class="lead reveal">{e(t['lead'])}</p>
+  <ul class="il-stats reveal">{stats}</ul>
+</div></section>
+<section class="sec pl-before"><div class="wrap">
+  <h2 class="gd-sub reveal">{e(t['before_title'])}</h2>
+  <div class="pl-tips">{before}</div>
+</div></section>
+<section class="pl-section" id="list">
+  <div class="pl-bar"><div class="wrap">
+    <div class="pl-chips" role="group">{chips}</div>
+    <div class="pl-subs" role="group" hidden>{subs}</div>
+    <div class="pl-row">
+      <label class="pl-search">{ilic('map', 'il-ic sm')}<input type="search" placeholder="{e(t['search'])}" aria-label="{e(t['search'])}"></label>
+      <select class="pl-hood" aria-label="{e(t['hood_all'])}">{hood_opts}</select>
+      <span class="pl-count" aria-live="polite" data-fmt="{e(t['count'])}">{e(t['count'].replace('{n}', str(len(P))))}</span>
+    </div>
+  </div></div>
+  <div class="wrap">
+    <p class="pl-note" data-for="kosher" hidden>{ilic('shield', 'il-ic sm')} {e(t['kosher_note'])}</p>
+    <p class="pl-note" data-for="israeli" hidden>{ilic('alert', 'il-ic sm')} {e(t['israeli_note'])}</p>
+    <div class="pl-grid">{cards}</div>
+    <p class="pl-none" hidden>{e(t['none'])}</p>
+    <div class="pl-foot">
+      <a class="btn btn-ghost" href="{wa(t['ask'])}" target="_blank" rel="noopener">{WA_ICON} {e(t['ask'])}</a>
+      <p class="pl-credit">{e(t['credit'])} <a href="{t['credit_url']}" target="_blank" rel="noopener" dir="ltr">losportenosisrael.com</a></p>
+    </div>
+  </div>
+</section>
+{cta(x)}"""
+
+def il_places_teaser(x):
+    t = ILG.PL; tt = t["teaser"]
+    P = il_places_data.PLACES
+    tiles = "".join(f'<a class="pl-tile reveal" style="--d:{i % 4}" href="{x.url("places")}#{c}" data-spot><span class="il-chip-ic">{ilic(PL_CAT_ICON[c])}</span><b>{e(t["cats"][c])}</b><i dir="ltr">{sum(1 for p in P if c in p["cats"])}</i></a>' for i, c in enumerate(PL_CAT_ORDER[:8]))
+    return f"""<section class="sec pl-teaser"><div class="wrap pl-teaser-grid">
+  <div class="reveal"><p class="eyebrow">{e(tt['eyebrow'])}</p><h2>{e(tt['title'])}</h2><p class="lead">{e(tt['text'])}</p>
+  <div class="btn-row"><a class="btn btn-primary" href="{x.url('places')}">{e(tt['button'])} {ARROW}</a></div></div>
+  <div class="pl-tiles">{tiles}</div>
+</div></section>"""
+
+def il_welcome(x):
+    w = ILG.IL_WELCOME
+    pills = "".join(f'<a class="il-pillar reveal" style="--d:{i}" href="{x.url(k)}{h}" data-spot><span class="il-chip-ic">{ilic(ic)}</span><b>{e(a)}</b><span>{e(b)}</span></a>' for i, (ic, a, b, k, h) in enumerate(w["pillars"]))
+    return f"""<section class="sec il-welcome"><div class="wrap">
+  <div class="il-welcome-card reveal">
+    <div class="il-welcome-mark" aria-hidden="true">“</div>
+    <div><p class="eyebrow">{e(w['eyebrow'])}</p><h2>{e(w['title'])}</h2><p class="lead">{e(w['text'])}</p>
+    <p class="il-sign"><b>{e(w['sign'])}</b><span>{e(w['role'])}</span></p></div>
+  </div>
+  <div class="il-pillars">{pills}</div>
+</div></section>"""
+
 # ---------------- page shell ----------------
 def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=False):
+    global ILG
+    if IL: ILG = IL_MODS.get(c["lang"], ILG_HE)
     depth = path.count("/")
     x = Ctx(c, depth)
     fx_attr = f" data-fx='{json.dumps(c['fx'], ensure_ascii=False)}'" if c.get("fx") else ""
@@ -828,12 +938,12 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
     canonical = SITE_URL + "/" + path.replace("index.html", "")
     navlist = c["nav"]
     if IL:
-        navlist = [n for n in navlist if n[0] in ("home", "experiences")] + [("guide", ILG.IL_NAV_LABEL)] + [n for n in navlist if n[0] not in ("home", "experiences")]
+        navlist = [n for n in navlist if n[0] in ("home", "experiences")] + [("places", ILG.PL["nav"]), ("guide", ILG.IL_NAV_LABEL)] + [n for n in navlist if n[0] not in ("home", "experiences", "tips")]
     nav = "".join(f'<a href="{x.url(k)}"{" aria-current=page" if k == key else ""}>{e(l)}</a>' for k, l in navlist)
     il_css = f'<link rel="stylesheet" href="{x.url("assets/il.css")}">' if IL else ""
     il_js = f'<script src="{x.url("assets/il.js")}" defer></script>' if IL else ""
     il_body = " theme-il" if IL else ""
-    il_foot = f'<li><a href="{x.url("guide")}">{e(ILG.IL_NAV_LABEL)}</a></li>' if IL else ""
+    il_foot = f'<li><a href="{x.url("guide")}">{e(ILG.IL_NAV_LABEL)}</a></li><li><a href="{x.url("places")}">{e(ILG.PL["nav"])}</a></li>' if IL else ""
     alts = "".join(f'<link rel="alternate" hreflang="{l["lang"]}" href="{SITE_URL}/{l["lang"]}/{PAGE_PATHS.get(key, "")}">' for l in langs) if key in PAGE_PATHS else ""
     if alts:
         alts += f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/{langs[0]['lang']}/{PAGE_PATHS.get(key, "")}">'
@@ -934,7 +1044,11 @@ with open(os.path.join(OUT, "favicon.svg"), "w") as fh:
 
 LANGS = load_langs()
 if IL:
-    for _c in LANGS: _c["marquee"] = ILG.IL_MARQUEE
+    for _c in LANGS:
+        _c["marquee"] = IL_MODS.get(_c["lang"], ILG_HE).IL_MARQUEE
+        if _c["lang"] == "en":   # English on the Israeli site: show shekels too, and an Israeli example in the review form
+            _c["fx"] = {"to": "ILS", "fallback": 3.27, "fmt": "(≈ ₪{n})", "locale": "en-US"}
+            _c["review"]["from_placeholder"] = "e.g. Tel Aviv, Israel"
 for c in LANGS:
     L = c["lang"]
     shell(c, LANGS, "home", f"{L}/index.html", c["home"]["title"], c["home"]["description"], home, business_ld(c))
@@ -946,6 +1060,8 @@ for c in LANGS:
     shell(c, LANGS, "tips", f"{L}/tips/index.html", c["tips"]["title"], c["tips"]["description"], tips)
     if IL:
         shell(c, LANGS, "guide", f"{L}/guide/index.html", ILG.G["title"], ILG.G["description"], guide)
+        _m = IL_MODS.get(L, ILG_HE)
+        shell(c, LANGS, "places", f"{L}/places/index.html", _m.PL["title"], _m.PL["description"], places)
     shell(c, LANGS, "review_thanks", f"{L}/review/thanks/index.html", c["review"]["ok_title"] + " · Felix Experiences", c["review"]["ok_plain"], review_thanks, noindex=True)
 EN = LANGS[0]
 shell(EN, LANGS, "404", "404.html", EN["notfound"]["title"] + " · Felix Experiences", EN["notfound"]["text"], notfound, noindex=True)
