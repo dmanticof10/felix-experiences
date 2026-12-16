@@ -683,3 +683,31 @@ body.page-concierge{background:var(--lux-bg);color:var(--lux-text)}
 .lux-note p{color:#D8CFC2;margin:0}
 .lux-note-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;flex:none;color:var(--gold-l);background:rgba(201,164,92,.12)}
 .lux-note-ic .svc-ic{width:26px;height:26px}
+
+/* ---------- logo intro: home page, once per visit ---------- */
+.intro{display:none}
+.intro-on .intro{display:grid;place-items:center;position:fixed;inset:0;z-index:1000;background:radial-gradient(ellipse at 50% 40%,var(--bone) 0%,var(--sand) 100%);animation:intro-out .75s cubic-bezier(.6,0,.3,1) 2.25s forwards}
+.intro-in{position:relative;width:min(70vw,320px);aspect-ratio:1;display:grid;place-items:center;animation:intro-zoom .75s cubic-bezier(.6,0,.3,1) 2.25s forwards}
+.intro-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.intro-ring circle{fill:none;stroke:var(--terra);stroke-width:1.1;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:intro-draw 1.5s .15s cubic-bezier(.65,0,.35,1) forwards}
+.intro-orbit{position:absolute;inset:0;animation:intro-orbit 1.5s .15s cubic-bezier(.65,0,.35,1) forwards}
+.intro-spark,.intro-plane{position:absolute;left:50%;top:0;translate:-50% -50%;opacity:0;animation:intro-lead 1.5s .15s linear forwards}
+.intro-spark{width:9px;height:9px;border-radius:50%;background:var(--terra);box-shadow:0 0 14px 4px rgba(196,98,45,.55)}
+.intro-plane{width:22px;height:22px;fill:var(--terra);rotate:90deg}
+.intro-logo{display:flex;flex-direction:column;align-items:center;line-height:1;direction:ltr}
+.intro-l1 span{display:inline-block;font:400 clamp(3.4rem,13vw,5.4rem)/1 "Fraunces",Georgia,serif;color:var(--terra);opacity:0;transform:translateY(.4em);filter:blur(8px);animation:intro-letter .8s var(--ease) forwards;animation-delay:calc(.3s + var(--i) * 90ms)}
+.intro-rule{display:block;width:0;height:1px;background:var(--terra-light);margin:14px auto 12px;animation:intro-rule .7s .95s var(--ease) forwards}
+.intro-l2{font:500 .78rem/1 "Inter",sans-serif;text-transform:uppercase;letter-spacing:.9em;padding-left:.9em;color:var(--ink-muted);opacity:0;animation:intro-l2 1s 1.05s var(--ease) forwards}
+@keyframes intro-draw{to{stroke-dashoffset:0}}
+@keyframes intro-orbit{to{transform:rotate(360deg)}}
+@keyframes intro-lead{0%{opacity:0}8%{opacity:1}85%{opacity:1}100%{opacity:0}}
+@keyframes intro-letter{to{opacity:1;transform:none;filter:none}}
+@keyframes intro-rule{to{width:72%}}
+@keyframes intro-l2{to{opacity:1;letter-spacing:.34em;padding-left:.34em}}
+@keyframes intro-out{to{opacity:0;visibility:hidden}}
+@keyframes intro-zoom{to{transform:scale(1.12);filter:blur(2px)}}
+.intro-on [data-words] .w{animation-delay:calc(var(--i) * 70ms + 2.45s)}
+.intro-on .intro.skip{animation:intro-out .35s ease forwards}
+.intro-on .intro.skip .intro-in{animation:intro-zoom .35s ease forwards}
+.intro-skipped [data-words] .w{animation-delay:calc(var(--i) * 70ms + .2s)}
+@media (prefers-reduced-motion:reduce){.intro-on .intro{display:none}}

@@ -927,6 +927,23 @@ def il_welcome(x):
   <div class="il-pillars">{pills}</div>
 </div></section>"""
 
+# ---------------- logo intro (home page only, once per visit, skipped with reduced motion) ----------------
+def intro_bits(key):
+    if key != "home":
+        return "", ""
+    head = ("\n<script>try{var q=/[?&]intro\\b/.test(location.search);if(q||(!sessionStorage.getItem('felix-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches))"
+            "{document.documentElement.classList.add('intro-on');sessionStorage.setItem('felix-intro','1')}}catch(e){}</script>")
+    letters = "".join(f'<span style="--i:{i}">{ch}</span>' for i, ch in enumerate("Felix"))
+    lead = ('<svg class="intro-plane" viewBox="0 0 24 24"><path d="M21 15.5 13.5 11V5.5a1.5 1.5 0 0 0-3 0V11L3 15.5V17l7.5-2.2V19l-2 1.5V21l3.5-1 3.5 1v-.5l-2-1.5v-4.2L21 17Z"/></svg>'
+            if IL else '<span class="intro-spark"></span>')
+    html_ = f"""
+<div class="intro" aria-hidden="true"><div class="intro-in">
+  <svg class="intro-ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" pathLength="1"/></svg>
+  <div class="intro-orbit">{lead}</div>
+  <div class="intro-logo" dir="ltr"><span class="intro-l1">{letters}</span><span class="intro-rule"></span><span class="intro-l2">Experiences</span></div>
+</div></div>"""
+    return head, html_
+
 # ---------------- page shell ----------------
 def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=False):
     global ILG
@@ -943,6 +960,7 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
     il_css = f'<link rel="stylesheet" href="{x.url("assets/il.css")}">' if IL else ""
     il_js = f'<script src="{x.url("assets/il.js")}" defer></script>' if IL else ""
     il_body = " theme-il" if IL else ""
+    intro_head, intro_html = intro_bits(key)
     il_foot = f'<li><a href="{x.url("guide")}">{e(ILG.IL_NAV_LABEL)}</a></li><li><a href="{x.url("places")}">{e(ILG.PL["nav"])}</a></li>' if IL else ""
     alts = "".join(f'<link rel="alternate" hreflang="{l["lang"]}" href="{SITE_URL}/{l["lang"]}/{PAGE_PATHS.get(key, "")}">' for l in langs) if key in PAGE_PATHS else ""
     if alts:
@@ -979,9 +997,9 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
 <link rel="preconnect" href="https://felixexperiences.netlify.app"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{fonts}" rel="stylesheet">
 <link rel="stylesheet" href="{x.url('assets/site.css')}">{il_css}
-<script>document.documentElement.classList.replace('no-js','js')</script>
+<script>document.documentElement.classList.replace('no-js','js')</script>{intro_head}
 {extra_head}{flag}</head>
-<body class="page-{key}{il_body}">
+<body class="page-{key}{il_body}">{intro_html}
 <div class="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">{e(c['skip'])}</a>
 <header class="site-header">
