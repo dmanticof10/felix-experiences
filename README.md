@@ -17,3 +17,5 @@ Changes on any other branch get their own preview link first, so they can be che
 ## Settings
 - Contact email shown on the site: set `FELIX_EMAIL` in Netlify (Site configuration → Environment variables). Leave it empty to hide the email.
 - Booking requests arrive through Netlify Forms (form name: `booking`).
+
+- 16 Dec 2026: logo intro on the Felix Experiences home pages (once per visit, tap to skip).
