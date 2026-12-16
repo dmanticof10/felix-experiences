@@ -27,7 +27,7 @@ IG = "dannymantic"
 
 e = html.escape
 import hashlib
-ASSET_VERSION = hashlib.sha1(b"".join(open(os.path.join(HERE, f), "rb").read() for f in ("site.css", "site.js", "mate3d.js") if os.path.exists(os.path.join(HERE, f)))).hexdigest()[:10]
+ASSET_VERSION = hashlib.sha1(b"".join(open(os.path.join(HERE, f), "rb").read() for f in ("site.css", "site.js", "mate3d.js") + (("il.css", "il.js") if (os.environ.get("FELIX_THEME") == "il" or ONLY_LANGS == ["he"]) else ()) if os.path.exists(os.path.join(HERE, f)))).hexdigest()[:10]
 PAGE_PATHS = {"home": "", "experiences": "experiences/", "about": "about/", "book": "book/", "review": "review/", "tips": "tips/"}
 
 def load_langs():
@@ -214,6 +214,7 @@ def night_feature(x):
 </div></section>"""
 
 def home(x):
+    if IL: return il_home(x)
     h = x.c["home"]
     trust = "".join(f"<li>{e(t)}</li>" for t in h["trust"])
     note = f'<span class="qnote">{e(h["quote_note"])}</span>' if h.get("quote_note") else ""
@@ -462,7 +463,7 @@ def experiences(x):
 </div></section>
 {exp_section(x, 'empanada', fold_visual)}
 <div class="divider"></div>
-{exp_section(x, 'mate', mate_visual)}
+{exp_section(x, 'mate', mate_visual)}{(chr(10) + il_extras(x)) if IL else ""}
 {cta(x)}"""
 
 def about(x):
@@ -586,6 +587,238 @@ def notfound(x):
     return f"""<section class="hero short"><div class="wrap narrow center-text"><p class="eyebrow">{e(n['eyebrow'])}</p><h1>{e(n['title'])}</h1><p class="lead">{e(n['text'])}</p>
 <div class="btn-row center"><a class="btn btn-primary" href="/{x.c['lang']}/">{e(n['home'])}</a></div></div></section>"""
 
+# ---------------- Israeli site (felixexperiences-il): own look, guide, nights out, Shabbat ----------------
+IL = os.environ.get("FELIX_THEME") == "il" or ONLY_LANGS == ["he"]
+if IL:
+    import il_guide as ILG
+    PAGE_PATHS["guide"] = "guide/"
+
+def ilic(k, cls="il-ic"):
+    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{ILG.ICONS[k]}</svg>'
+
+def tel(display, number, cls="gd-tel"):
+    return f'<a class="{cls}" href="tel:{number}" dir="ltr">{ilic("call", "il-ic sm")}<span>{e(display)}</span></a>'
+
+def copybtn(value):
+    g = ILG.G
+    return f'<button class="gd-copy" type="button" data-copy="{e(value)}" data-done="{e(g["copied"])}" aria-label="{e(g["copy"])} {e(value)}">{ilic("copy", "il-ic sm")}<span>{e(g["copy"])}</span></button>'
+
+def il_flight():
+    import random
+    rnd = random.Random(7)
+    stars = "".join(f'<circle class="tw" cx="{rnd.randint(0, 1000)}" cy="{rnd.randint(0, 600)}" r="{rnd.choice((0.8, 1.1, 1.5, 2))}" style="animation-delay:{rnd.random() * 4:.2f}s"/>' for _ in range(90))
+    grid = "".join(f'<path d="M-50 {y} Q500 {y - 90} 1050 {y}"/>' for y in range(120, 620, 80)) + "".join(f'<path d="M{x} -40 Q{x + (x - 500) * .35:.0f} 300 {x} 640"/>' for x in range(100, 1000, 160))
+    h = ILG.IL_HERO
+    return f"""<svg class="il-flight" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><radialGradient id="ilg1" cx="80%" cy="15%" r="60%"><stop offset="0" stop-color="#3B7FCC" stop-opacity=".45"/><stop offset="1" stop-color="#3B7FCC" stop-opacity="0"/></radialGradient>
+  <radialGradient id="ilg2" cx="10%" cy="95%" r="55%"><stop offset="0" stop-color="#8DBDEB" stop-opacity=".22"/><stop offset="1" stop-color="#8DBDEB" stop-opacity="0"/></radialGradient>
+  <linearGradient id="ilroute" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#8DBDEB"/></linearGradient></defs>
+  <rect width="1000" height="600" fill="url(#ilg1)"/><rect width="1000" height="600" fill="url(#ilg2)"/>
+  <g class="il-grid" fill="none">{grid}</g>
+  <g class="il-stars" fill="#fff">{stars}</g>
+  <path id="ilpath" d="M935 62 C 700 -70, 150 20, 75 545" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+  <path class="il-route" d="M935 62 C 700 -70, 150 20, 75 545" pathLength="1" fill="none" stroke="url(#ilroute)" stroke-width="2.5" stroke-linecap="round"/>
+  <g class="il-pin" transform="translate(935 62)"><circle class="il-pulse" r="10"/><circle r="5.5" fill="#fff"/></g>
+  <g class="il-pin" transform="translate(75 545)"><circle class="il-pulse" r="10" style="animation-delay:1.2s"/><circle r="5.5" fill="#8DBDEB"/></g>
+  <text x="935" y="100" class="il-city" text-anchor="middle">{e(h['from'])}</text>
+  <text x="120" y="585" class="il-city" text-anchor="middle">{e(h['to'])}</text>
+  <g class="il-plane"><g transform="rotate(90) translate(-12 -12)"><path d="{ILG.ICONS['plane'].split('d="')[1].split('"')[0]}" fill="#fff"/></g>
+    <animateMotion dur="11s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;.82;1" calcMode="spline" keySplines=".45 0 .4 1;0 0 1 1"><mpath href="#ilpath"/></animateMotion></g>
+</svg>"""
+
+def il_hero(x):
+    h = ILG.IL_HERO; hp = x.c["home"]["hero_photo"]
+    stats = "".join(f'<li><b{" data-count=" + chr(39) + v + chr(39) if count else ""} dir="ltr">{e(f"{int(v):,}" if count else v)}</b><span>{e(l)}</span></li>' for v, l, count in h["stats"])
+    return f"""<section class="il-hero">
+  <div class="il-hero-bg" data-parallax="0.15">{il_flight()}</div>
+  <div class="wrap il-hero-grid">
+    <div class="il-hero-text">
+      <p class="eyebrow reveal">{ilic('plane', 'il-ic sm')} {e(h['eyebrow'])}</p>
+      <h1 data-words>{e(h['h1'])}</h1>
+      <p class="lead reveal">{e(h['lead'])}</p>
+      <div class="btn-row reveal"><a class="btn btn-primary magnetic" href="{x.url('book')}">{e(h['book'])}</a><a class="btn btn-glass" href="{x.url('guide')}">{e(h['guide'])} {ARROW}</a></div>
+      <ul class="il-stats reveal">{stats}</ul>
+    </div>
+    <div class="il-hero-media reveal">
+      <div class="il-polaroid" data-tilt>{x.img(hp[0], h['photo_alt'], eager=True, sizes="(max-width: 820px) 86vw, 38vw")}<span class="il-polaroid-tag">{e(h['photo_tag'])}</span></div>
+      <div class="il-clocks" data-clocks>
+        <div><span>{e(h['clock_il'])}</span><b data-tz="Asia/Jerusalem" dir="ltr">--:--</b></div>
+        <div><span>{e(h['clock_ba'])}</span><b data-tz="America/Argentina/Buenos_Aires" dir="ltr">--:--</b></div>
+        <div class="il-diff"><span>{e(h['diff'])}</span><b><i data-tzdiff>5</i> {e(h['hours'])}</b></div>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+def il_extras(x):
+    t = ILG.IL_EXTRAS
+    def card(n, cls):
+        pts = "".join(f"<li>{e(p)}</li>" for p in n["points"])
+        dress = f'<a class="text-link il-dress-link" href="{x.url("guide")}#dress">{e(n["dress"])} {ARROW}</a>' if n.get("dress") else ""
+        return f"""<article class="il-night {cls} reveal" data-spot>
+  <div class="il-night-art" aria-hidden="true"><span></span><span></span><span></span></div>
+  <p class="il-tag">{e(n['tag'])}</p><h3>{e(n['title'])}</h3><p>{e(n['text'])}</p><ul class="il-points">{pts}</ul>{dress}
+  <a class="btn btn-light" href="{wa(n['wa'])}" target="_blank" rel="noopener">{WA_ICON} {e(t['ask'])}</a>
+</article>"""
+    nights = "".join(card(n, "il-" + n["key"]) for n in t["nights"])
+    s = t["shabbat"]
+    spts = "".join(f"<li>{e(p)}</li>" for p in s["points"])
+    return f"""<section class="il-nights" id="nights"><div class="wrap">
+  <div class="head reveal"><p class="eyebrow">{e(t['eyebrow'])}</p><h2>{e(t['title'])}</h2><p class="lead">{e(t['text'])}</p></div>
+  <div class="il-night-grid">{nights}</div>
+  <p class="il-fine reveal">{e(t['note'])} · {e(t['age'])}</p>
+</div></section>
+<section class="sec il-shabbat-sec" id="shabbat"><div class="wrap">
+  <article class="il-shabbat reveal" data-spot>
+    <div class="il-candles" aria-hidden="true"><span class="flame"></span><span class="flame"></span></div>
+    <div><p class="eyebrow">{e(s['tag'])}</p><h2>{e(s['title'])}</h2><p class="lead">{e(s['text'])}</p><ul class="il-points">{spts}</ul>
+    <div class="btn-row"><a class="btn btn-primary" href="{wa(s['wa'])}" target="_blank" rel="noopener">{WA_ICON} {e(t['ask'])}</a></div></div>
+  </article>
+</div></section>"""
+
+def il_teaser(x):
+    t = ILG.IL_TEASER
+    cards = "".join(f'<a class="il-chip-card reveal" style="--d:{i % 4}" href="{x.url("guide")}#{ch["id"]}" data-spot><span class="il-chip-ic">{ilic(ch["icon"])}</span><b>{e(ch["nav"])}</b><span class="il-chip-arrow">{ARROW}</span></a>' for i, ch in enumerate(ILG.C))
+    hl = next(c for c in ILG.C if c["id"] == "health")
+    sos = "".join(f'<a class="il-sos-tile" href="tel:{n}"><b dir="ltr">{e(num)}</b><span>{e(lbl)}</span></a>' for num, lbl, _, n in hl["sos"])
+    emb = hl["embassy"]["lines"][0]
+    sos += f'<a class="il-sos-tile wide" href="tel:{emb[2]}"><b dir="ltr">{e(emb[1])}</b><span>{e(hl["embassy"]["title"])}</span></a>'
+    f = next(c for c in ILG.C if c["id"] == "landing")["feature"]
+    return f"""<section class="sec il-teaser"><div class="wrap">
+  <div class="head reveal"><p class="eyebrow">{e(t['eyebrow'])}</p><h2>{e(t['title'])}</h2><p class="lead">{e(t['text'])}</p></div>
+  <div class="il-teaser-grid">
+    <a class="il-esim-card reveal" href="{x.url('guide')}#landing" data-spot><span class="il-badge">{e(f['badge'])}</span>{ilic('esim', 'il-ic xl')}<h3>{e(f['title'])}</h3><p>{e(f['text'])}</p><span class="text-link">{e(t['button'])} {ARROW}</span></a>
+    <div class="il-chips">{cards}</div>
+  </div>
+  <div class="il-sos reveal"><p class="il-sos-title">{ilic('health', 'il-ic sm')} {e(t['sos_title'])}</p><div class="il-sos-row">{sos}</div></div>
+  <div class="btn-row center reveal"><a class="btn btn-primary" href="{x.url('guide')}">{e(t['button'])} {ARROW}</a></div>
+</div></section>"""
+
+def il_home(x):
+    h = x.c["home"]
+    note = f'<span class="qnote">{e(h["quote_note"])}</span>' if h.get("quote_note") else ""
+    quotes = "".join(f'<figure class="quote reveal"><span class="qmark" aria-hidden="true">“</span><blockquote>{e(q)}</blockquote><figcaption><b dir="auto">{e(n)}</b><span>{e(w)}</span>{note}</figcaption></figure>' for q, n, w in h["quotes"])
+    easy = "".join(f'<li class="reveal"><span class="icon" aria-hidden="true">{ICONS[i]}</span><h3>{e(t)}</h3><p>{e(p)}</p></li>' for i, (t, p) in enumerate(h["easy"]))
+    return f"""
+{il_hero(x)}
+{marquee(x)}
+<section class="sec" id="experiences"><div class="wrap">
+  <div class="head reveal"><p class="eyebrow">{e(h['exp_eyebrow'])}</p><h2>{e(h['exp_title'])}</h2><p class="lead">{e(h['exp_text'])}</p></div>
+  <div class="flips">{flip_card(x, 'empanada')}{flip_card(x, 'mate')}</div>
+</div></section>
+{il_extras(x)}
+{il_teaser(x)}
+{mate_feature(x, 'h')}
+<section class="sec"><div class="wrap story">
+  <div class="photo tall zoom reveal" data-parallax="-0.08">{x.img(*h['story_photo'])}</div>
+  <div class="reveal"><p class="eyebrow">{e(h['story_eyebrow'])}</p><h2>{e(h['story_title'])}</h2><p class="lead">{e(h['story_text'])}</p>
+  <blockquote class="pull">{e(h['story_quote'])}<cite>{e(h['story_sign'])}</cite></blockquote>
+  <a class="text-link" href="{x.url('about')}">{e(h['story_link'])} {ARROW}</a></div>
+</div></section>
+<section class="sec tint"><div class="wrap">
+  <div class="head reveal"><p class="eyebrow">{e(h['guests_eyebrow'])}</p><h2>{e(h['guests_title'])}</h2></div>
+  <div class="quotes">{quotes}</div>
+  <div class="review-cta reveal"><p>{e(x.c['review']['home_text'])}</p><a class="btn btn-ghost" href="{x.url('review')}">{STAR_IC} {e(x.c['review']['home_button'])}</a></div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <div class="head reveal"><p class="eyebrow">{e(h['easy_eyebrow'])}</p><h2>{e(h['easy_title'])}</h2></div>
+  <ul class="easy">{easy}</ul>
+</div></section>
+{tips_strip(x)}
+{cta(x)}"""
+
+def gd_cards(x, cards):
+    out = []
+    for i, c in enumerate(cards):
+        extra = ""
+        if c.get("place"):
+            extra += f'<a class="gd-place" href="{c["place"][1]}" target="_blank" rel="noopener" dir="ltr">{ilic("pin", "il-ic sm")}<span>{e(c["place"][0])}</span></a>'
+        if c.get("phone"):
+            extra += tel(*c["phone"])
+        out.append(f'<article class="gd-card reveal" style="--d:{i % 3}" data-spot><span class="gd-card-ic">{ilic(c["icon"])}</span><h3>{e(c["title"])}</h3><p>{e(c["text"])}</p>{"<div class=gd-links>" + extra + "</div>" if extra else ""}</article>')
+    return f'<div class="gd-cards">{"".join(out)}</div>'
+
+def gd_phrases(rows):
+    return '<div class="gd-phrases">' + "".join(f'<div class="gd-phrase reveal" style="--d:{i % 3}"><b lang="es" dir="ltr">{e(es)}</b><span class="gd-say">{e(say)}</span><span class="gd-mean">{e(mean)}</span></div>' for i, (es, say, mean) in enumerate(rows)) + '</div>'
+
+def gd_chapter(x, i, ch):
+    g = ILG.G
+    body = []
+    if ch.get("feature"):
+        f = ch["feature"]
+        steps = "".join(f"<li>{e(s)}</li>" for s in f["steps"])
+        body.append(f"""<div class="gd-feature reveal"><div class="gd-feature-in">
+  <div><span class="il-badge">{e(f['badge'])}</span><h3>{e(f['title'])}</h3><p class="lead">{e(f['text'])}</p>
+  <a class="btn btn-primary" href="{f['url']}" target="_blank" rel="noopener">{e(f['button'])} {ilic('ext', 'il-ic sm')}</a></div>
+  <div><ol class="gd-steps">{steps}</ol><p class="gd-note">{e(f['note'])}</p></div>
+</div></div>""")
+    if ch.get("sos"):
+        tiles = "".join(f'<a class="gd-sos reveal" style="--d:{k}" href="tel:{n}"><b dir="ltr">{e(num)}</b><span>{e(lbl)}</span><small>{e(sub)}</small></a>' for k, (num, lbl, sub, n) in enumerate(ch["sos"]))
+        body.append(f'<div class="gd-sos-row">{tiles}</div>')
+        ins = ch["insurance"]
+        body.append(f'<div class="gd-callout reveal">{ilic("shield", "il-ic lg")}<div><h3>{e(ins["title"])}</h3><p>{e(ins["text"])}</p></div></div>')
+    if ch.get("cards"):
+        body.append(gd_cards(x, ch["cards"]))
+    if ch.get("contacts"):
+        rows = "".join(f'<div class="gd-contact reveal"><div><h3>{e(n)}</h3><p>{e(d)}</p></div><div class="gd-actions">{tel(disp, num)}{f"<a class=gd-wa href={wa_link(num)} target=_blank rel=noopener>{WA_ICON}<span>{e(g[chr(119)+chr(97)])}</span></a>" if is_wa else ""}{copybtn(disp)}</div></div>' for n, d, disp, num, is_wa in ch["contacts"])
+        body.append(f'<div class="gd-contact-list">{rows}</div>')
+    if ch.get("dress"):
+        d = ch["dress"]
+        yes = "".join(f"<li>{e(v)}</li>" for v in d["yes"]); no = "".join(f"<li>{e(v)}</li>" for v in d["no"])
+        body.append(f"""<div class="gd-dress reveal" id="{d['id']}"><div class="gd-dress-head">{ilic('moon', 'il-ic lg')}<div><h3>{e(d['title'])}</h3><p>{e(d['text'])}</p></div></div>
+  <div class="gd-dress-cols"><ul class="gd-yes">{yes}</ul><ul class="gd-no">{no}</ul></div><p class="gd-note">{e(d['note'])}</p></div>""")
+    if ch.get("hospitals"):
+        hs = "".join(f'<div class="gd-place-row reveal"><div><h4 dir="ltr">{e(n)}</h4><p>{e(he)} · <span dir="ltr">{e(addr)}</span></p></div><div class="gd-actions"><a class="gd-map" href="{ILG.maps(n + " " + addr + " Buenos Aires")}" target="_blank" rel="noopener">{ilic("pin", "il-ic sm")}<span>{e(g["map"])}</span></a>{tel(disp, num) if num else ""}</div></div>' for n, he, addr, disp, num in ch["hospitals"])
+        body.append(f'<div class="gd-block"><h3 class="gd-sub">{e(ch["hospitals_title"])}</h3>{hs}</div>')
+        ds = "".join(f'<div class="gd-place-row reveal"><div><h4 dir="ltr">{e(n)}</h4><p dir="auto">{e(addr)}</p></div><div class="gd-actions"><a class="gd-map" href="{ILG.maps(n + " Buenos Aires")}" target="_blank" rel="noopener">{ilic("pin", "il-ic sm")}<span>{e(g["map"])}</span></a>{tel(disp, num) if num else ""}</div></div>' for n, addr, disp, num in ch["dental"])
+        ph = ch["pharmacy"]
+        body.append(f'<div class="gd-block"><h3 class="gd-sub">{e(ch["dental_title"])}</h3><p class="gd-sub-text">{e(ch["dental_text"])}</p>{ds}</div>')
+        body.append(f'<div class="gd-mini reveal">{ilic("health", "il-ic")}<div><h4>{e(ph["title"])}</h4><p>{e(ph["text"])}</p></div></div>')
+        em = ch["embassy"]
+        lines = "".join(f'<div class="gd-emb-line"><span>{e(l)}</span><div class="gd-actions">{tel(disp, num)}{copybtn(disp)}</div></div>' for l, disp, num in em["lines"])
+        body.append(f"""<div class="gd-embassy reveal"><div class="gd-emb-head">{ilic('pin', 'il-ic lg')}<div><h3>{e(em['title'])}</h3><a class="gd-place" href="{em['address'][1]}" target="_blank" rel="noopener">{e(em['address'][0])}</a></div></div>
+  {lines}<div class="gd-emb-line"><span>אימייל לחירום</span><div class="gd-actions"><a class="gd-tel" href="mailto:{em['email']}" dir="ltr">{e(em['email'])}</a>{copybtn(em['email'])}</div></div><p class="gd-note">{e(em['note'])}</p></div>""")
+        body.append(f'<div class="gd-block"><h3 class="gd-sub">{e(ch["phrases_title"])}</h3>{gd_phrases(ch["phrases"])}</div>')
+    if ch.get("memory"):
+        m = ch["memory"]
+        items = "".join(f'<a class="gd-memory-item reveal" href="{u}" target="_blank" rel="noopener"><span class="gd-flame" aria-hidden="true"></span><div><h4>{e(t)}</h4><p dir="auto">{e(d)}</p></div></a>' for t, d, u in m["items"])
+        body.append(f'<div class="gd-block"><h3 class="gd-sub">{e(m["title"])}</h3><div class="gd-memory">{items}</div></div>')
+    if ch.get("barber"):
+        b = ch["barber"]
+        chips = "".join(f"<li>{e(s)}</li>" for s in b["services"])
+        body.append(f"""<div class="gd-barber reveal" data-spot><div class="gd-pole" aria-hidden="true"><span></span></div>
+  <div><p class="il-tag">{e(b['where'])}</p><h3 dir="ltr">{e(b['name'])}</h3><p>{e(b['text'])}</p><ul class="gd-chips">{chips}</ul>
+  <div class="btn-row"><a class="btn btn-primary" href="{b['site']}" target="_blank" rel="noopener">{e(g['site'])} {ilic('ext', 'il-ic sm')}</a>
+  <a class="btn btn-ghost" href="https://wa.me/{b['wa'][1]}" target="_blank" rel="noopener">{WA_ICON} <span dir="ltr">{e(b['wa'][0])}</span></a>
+  <a class="btn btn-ghost" href="https://instagram.com/{b['ig']}" target="_blank" rel="noopener">{ilic('ig', 'il-ic sm')} <span dir="ltr">@{e(b['ig'])}</span></a>
+  <a class="btn btn-ghost" href="{b['map']}" target="_blank" rel="noopener">{ilic('pin', 'il-ic sm')} {e(g['map'])}</a></div></div></div>""")
+    if ch.get("rules"):
+        rs = "".join(f'<div class="gd-rule reveal"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in ch["rules"])
+        body.append(f'<div class="gd-rules">{rs}</div>')
+        body.append(gd_phrases(ch["phrases"]))
+    if ch.get("link"):
+        body.append(f'<p class="reveal"><a class="text-link" href="{x.url(ch["link"][1])}">{e(ch["link"][0])} {ARROW}</a></p>')
+    return f"""<section class="gd-ch" id="{ch['id']}"><div class="wrap">
+  <header class="gd-head reveal"><span class="gd-num">{i + 1:02d}</span><span class="gd-head-ic">{ilic(ch['icon'])}</span><div><h2>{e(ch['title'])}</h2><p class="lead">{e(ch['intro'])}</p></div></header>
+  {''.join(body)}
+</div></section>"""
+
+def wa_link(number):
+    return "https://wa.me/" + number.lstrip("+")
+
+def guide(x):
+    g = ILG.G
+    chips = "".join(f'<a class="gd-chip" href="#{ch["id"]}" data-target="{ch["id"]}">{ilic(ch["icon"], "il-ic sm")}<span>{e(ch["nav"])}</span></a>' for ch in ILG.C)
+    chapters = "".join(gd_chapter(x, i, ch) for i, ch in enumerate(ILG.C))
+    return f"""
+<section class="il-hero il-hero-short"><div class="il-hero-bg">{il_flight()}</div><div class="wrap narrow">
+  <p class="eyebrow reveal">{e(g['eyebrow'])}</p><h1 data-words>{e(g['h1'])}</h1><p class="lead reveal">{e(g['lead'])}</p><p class="gd-checked reveal">{e(g['checked'])}</p>
+</div></section>
+<nav class="gd-nav" aria-label="{e(g['jump'])}"><div class="wrap gd-nav-in">{chips}</div></nav>
+{chapters}
+{il_extras(x)}
+{cta(x)}"""
+
 # ---------------- page shell ----------------
 def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=False):
     depth = path.count("/")
@@ -593,7 +826,14 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
     fx_attr = f" data-fx='{json.dumps(c['fx'], ensure_ascii=False)}'" if c.get("fx") else ""
     f = c["footer"]
     canonical = SITE_URL + "/" + path.replace("index.html", "")
-    nav = "".join(f'<a href="{x.url(k)}"{" aria-current=page" if k == key else ""}>{e(l)}</a>' for k, l in c["nav"])
+    navlist = c["nav"]
+    if IL:
+        navlist = [n for n in navlist if n[0] in ("home", "experiences")] + [("guide", ILG.IL_NAV_LABEL)] + [n for n in navlist if n[0] not in ("home", "experiences")]
+    nav = "".join(f'<a href="{x.url(k)}"{" aria-current=page" if k == key else ""}>{e(l)}</a>' for k, l in navlist)
+    il_css = f'<link rel="stylesheet" href="{x.url("assets/il.css")}">' if IL else ""
+    il_js = f'<script src="{x.url("assets/il.js")}" defer></script>' if IL else ""
+    il_body = " theme-il" if IL else ""
+    il_foot = f'<li><a href="{x.url("guide")}">{e(ILG.IL_NAV_LABEL)}</a></li>' if IL else ""
     alts = "".join(f'<link rel="alternate" hreflang="{l["lang"]}" href="{SITE_URL}/{l["lang"]}/{PAGE_PATHS.get(key, "")}">' for l in langs) if key in PAGE_PATHS else ""
     if alts:
         alts += f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/{langs[0]['lang']}/{PAGE_PATHS.get(key, "")}">'
@@ -628,10 +868,10 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
 <link rel="icon" href="{x.url('favicon.svg')}" type="image/svg+xml">
 <link rel="preconnect" href="https://felixexperiences.netlify.app"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{fonts}" rel="stylesheet">
-<link rel="stylesheet" href="{x.url('assets/site.css')}">
+<link rel="stylesheet" href="{x.url('assets/site.css')}">{il_css}
 <script>document.documentElement.classList.replace('no-js','js')</script>
 {extra_head}{flag}</head>
-<body class="page-{key}">
+<body class="page-{key}{il_body}">
 <div class="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">{e(c['skip'])}</a>
 <header class="site-header">
@@ -652,14 +892,14 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
     <div class="foot-contact" id="contact">
       <a class="logo" href="{x.url('home')}"><span class="l1">Felix</span><span class="l2">Experiences</span></a>
       <h2>{e(f['contact_title'])}</h2><p>{e(f['contact_text'])}</p>
-      <ul class="contact-list"><li><a href="{wa(c['wa_hello'])}" target="_blank" rel="noopener" dir="ltr">{WA_ICON} {WA_DISPLAY}</a></li>{email}<li><a href="https://instagram.com/{IG}" target="_blank" rel="noopener" dir="ltr">@{IG}</a></li><li><a href="{x.url('review')}">{STAR_IC} {e(c['review']['footer_link'])}</a></li><li><a href="{x.url('tips')}">{e(c['tips']['footer_link'])}</a></li></ul>
+      <ul class="contact-list"><li><a href="{wa(c['wa_hello'])}" target="_blank" rel="noopener" dir="ltr">{WA_ICON} {WA_DISPLAY}</a></li>{email}<li><a href="https://instagram.com/{IG}" target="_blank" rel="noopener" dir="ltr">@{IG}</a></li><li><a href="{x.url('review')}">{STAR_IC} {e(c['review']['footer_link'])}</a></li><li><a href="{x.url('tips')}">{e(c['tips']['footer_link'])}</a></li>{il_foot}</ul>
       <p class="fine">{e(f['where'])}<br>{e(f['hours'])}</p>
     </div>
   </div>
   <div class="wrap foot-base"><span>{e(f['copyright'])}</span><em>{e(f['dedication'])}</em></div>
 </footer>
 {bar}
-<script src="{x.url('assets/site.js')}" defer></script>
+<script src="{x.url('assets/site.js')}" defer></script>{il_js}
 </body>
 </html>
 """
@@ -686,10 +926,15 @@ if os.path.isdir(os.path.join(HERE, "media")):
     shutil.copytree(os.path.join(HERE, "media"), os.path.join(OUT, "media"))
 for f in ("site.css", "site.js", "mate3d.js"):
     shutil.copy(os.path.join(HERE, f), os.path.join(OUT, "assets", f))
+if IL:
+    for f in ("il.css", "il.js"):
+        shutil.copy(os.path.join(HERE, f), os.path.join(OUT, "assets", f))
 with open(os.path.join(OUT, "favicon.svg"), "w") as fh:
     fh.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#A8511F"/><text x="32" y="45" font-family="Georgia,serif" font-size="38" text-anchor="middle" fill="#FBF8F3">F</text></svg>')
 
 LANGS = load_langs()
+if IL:
+    for _c in LANGS: _c["marquee"] = ILG.IL_MARQUEE
 for c in LANGS:
     L = c["lang"]
     shell(c, LANGS, "home", f"{L}/index.html", c["home"]["title"], c["home"]["description"], home, business_ld(c))
@@ -699,6 +944,8 @@ for c in LANGS:
     shell(c, LANGS, "thanks", f"{L}/book/thanks/index.html", c["book"]["ok_title"] + " · Felix Experiences", c["book"]["ok_note"], thanks, noindex=True)
     shell(c, LANGS, "review", f"{L}/review/index.html", c["review"]["title"], c["review"]["description"], review)
     shell(c, LANGS, "tips", f"{L}/tips/index.html", c["tips"]["title"], c["tips"]["description"], tips)
+    if IL:
+        shell(c, LANGS, "guide", f"{L}/guide/index.html", ILG.G["title"], ILG.G["description"], guide)
     shell(c, LANGS, "review_thanks", f"{L}/review/thanks/index.html", c["review"]["ok_title"] + " · Felix Experiences", c["review"]["ok_plain"], review_thanks, noindex=True)
 EN = LANGS[0]
 shell(EN, LANGS, "404", "404.html", EN["notfound"]["title"] + " · Felix Experiences", EN["notfound"]["text"], notfound, noindex=True)
