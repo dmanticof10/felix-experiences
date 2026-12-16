@@ -388,7 +388,7 @@ C["home"]["eyebrow"] = "Buenos Aires · Petits groupes"
 C["home"]["trust"] = ["Petits groupes", "Avec un hôte local", "Dès 30" + NB + "$"]
 C["home"]["hero_photo"] = (C["home"]["hero_photo"][0], "Daniel cuisine avec ses invités dans sa cuisine à Buenos Aires, tout le monde rit")
 C["home"]["easy"][0] = ("Réservation facile", "Envoyez une demande. Daniel confirme sur WhatsApp et vous envoie un lien de paiement.")
-C["home"]["easy"][1] = ("Paiement à l'avance", "Tous les moyens de paiement par lien, ou en espèces organisées à l'avance. Annulation gratuite jusqu'à 24" + NB + "heures avant.")
+C["home"]["easy"][1] = ("Paiement à l'avance", "Tous les moyens de paiement par lien, ou en espèces, à convenir à l'avance. Annulation gratuite jusqu'à 24" + NB + "heures avant.")
 C["experiences"]["description"] = "Deux soirées dans une maison de Buenos Aires" + NB + ": un atelier empanadas avec du vin de Mendoza (40" + NB + "$) et un atelier maté où vous peignez votre calebasse (30" + NB + "$). En petits groupes."
 C["experiences"]["lead"] = "Environ deux à trois heures, tout ce que vous mangez et buvez est compris, avec Daniel chez lui à Buenos Aires. Soirées partagées jusqu'à 12" + NB + "personnes, ou en privé de 2 à 20."
 C["experiences"]["details"] = [("Durée", "Environ 2 à 3" + NB + "heures"), ("Langue", "Anglais ou espagnol")]
@@ -396,7 +396,7 @@ C["experiences"]["free"] = "Paiement à l'avance pour confirmer votre place"
 C["about"]["caption"] = "Daniel, votre hôte. Les ateliers ont lieu dans sa cuisine à Buenos Aires."
 C["book"]["description"] = "Demandez votre soirée en moins d'une minute. Daniel confirme personnellement sur WhatsApp et vous envoie un lien de paiement."
 C["book"]["lead"] = "Moins d'une minute, et aucune donnée bancaire sur cette page. Daniel confirme personnellement et vous envoie un lien de paiement."
-C["book"]["steps"] = [("Vous envoyez une demande", "Rien n'est encore débité."), ("Nous confirmons sur WhatsApp", "Avec un lien de paiement, en général en quelques heures."), ("Vous payez à l'avance", "Tous les moyens de paiement par lien, ou en espèces organisées à l'avance. Votre place est alors confirmée.")]
+C["book"]["steps"] = [("Vous envoyez une demande", "Rien n'est encore débité."), ("Nous confirmons sur WhatsApp", "Avec un lien de paiement, en général en quelques heures."), ("Vous payez à l'avance", "Tous les moyens de paiement par lien, ou en espèces, à convenir à l'avance. Votre place est alors confirmée.")]
 C["book"]["date_hint"] = "Choisissez n'importe quel jour. Nous confirmons sur WhatsApp."
 C["book"]["date_hint_night"] = "Choisissez n'importe quel soir. Nous confirmons sur WhatsApp."
 C["book"]["estimate_label"] = "Total estimé, payé à l'avance"
@@ -437,3 +437,10 @@ C["nav"] = [n for n in C["nav"] if n[0] != "concierge"]
 C["faq"] = [qa for qa in C["faq"] if qa is not C["faq"][-1]] if len(C["faq"]) == 8 else C["faq"]
 C["faq"][1] = (C["faq"][1][0], "Oui. Tout se paie à l'avance, pour que les ingrédients et le matériel soient prêts pour vous. Daniel vous envoie un lien de paiement qui accepte tous les moyens de paiement, et un paiement en espèces peut aussi être organisé à l'avance.")
 C["book"]["pay_text"] = "À l'avance, pour que tout soit prêt pour vous\xa0: les ingrédients et le matériel. Daniel vous envoie un lien de paiement sécurisé qui accepte tous les moyens de paiement, ou un paiement en espèces peut être organisé à l'avance. Nous ne demandons jamais vos données bancaires sur ce site."
+
+# 16 Dec 2026 review : les messages arrivent directement à Daniel
+C["cta"]["text"] = "Dites-nous quelle soirée vous tente et combien vous serez. Votre message arrive directement à Daniel, qui vous répond le plus vite possible."
+C["footer"]["contact_text"] = "Vos messages arrivent directement à Daniel, qui vous répond le plus vite possible."
+C["book"]["steps"][1] = ("Nous confirmons sur WhatsApp", "Avec un lien de paiement, le plus vite possible.")
+C["book"]["ok_text"] = "Merci, {name}\u00a0! Votre demande est bien arrivée chez Daniel, qui vous répondra lui-même par e-mail ou WhatsApp, le plus vite possible."
+C["book"]["thanks_text"] = "Merci. Votre demande est bien arrivée chez Daniel, qui vous répondra personnellement par e-mail ou WhatsApp avec un lien de paiement, le plus vite possible."

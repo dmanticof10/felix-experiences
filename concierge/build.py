@@ -356,7 +356,7 @@ def shell(c, langs, path, title, desc, body, page_key="home", noindex=False):
     <div>
       <h2>{e(c['contact_title'])}</h2><p>{e(c['contact_text'])}</p>
       <ul class="contact-list"><li><a href="{wa(q['wa_text'])}" target="_blank" rel="noopener" dir="ltr">{WA_ICON} {WA_DISPLAY}</a></li><li><a href="https://instagram.com/{IG}" target="_blank" rel="noopener" dir="ltr">@{IG}</a></li></ul>
-      <p class="fine">Buenos Aires · {e(c['hours'])}</p>
+      <p class="fine">{e(c.get('city', 'Buenos Aires'))} · {e(c['hours'])}</p>
     </div>
   </div>
   <div class="wrap foot-base"><span>{e(c['copyright'])}</span></div>

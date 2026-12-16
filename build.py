@@ -109,8 +109,9 @@ def repulgue_path(cx=160, cy=88, r=84, n=22, bump=9):
 
 def fold_scene(x):
     ex = x.c["exp"]["empanada"]
+    colon = "\u00a0:" if x.c.get("lang") == "fr" else ":"
     steps = "".join(f'<li data-step="{i}"><span class="n">{i + 1}</span><div><h3>{e(t)}</h3><p>{e(p)}</p></div></li>' for i, (t, p) in enumerate(ex["steps"]))
-    svg = f"""<svg viewBox="0 0 320 200" class="fold-svg" role="img" aria-label="{e(ex['title'])}: {e(', '.join(t for t, _ in ex['steps']))}">
+    svg = f"""<svg viewBox="0 0 320 200" class="fold-svg" role="img" aria-label="{e(ex['title'])}{colon} {e(', '.join(t for t, _ in ex['steps']))}">
 <defs>
   <radialGradient id="dough" cx="45%" cy="35%" r="75%"><stop offset="0" stop-color="var(--d1)"/><stop offset="1" stop-color="var(--d2)"/></radialGradient>
   <linearGradient id="under" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--d2)"/><stop offset="1" stop-color="var(--d3)"/></linearGradient>
