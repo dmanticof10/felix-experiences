@@ -41,7 +41,7 @@ G = {
   "checked": "Checked in December 2026. Numbers, prices and rules can change. In a real emergency: 107 for an ambulance, 911 for the police.",
   "jump": "Jump to a chapter",
   "copy": "Copy", "copied": "Copied",
-  "call": "Call", "map": "Map", "site": "Website", "wa": "WhatsApp",
+  "call": "Call", "map": "Map", "route_map": "The whole route on a map", "site": "Website", "wa": "WhatsApp",
   "email_label": "Emergency email",
   "chapters": [],
 }
@@ -91,9 +91,32 @@ C.append({
   "intro": "Buenos Aires is huge, but it's easy to get around. By day you walk and take the subway; at night you book a ride in an app.",
   "cards": [
     {"icon": "metro", "title": "Subway (Subte)", "text": "Pay with a contactless card or your phone, right at the marked gates. No need to buy a SUBE card like the locals."},
-    {"icon": "car", "title": "At night: use an app", "text": "At night, book an Uber or Cabify instead of hailing a taxi on the street. You see the price and the driver in advance."},
+    {"icon": "car", "title": "At night: use an app", "text": "At night, book a ride in an app instead of hailing a taxi on the street. You see the price, the driver and the car's plate in advance. All the apps are explained below."},
     {"icon": "walk", "title": "By day: on foot", "text": "Palermo, Recoleta and San Telmo are great for walking. Comfortable shoes, a bottle of water, and the city is yours."},
   ],
+  "apps": {
+    "title": "The ride apps of Buenos Aires",
+    "text": "Five apps work in the city. They all work in much the same way: you enter an address, see a price and a driver, and go. The difference is the price, how you pay and the kind of car.",
+    "items": [
+      {"name": "Uber", "tag": "Most widely used", "what": "The app most people in the city use. If you already have an account at home, it works here without doing anything.",
+       "how": ["Enter where you're going and see the price before you book", "Choose a car type to fit your budget", "Pay with the card saved in the app, or in cash to the driver"]},
+      {"name": "DiDi", "tag": "Often the cheapest", "what": "A Chinese app that caught on fast in Argentina thanks to its prices. It runs lots of discounts and promotions.",
+       "how": ["Works like Uber: destination, price, driver", "Check the discounts when you open the app", "Pay by card or in cash"]},
+      {"name": "inDrive", "tag": "You offer the price", "what": "Here you decide how much to pay. You offer a fare, and nearby drivers accept it or send a counteroffer.",
+       "how": ["Enter your destination; the app suggests a starting fare", "Offer your price and get offers from drivers", "Pick a driver by price, rating and car, and pay the driver directly"]},
+      {"name": "Cabify", "tag": "Calm and orderly", "what": "A Spanish app that many companies and offices in the city use. An orderly ride, usually in a clean, quiet car.",
+       "how": ["Sign up and add a card before your flight", "See a fixed price up front", "Pay by card in the app"]},
+      {"name": "Taxi Premium", "tag": "Official taxi", "what": "A long-standing Buenos Aires taxi company with its own app, approved by the City of Buenos Aires. Official taxis with licensed drivers, plus executive cars and vans for groups.",
+       "how": ["Book a taxi in the app and get a notification when it's at the door", "The fare is whatever the taxi meter shows", "Every trip is monitored, and there's a 24-hour call centre"]},
+    ],
+    "tips_title": "Before you book",
+    "tips": [
+      "Download and sign up before your flight. Some apps send a code by SMS, so it's easiest while your phone is still on your home number.",
+      "Before you get in, check that the plate and the driver match what the app shows.",
+      "At night, wait for the car inside the venue or at the door, not on a dark corner.",
+      "More than four of you? Book two cars, or a large car in the app.",
+    ],
+  },
 })
 
 C.append({
@@ -108,6 +131,8 @@ C.append({
   "contacts": [
     ("Tourist police (Comisaría del Turista)", "24/7, also on WhatsApp. They also help if you lose your passport.", "+54 9 11 5050-9260", "+5491150509260", True),
     ("Tourist ombudsman (Defensoría del Turista)", "Complaints and help for tourists, free of charge.", "+54 9 11 5026-1318", "+5491150261318", True),
+    ("Israeli Embassy emergency line", "Emergencies only. All the embassy's numbers are in the emergencies chapter.", "+54 9 11 3950-1427", "+5491139501427", False),
+    ("Daniel, in a life-threatening situation", "My phone is always on ring, 24/7. Call 107 or 911 first, then me straight away.", "+54 9 11 2581-6767", "+5491125816767", True),
   ],
 })
 
@@ -160,6 +185,16 @@ C.append({
     ("911", "Police and emergencies", "From any phone, 24 hours", "911"),
     ("100", "Fire brigade", "24 hours", "100"),
   ],
+  "daniel": {
+    "tag": "Daniel, 24/7",
+    "title": "In a life-threatening situation? I'm here for you",
+    "text": "First call 107 (ambulance) or 911. Straight after that, call me. My phone is always on ring, 24/7, even in the middle of the night, and I'll be more than happy to help as fast as I can. I have strong contacts and family all around Argentina.",
+    "sign": "Daniel",
+    "tile": "Daniel · 24/7 in a life-threatening situation",
+    "call": "Call Daniel",
+    "wa": "WhatsApp",
+    "number": ("+54 9 11 2581-6767", "+5491125816767"),
+  },
   "insurance": {
     "title": "First of all: travel insurance",
     "text": "Since March 2025, the city's public hospitals charge foreigners who don't have an Argentinian ID. Emergency rooms are open 24 hours, but if you need medical help, call your travel insurance's 24/7 line first. They'll send you to a hospital or doctor in their network and save you big bills.",
@@ -183,12 +218,19 @@ C.append({
     "title": "Israeli Embassy in Buenos Aires",
     "address": ("Av. de Mayo 701, 10th floor", maps("Embajada de Israel Av. de Mayo 701 Buenos Aires")),
     "lines": [
-      ("Embassy", "+54 11 3724-4500", "+541137244500"),
-      ("Consulate", "+54 11 3724-4515", "+541137244515"),
-      ("Foreign Ministry situation room, 24/7", "+972-2-530-3155", "+97225303155"),
+      ("Embassy emergency line", "+54 9 11 3950-1427", "+5491139501427"),
+      ("Foreign Ministry situation room in Jerusalem, 24/7", "+972-2-530-3155", "+97225303155"),
+      ("Embassy (office hours)", "+54 11 3724-4500", "+541137244500"),
+      ("Consulate (office hours)", "+54 11 3724-4515", "+541137244515"),
     ],
     "email": "911@mfa.gov.il",
-    "note": "Lost passport, arrest, hospital stay or any other trouble: the embassy and the situation room in Jerusalem are there for you.",
+    "note": "Lost passport, arrest, hospital stay or any other trouble: the embassy and the situation room in Jerusalem are there for you. Outside office hours, call the emergency line or the situation room.",
+  },
+  "chabad": {
+    "title": "Any Chabad house in Argentina will help you",
+    "text": "Argentina has dozens of Chabad houses, in Buenos Aires and in the towns travellers go to, such as Bariloche. With any problem, big or small, you can knock on the door: they'll help you, point you in the right direction and speak Hebrew with you.",
+    "main": ("Chabad Argentina, Agüero 1164", "+54 11 4963-1221", "+541149631221"),
+    "find": ("Find the nearest Chabad house", maps("Beit Jabad Chabad")),
   },
   "phrases_title": "Spanish for the emergency room",
   "phrases": [
@@ -242,23 +284,40 @@ IL_EXTRAS = {
   "nights": [
     {
       "key": "crawl", "tag": "Bar crawl", "title": "A tour of bars in every style",
-      "text": "A night of several bars, each with its own style: an Argentinian wine or vermouth bar, a hidden cocktail bar, local craft beer and a bar where locals actually go. Daniel leads the way, you just enjoy.",
-      "points": ["Several bars in different styles", "Daniel with you all night", "Places locals go, not tourist spots"],
-      "wa": "Hi Daniel! We'd like to do a bar crawl. We're ___ people, on ___.",
+      "text": "Five special bars in Palermo Soho, each in its own style and all a short walk from each other. Daniel leads the way, you just enjoy, and at the end of the night you carry on to a club with free entry.",
+      "points": ["Five bars in different styles, all on foot", "Daniel with you all night", "At the end: free entry to a club"],
+      "route": "See the full bar route",
+      "wa": "Hi Daniel! We'd like to do a bar crawl. We're _ people, on _.",
     },
     {
       "key": "club", "tag": "Full club night", "title": "Table, drinks and transport",
       "text": "The big night: a reserved table at a club, bottles and drinks on the table, entry without the queue, and transport there and back so you don't have to think about a thing. Start with a pre-game and keep going until morning.",
       "points": ["A reserved club table", "Bottles and drinks", "Transport there and back", "Fast entry, no queue"],
       "dress": "Before you go: the club dress code",
-      "wa": "Hi Daniel! We'd like a full club night with a table, drinks and transport. We're ___ people, on ___.",
+      "wa": "Hi Daniel! We'd like a full club night with a table, drinks and transport. We're _ people, on _.",
     },
   ],
   "shabbat": {
     "tag": "Friday night", "title": "Shabbat dinner with your whole group",
     "text": "Far from home on a Friday? Sit down together for a real Shabbat dinner: kiddush, challah, good food and one long table for your whole group. Perfect for army friends, families and groups of travellers.",
     "points": ["Your whole group together", "Kiddush, challah and good food", "In Buenos Aires, with Daniel"],
-    "wa": "Hi Daniel! We'd like a Shabbat dinner for our group. We're ___ people, on Friday ___.",
+    "wa": "Hi Daniel! We'd like a Shabbat dinner for our group. We're _ people, on Friday _.",
+  },
+  "route": {
+    "eyebrow": "The bar crawl route",
+    "title": "Five bars, all on foot, then a club",
+    "text": "Every bar on the route is in Palermo Soho, the liveliest neighbourhood in the city at night. Between bars you walk a few minutes, and every stop feels like a different world.",
+    "walk": "min walk",
+    "stops": [
+      {"name": "CoChinChina", "style": "Asian-inspired cocktails", "text": "A cocktail bar inspired by Vietnam and old France that has already made the World's 50 Best Bars list. We start in style.", "addr": "Armenia 1540"},
+      {"name": "Rey de Copas", "style": "Old mansion with a rooftop", "text": "A bar inside an old mansion, with rooms on several floors, art on the walls and a roof terrace. Great for groups.", "addr": "Gorriti 5176", "walk": 8},
+      {"name": "Victoria Brown", "style": "Hidden speakeasy", "text": "From outside it looks like an ordinary café. Behind a heavy iron door waits a Victorian-style bar full of gears and machines.", "addr": "Costa Rica 4827", "walk": 7},
+      {"name": "Tres Monos", "style": "One of the world's best", "text": "A small corner with a pink neon sign and a no-fuss vibe. In 2026 it made the World's 50 Best Bars list again.", "addr": "Guatemala 4899", "walk": 6},
+      {"name": "Victor Audio Bar", "style": "Vinyl listening bar", "text": "The city's first listening bar: vinyl records, a superb sound system and cocktails. It's also on the 2026 World's 50 Best Bars list.", "addr": "Soler 5130", "walk": 5},
+    ],
+    "finale": {"title": "And from there: a club, with free entry", "text": "We close the bar crawl properly. From the last bar we carry on together to a club, and entry is free. Daniel picks the club that suits that night best."},
+    "note": "The route can change depending on the night, the size of your group and space at the bars. Daniel confirms the route with you before you go out.",
+    "button": "Want a bar crawl? Message Daniel",
   },
   "ask": "Details and price on WhatsApp",
   "note": "The price depends on your group size and plan, and is confirmed with you in advance. You pay ahead so everything is ready.",

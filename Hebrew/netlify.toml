@@ -1,3 +1,6 @@
+# Saves Netlify credits: only deploy the Israeli site when its own files changed.
+# (Exit 0 = skip this deploy. A manual "Trigger deploy" of the same commit always builds.)
 [build]
+  ignore = 'if [ "$CACHED_COMMIT_REF" = "$COMMIT_REF" ]; then exit 1; fi; git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- site'
   publish = "site"
   command = "echo Publishing the ready-made Hebrew site"

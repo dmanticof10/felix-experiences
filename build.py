@@ -652,11 +652,37 @@ def il_hero(x):
   </div>
 </section>"""
 
-def il_extras(x):
+def il_route(x):
+    r = ILG.IL_EXTRAS["route"]
+    stops = []
+    for i, st in enumerate(r["stops"]):
+        walk = f'<p class="cr-walk">{ilic("walk", "il-ic sm")}<span>{st["walk"]} {e(r["walk"])}</span></p>' if st.get("walk") else ""
+        stops.append(f"""<li class="cr-stop reveal">{walk}<div class="cr-card" data-spot>
+  <span class="cr-num" dir="ltr">{i + 1}</span>
+  <div class="cr-body"><p class="cr-style">{e(st['style'])}</p><h3 dir="ltr">{e(st['name'])}</h3><p>{e(st['text'])}</p>
+  <a class="cr-addr" href="{ILG.maps(st['name'] + ' ' + st['addr'] + ' Buenos Aires')}" target="_blank" rel="noopener">{ilic("pin", "il-ic sm")}<span dir="ltr">{e(st['addr'])}</span></a></div></div>
+</li>""")
+    import urllib.parse as up
+    pts = [st["name"] + " " + st["addr"] + " Buenos Aires" for st in r["stops"]]
+    full = "https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=" + up.quote(pts[0]) + "&destination=" + up.quote(pts[-1]) + "&waypoints=" + up.quote("|".join(pts[1:-1]))
+    crawl_wa = next(n for n in ILG.IL_EXTRAS["nights"] if n["key"] == "crawl")["wa"]
+    fin = r["finale"]
+    return f"""<div class="cr" id="crawl-route">
+  <div class="head reveal"><p class="eyebrow">{e(r['eyebrow'])}</p><h2>{e(r['title'])}</h2><p class="lead">{e(r['text'])}</p></div>
+  <ol class="cr-list">{''.join(stops)}
+  <li class="cr-stop cr-final reveal"><p class="cr-walk cr-walk-end" aria-hidden="true"></p><div class="cr-card" data-spot><span class="cr-num">{ilic("moon", "il-ic")}</span><div class="cr-body"><h3>{e(fin['title'])}</h3><p>{e(fin['text'])}</p></div></div></li></ol>
+  <p class="il-fine reveal">{e(r['note'])}</p>
+  <div class="btn-row center reveal"><a class="btn btn-primary" href="{wa(crawl_wa)}" target="_blank" rel="noopener">{WA_ICON} {e(r['button'])}</a><a class="btn btn-glass" href="{e(full)}" target="_blank" rel="noopener">{ilic("map", "il-ic sm")} {e(ILG.G["route_map"])}</a></div>
+</div>"""
+
+def il_extras(x, route=True):
     t = ILG.IL_EXTRAS
     def card(n, cls):
         pts = "".join(f"<li>{e(p)}</li>" for p in n["points"])
         dress = f'<a class="text-link il-dress-link" href="{x.url("guide")}#dress">{e(n["dress"])} {ARROW}</a>' if n.get("dress") else ""
+        if n.get("route"):
+            dress = f'<a class="text-link il-dress-link" href="{"" if route else x.url("experiences")}#crawl-route">{e(n["route"])} {ARROW}</a>'
+
         return f"""<article class="il-night {cls} reveal" data-spot>
   <div class="il-night-art" aria-hidden="true"><span></span><span></span><span></span></div>
   <p class="il-tag">{e(n['tag'])}</p><h3>{e(n['title'])}</h3><p>{e(n['text'])}</p><ul class="il-points">{pts}</ul>{dress}
@@ -669,6 +695,7 @@ def il_extras(x):
   <div class="head reveal"><p class="eyebrow">{e(t['eyebrow'])}</p><h2>{e(t['title'])}</h2><p class="lead">{e(t['text'])}</p></div>
   <div class="il-night-grid">{nights}</div>
   <p class="il-fine reveal">{e(t['note'])} · {e(t['age'])}</p>
+  {il_route(x) if route else ""}
 </div></section>
 <section class="sec il-shabbat-sec" id="shabbat"><div class="wrap">
   <article class="il-shabbat reveal" data-spot>
@@ -684,7 +711,9 @@ def il_teaser(x):
     hl = next(c for c in ILG.C if c["id"] == "health")
     sos = "".join(f'<a class="il-sos-tile" href="tel:{n}"><b dir="ltr">{e(num)}</b><span>{e(lbl)}</span></a>' for num, lbl, _, n in hl["sos"])
     emb = hl["embassy"]["lines"][0]
-    sos += f'<a class="il-sos-tile wide" href="tel:{emb[2]}"><b dir="ltr">{e(emb[1])}</b><span>{e(hl["embassy"]["title"])}</span></a>'
+    sos += f'<a class="il-sos-tile wide" href="tel:{emb[2]}"><b dir="ltr">{e(emb[1])}</b><span>{e(emb[0])}</span></a>'
+    dn = hl["daniel"]
+    sos += f'<a class="il-sos-tile wide dan" href="tel:{dn["number"][1]}"><b dir="ltr">{e(dn["number"][0])}</b><span>{e(dn["tile"])}</span></a>'
     f = next(c for c in ILG.C if c["id"] == "landing")["feature"]
     return f"""<section class="sec il-teaser"><div class="wrap">
   <div class="head reveal"><p class="eyebrow">{e(t['eyebrow'])}</p><h2>{e(t['title'])}</h2><p class="lead">{e(t['text'])}</p></div>
@@ -709,7 +738,7 @@ def il_home(x):
   <div class="head reveal"><p class="eyebrow">{e(h['exp_eyebrow'])}</p><h2>{e(h['exp_title'])}</h2><p class="lead">{e(h['exp_text'])}</p></div>
   <div class="flips">{flip_card(x, 'empanada')}{flip_card(x, 'mate')}</div>
 </div></section>
-{il_extras(x)}
+{il_extras(x, route=False)}
 {il_places_teaser(x)}
 {il_teaser(x)}
 {mate_feature(x, 'h')}
@@ -760,8 +789,22 @@ def gd_chapter(x, i, ch):
         body.append(f'<div class="gd-sos-row">{tiles}</div>')
         ins = ch["insurance"]
         body.append(f'<div class="gd-callout reveal">{ilic("shield", "il-ic lg")}<div><h3>{e(ins["title"])}</h3><p>{e(ins["text"])}</p></div></div>')
+    if ch.get("daniel"):
+        d = ch["daniel"]
+        body.append(f"""<div class="gd-daniel reveal" data-spot><span class="gd-daniel-ring" aria-hidden="true">{ilic("call", "il-ic lg")}</span>
+  <div><p class="il-tag">{e(d['tag'])}</p><h3>{e(d['title'])}</h3><p>{e(d['text'])}</p><p class="gd-daniel-sign">{e(d['sign'])}</p>
+  <a class="gd-daniel-num" href="tel:{d['number'][1]}" dir="ltr">{e(d['number'][0])}</a>
+  <div class="btn-row"><a class="btn btn-primary" href="tel:{d['number'][1]}">{ilic("call", "il-ic sm")} {e(d['call'])}</a>
+  <a class="btn btn-ghost" href="{wa_link(d['number'][1])}" target="_blank" rel="noopener">{WA_ICON} {e(d['wa'])}</a></div></div></div>""")
     if ch.get("cards"):
         body.append(gd_cards(x, ch["cards"]))
+    if ch.get("apps"):
+        a = ch["apps"]
+        items = "".join(f"""<article class="gd-app reveal" style="--d:{k % 3}" data-spot><div class="gd-app-head"><span class="gd-app-logo" dir="ltr">{e(it['name'][0])}</span><div><h4 dir="ltr">{e(it['name'])}</h4><span class="gd-app-tag">{e(it['tag'])}</span></div></div>
+  <p>{e(it['what'])}</p><ol class="gd-app-how">{''.join(f"<li>{e(h)}</li>" for h in it['how'])}</ol></article>""" for k, it in enumerate(a["items"]))
+        tips = "".join(f"<li>{e(tp)}</li>" for tp in a["tips"])
+        body.append(f"""<div class="gd-block"><h3 class="gd-sub">{e(a['title'])}</h3><p class="gd-sub-text">{e(a['text'])}</p><div class="gd-apps">{items}</div>
+  <div class="gd-mini gd-app-tips reveal">{ilic("shield", "il-ic")}<div><h4>{e(a['tips_title'])}</h4><ul>{tips}</ul></div></div></div>""")
     if ch.get("contacts"):
         rows = "".join(f'<div class="gd-contact reveal"><div><h3>{e(n)}</h3><p>{e(d)}</p></div><div class="gd-actions">{tel(disp, num)}{f"<a class=gd-wa href={wa_link(num)} target=_blank rel=noopener>{WA_ICON}<span>{e(g[chr(119)+chr(97)])}</span></a>" if is_wa else ""}{copybtn(disp)}</div></div>' for n, d, disp, num, is_wa in ch["contacts"])
         body.append(f'<div class="gd-contact-list">{rows}</div>')
@@ -781,6 +824,10 @@ def gd_chapter(x, i, ch):
         lines = "".join(f'<div class="gd-emb-line"><span>{e(l)}</span><div class="gd-actions">{tel(disp, num)}{copybtn(disp)}</div></div>' for l, disp, num in em["lines"])
         body.append(f"""<div class="gd-embassy reveal"><div class="gd-emb-head">{ilic('pin', 'il-ic lg')}<div><h3>{e(em['title'])}</h3><a class="gd-place" href="{em['address'][1]}" target="_blank" rel="noopener">{e(em['address'][0])}</a></div></div>
   {lines}<div class="gd-emb-line"><span>{e(g["email_label"])}</span><div class="gd-actions"><a class="gd-tel" href="mailto:{em['email']}" dir="ltr">{e(em['email'])}</a>{copybtn(em['email'])}</div></div><p class="gd-note">{e(em['note'])}</p></div>""")
+        if ch.get("chabad"):
+            cb = ch["chabad"]
+            body.append(f"""<div class="gd-chabad reveal">{ilic("candles", "il-ic lg")}<div><h3>{e(cb['title'])}</h3><p>{e(cb['text'])}</p>
+  <div class="gd-actions"><span class="gd-chabad-main" dir="auto">{e(cb['main'][0])}</span>{tel(cb['main'][1], cb['main'][2])}<a class="gd-map" href="{cb['find'][1]}" target="_blank" rel="noopener">{ilic("pin", "il-ic sm")}<span>{e(cb['find'][0])}</span></a></div></div></div>""")
         body.append(f'<div class="gd-block"><h3 class="gd-sub">{e(ch["phrases_title"])}</h3>{gd_phrases(ch["phrases"])}</div>')
     if ch.get("memory"):
         m = ch["memory"]
