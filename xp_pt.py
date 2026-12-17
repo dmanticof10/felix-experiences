@@ -194,3 +194,13 @@ PL["top_note"] = 'Guia Michelin Buenos Aires 2026 e The 50 Best Restaurants Lati
 PL["credit"] = 'Fontes: o Guia Michelin Buenos Aires 2026, o The 50 Best Restaurants Latin America 2026 e os guias de Rotem Raz Rostovski (Los Porteños Israel).'
 PL["credit_links"] = [('Michelin Guide', 'https://guide.michelin.com/ar/es/ciudad-autonoma-de-buenos-aires/restaurantes'), ('The 50 Best Latin America', 'https://www.the50.com/latinamerica/en/list'), ('losportenosisrael.com', 'https://losportenosisrael.com/')]
 HUB["cards"][1] = (HUB["cards"][1][0], HUB["cards"][1][1], HUB["cards"][1][2], '174 restaurantes, cafés e bares, das estrelas Michelin às parrillas clássicas, com rota em um toque.')
+
+# Book through Daniel (17 Dec 2026): hero box on Where to eat, and a button on high-end cards
+PL.update({
+  'dn_title': 'Precisa de uma mesa rápido ou de ajuda para reservar?',
+  'dn_text': 'Fale com o Daniel no WhatsApp e ele cuida da reserva para você. Nos restaurantes mais sofisticados, como o Don Julio, fale sempre primeiro com o Daniel.',
+  'dn_btn': 'Falar com o Daniel',
+  'dn_msg': 'Oi, Daniel! Pode me ajudar a reservar um restaurante?',
+  'dn_card': 'Reservar com o Daniel',
+  'dn_card_msg': 'Oi, Daniel! Pode me ajudar a reservar uma mesa no {name}?',
+})

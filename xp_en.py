@@ -195,3 +195,13 @@ PL["top_note"] = 'Michelin Guide Buenos Aires 2026 and The 50 Best Restaurants L
 PL["credit"] = 'Sources: the Michelin Guide Buenos Aires 2026, The 50 Best Restaurants Latin America 2026 and the guides by Rotem Raz Rostovski (Los Porteños Israel).'
 PL["credit_links"] = [('Michelin Guide', 'https://guide.michelin.com/ar/es/ciudad-autonoma-de-buenos-aires/restaurantes'), ('The 50 Best Latin America', 'https://www.the50.com/latinamerica/en/list'), ('losportenosisrael.com', 'https://losportenosisrael.com/')]
 HUB["cards"][1] = (HUB["cards"][1][0], HUB["cards"][1][1], HUB["cards"][1][2], '174 restaurants, cafés and bars, from Michelin stars to classic parrillas, with one-tap directions.')
+
+# Book through Daniel (17 Dec 2026): hero box on Where to eat, and a button on high-end cards
+PL.update({
+  'dn_title': 'Need a table fast, or help booking?',
+  'dn_text': "Message Daniel on WhatsApp and he'll book it for you. For high-end restaurants, like Don Julio, always contact Daniel first.",
+  'dn_btn': 'Message Daniel',
+  'dn_msg': 'Hi Daniel! Can you help me book a restaurant?',
+  'dn_card': 'Book through Daniel',
+  'dn_card_msg': 'Hi Daniel! Can you help me book a table at {name}?',
+})
