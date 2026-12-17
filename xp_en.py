@@ -181,3 +181,17 @@ SOS = {
     ("¿Dónde está la guardia?", "DOHN-deh ess-TAH lah GWAR-dyah", "Where is the emergency room?"),
   ],
 }
+
+
+# ---- 17 Dec 2026: Where to eat is for everyone on this site: no kosher places, the most recommended restaurants first
+PL["title"] = 'Where to eat in Buenos Aires: 174 recommended restaurants, cafés and bars · Felix Experiences'
+PL["description"] = '174 restaurants, cafés and bars in Buenos Aires, from Michelin-starred tables to classic parrillas, pizza and street food, by type and neighbourhood, with one-tap directions.'
+PL["lead"] = "From the city's Michelin-starred tables to its classic parrillas, pizzerias, cafés and bars, across every style and culture. Start with the most recommended, pick a type or a neighbourhood, and tap “Directions” to get there."
+PL["stats"] = ['places', 'most recommended', 'Michelin-starred', 'neighbourhoods']
+PL["before"] = [b for b in PL["before"] if b[0] not in ("candles", "shield")] + [('crown', 'Book the top tables early', 'The most recommended places, especially the Michelin-starred ones, fill up weeks ahead. Book as soon as your dates are set.'), ('list', 'What the labels mean', '“Michelin” and “Bib Gourmand” come from the Michelin Guide Buenos Aires 2026; “50 Best” is The 50 Best Restaurants Latin America 2026. Bib Gourmand means great food at a fair price.')]
+PL["cats"].update({'top': 'Most recommended', 'fine': 'Modern & tasting menus', 'israeli': 'Middle Eastern & Jewish'})
+PL["tags"].update({'star2': '2 Michelin stars', 'star1': '1 Michelin star', 'fifty': '50 Best Latin America 2026', 'bib': 'Michelin Bib Gourmand', 'michelin': 'Michelin Guide 2026', 'queue': 'No bookings: arrive early'})
+PL["top_note"] = 'Michelin Guide Buenos Aires 2026 and The 50 Best Restaurants Latin America 2026: stars first, then the 50 Best, Bib Gourmand and the rest of the Michelin selection.'
+PL["credit"] = 'Sources: the Michelin Guide Buenos Aires 2026, The 50 Best Restaurants Latin America 2026 and the guides by Rotem Raz Rostovski (Los Porteños Israel).'
+PL["credit_links"] = [('Michelin Guide', 'https://guide.michelin.com/ar/es/ciudad-autonoma-de-buenos-aires/restaurantes'), ('The 50 Best Latin America', 'https://www.the50.com/latinamerica/en/list'), ('losportenosisrael.com', 'https://losportenosisrael.com/')]
+HUB["cards"][1] = (HUB["cards"][1][0], HUB["cards"][1][1], HUB["cards"][1][2], '174 restaurants, cafés and bars, from Michelin stars to classic parrillas, with one-tap directions.')

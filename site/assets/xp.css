@@ -587,6 +587,8 @@
 
 /* international site only */
 .theme-xp .pl-addr{text-align:start}
+.theme-xp .pl-c-top{background:#FBEFD5;color:#7A5A16}.theme-xp .pl-c-fine{background:#F3E4E8;color:#6E2233}
+.theme-xp .pl-tags li.pl-t-star{background:#6E2233;color:#fff;border-color:#6E2233}.theme-xp .pl-tags li.pl-t-fifty{background:#2A1A10;color:#F6DEC6;border-color:#2A1A10}.theme-xp .pl-tags li.pl-t-bib{background:#FBEFD5;color:#7A5A16;border-color:#E9C98A}.theme-xp .pl-tags li.pl-t-michelin{background:#F3E4E8;color:#6E2233;border-color:#E2C3CC}
 .theme-xp .lang a{white-space:nowrap}
 @media (max-width:420px){.theme-xp .lang a{padding:5px 5px;font-size:.72rem}}
 :lang(zh){--serif:"Fraunces",Georgia,"Noto Serif SC","Songti SC","STSong","SimSun",serif;--sans:"Inter",system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
