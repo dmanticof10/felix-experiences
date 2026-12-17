@@ -195,3 +195,13 @@ PL["top_note"] = '依据《米其林指南 布宜诺斯艾利斯 2026》和 2026
 PL["credit"] = '资料来源：《米其林指南 布宜诺斯艾利斯 2026》、2026 年拉丁美洲 50 佳餐厅榜单，以及 Rotem Raz Rostovski（Los Porteños Israel）整理的指南。'
 PL["credit_links"] = [('Michelin Guide', 'https://guide.michelin.com/ar/es/ciudad-autonoma-de-buenos-aires/restaurantes'), ('The 50 Best Latin America', 'https://www.the50.com/latinamerica/en/list'), ('losportenosisrael.com', 'https://losportenosisrael.com/')]
 HUB["cards"][1] = (HUB["cards"][1][0], HUB["cards"][1][1], HUB["cards"][1][2], '174 家餐厅、咖啡馆和酒吧，从米其林星级到经典烤肉馆，一键导航。')
+
+# Book through Daniel (17 Dec 2026): hero box on Where to eat, and a button on high-end cards
+PL.update({
+  'dn_title': '急需订位，或需要帮忙预订？',
+  'dn_text': '在 WhatsApp 上联系 Daniel，他会帮你订好。像 Don Julio 这样的高端餐厅，请务必先联系 Daniel。',
+  'dn_btn': '联系 Daniel',
+  'dn_msg': 'Daniel 你好！能帮我订一家餐厅吗？',
+  'dn_card': '通过 Daniel 预订',
+  'dn_card_msg': 'Daniel 你好！能帮我在 {name} 订个位吗？',
+})

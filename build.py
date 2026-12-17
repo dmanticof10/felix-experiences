@@ -654,6 +654,7 @@ def xp_css():
     src += "\n/* international site only */\n.theme-xp .pl-addr{text-align:start}\n"
     src += ".theme-xp .pl-c-top{background:#FBEFD5;color:#7A5A16}.theme-xp .pl-c-fine{background:#F3E4E8;color:#6E2233}\n"
     src += ".theme-xp .pl-tags li.pl-t-star{background:#6E2233;color:#fff;border-color:#6E2233}.theme-xp .pl-tags li.pl-t-fifty{background:#2A1A10;color:#F6DEC6;border-color:#2A1A10}.theme-xp .pl-tags li.pl-t-bib{background:#FBEFD5;color:#7A5A16;border-color:#E9C98A}.theme-xp .pl-tags li.pl-t-michelin{background:#F3E4E8;color:#6E2233;border-color:#E2C3CC}\n"
+    src += ".theme-xp .pl-btn.pl-daniel{background:#6E2233;border-color:#6E2233}.theme-xp .pl-btn.pl-daniel:hover{background:#561a28;border-color:#561a28}\n"
     src += ".theme-xp .lang a{white-space:nowrap}\n@media (max-width:420px){.theme-xp .lang a{padding:5px 5px;font-size:.72rem}}\n"
     src += (":lang(zh){--serif:\"Fraunces\",Georgia,\"Noto Serif SC\",\"Songti SC\",\"STSong\",\"SimSun\",serif;--sans:\"Inter\",system-ui,-apple-system,\"PingFang SC\",\"Hiragino Sans GB\",\"Microsoft YaHei\",\"Noto Sans SC\",sans-serif}\n"
             ":lang(zh) body{line-height:1.8}:lang(zh) h1,:lang(zh) h2,:lang(zh) h3{letter-spacing:0;line-height:1.3}:lang(zh) *{font-style:normal}\n")
@@ -989,6 +990,11 @@ def pl_list():
         return min(r) if r else len(places_intl.RANK)
     return sorted(P, key=rank)   # stable: within a rank, the original order stays
 
+PL_HIGH_TAGS = {"star1", "star2", "fifty", "michelin", "luxury"}
+def pl_high(p):
+    """A high-end restaurant: Michelin stars or selection, 50 Best, upscale, or a tasting-menu place."""
+    return bool(PL_HIGH_TAGS & set(p["tags"])) or "fine" in p["cats"]
+
 def pl_card(x, p):
     t = ILG.PL
     lang = x.c["lang"]
@@ -1008,6 +1014,9 @@ def pl_card(x, p):
     tcls = {"star1": "pl-t-star", "star2": "pl-t-star", "fifty": "pl-t-fifty", "bib": "pl-t-bib", "michelin": "pl-t-michelin"}
     tags = "".join(f'<li class="{tcls[k]}">{e(t["tags"][k])}</li>' if k in tcls else f"<li>{e(t['tags'][k])}</li>" for k in p["tags"])
     acts = f'<a class="pl-btn pl-go" href="{e(p["maps"])}" target="_blank" rel="noopener">{ilic("pin", "il-ic sm")}<span>{e(t["nav_btn"])}</span></a>'
+    if pl_high(p):   # high-end tables: guests book them through Daniel
+        acts = (f'<a class="pl-btn pl-daniel" href="{e(wa(t["dn_card_msg"].replace("{name}", p["name"])))}" target="_blank" rel="noopener">'
+                f'{WA_ICON}<span>{e(t["dn_card"])}</span></a>') + acts
     if p.get("book"):
         kind, u = p["book"]
         label = {"wa": t["wa"], "ig": t["ig"]}.get(kind, t["book_btn"])
@@ -1047,6 +1056,8 @@ def places(x):
 <section class="il-hero il-hero-short"><div class="il-hero-bg">{il_flight()}</div><div class="wrap">
   <p class="eyebrow reveal">{ilic('food', 'il-ic sm')} {e(t['eyebrow'])}</p><h1 data-words>{e(t['h1'])}</h1><p class="lead reveal">{e(t['lead'])}</p>
   <ul class="il-stats reveal">{stats}</ul>
+  <div class="pl-dn-box reveal"><div><h2>{e(t['dn_title'])}</h2><p>{e(t['dn_text'])}</p></div>
+    <a class="btn btn-primary" href="{wa(t['dn_msg'])}" target="_blank" rel="noopener">{WA_ICON} {e(t['dn_btn'])}</a></div>
 </div></section>
 <section class="sec pl-before"><div class="wrap">
   <h2 class="gd-sub reveal">{e(t['before_title'])}</h2>

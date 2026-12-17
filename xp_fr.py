@@ -215,3 +215,13 @@ PL["credit"] = 'Sources : le Guide Michelin Buenos Aires 2026, The 50 Best Resta
 PL["credit_links"] = [('Michelin Guide', 'https://guide.michelin.com/ar/es/ciudad-autonoma-de-buenos-aires/restaurantes'), ('The 50 Best Latin America', 'https://www.the50.com/latinamerica/en/list'), ('losportenosisrael.com', 'https://losportenosisrael.com/')]
 HUB["cards"][1] = (HUB["cards"][1][0], HUB["cards"][1][1], HUB["cards"][1][2], "174 restaurants, cafés et bars, des étoilés Michelin aux parrillas classiques, avec l'itinéraire en un geste.")
 PL, HUB = _fr(PL), _fr(HUB)
+
+# Book through Daniel (17 Dec 2026): hero box on Where to eat, and a button on high-end cards
+PL.update(_fr({
+  'dn_title': "Besoin d'une table rapidement, ou d'aide pour réserver ?",
+  'dn_text': "Écrivez à Daniel sur WhatsApp : il s'occupe de la réservation. Pour les grandes tables, comme Don Julio, adressez-vous toujours d'abord à Daniel.",
+  'dn_btn': 'Écrire à Daniel',
+  'dn_msg': "Bonjour Daniel ! Pouvez-vous m'aider à réserver un restaurant ?",
+  'dn_card': 'Réserver via Daniel',
+  'dn_card_msg': "Bonjour Daniel ! Pouvez-vous m'aider à réserver une table chez {name} ?",
+}))

@@ -208,3 +208,13 @@ PL["credit"] = 'Источники: гид Michelin Buenos Aires 2026, The 50 Be
 PL["credit_links"] = [('Michelin Guide', 'https://guide.michelin.com/ar/es/ciudad-autonoma-de-buenos-aires/restaurantes'), ('The 50 Best Latin America', 'https://www.the50.com/latinamerica/en/list'), ('losportenosisrael.com', 'https://losportenosisrael.com/')]
 HUB["cards"][1] = (HUB["cards"][1][0], HUB["cards"][1][1], HUB["cards"][1][2], '174 ресторана, кафе и бара — от звёзд Michelin до классических парилий, с маршрутом в одно касание.')
 PL, HUB = _ru(PL), _ru(HUB)
+
+# Book through Daniel (17 Dec 2026): hero box on Where to eat, and a button on high-end cards
+PL.update(_ru({
+  'dn_title': 'Нужен столик срочно или помощь с бронированием?',
+  'dn_text': 'Напишите Даниэлю в WhatsApp, и он всё забронирует за вас. В рестораны высокого уровня, например Don Julio, всегда сначала обращайтесь к Даниэлю.',
+  'dn_btn': 'Написать Даниэлю',
+  'dn_msg': 'Здравствуйте, Даниэль! Поможете забронировать ресторан?',
+  'dn_card': 'Забронировать через Даниэля',
+  'dn_card_msg': 'Здравствуйте, Даниэль! Поможете забронировать столик в {name}?',
+}))

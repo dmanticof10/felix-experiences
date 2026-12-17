@@ -458,3 +458,13 @@ NI = {
   "apps_link": "The ride apps",
   "teaser": {"eyebrow": "Nightlife", "title": "What's open tonight?", "text": "Tonight's picks, based on the day in Buenos Aires. The full board has a column for every day of the week.", "button": "See the full weekly board"},
 }
+
+# Book through Daniel (17 Dec 2026): hero box on Where to eat, and a button on high-end cards
+PL.update({
+  'dn_title': 'Need a table fast, or help booking?',
+  'dn_text': "Message Daniel on WhatsApp and he'll book it for you. For upscale restaurants, always contact Daniel first.",
+  'dn_btn': 'Message Daniel',
+  'dn_msg': 'Hi Daniel! Can you help me book a restaurant?',
+  'dn_card': 'Book through Daniel',
+  'dn_card_msg': 'Hi Daniel! Can you help me book a table at {name}?',
+})
