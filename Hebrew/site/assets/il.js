@@ -218,3 +218,10 @@
   var start = KEYS.indexOf(h) >= 0 ? h : today;
   requestAnimationFrame(function () { show(start || cols[0].dataset.day, false); });
 })();
+
+/* Old links to the guide's health chapter (/guide/#health) now open the Emergency & health page. */
+(function () {
+  if (location.hash !== '#health') return;
+  var a = document.querySelector('.gd-sos-link');
+  if (a) location.replace(a.href);
+})();

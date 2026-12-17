@@ -859,6 +859,9 @@ def gd_chapter(x, i, ch):
         t = ILG.PL; key = "kosher" if ch["id"] == "kosher" else ""
         label = f'{t["teaser"]["button"]}: {t["cats"]["kosher"]}' if key else t["teaser"]["button"]
         body.append(f'<a class="gd-places-link reveal" href="{x.url("places")}{"#" + key if key else ""}">{ilic("pin")}<span><b>{e(t["nav"])}</b><small>{e(label)}</small></span>{ARROW}</a>')
+        if ch["id"] == "food":
+            n = ILG.NI
+            body.append(f'<a class="gd-places-link reveal" href="{x.url("nights")}">{ilic("moon")}<span><b>{e(n["nav"])}</b><small>{e(n["h1"])}</small></span>{ARROW}</a>')
     return f"""<section class="gd-ch" id="{ch['id']}"><div class="wrap">
   <header class="gd-head reveal"><span class="gd-num">{i + 1:02d}</span><span class="gd-head-ic">{ilic(ch['icon'])}</span><div><h2>{e(ch['title'])}</h2><p class="lead">{e(ch['intro'])}</p></div></header>
   {''.join(body)}
@@ -1142,8 +1145,7 @@ def sos_page(x):
 {block("embassy", "pin", sec["embassy"], embassy + chabad)}
 {block("dental", "tooth", s["dental_title"], dental)}
 {block("medical", "health", sec["medical"], medical)}
-{block("spanish", "chat", s["phrases_title"], gd_phrases(s["phrases"]))}
-{cta(x)}"""
+{block("spanish", "chat", s["phrases_title"], gd_phrases(s["phrases"]))}"""
 
 # ---------------- logo intro (home page only, once per visit, skipped with reduced motion) ----------------
 def intro_bits(key):

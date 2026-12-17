@@ -589,3 +589,16 @@
 /* six home pillars */
 .il-pillars{grid-template-columns:repeat(3,1fr)}
 @media (max-width:760px){.il-pillars{grid-template-columns:1fr 1fr}}
+
+/* 17 Dec: seven menu items. Keep each on one line; switch to the menu button below 1240px; taller open menu. */
+.theme-il .nav{gap:24px}
+.theme-il .nav a{white-space:nowrap}
+.theme-il .mnav.open{max-height:720px}
+@media (max-width:1240px){
+  .theme-il .nav,.theme-il .hide-m{display:none}
+  .theme-il .menu-btn{display:block}
+  .theme-il .mnav{display:grid;gap:4px;max-height:0;overflow:hidden;padding:0 20px;transition:max-height .5s var(--ease),padding .5s var(--ease);background:var(--bone)}
+  .theme-il .mnav.open{max-height:720px;padding:8px 20px 22px;border-top:1px solid var(--sand-deep)}
+  .theme-il .mnav a:not(.btn){font-family:var(--serif);font-size:1.6rem;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--sand)}
+  .theme-il .mnav .btn{margin-top:14px}
+}

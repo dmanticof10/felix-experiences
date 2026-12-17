@@ -32,7 +32,7 @@ V = [
    "en": ("Gaucho fair", "A fair of countryside culture: traditional food, folk music and dancing in the street. Far from the centre, so take a ride app. Hours change with the season.")},
   {"key": "costalunch", "name": "Costa 7070", "kind": "day", "area": "costanera", "addr": "Av. Costanera Rafael Obligado 7070",
    "q": "Costa 7070 Buenos Aires", "days": {"sun": "12:30–16:00"}, "daniel": True,
-   "he": ("צהריים מול הנהר", "בראנץ׳ של יום ראשון מול הנהר, במקום שהוא בלילות בר, מסעדה ודיסקו."),
+   "he": ("צהריים מול הנהר", "ארוחת צהריים של יום ראשון מול הנהר, במקום שבלילות הוא בר, מסעדה ודיסקו."),
    "en": ("Riverside lunch", "Sunday lunch facing the river, at a place that is a bar, restaurant and disco at night.")},
 
   # ---- tango ----
@@ -54,8 +54,8 @@ V = [
    "en": ("Hip hop & reggaeton", "The Monday party: hip hop, trap, reggaeton and house. A few minutes' walk from La Bomba. Fills up after 02:00.")},
   {"key": "kika", "name": "Kika", "kind": "club", "area": "palermo", "addr": "Honduras 5339",
    "q": "Kika Club Honduras 5339 Buenos Aires", "days": {d: "01:00–07:00" for d in ("tue", "wed", "thu", "fri", "sat")},
-   "he": ("שתי רחבות", "מועדון בלב פלרמו עם שתי רחבות: להיטים, רגאטון וקומביה באחת, אלקטרוני בשנייה. בימי שלישי מלא מטיילים."),
-   "en": ("Two dance floors", "A club in the heart of Palermo with two floors: hits, reggaeton and cumbia in one, electronic in the other. Full of travellers on Tuesdays.")},
+   "he": ("שתי רחבות", "מועדון בלב פלרמו עם שתי רחבות: להיטים, רגאטון וקומביה באחת, אלקטרוני בשנייה. בימי שלישי יש מסיבה של קהל צעיר."),
+   "en": ("Two dance floors", "A club in the heart of Palermo with two floors: hits, reggaeton and cumbia in one, electronic in the other. Tuesdays are a young-crowd party.")},
   {"key": "ink", "name": "INK", "kind": "club", "area": "palermo", "addr": "Niceto Vega 5635",
    "q": "Ink Buenos Aires Niceto Vega 5635", "days": {"wed": "01:00", "thu": "01:00", "sat": "01:00"},
    "he": ("פופ, רגאטון והאוס", "מועדון בפלרמו הוליווד עם הפקת אורות חזקה. בשבת הכי מלא. אפשר להיכנס חינם ברשימה עד שעה מסוימת."),
@@ -78,7 +78,7 @@ V = [
    "en": ("Electronic", "A downtown classic of electronic music: house, disco and funk downstairs, techno upstairs.")},
   {"key": "amerika", "name": "Amérika", "kind": "club", "area": "almagro", "addr": "Gascón 1040",
    "q": "Amerika Gascon 1040 Buenos Aires", "days": {"sat": "00:00–07:00"},
-   "he": ("מגה מועדון", "מועדון הלהט״ב הגדול והמפורסם של העיר, כמה רחבות ענקיות ופתוח לכולם."),
+   "he": ("מגה מועדון", "מועדון הלהט״ב הגדול והמפורסם של העיר, עם כמה רחבות ענקיות. פתוח לכולם."),
    "en": ("Mega club", "The city's biggest and best-known LGBTQ+ club, with several huge floors and open to everyone.")},
   {"key": "tequila", "name": "Tequila", "kind": "club", "area": "costanera", "addr": "Av. Costanera Rafael Obligado 6211",
    "q": "Tequila Club Costanera Buenos Aires", "days": {"thu": "00:30–06:00", "sat": "00:30–06:00"}, "daniel": True,
@@ -152,6 +152,6 @@ V = [
   {"key": "sanber", "name": "Café San Bernardo", "kind": "bar", "area": "villacrespo", "addr": "Av. Corrientes 5436",
    "q": "Cafe San Bernardo Corrientes 5436 Buenos Aires",
    "days": {"mon": "10:00–03:00", "tue": "10:00–03:00", "wed": "10:00–03:00", "thu": "10:00–03:00", "fri": "10:00–03:00", "sat": "08:00–03:30", "sun": "18:00–02:00"},
-   "he": ("ביליארד ופינג פונג", "בית קפה ותיק שהפך לבר של צעירים: שולחנות ביליארד ופינג פונג ובירה בזול. ידוע בערבי שלישי."),
-   "en": ("Pool & ping pong", "An old café turned young people's bar: pool tables, ping pong and cheap beer. Known for its Tuesday nights.")},
+   "he": ("ביליארד ופינג פונג", "בית קפה ותיק שהפך לבר של צעירים, עם שולחנות ביליארד ופינג פונג. ידוע בערבי שלישי."),
+   "en": ("Pool & ping pong", "An old café turned young people's bar, with pool tables and ping pong. Known for its Tuesday nights.")},
 ]
