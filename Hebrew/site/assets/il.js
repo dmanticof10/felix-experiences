@@ -137,3 +137,84 @@
   window.addEventListener('hashchange', function () { if (fromHash(true)) apply(); });
   apply();
 })();
+
+/* What's open every night: weekly board and the home teaser. "Tonight" follows Buenos Aires time; before 07:00 it's still last night. */
+(function () {
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  function tonight() {
+    try {
+      var p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Argentina/Buenos_Aires', weekday: 'short', hour: 'numeric', hour12: false }).formatToParts(new Date());
+      var wd = '', h = 12;
+      p.forEach(function (x) { if (x.type === 'weekday') wd = x.value.toLowerCase().slice(0, 3); if (x.type === 'hour') h = parseInt(x.value, 10) % 24; });
+      var i = KEYS.indexOf(wd);
+      if (i < 0) return null;
+      if (h < 7) i = (i + 6) % 7;
+      return KEYS[i];
+    } catch (e) { return null; }
+  }
+  var today = tonight();
+
+  // home teaser: show tonight's picks
+  var groups = $$('.ni-tease-day');
+  if (groups.length) {
+    var g = groups.filter(function (el) { return el.dataset.day === today; })[0] || groups[0];
+    g.hidden = false;
+  }
+
+  var board = document.querySelector('.ni-board');
+  if (!board) return;
+  var cols = $$('.ni-col', board), tabs = $$('.ni-tab'), chips = $$('.ni-filters .pl-chip');
+  var rtl = document.documentElement.dir === 'rtl';
+  cols.forEach(function (c) { if (c.dataset.day === today) { c.classList.add('is-tonight'); var b = c.querySelector('.ni-tonight'); if (b) b.hidden = false; } });
+  tabs.forEach(function (t) { if (t.dataset.day === today) t.classList.add('is-tonight'); });
+
+  function edgePad() { var cs = getComputedStyle(board); return parseFloat(rtl ? cs.paddingRight : cs.paddingLeft) || 0; }
+  var lockUntil = 0;
+  function show(day, smooth) {
+    lockUntil = Date.now() + 900;
+    var col = cols.filter(function (c) { return c.dataset.day === day; })[0];
+    if (!col) return;
+    tabs.forEach(function (t) { t.classList.toggle('on', t.dataset.day === day); t.setAttribute('aria-pressed', t.dataset.day === day ? 'true' : 'false'); });
+    var br = board.getBoundingClientRect(), cr = col.getBoundingClientRect(), pad = edgePad();
+    var delta = rtl ? (cr.right - (br.right - pad)) : (cr.left - (br.left + pad));
+    board.scrollBy({ left: delta, behavior: smooth ? 'smooth' : 'auto' });
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.day, true); }); });
+
+  // which column is in view -> highlight its tab
+  var raf;
+  board.addEventListener('scroll', function () {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function () {
+      if (Date.now() < lockUntil) return;
+      var br = board.getBoundingClientRect(), best = null, bd = 1e9, pad = edgePad();
+      cols.forEach(function (c) { var r = c.getBoundingClientRect(); var d = Math.abs(rtl ? (br.right - pad) - r.right : r.left - (br.left + pad)); if (d < bd) { bd = d; best = c; } });
+      if (best) tabs.forEach(function (t) { t.classList.toggle('on', t.dataset.day === best.dataset.day); });
+    });
+  }, { passive: true });
+
+  // arrows: one column at a time
+  function step(dir) {
+    var w = cols[0].getBoundingClientRect().width + 16;
+    board.scrollBy({ left: (rtl ? -1 : 1) * dir * w, behavior: 'smooth' });
+  }
+  var prev = document.querySelector('.ni-prev'), next = document.querySelector('.ni-next');
+  if (prev) prev.addEventListener('click', function () { step(-1); });
+  if (next) next.addEventListener('click', function () { step(1); });
+
+  // filters
+  function filter(kind) {
+    chips.forEach(function (c) { c.classList.toggle('on', c.dataset.kind === kind); });
+    cols.forEach(function (col) {
+      var n = 0;
+      $$('.ni-card', col).forEach(function (card) { var ok = kind === 'all' || card.dataset.kind === kind; card.hidden = !ok; if (ok && !card.classList.contains('ni-shabbat')) n++; });
+      var em = col.querySelector('.ni-empty'); if (em) em.hidden = n > 0 || (kind === 'all');
+      var cnt = col.querySelector('.ni-n'); if (cnt) cnt.textContent = n;
+    });
+  }
+  chips.forEach(function (c) { c.addEventListener('click', function () { filter(c.dataset.kind); }); });
+  var h = (location.hash || '').slice(1);
+  var start = KEYS.indexOf(h) >= 0 ? h : today;
+  requestAnimationFrame(function () { show(start || cols[0].dataset.day, false); });
+})();
