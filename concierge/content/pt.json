@@ -1,0 +1,452 @@
+{
+  "lang": "pt",
+  "dir": "ltr",
+  "locale": "pt_BR",
+  "html_lang": "pt-BR",
+  "skip": "Pular para o conteúdo",
+  "menu": "Menu",
+  "close": "Fechar",
+  "wa_label": "Fale com a gente no WhatsApp",
+  "contact_title": "Fale com o Daniel",
+  "contact_text": "Suas mensagens chegam direto ao Daniel, que responde o mais rápido possível.",
+  "form": {
+    "name": "Seu nome",
+    "email": "Email",
+    "phone": "Número de WhatsApp",
+    "phone_placeholder": "+55 11 91234-5678",
+    "optional": "(opcional)",
+    "thanks_home": "Voltar para a página inicial"
+  },
+  "notfound": {
+    "eyebrow": "Página não encontrada",
+    "title": "Esta cadeira está vazia",
+    "text": "A página que você procurava não está aqui, mas a mesa está.",
+    "home": "Ir para a página inicial"
+  },
+  "concierge": {
+    "title": "Felix Concierge · Transfers privados, mesas, voos e mais em Buenos Aires",
+    "description": "Transfers privados, reservas em restaurantes, entrada rápida, mesas VIP, vida noturna, voos privados, passeios de helicóptero, aluguel de barcos e tours privados em Buenos Aires. Conte ao Daniel do que você precisa e ele organiza.",
+    "eyebrow": "Felix Concierge · Buenos Aires · 24/7",
+    "h1": "Sua Buenos Aires, perfeitamente organizada",
+    "lead": "Transfers privados, a mesa certa, entrada rápida, o céu e o rio. Conte o que você tem em mente, e a gente cuida de todo o resto.",
+    "primary": "Conte do que você precisa",
+    "wa": "Pergunte no WhatsApp",
+    "wa_text": "Oi, Daniel! Gostaria de ajuda com o Felix Concierge.",
+    "ring_label": "Os serviços de concierge girando em 3D: transfers privados, reservas em restaurantes, entrada rápida, mesas VIP, vida noturna, voos privados, passeios de helicóptero, aluguel de barcos e tours privados.",
+    "hint": "Arraste para girar",
+    "services_eyebrow": "O que organizamos",
+    "services_title": "Uma mensagem. Tudo resolvido.",
+    "services_text": "Do momento em que você pousa até a última música da noite. Cada pedido é pessoal, e cada preço é confirmado com você antes.",
+    "services": [
+      [
+        "transfers",
+        "Transfers privados",
+        "Busca no aeroporto e motorista particular de dia ou à noite, de porta a porta."
+      ],
+      [
+        "restaurants",
+        "Reservas em restaurantes",
+        "A parrilla de que todo mundo fala, a mesa difícil de conseguir, o lugar tranquilo que os locais adoram."
+      ],
+      [
+        "entry",
+        "Entrada rápida",
+        "Fure a fila nas baladas e casas da cidade e entre direto."
+      ],
+      [
+        "tables",
+        "Mesas VIP",
+        "Uma mesa reservada na balada, com serviço de garrafa e vista para a pista."
+      ],
+      [
+        "nightlife",
+        "Vida noturna",
+        "Bares, baladas e festas planejados para você, nos melhores lugares da cidade."
+      ],
+      [
+        "flights",
+        "Voos privados",
+        "Aviões particulares para Iguaçu, Patagônia, Mendoza ou Uruguai, no seu horário."
+      ],
+      [
+        "helicopter",
+        "Passeios de helicóptero",
+        "Buenos Aires e o rio vistos de cima, num voo ao pôr do sol ou para um momento especial."
+      ],
+      [
+        "boats",
+        "Aluguel de barcos",
+        "Um barco particular ou iate no Río de la Plata ou pelo delta do Tigre."
+      ],
+      [
+        "tours",
+        "Tours privados",
+        "A cidade, uma estância, um dia de vinhos ou um jogo de futebol, com guia particular."
+      ]
+    ],
+    "ask": "Perguntar sobre isso",
+    "how_eyebrow": "Como funciona",
+    "how_title": "Simples, pessoal e discreto",
+    "how": [
+      [
+        "Conte do que você precisa",
+        "Uma mensagem no WhatsApp ou o formulário abaixo: o plano, a data e quantas pessoas."
+      ],
+      [
+        "Enviamos opções",
+        "Com preços, antes de qualquer reserva. Quando você diz sim e paga, está confirmado."
+      ],
+      [
+        "Você aproveita",
+        "Estamos a uma mensagem de distância, 24 horas por dia, durante toda a sua estadia em Buenos Aires."
+      ]
+    ],
+    "form_eyebrow": "Seu pedido",
+    "form_title": "O que podemos organizar para você?",
+    "form_text": "Escolha um ou mais serviços e conte um pouco sobre seus planos. O Daniel responde pessoalmente o mais rápido possível.",
+    "f_services": "Pelo que você se interessa?",
+    "f_date": "Data",
+    "f_people": "Quantas pessoas?",
+    "f_details": "Conte mais",
+    "f_details_ph": "ex.: Busca no aeroporto no dia 20 para quatro pessoas, depois um jantar especial e uma mesa numa balada.",
+    "f_contact_hint": "Deixe um e-mail ou um número de WhatsApp, o que preferir.",
+    "submit": "Enviar meu pedido",
+    "sending": "Enviando…",
+    "fine": "Um pedido é grátis e não compromete você com nada. Cada preço é confirmado com você antes e pago antecipadamente, antes de qualquer reserva. Voos, helicóptero e barcos dependem de disponibilidade e do clima.",
+    "err_details": "Conte um pouco do que você precisa.",
+    "err_name": "Digite seu nome.",
+    "err_contact": "Deixe um e-mail ou um número de WhatsApp para podermos responder.",
+    "err_send": "O envio falhou. Tente de novo, ou mande uma mensagem ao Daniel pelo WhatsApp.",
+    "ok_title": "Pedido recebido",
+    "ok_text": "Obrigado, {name}. O Daniel vai responder pessoalmente com opções e preços o mais rápido possível.",
+    "ok_plain": "O Daniel vai responder pessoalmente com opções e preços o mais rápido possível.",
+    "bar_note": "Felix Concierge · 24/7",
+    "bar_button": "Pedido",
+    "tables_note": {
+      "title": "Mesas em baladas: reserve com antecedência",
+      "text": "Sempre conseguimos uma mesa de última hora, mas quando você reserva com antecedência conseguimos os melhores lugares, as melhores ofertas e o melhor atendimento nas baladas sofisticadas da cidade."
+    }
+  },
+  "nav": [
+    [
+      "services",
+      "Serviços"
+    ],
+    [
+      "clubs",
+      "Baladas"
+    ],
+    [
+      "plans",
+      "Planos"
+    ],
+    [
+      "reviews",
+      "Avaliações"
+    ]
+  ],
+  "logo_label": "Felix Concierge, topo da página",
+  "hours": "Disponível 24 horas",
+  "copyright": "© 2026 Felix Concierge. Buenos Aires, Argentina.",
+  "tagline": "Transfers privados, reservas em restaurantes, entrada rápida, mesas VIP, vida noturna, voos privados, passeios de helicóptero, barcos e tours privados em Buenos Aires.",
+  "strip": [
+    [
+      "clock",
+      "24 horas no WhatsApp"
+    ],
+    [
+      "shield",
+      "Todo preço confirmado antes da reserva"
+    ],
+    [
+      "card",
+      "Pago antecipadamente, por link seguro"
+    ],
+    [
+      "chat",
+      "Inglês e espanhol"
+    ]
+  ],
+  "plans": {
+    "eyebrow": "Planos exclusivos",
+    "title": "Alguns jeitos de aproveitar seu tempo aqui",
+    "text": "Exemplos para inspirar você. Cada plano é montado em torno de você, das suas datas e do seu grupo.",
+    "hint": "Ver o plano",
+    "back": "Pedir este plano",
+    "prefill": "Gostaria do plano: {title}.",
+    "items": [
+      [
+        "Uma noite em Buenos Aires",
+        "Jantar, uma mesa VIP e um motorista esperando na porta.",
+        [
+          "Busca particular no seu hotel",
+          "Jantar numa parrilla que os locais adoram",
+          "Entrada rápida e mesa VIP numa balada top",
+          "Seu motorista leva você de volta"
+        ],
+        [
+          "transfers",
+          "restaurants",
+          "entry",
+          "tables"
+        ]
+      ],
+      [
+        "Céu e rio",
+        "A cidade vista de cima, e depois o pôr do sol na água.",
+        [
+          "Voo de helicóptero sobre Buenos Aires",
+          "Barco particular pelo delta do Tigre ao pôr do sol",
+          "Jantar reservado num lugar especial",
+          "Transfers de porta a porta"
+        ],
+        [
+          "helicopter",
+          "boats",
+          "restaurants",
+          "transfers"
+        ]
+      ],
+      [
+        "Chegue como VIP",
+        "Do avião ao seu primeiro grande jantar, sem mover um dedo.",
+        [
+          "Busca no aeroporto com motorista particular",
+          "Mesa reservada para a sua primeira noite",
+          "Tour particular pela cidade com guia",
+          "O Daniel a uma mensagem de distância, 24 horas"
+        ],
+        [
+          "transfers",
+          "restaurants",
+          "tours"
+        ]
+      ]
+    ]
+  },
+  "reviews": {
+    "eyebrow": "Avaliações",
+    "title": "O que nossos clientes dizem",
+    "text": "Avaliações reais de clientes reais. Lemos cada uma antes de publicar.",
+    "empty_title": "Seja uma das nossas primeiras avaliações",
+    "empty_text": "O Felix Concierge é novo. Se organizamos algo para você, conte aos outros como foi.",
+    "button": "Deixe uma avaliação",
+    "form_title": "Deixe uma avaliação",
+    "which": "Qual serviço você usou?",
+    "other": "Outra coisa",
+    "rating": "Sua nota",
+    "text_label": "Sua avaliação",
+    "text_ph": "Como foi? O que se destacou?",
+    "name": "Seu primeiro nome",
+    "from": "De onde você é?",
+    "from_ph": "ex.: Rio de Janeiro, Brasil",
+    "email": "Email",
+    "email_hint": "Só para o Daniel poder agradecer. Nunca aparece no site.",
+    "consent": "O Felix Concierge pode mostrar minha avaliação neste site, com meu primeiro nome e de onde sou.",
+    "submit": "Enviar minha avaliação",
+    "sending": "Enviando…",
+    "fine": "As avaliações são lidas antes de aparecer. Podemos corrigir a ortografia, mas nunca mudamos o que você quis dizer.",
+    "err_rating": "Escolha uma nota.",
+    "err_text": "Escreva algumas palavras.",
+    "err_name": "Digite seu primeiro nome.",
+    "err_send": "O envio falhou. Tente de novo, ou envie sua avaliação ao Daniel pelo WhatsApp.",
+    "ok_title": "Obrigado!",
+    "ok_text": "Obrigado, {name}. Sua avaliação chegou ao Daniel.",
+    "ok_plain": "Sua avaliação chegou ao Daniel. Obrigado por dedicar seu tempo.",
+    "example": "Exemplo",
+    "list": [
+      {
+        "name": "Susan",
+        "text": "We came to Buenos Aires for the weekend and a friend of ours recommended Daniel. He booked restaurants and organized fun nights for my friends and me. He makes friends quickly and really understands this city that never sleeps. I really recommend him!",
+        "date": "Maio de 2026"
+      },
+      {
+        "name": "Michael",
+        "text": "Daniel has every connection and a great way of communicating. Very easy going, very organized and always on time. He worries about everyone in the group and makes sure that everyone is taken care of.",
+        "date": "Março de 2025"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Perguntas",
+    "title": "Bom saber",
+    "items": [
+      [
+        "Tem custo para perguntar?",
+        "Não. Um pedido é grátis e não compromete você com nada. Você só paga depois de ver as opções e dizer sim."
+      ],
+      [
+        "Como eu pago?",
+        "Antecipadamente, antes de qualquer reserva. O Daniel envia um link de pagamento seguro que aceita qualquer forma de pagamento, ou dá para combinar o pagamento em dinheiro antes."
+      ],
+      [
+        "Quanto tempo vocês levam para responder?",
+        "O Daniel responde pessoalmente o mais rápido possível, e fica a uma mensagem de WhatsApp de distância durante toda a sua estadia."
+      ],
+      [
+        "Vocês conseguem organizar coisas de última hora?",
+        "Muitas vezes, sim. Para mesas em baladas, reservar com antecedência garante os melhores lugares, ofertas e atendimento, mas sempre conseguimos algo de última hora."
+      ],
+      [
+        "E se meus planos mudarem?",
+        "As condições de cancelamento dependem de cada lugar ou operador, então confirmamos com você antes do pagamento."
+      ],
+      [
+        "Que idiomas vocês falam?",
+        "Inglês e espanhol."
+      ]
+    ]
+  },
+  "cta": {
+    "title": "Conte o que você tem em mente",
+    "text": "Uma mensagem basta. O Daniel volta com opções e preços.",
+    "primary": "Enviar um pedido"
+  },
+  "tips": {
+    "eyebrow": "Antes de ir",
+    "title": "Buenos Aires do jeito local",
+    "text": "Nove regras rápidas do Daniel, começando pela noite.",
+    "night": "Vida noturna",
+    "items": [
+      [
+        "dress",
+        "Capriche no visual à noite",
+        "Camisa escura, sapato escuro. As baladas top não gostam de sapato branco.",
+        true
+      ],
+      [
+        "dinner",
+        "O jantar é tarde",
+        "Jantar às 21h–22h. As baladas enchem depois da 1h–2h.",
+        true
+      ],
+      [
+        "tip",
+        "Dê gorjeta logo",
+        "US$ 2–10 no começo garantem um atendimento rápido e atencioso.",
+        true
+      ],
+      [
+        "taxi",
+        "Táxi por aplicativo à noite",
+        "Use Uber ou Cabify. Não pegue táxi na rua.",
+        true
+      ],
+      [
+        "cash",
+        "Leve algum dinheiro",
+        "Cartão funciona em quase todo lugar. Tenha dinheiro para emergências.",
+        false
+      ],
+      [
+        "phone",
+        "Celular sempre por perto",
+        "Na mão ou no bolso, nunca numa mesa ao ar livre.",
+        false
+      ],
+      [
+        "patience",
+        "Tenha paciência",
+        "Um café pode levar dez minutos. Esse é o ritmo daqui.",
+        false
+      ],
+      [
+        "kiss",
+        "Oi com um beijo",
+        "Um beijo no rosto, inclusive entre homens.",
+        false
+      ],
+      [
+        "smile",
+        "Sorria e cumprimente",
+        "As pessoas são curiosas e simpáticas. Trate todo mundo bem.",
+        false
+      ]
+    ]
+  },
+  "clubs": {
+    "eyebrow": "Vida noturna",
+    "title": "As baladas que reservamos",
+    "text": "Das mesas mais exclusivas da cidade às noites mais tranquilas. Diga ao Daniel qual delas, e ele cuida da mesa, da entrada e do transporte.",
+    "button": "Pedir uma mesa",
+    "prefill": "Gostaria de uma mesa no {club}.",
+    "note": "O Felix Concierge é independente e não tem vínculo com estas baladas. Cada casa define sua própria política de entrada, preços e noites.",
+    "tiers": [
+      {
+        "key": "top",
+        "label": "Topo de linha",
+        "price": "$$$",
+        "clubs": [
+          {
+            "id": "caramelo",
+            "name": "Caramelo",
+            "area": "Costanera Norte",
+            "line": "O nome mais novo da Costanera: detalhes dourados, pistas grandes e reggaeton até o sol nascer."
+          },
+          {
+            "id": "costa7070",
+            "name": "Costa 7070",
+            "area": "Costanera Norte",
+            "line": "Restaurante, bar e balada num só lugar, à beira do rio. Eleito pela revista TIME um dos World's Greatest Places de 2025."
+          }
+        ]
+      },
+      {
+        "key": "mid",
+        "label": "Intermediário",
+        "price": "$$",
+        "clubs": [
+          {
+            "id": "tequila",
+            "name": "Tequila",
+            "area": "Costanera Norte",
+            "line": "Uma lenda da Costanera desde os anos 90, onde famosos dançam entre luzes, espelhos, pop e reggaeton."
+          },
+          {
+            "id": "jet",
+            "name": "Jet",
+            "area": "Costanera Norte",
+            "line": "Balada elegante com vista para o rio: drinques e sushi no começo, DJs top e um público fashion mais tarde."
+          },
+          {
+            "id": "bananna",
+            "name": "Bananna (BNN)",
+            "area": "Costanera Norte",
+            "line": "Noites grandes e cheias de energia na Costanera, com som eletrônico e latino."
+          },
+          {
+            "id": "afrika",
+            "name": "Afrika",
+            "area": "Recoleta",
+            "line": "Um clássico da Recoleta com porta seletiva, adorado pelos visitantes para uma noite longa e sofisticada."
+          }
+        ]
+      },
+      {
+        "key": "easy",
+        "label": "Mais em conta",
+        "price": "$",
+        "clubs": [
+          {
+            "id": "moscu",
+            "name": "Moscú",
+            "area": "Costanera Norte",
+            "line": "Noites de house e eletrônica na Costanera, com DJs internacionais."
+          },
+          {
+            "id": "cruza",
+            "name": "Cruza Polo",
+            "area": "Palermo",
+            "line": "Um bar com tema de polo no Campo Argentino de Polo, que à noite vira pista de dança."
+          },
+          {
+            "id": "mobydick",
+            "name": "Moby Dick",
+            "area": "Costanera Norte",
+            "line": "Uma favorita da Costanera para sessões ao pôr do sol com DJs de house que seguem noite adentro."
+          }
+        ]
+      }
+    ]
+  }
+}

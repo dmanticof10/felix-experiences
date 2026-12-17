@@ -299,8 +299,8 @@ def shell(c, langs, path, title, desc, body, page_key="home", noindex=False):
     canonical = f"{SITE_URL}/{L}/" + ("" if page_key == "home" else "thanks/")
     alts = ""
     if page_key == "home":
-        alts = "".join(f'<link rel="alternate" hreflang="{l["lang"]}" href="{SITE_URL}/{l["lang"]}/">' for l in langs) + f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/en/">'
-    switch = '<div class="lang">' + "".join(f'<a href="/{l["lang"]}/" lang="{l["lang"]}"{" aria-current=true" if l["lang"] == L else ""}>{l["lang"].upper()}</a>' for l in langs) + "</div>"
+        alts = "".join(f'<link rel="alternate" hreflang="{l.get("html_lang", l["lang"])}" href="{SITE_URL}/{l["lang"]}/">' for l in langs) + f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/en/">'
+    switch = '<div class="lang">' + "".join(f'<a href="/{l["lang"]}/" lang="{l.get("html_lang", l["lang"])}"{" aria-current=true" if l["lang"] == L else ""}>{l.get("lang_label", l["lang"].upper())}</a>' for l in langs) + "</div>"
     home = f"/{L}/"
     nav = "".join(f'<a href="{home}#{k}">{e(t)}</a>' for k, t in c["nav"])
     robots = '<meta name="robots" content="noindex">\n' if noindex else ""
@@ -313,7 +313,7 @@ def shell(c, langs, path, title, desc, body, page_key="home", noindex=False):
     ld_tag = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' if page_key == "home" else ""
     v = "?v=" + ASSET_VERSION
     doc = f"""<!DOCTYPE html>
-<html lang="{L}" dir="{c['dir']}" class="no-js" data-assets="/assets/">
+<html lang="{c.get('html_lang', L)}" dir="{c['dir']}" class="no-js" data-assets="/assets/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

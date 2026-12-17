@@ -194,3 +194,9 @@ html.seen .lux-intro{display:none}
 .club-ask{align-self:flex-start;margin-top:6px;color:var(--gold-l);font:600 .86rem/1.2 var(--sans);text-decoration:none;border-bottom:1px solid var(--lux-line);padding-bottom:2px;transition:color .3s,border-color .3s}
 .club-ask:hover{color:#fff;border-color:var(--gold)}
 .club-note{margin:30px 0 0;color:var(--lux-muted);font-size:.82rem;max-width:70ch}
+
+/* Portuguese and Chinese (17 Dec 2026): six languages in the switcher, Chinese fonts */
+.lang a{white-space:nowrap}
+@media (max-width:420px){.lang a{padding:5px 5px;font-size:.72rem}}
+:lang(zh){--serif:"Fraunces",Georgia,"Noto Serif SC","Songti SC","STSong","SimSun",serif;--sans:"Inter",system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+:lang(zh) body{line-height:1.8}:lang(zh) h1,:lang(zh) h2,:lang(zh) h3{letter-spacing:0;line-height:1.3}:lang(zh) *{font-style:normal}
