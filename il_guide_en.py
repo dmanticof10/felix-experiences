@@ -34,7 +34,7 @@ IL_TEASER = {
 
 G = {
   "title": "Buenos Aires guide for Israelis · Felix Experiences",
-  "description": "A practical guide for Israelis in Buenos Aires: Claro eSIM, money and the tourist exchange rate, getting around, safety, kosher food and Chabad, 24/7 hospitals and dentists, the Israeli embassy, local Spanish and the barber Daniel recommends.",
+  "description": "A practical guide for Israelis in Buenos Aires: Claro eSIM, money and the tourist exchange rate, getting around, safety, kosher food and Chabad, local Spanish and the barber Daniel recommends.",
   "eyebrow": "Guide for Israelis",
   "h1": "Buenos Aires, the guide for Israelis",
   "lead": "Everything worth knowing before and after you land, from Daniel. Read it once, save the emergency numbers, and start enjoying the city from day one.",
@@ -128,12 +128,7 @@ C.append({
     {"icon": "ring", "title": "Keep it low-key", "text": "Expensive watches and flashy jewellery are best left at the hotel. That way nobody marks you out as a tourist."},
     {"icon": "map", "title": "La Boca by day", "text": "In La Boca, stay around Caminito and go during the day. In the evening, arrive and leave by app, not on foot."},
   ],
-  "contacts": [
-    ("Tourist police (Comisaría del Turista)", "24/7, also on WhatsApp. They also help if you lose your passport.", "+54 9 11 5050-9260", "+5491150509260", True),
-    ("Tourist ombudsman (Defensoría del Turista)", "Complaints and help for tourists, free of charge.", "+54 9 11 5026-1318", "+5491150261318", True),
-    ("Israeli Embassy emergency line", "Emergencies only. All the embassy's numbers are in the emergencies chapter.", "+54 9 11 3950-1427", "+5491139501427", False),
-    ("Daniel, in a life-threatening situation", "My phone is always on ring, 24/7. Call 107 or 911 first, then me straight away.", "+54 9 11 2581-6767", "+5491125816767", True),
-  ],
+  "sos_link": ("Every emergency number: police, embassy, Chabad, hospitals and Daniel 24/7", "On the Emergency & health page"),
 })
 
 C.append({
@@ -176,9 +171,37 @@ C.append({
   },
 })
 
-C.append({
-  "id": "health", "icon": "health", "nav": "Health and 24/7 emergencies",
+SOS = {
+  "id": "health", "icon": "health", "nav": "Emergency & health",
+  "page_title": "Emergency, health and 24/7 help for Israelis in Buenos Aires · Felix Experiences",
+  "description": "Every emergency number in one place: ambulance, police, tourist police, the Israeli Embassy 24/7, Chabad houses, hospitals, an emergency dentist, pharmacies, and Daniel 24/7.",
+  "eyebrow": "Emergency, health and help",
+  "h1": "If something happens, it's all here",
   "title": "Health and emergencies, 24/7",
+  "save": "Save these numbers in your phone now",
+  "jump": "Jump to",
+  "sections": {"call": "Emergency numbers", "daniel": "Daniel 24/7", "police": "Police & tourist help", "embassy": "Embassy & Chabad", "dental": "Dental", "medical": "Hospitals & insurance", "spanish": "Spanish for the ER"},
+  "police_title": "Police and help for tourists",
+  "police_text": "Theft, a lost passport or any problem with a business or service: the city has a police station just for tourists, and an ombudsman who helps for free.",
+  "police": [
+    ("Tourist police (Comisaría del Turista)", "24/7, also on WhatsApp. They also help if you lose your passport.", "+54 9 11 5050-9260", "+5491150509260", True),
+    ("Tourist ombudsman (Defensoría del Turista)", "Complaints and help for tourists, free of charge.", "+54 9 11 5026-1318", "+5491150261318", True),
+  ],
+  "magaly": {
+    "tag": "Dental emergency, 24/7",
+    "title": "Toothache? Go straight to Magaly",
+    "text": "For any dental problem or emergency, talk directly to Dr. Magalí Strugo at the Check Up clinic. She's a good friend of Daniel's, takes care of everything to do with teeth and is available 24/7 for emergencies. The button opens a ready-made message to her in Spanish saying Daniel sent you.",
+    "name": "Dra. Magalí Strugo · Check Up",
+    "addr": ("Av. Corrientes 2783, 12th floor \"A\", Balvanera", maps("Check-Up Consultorio Av. Corrientes 2783 Buenos Aires")),
+    "wa": ("+54 9 11 7236-7366", "+5491172367366"),
+    "phone": ("+54 9 11 2009-8655", "+5491120098655"),
+    "site": "https://checkup.com.ar/",
+    "wa_text": "Hola Magalí, te escribo de parte de Daniel (Felix Experiences). Tengo un problema dental y necesito ayuda.",
+    "wa_label": "WhatsApp Magaly",
+    "call_label": "Call the clinic",
+    "site_label": "Check Up's website",
+  },
+  "dental_more": "If you also need a public dental hospital, these are open 24 hours:",
   "intro": "We hope you never need this. But if something happens, in the middle of the day or the middle of the night, it's all here. Save the numbers in your phone now.",
   "sos": [
     ("107", "Ambulance", "SAME, free, 24 hours in the city", "107"),
@@ -240,7 +263,7 @@ C.append({
     ("Tengo seguro de viaje", "TEN-goh seh-GOO-roh deh BYAH-heh", "I have travel insurance"),
     ("¿Dónde está la guardia?", "DOHN-deh ess-TAH lah GWAR-dyah", "Where is the emergency room?"),
   ],
-})
+}
 
 C.append({
   "id": "barber", "icon": "scissors", "nav": "Barber",
@@ -332,10 +355,11 @@ IL_WELCOME = {
   "role": "Your host in Buenos Aires",
   "pillars": [
     ("food", "Workshops", "Empanadas and mate in Daniel's home", "experiences", ""),
-    ("moon", "Nights out", "A bar crawl or a full club night", "home", "#nights"),
+    ("moon", "Nightlife", "What's open each night, and a bar crawl with Daniel", "nights", ""),
     ("candles", "Shabbat dinner", "One table for your whole group", "home", "#shabbat"),
     ("pin", "Where to eat", "186 places, kosher and Israeli too", "places", ""),
-    ("shield", "Guide for Israelis", "eSIM, money, safety, 24/7 help", "guide", ""),
+    ("shield", "Guide for Israelis", "eSIM, money, transport, kosher", "guide", ""),
+    ("siren", "Emergency & health", "Embassy, Chabad, doctors and Daniel 24/7", "sos", ""),
   ],
 }
 
@@ -384,4 +408,53 @@ PL = {
     "text": "186 places by type and neighbourhood: the best parrillas, a pizzeria run by an older couple just like Giuseppe's in Tel Aviv, all-you-can-eat sushi, 65 kosher places, and Israeli restaurants for when you miss hummus. Every card has one-tap directions and booking.",
     "button": "See all the places",
   },
+}
+
+# ---------------- what's open every night (page /nights/) ----------------
+NI = {
+  "title": "What's open every night in Buenos Aires · Felix Experiences",
+  "description": "A weekly board for Israeli travellers: which clubs, bars, tango halls and activities are open each day in Buenos Aires, with hours, addresses and maps.",
+  "nav": "Nightlife",
+  "eyebrow": "Buenos Aires nightlife",
+  "h1": "What's open tonight?",
+  "lead": "A column for every day of the week: clubs, bars, tango and activities, with opening hours and addresses. So you know exactly where to go on every night of your trip.",
+  "checked": "Hours as the venues publish them, checked December 2026. Clubs change nights with the season, holidays and events, so check the venue's Instagram or ask Daniel before you go.",
+  "start": "Monday",
+  "days": {"mon": "Mon", "tue": "Tue", "wed": "Wed", "thu": "Thu", "fri": "Fri", "sat": "Sat", "sun": "Sun"},
+  "days_long": {"mon": "Monday", "tue": "Tuesday", "wed": "Wednesday", "thu": "Thursday", "fri": "Friday", "sat": "Saturday", "sun": "Sunday"},
+  "tonight": "Tonight",
+  "kinds": {"all": "All", "club": "Clubs", "bar": "Bars", "tango": "Tango", "day": "Day & evening"},
+  "areas": {"palermo": "Palermo", "costanera": "Costanera", "abasto": "Abasto", "almagro": "Almagro", "centro": "Downtown",
+            "recoleta": "Recoleta", "retiro": "Retiro", "santelmo": "San Telmo", "villacrespo": "Villa Crespo", "mataderos": "Mataderos"},
+  "from": "from ",
+  "daytime": "During the day",
+  "map": "Map",
+  "daniel_badge": "Via Daniel",
+  "daniel_legend": "Clubs Daniel works with: tables, entry and bottles through him.",
+  "count": "{n} places",
+  "empty": "Nothing of this kind on this day. Try another filter.",
+  "prev": "Previous day", "next": "Next day",
+  "shabbat": {"title": "Shabbat dinner with the group", "text": "Kiddush, challah and good food, together. After dinner the night is just starting: clubs open after midnight.", "link": "About the Shabbat dinner"},
+  "motzash": "Keeping Shabbat? Saturday night is perfect: clubs only open after midnight, so you don't miss a thing.",
+  "sunday_note": "Most clubs are closed on Sunday night. It's the night for tango, a good bar and some rest.",
+  "with_daniel": {
+    "eyebrow": "Don't want to plan?",
+    "title": "Daniel sorts out your night",
+    "text": "A bar crawl on foot through five bars with free club entry at the end, or a full night with a table, bottles, transport and fast entry. You just pick the night.",
+    "crawl": "Bar crawl", "club": "Club night",
+    "wa": "Hi Daniel! We want to go out in Buenos Aires. We're _ people, on _.",
+    "ask": "Ask Daniel on WhatsApp",
+  },
+  "tips_title": "How the night works here",
+  "tips": [
+    ("clock", "Everything starts late", "Dinner around 22:00, bars until 01:30, and clubs only fill up at 02:00 to 03:00 and close in the morning."),
+    ("list", "Get on the list", "Many clubs give free or cheaper entry to people on the guest list until a set time. Sign up through the venue's Instagram, or through Daniel."),
+    ("passport", "ID", "The door asks for original ID. Bring your passport and leave a copy at the hotel."),
+    ("money", "Some cash", "Some places only take the cover charge in pesos, in cash. Keep a little on you."),
+    ("ring", "Dress code", "Upscale clubs won't let you in with sandals, shorts or football shirts."),
+    ("car", "Ride home in an app", "The subway isn't running at those hours. Book a ride in an app and wait inside."),
+  ],
+  "dress_link": "The full dress code",
+  "apps_link": "The ride apps",
+  "teaser": {"eyebrow": "Nightlife", "title": "What's open tonight?", "text": "Tonight's picks, by the day in Buenos Aires. The full board has a column for every day of the week.", "button": "See the full weekly board"},
 }
