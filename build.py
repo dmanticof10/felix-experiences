@@ -652,6 +652,8 @@ def xp_css():
     src = re.sub(r"#[0-9A-Fa-f]{6}\b|#[0-9A-Fa-f]{3}\b", hexrep, src)
     src = re.sub(r"rgba\((\d+),\s*(\d+),\s*(\d+)", rgbrep, src)
     src += "\n/* international site only */\n.theme-xp .pl-addr{text-align:start}\n"
+    src += ".theme-xp .pl-c-top{background:#FBEFD5;color:#7A5A16}.theme-xp .pl-c-fine{background:#F3E4E8;color:#6E2233}\n"
+    src += ".theme-xp .pl-tags li.pl-t-star{background:#6E2233;color:#fff;border-color:#6E2233}.theme-xp .pl-tags li.pl-t-fifty{background:#2A1A10;color:#F6DEC6;border-color:#2A1A10}.theme-xp .pl-tags li.pl-t-bib{background:#FBEFD5;color:#7A5A16;border-color:#E9C98A}.theme-xp .pl-tags li.pl-t-michelin{background:#F3E4E8;color:#6E2233;border-color:#E2C3CC}\n"
     src += ".theme-xp .lang a{white-space:nowrap}\n@media (max-width:420px){.theme-xp .lang a{padding:5px 5px;font-size:.72rem}}\n"
     src += (":lang(zh){--serif:\"Fraunces\",Georgia,\"Noto Serif SC\",\"Songti SC\",\"STSong\",\"SimSun\",serif;--sans:\"Inter\",system-ui,-apple-system,\"PingFang SC\",\"Hiragino Sans GB\",\"Microsoft YaHei\",\"Noto Sans SC\",sans-serif}\n"
             ":lang(zh) body{line-height:1.8}:lang(zh) h1,:lang(zh) h2,:lang(zh) h3{letter-spacing:0;line-height:1.3}:lang(zh) *{font-style:normal}\n")
@@ -962,15 +964,39 @@ def guide(x):
 if IL or XP:
     import il_places_data
     PAGE_PATHS["places"] = "places/"
-PL_CAT_ICON = {"kosher": "candles", "israeli": "bread", "local": "food", "italian": "food", "world": "map", "casual": "food", "cafe": "mate", "bars": "moon", "far": "car"}
+PL_CAT_ICON = {"kosher": "candles", "israeli": "bread", "local": "food", "italian": "food", "world": "map", "casual": "food", "cafe": "mate", "bars": "moon", "far": "car",
+               "top": "crown", "fine": "glass"}
 PL_CAT_ORDER = ["kosher", "israeli", "local", "italian", "world", "casual", "cafe", "bars", "far"]
+if XP:   # international site: no kosher places; the most recommended restaurants (Michelin, 50 Best) first
+    import places_intl
+    PL_CAT_ORDER = ["top", "fine", "local", "italian", "world", "israeli", "casual", "cafe", "bars", "far"]
+
+def pl_list():
+    """The places shown on this site's Where to eat page."""
+    if not XP:
+        return il_places_data.PLACES
+    P = []
+    for p in il_places_data.PLACES:
+        if set(p["cats"]) & places_intl.REMOVE_CATS or p["name"] in places_intl.REMOVE_NAMES:
+            continue
+        extra = places_intl.EXTRA_TAGS.get(p["name"])
+        if extra:
+            p = dict(p, tags=p["tags"] + extra, cats=p["cats"] + ["top"])
+        P.append(p)
+    P += [dict(p, maps=ILG.maps(f'{p["name"]} {p["addr"]} Buenos Aires')) for p in places_intl.ADD]
+    def rank(p):
+        r = [places_intl.RANK.index(k) for k in p["tags"] if k in places_intl.RANK]
+        return min(r) if r else len(places_intl.RANK)
+    return sorted(P, key=rank)   # stable: within a rank, the original order stays
 
 def pl_card(x, p):
     t = ILG.PL
     lang = x.c["lang"]
     cat = p["cats"][0]
     catlabel = t["cats"][cat] + (f' · {t["subs"][p["sub"]]}' if p.get("sub") else "")
-    if XP:
+    if XP and "desc" in p:
+        desc = xp_text(lang, p["desc"][lang])
+    elif XP:
         if lang == "en":
             desc = places_i18n.EN_OVERRIDE.get(p["name"], p["en"])
         elif lang in ("pt", "zh"):
@@ -979,7 +1005,8 @@ def pl_card(x, p):
             desc = xp_text(lang, places_i18n.T[p["name"]][("es", "fr", "ru").index(lang)])
     else:
         desc = p["en"] if lang == "en" else p["he"]
-    tags = "".join(f"<li>{e(t['tags'][k])}</li>" for k in p["tags"])
+    tcls = {"star1": "pl-t-star", "star2": "pl-t-star", "fifty": "pl-t-fifty", "bib": "pl-t-bib", "michelin": "pl-t-michelin"}
+    tags = "".join(f'<li class="{tcls[k]}">{e(t["tags"][k])}</li>' if k in tcls else f"<li>{e(t['tags'][k])}</li>" for k in p["tags"])
     acts = f'<a class="pl-btn pl-go" href="{e(p["maps"])}" target="_blank" rel="noopener">{ilic("pin", "il-ic sm")}<span>{e(t["nav_btn"])}</span></a>'
     if p.get("book"):
         kind, u = p["book"]
@@ -993,7 +1020,7 @@ def pl_card(x, p):
             acts += f'<a class="pl-btn pl-wa" href="https://wa.me/{num[1:]}" target="_blank" rel="noopener" aria-label="{e(t["wa"])} {e(p["name"])}">{WA_ICON}</a>'
     cert = f'<p class="pl-cert">{ilic("shield", "il-ic sm")}<span>{e(t["cert"])}: <bdi>{e(p["cert"])}</bdi></span></p>' if p.get("cert") else ""
     hood = t["hoods"][p["hood"]]
-    q = " ".join([p["name"], p["addr"], desc, hood, catlabel] + ([p["en"]] if XP and lang != "en" else []) + [t["tags"][k] for k in p["tags"]] + ([p["cert"]] if p.get("cert") else []))
+    q = " ".join([p["name"], p["addr"], desc, hood, catlabel] + ([p["desc"]["en"] if "desc" in p else p["en"]] if XP and lang != "en" else []) + [t["tags"][k] for k in p["tags"]] + ([p["cert"]] if p.get("cert") else []))
     return (f'<article class="pl-card" data-cats="{" ".join(p["cats"])}" data-sub="{p.get("sub") or ""}" data-hood="{p["hood"]}" data-q="{e(q.lower())}">'
             f'<div class="pl-top"><span class="pl-cat pl-c-{cat}">{e(catlabel)}</span><span class="pl-where">{ilic("pin", "il-ic sm")}{e(hood)}</span></div>'
             f'<h3 dir="ltr">{e(p["name"])}</h3><p class="pl-desc">{e(desc)}</p>{"<ul class=pl-tags>" + tags + "</ul>" if tags else ""}{cert}'
@@ -1001,10 +1028,13 @@ def pl_card(x, p):
 
 def places(x):
     t = ILG.PL
-    P = il_places_data.PLACES
+    P = pl_list()
     counts = {c: sum(1 for p in P if c in p["cats"]) for c in PL_CAT_ORDER}
     hoods = sorted({p["hood"] for p in P}, key=lambda h: list(t["hoods"]).index(h))
-    nums = [len(P), counts["kosher"], counts["israeli"], len([h for h in hoods if h != "far"])]
+    if XP:
+        nums = [len(P), counts["top"], sum(1 for p in P if {"star1", "star2"} & set(p["tags"])), len([h for h in hoods if h != "far"])]
+    else:
+        nums = [len(P), counts["kosher"], counts["israeli"], len([h for h in hoods if h != "far"])]
     stats = "".join(f'<li><b data-count="{n}" dir="ltr">{n}</b><span>{e(l)}</span></li>' for n, l in zip(nums, t["stats"]))
     before = "".join(f'<div class="pl-tip reveal" style="--d:{i % 3}"><span class="gd-card-ic">{ilic(ic)}</span><div><h3>{e(a)}</h3><p>{e(b)}</p></div></div>' for i, (ic, a, b) in enumerate(t["before"]))
     chips = f'<button class="pl-chip on" type="button" data-cat="all">{e(t["all"])} <i>{len(P)}</i></button>' + "".join(
@@ -1033,13 +1063,13 @@ def places(x):
     </div>
   </div></div>
   <div class="wrap">
-    <p class="pl-note" data-for="kosher" hidden>{ilic('shield', 'il-ic sm')} {e(t['kosher_note'])}</p>
-    <p class="pl-note" data-for="israeli" hidden>{ilic('alert', 'il-ic sm')} {e(t['israeli_note'])}</p>
+    {"" if XP else f'<p class="pl-note" data-for="kosher" hidden>{ilic("shield", "il-ic sm")} {e(t["kosher_note"])}</p>'}
+    {f'<p class="pl-note" data-for="top" hidden>{ilic("crown", "il-ic sm")} {e(t["top_note"])}</p>' if XP else f'<p class="pl-note" data-for="israeli" hidden>{ilic("alert", "il-ic sm")} {e(t["israeli_note"])}</p>'}
     <div class="pl-grid">{cards}</div>
     <p class="pl-none" hidden>{e(t['none'])}</p>
     <div class="pl-foot">
       <a class="btn btn-ghost" href="{wa(t['ask'])}" target="_blank" rel="noopener">{WA_ICON} {e(t['ask'])}</a>
-      <p class="pl-credit">{e(t['credit'])} <a href="{t['credit_url']}" target="_blank" rel="noopener" dir="ltr">losportenosisrael.com</a></p>
+      <p class="pl-credit">{e(t['credit'])} {" · ".join(f'<a href="{u}" target="_blank" rel="noopener" dir="ltr">{e(l)}</a>' for l, u in t["credit_links"]) if "credit_links" in t else f'<a href="{t["credit_url"]}" target="_blank" rel="noopener" dir="ltr">losportenosisrael.com</a>'}</p>
     </div>
   </div>
 </section>

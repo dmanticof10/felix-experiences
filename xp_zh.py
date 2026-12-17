@@ -181,3 +181,17 @@ SOS = {
     ("¿Dónde está la guardia?", "冬德 埃斯塔 拉 瓜尔迪亚", "急诊在哪里？"),
   ],
 }
+
+
+# ---- 17 Dec 2026: Where to eat is for everyone on this site: no kosher places, the most recommended restaurants first
+PL["title"] = '布宜诺斯艾利斯去哪吃：174 家推荐餐厅、咖啡馆和酒吧 · Felix Experiences'
+PL["description"] = '布宜诺斯艾利斯 174 家餐厅、咖啡馆和酒吧，从米其林星级餐厅到经典烤肉馆、披萨和街头小吃，按类型和街区分类，一键导航。'
+PL["lead"] = '从米其林星级餐厅，到经典的烤肉馆（parrilla）、披萨店、咖啡馆和酒吧，涵盖各种风格和文化。先看最受推荐的，再选类型或街区，点“导航”即可前往。'
+PL["stats"] = ['家店', '家最受推荐', '家米其林星级', '个街区']
+PL["before"] = [b for b in PL["before"] if b[0] not in ("candles", "shield")] + [('crown', '热门餐厅请尽早预订', '最受推荐的餐厅，尤其是米其林星级餐厅，往往提前几周就订满了。行程一确定就去预订。'), ('list', '标签是什么意思', '“米其林”和“必比登”来自《米其林指南 布宜诺斯艾利斯 2026》；“50 Best”指 2026 年拉丁美洲 50 佳餐厅榜单。必比登推介代表价格公道的美味。')]
+PL["cats"].update({'top': '最受推荐', 'fine': '创意料理与品鉴菜单', 'israeli': '中东与犹太菜'})
+PL["tags"].update({'star2': '米其林二星', 'star1': '米其林一星', 'fifty': '2026 拉丁美洲 50 佳', 'bib': '米其林必比登', 'michelin': '米其林指南 2026', 'queue': '不接受预订：请早到'})
+PL["top_note"] = '依据《米其林指南 布宜诺斯艾利斯 2026》和 2026 年拉丁美洲 50 佳餐厅榜单：先列星级餐厅，再列 50 佳、必比登和其他米其林入选餐厅。'
+PL["credit"] = '资料来源：《米其林指南 布宜诺斯艾利斯 2026》、2026 年拉丁美洲 50 佳餐厅榜单，以及 Rotem Raz Rostovski（Los Porteños Israel）整理的指南。'
+PL["credit_links"] = [('Michelin Guide', 'https://guide.michelin.com/ar/es/ciudad-autonoma-de-buenos-aires/restaurantes'), ('The 50 Best Latin America', 'https://www.the50.com/latinamerica/en/list'), ('losportenosisrael.com', 'https://losportenosisrael.com/')]
+HUB["cards"][1] = (HUB["cards"][1][0], HUB["cards"][1][1], HUB["cards"][1][2], '174 家餐厅、咖啡馆和酒吧，从米其林星级到经典烤肉馆，一键导航。')

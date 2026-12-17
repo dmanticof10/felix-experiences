@@ -200,3 +200,18 @@ def _fr(v):
         return tuple(_fr(x) for x in v)
     return v
 G, HUB, PL, NI, SOS = _fr(G), _fr(HUB), _fr(PL), _fr(NI), _fr(SOS)
+
+
+# ---- 17 Dec 2026: Where to eat is for everyone on this site: no kosher places, the most recommended restaurants first
+PL["title"] = 'Où manger à Buenos Aires : 174 restaurants, cafés et bars recommandés · Felix Experiences'
+PL["description"] = "174 restaurants, cafés et bars à Buenos Aires, des tables étoilées au Michelin aux parrillas classiques, pizzas et street food, par type et par quartier, avec l'itinéraire en un geste."
+PL["lead"] = 'Des tables étoilées au Michelin aux parrillas, pizzerias, cafés et bars de toujours, dans tous les styles et toutes les cultures. Commencez par les plus recommandés, choisissez un type ou un quartier, puis touchez « Itinéraire ».'
+PL["stats"] = ['adresses', 'les plus recommandées', 'étoilés Michelin', 'quartiers']
+PL["before"] = [b for b in PL["before"] if b[0] not in ("candles", "shield")] + [('crown', 'Réservez tôt les grandes tables', "Les adresses les plus recommandées, surtout les étoilées, sont complètes des semaines à l'avance. Réservez dès que vos dates sont fixées."), ('list', 'Que veulent dire les étiquettes ?', '« Michelin » et « Bib Gourmand » viennent du Guide Michelin Buenos Aires 2026 ; « 50 Best » désigne The 50 Best Restaurants Latin America 2026. Bib Gourmand signifie une très bonne cuisine à prix doux.')]
+PL["cats"].update({'top': 'Les plus recommandés', 'fine': "Cuisine d'auteur et menus dégustation", 'israeli': 'Moyen-Orient et cuisine juive'})
+PL["tags"].update({'star2': '2 étoiles Michelin', 'star1': '1 étoile Michelin', 'fifty': '50 Best Amérique latine 2026', 'bib': 'Bib Gourmand Michelin', 'michelin': 'Guide Michelin 2026', 'queue': 'Sans réservation : venez tôt'})
+PL["top_note"] = "Guide Michelin Buenos Aires 2026 et The 50 Best Restaurants Latin America 2026 : d'abord les étoilés, puis les 50 Best, les Bib Gourmand et le reste de la sélection Michelin."
+PL["credit"] = 'Sources : le Guide Michelin Buenos Aires 2026, The 50 Best Restaurants Latin America 2026 et les guides de Rotem Raz Rostovski (Los Porteños Israel).'
+PL["credit_links"] = [('Michelin Guide', 'https://guide.michelin.com/ar/es/ciudad-autonoma-de-buenos-aires/restaurantes'), ('The 50 Best Latin America', 'https://www.the50.com/latinamerica/en/list'), ('losportenosisrael.com', 'https://losportenosisrael.com/')]
+HUB["cards"][1] = (HUB["cards"][1][0], HUB["cards"][1][1], HUB["cards"][1][2], "174 restaurants, cafés et bars, des étoilés Michelin aux parrillas classiques, avec l'itinéraire en un geste.")
+PL, HUB = _fr(PL), _fr(HUB)

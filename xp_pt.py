@@ -180,3 +180,17 @@ SOS = {
     ("¿Dónde está la guardia?", "DÔN-de es-TÁ la GUAR-dia", "Onde fica o pronto-socorro?"),
   ],
 }
+
+
+# ---- 17 Dec 2026: Where to eat is for everyone on this site: no kosher places, the most recommended restaurants first
+PL["title"] = 'Onde comer em Buenos Aires: 174 restaurantes, cafés e bares recomendados · Felix Experiences'
+PL["description"] = '174 restaurantes, cafés e bares em Buenos Aires, de mesas com estrela Michelin a parrillas clássicas, pizza e comida de rua, por tipo e por bairro, com rota em um toque.'
+PL["lead"] = 'Das mesas com estrela Michelin às parrillas, pizzarias, cafés e bares tradicionais, de todos os estilos e culturas. Comece pelos mais recomendados, escolha um tipo ou um bairro e toque em “Como chegar”.'
+PL["stats"] = ['lugares', 'mais recomendados', 'com estrela Michelin', 'bairros']
+PL["before"] = [b for b in PL["before"] if b[0] not in ("candles", "shield")] + [('crown', 'Reserve cedo as melhores mesas', 'Os lugares mais recomendados, principalmente os com estrela Michelin, lotam com semanas de antecedência. Reserve assim que tiver as datas.'), ('list', 'O que significam as etiquetas', '“Michelin” e “Bib Gourmand” vêm do Guia Michelin Buenos Aires 2026; “50 Best” é o The 50 Best Restaurants Latin America 2026. Bib Gourmand quer dizer comida muito boa a preço justo.')]
+PL["cats"].update({'top': 'Os mais recomendados', 'fine': 'Cozinha autoral e menus-degustação', 'israeli': 'Oriente Médio e cozinha judaica'})
+PL["tags"].update({'star2': '2 estrelas Michelin', 'star1': '1 estrela Michelin', 'fifty': '50 Best América Latina 2026', 'bib': 'Bib Gourmand Michelin', 'michelin': 'Guia Michelin 2026', 'queue': 'Sem reservas: chegue cedo'})
+PL["top_note"] = 'Guia Michelin Buenos Aires 2026 e The 50 Best Restaurants Latin America 2026: primeiro as estrelas, depois os 50 Best, os Bib Gourmand e o resto da seleção Michelin.'
+PL["credit"] = 'Fontes: o Guia Michelin Buenos Aires 2026, o The 50 Best Restaurants Latin America 2026 e os guias de Rotem Raz Rostovski (Los Porteños Israel).'
+PL["credit_links"] = [('Michelin Guide', 'https://guide.michelin.com/ar/es/ciudad-autonoma-de-buenos-aires/restaurantes'), ('The 50 Best Latin America', 'https://www.the50.com/latinamerica/en/list'), ('losportenosisrael.com', 'https://losportenosisrael.com/')]
+HUB["cards"][1] = (HUB["cards"][1][0], HUB["cards"][1][1], HUB["cards"][1][2], '174 restaurantes, cafés e bares, das estrelas Michelin às parrillas clássicas, com rota em um toque.')
