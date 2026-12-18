@@ -40,7 +40,26 @@ def load_langs():
             if not ONLY_LANGS or m.C["lang"] in ONLY_LANGS:
                 langs.append(m.C)
     langs.sort(key=lambda c: c["lang"] != ("he" if IL else "en"))   # English first (Hebrew first on the Israeli site)
+    if IL:
+        langs = [il_hebrew_hosting(c) for c in langs]
     return langs
+
+# Israeli site only: Daniel hosts the workshops in Hebrew too (Daniel, 18 Dec 2026).
+# The international site keeps "English or Spanish".
+IL_HOSTING = {"en": [("English or Spanish", "Hebrew, English or Spanish")],
+              "he": [("באנגלית או בספרדית", "בעברית, באנגלית או בספרדית"), ("אנגלית או ספרדית", "עברית, אנגלית או ספרדית")]}
+def il_hebrew_hosting(c):
+    pairs = IL_HOSTING.get(c["lang"], [])
+    def fix(v):
+        if isinstance(v, str):
+            for a, b in pairs:
+                v = v.replace(a, b)
+            return v
+        if isinstance(v, dict):  return {k: fix(x) for k, x in v.items()}
+        if isinstance(v, list):  return [fix(x) for x in v]
+        if isinstance(v, tuple): return tuple(fix(x) for x in v)
+        return v
+    return fix(c)
 
 def wa(text=None):
     return f"https://wa.me/{WA}" + (f"?text={urllib.parse.quote(text)}" if text else "")
