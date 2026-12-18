@@ -11,7 +11,7 @@ IL_NAV_LABEL = "Guide for Israelis"
 IL_HERO = {
   "eyebrow": "From Tel Aviv to Buenos Aires",
   "h1": "You have a friend in Buenos Aires",
-  "lead": "Daniel is an Argentinian who served as a lone soldier in the IDF's Nahal Brigade. He hosts Israelis in his home for empanada and mate workshops, and he has put together a full city guide for you too: eSIM, money, safety, kosher food and 24/7 emergency numbers.",
+  "lead": "Daniel is an Argentinian who served as a lone soldier in the IDF's Nahal Brigade. He hosts Israelis in his home for empanada and mate workshops, held in Hebrew, and he has put together a full city guide for you too: eSIM, money, safety, kosher food and 24/7 emergency numbers.",
   "book": "Reserve your place",
   "guide": "Guide for Israelis",
   "clock_il": "In Israel now",
