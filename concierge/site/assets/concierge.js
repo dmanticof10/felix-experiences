@@ -90,3 +90,21 @@
     new IntersectionObserver(function (es) { wf.classList.toggle('show', !es[0].isIntersecting); }, { threshold: 0.15 }).observe(hero);
   } else if (wf) wf.classList.add('show');
 })();
+
+/* ---------- Dining Book: filter by neighbourhood ---------- */
+(function () {
+  'use strict';
+  var sel = document.querySelector('[data-hood-filter]');
+  if (!sel) return;
+  sel.addEventListener('change', function () {
+    var h = sel.value;
+    Array.prototype.forEach.call(document.querySelectorAll('.dine-group'), function (g) {
+      var shown = 0;
+      Array.prototype.forEach.call(g.querySelectorAll('.dine[data-hood]'), function (card) {
+        var ok = !h || card.dataset.hood === h;
+        card.hidden = !ok; if (ok) shown++;
+      });
+      var none = g.querySelector('.dine-none'); if (none) none.hidden = shown > 0;
+    });
+  });
+})();

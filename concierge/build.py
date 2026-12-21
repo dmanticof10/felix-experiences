@@ -66,6 +66,200 @@ SAMPLE_REVIEWS = [   # design example only (screenshot); clearly badged as "Exam
   (5, "Helicopter at sunset, then a private boat. One WhatsApp message and it was all arranged.", "Name", "City, Country", "Helicopter rides"),
 ]
 
+# ---------------- Dining Book, private circle, routes (text in luxe_<lang>.py) ----------------
+# The restaurant list is the workshops site's "Where to eat" list without kosher places: the Michelin Guide
+# Buenos Aires 2026 selection, Latin America's 50 Best 2026 and the city's most recommended places.
+ROOT = os.path.dirname(HERE)
+sys.path.insert(1, ROOT)
+import importlib
+import il_places_data, places_intl, places_i18n, places_more, xp_fr
+from il_guide import maps as gmaps
+LUXE = {l: importlib.import_module(f"luxe_{l}").T for l in ("en", "es", "fr", "pt", "ru", "zh")}
+XPL = {l: importlib.import_module(f"xp_{l}").PL for l in ("en", "es", "fr", "pt", "ru", "zh")}
+DN_GROUPS = ["stars", "fifty", "bib", "michelin", "upscale", "more"]
+DN_DIST = ["star2", "star1", "fifty", "bib", "michelin"]          # distinctions, shown in gold
+DN_EXTRA = ["luxury", "classic", "romantic", "veg", "book", "queue", "late", "taxi"]
+BARBER = {"wa": ("+54 9 11 2255-2037", "5491122552037"), "site": "https://magnumbarbershouse.com/",
+          "map": gmaps("Magnum Barber's House Jorge Newbery 1852 Buenos Aires")}
+MAGALY = {"wa": ("+54 9 11 7236-7366", "5491172367366"), "phone": ("+54 9 11 2009-8655", "+5491120098655"),
+          "site": "https://checkup.com.ar/", "map": gmaps("Check-Up Consultorio Av. Corrientes 2783 Buenos Aires")}
+ROUTE_KEYS = {"recoleta": ["nightlife", "entry", "tables"], "palermo": ["restaurants", "nightlife", "tables", "transfers"]}
+
+def fr_fix(lang, v):
+    """French text gets its non-breaking spaces (before : ; ? ! and inside « »)."""
+    return xp_fr._fr(v) if lang == "fr" else v
+
+def _deep(lang, v):
+    if isinstance(v, str): return fr_fix(lang, v)
+    if isinstance(v, dict): return {k: (x if k == "wa_text" else _deep(lang, x)) for k, x in v.items()}   # messages to Spanish speakers stay as written
+    if isinstance(v, (list, tuple)): return type(v)(_deep(lang, x) for x in v)
+    return v
+
+LX_CACHE = {}
+def lx(c):
+    """This language's Dining Book / circle / routes text (French with its non-breaking spaces)."""
+    L = c["lang"]
+    if L not in LX_CACHE: LX_CACHE[L] = _deep(L, LUXE[L])
+    return LX_CACHE[L]
+
+def dn_places():
+    """Every non-kosher place, most distinguished first."""
+    out = []
+    for p in il_places_data.PLACES:
+        if set(p["cats"]) & places_intl.REMOVE_CATS or p["name"] in places_intl.REMOVE_NAMES:
+            continue
+        extra = places_intl.EXTRA_TAGS.get(p["name"])
+        out.append(dict(p, tags=p["tags"] + extra) if extra else p)
+    out += [dict(p, maps=gmaps(f'{p["name"]} {p["addr"]} Buenos Aires')) for p in places_intl.ADD]
+    def rank(p):
+        r = [places_intl.RANK.index(k) for k in p["tags"] if k in places_intl.RANK]
+        return min(r) if r else len(places_intl.RANK)
+    return sorted(out, key=rank)
+
+def dn_group(p):
+    t = set(p["tags"])
+    if t & {"star1", "star2"}: return "stars"
+    if "fifty" in t: return "fifty"
+    if "bib" in t: return "bib"
+    if "michelin" in t: return "michelin"
+    if t & {"luxury", "classic"} or "fine" in p["cats"]: return "upscale"
+    return "more"
+
+def dn_desc(lang, p):
+    if "desc" in p:
+        d = p["desc"][lang]
+    elif lang == "en":
+        d = places_i18n.EN_OVERRIDE.get(p["name"], p["en"])
+    elif lang in ("pt", "zh"):
+        d = places_more.T[p["name"]][("pt", "zh").index(lang)]
+    else:
+        d = places_i18n.T[p["name"]][("es", "fr", "ru").index(lang)]
+    return fr_fix(lang, d)
+
+def dn_cat(p):
+    return next((k for k in p["cats"] if k not in ("top",)), p["cats"][0])
+
+def dn_card(c, p, compact=False):
+    L = c["lang"]; t = lx(c)["dn"]; pl = XPL[L]
+    dist = [k for k in DN_DIST if k in p["tags"]]
+    other = [k for k in DN_EXTRA if k in p["tags"]][:2]
+    tags = "".join(f'<li class="d-gold">{e(pl["tags"][k])}</li>' for k in dist) + ("" if compact else "".join(f"<li>{e(pl['tags'][k])}</li>" for k in other))
+    meta = pl["hoods"].get(p["hood"], "") + " · " + pl["cats"][dn_cat(p)]
+    ask = dn_cat(p) in ("cafe", "casual") or "queue" in p["tags"]
+    msg = (t["ask_msg"] if ask else t["card_msg"]).replace("{name}", p["name"])
+    act = f'<a class="dine-book" href="{e(wa(msg))}" target="_blank" rel="noopener">{WA_ICON}<span>{e(t["ask"] if ask else t["book"])}</span></a>'
+    if compact:
+        return f"""<article class="dine dine-c reveal"><ul class="dine-tags">{tags}</ul><h3>{e(p['name'])}</h3><p class="dine-meta">{e(meta)}</p>{act}</article>"""
+    return f"""<article class="dine reveal" data-hood="{e(p['hood'])}">
+  <ul class="dine-tags">{tags}</ul><h3>{e(p['name'])}</h3><p class="dine-meta">{e(meta)}</p>
+  <p class="dine-desc">{e(dn_desc(L, p))}</p>
+  <div class="dine-acts">{act}<a class="dine-map" href="{e(p['maps'])}" target="_blank" rel="noopener">{e(p['addr'])} <span aria-hidden="true">↗</span><span class="sr"> · {e(t['map'])}</span></a></div>
+</article>"""
+
+def dn_stats(c, P):
+    s = lx(c)["dn"]["stats"]
+    n = {"stars": sum(1 for p in P if set(p["tags"]) & {"star1", "star2"}), "fifty": sum(1 for p in P if "fifty" in p["tags"]),
+         "bib": sum(1 for p in P if "bib" in p["tags"]), "michelin": sum(1 for p in P if set(p["tags"]) & {"star1", "star2", "bib", "michelin"}), "total": len(P)}
+    return '<ul class="dine-stats">' + "".join(f"<li><strong>{n[k]}</strong><span>{e(s[k])}</span></li>" for k in ("stars", "fifty", "bib", "michelin", "total")) + "</ul>"
+
+def dining_page(c):
+    L = c["lang"]; t = lx(c)["dn"]; P = dn_places()
+    hoods = sorted({p["hood"] for p in P}, key=lambda h: XPL[L]["hoods"].get(h, h))
+    opts = f'<option value="">{e(t["hood_all"])}</option>' + "".join(f'<option value="{h}">{e(XPL[L]["hoods"].get(h, h))}</option>' for h in hoods)
+    chips = "".join(f'<a href="#g-{g}">{e(t["groups"][g][0])}</a>' for g in DN_GROUPS)
+    groups = []
+    for g in DN_GROUPS:
+        cards = "".join(dn_card(c, p) for p in P if dn_group(p) == g)
+        title, text = t["groups"][g]
+        groups.append(f"""<section class="dine-group" id="g-{g}"><div class="wrap">
+  <div class="dine-head reveal"><h2>{e(title)}</h2><p>{e(text)}</p></div>
+  <div class="dine-grid">{cards}</div><p class="dine-none" hidden>{e(t['none'])}</p>
+</div></section>""")
+    return f"""<section class="lux-hero short dine-hero"><div class="lux-dust" aria-hidden="true"></div><div class="wrap">
+  <p class="eyebrow gold reveal">{e(t['eyebrow'])}</p><h1 data-words>{e(t['h1'])}</h1><p class="lead reveal">{e(t['lead'])}</p>
+  {dn_stats(c, P)}
+</div></section>
+<div class="dine-bar"><div class="wrap dine-bar-in"><nav class="dine-chips" aria-label="{e(t['jump'])}">{chips}</nav>
+  <label class="dine-hood"><span class="sr">{e(t['hood_label'])}</span><select data-hood-filter>{opts}</select></label></div></div>
+{"".join(groups)}
+<section class="lux-sec dine-end"><div class="wrap narrow center-text"><p class="club-note">{e(t['note'])}</p>
+  <div class="btn-row center"><a class="btn btn-gold" href="{wa(c['concierge']['wa_text'])}" target="_blank" rel="noopener">{WA_ICON} {e(c['concierge']['wa'])}</a><a class="btn btn-glass" href="/{L}/">{e(t['back_home'])}</a></div></div></section>"""
+
+def dining_teaser(c):
+    L = c["lang"]; t = lx(c)["dn"]; P = dn_places()
+    top = [p for p in P if dn_group(p) in ("stars", "fifty")][:6]
+    return f"""<section class="lux-sec lux-dine" id="dining"><div class="wrap">
+  <div class="head reveal"><p class="eyebrow gold">{e(t['teaser_eyebrow'])}</p><h2>{e(t['teaser_title'])}</h2><p class="lead">{e(t['teaser_text'])}</p></div>
+  {dn_stats(c, P)}
+  <div class="dine-grid dine-grid-c">{"".join(dn_card(c, p, compact=True) for p in top)}</div>
+  <div class="btn-row center reveal"><a class="btn btn-gold magnetic" href="/{L}/dining/">{e(t['teaser_button'])} {ARROW}</a></div>
+</div></section>"""
+
+CIRCLE_ICONS = {
+  "barber": '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>',
+  "tooth": '<path d="M12 5.5C10 4 7.5 3.6 5.8 5 3.7 6.8 4.3 10 5.2 12.3c.8 2 1 4 1.4 6 .3 1.6 1 2.7 1.9 2.7 1.3 0 1.4-2 1.8-3.6.3-1.2.8-2 1.7-2s1.4.8 1.7 2c.4 1.6.5 3.6 1.8 3.6.9 0 1.6-1.1 1.9-2.7.4-2 .6-4 1.4-6 .9-2.3 1.5-5.5-.6-7.3C16.5 3.6 14 4 12 5.5Z"/>',
+  "key": '<circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.7-8.7M16 6.5l2.5 2.5M14 8.5l2 2"/>',
+}
+
+def circle_icon(k):
+    return f'<svg class="svc-ic" viewBox="0 0 24 24" aria-hidden="true">{CIRCLE_ICONS[k]}</svg>'
+
+def circle(c):
+    t = lx(c)["circle"]; b = t["barber"]; m = t["magaly"]; mo = t["more"]
+    chips = "".join(f"<li>{e(x)}</li>" for x in b["services"])
+    return f"""<section class="lux-sec lux-circle" id="circle"><div class="wrap">
+  <div class="head reveal"><p class="eyebrow gold">{e(t['eyebrow'])}</p><h2>{e(t['title'])}</h2><p class="lead">{e(t['text'])}</p></div>
+  <div class="circle-grid">
+    <article class="circle-card reveal" style="--d:0"><div class="circle-top"><span class="circle-ic">{circle_icon('barber')}</span><span class="circle-tag">{e(b['tag'])}</span></div>
+      <h3>{e(b['title'])}</h3><a class="circle-where" href="{e(BARBER['map'])}" target="_blank" rel="noopener">{e(b['where'])} <span aria-hidden="true">↗</span></a>
+      <p>{e(b['text'])}</p><ul class="circle-chips">{chips}</ul>
+      <div class="circle-acts"><a class="btn btn-gold btn-sm" href="https://wa.me/{BARBER['wa'][1]}?text={urllib.parse.quote(b['wa_text'])}" target="_blank" rel="noopener">{WA_ICON} {e(b['wa_btn'])}</a>
+        <a class="circle-link" href="{BARBER['site']}" target="_blank" rel="noopener">{e(b['site_btn'])} ↗</a>
+        <a class="circle-link" href="{e(wa(t['ask_msg']))}" target="_blank" rel="noopener">{e(t['ask_btn'])} →</a></div></article>
+    <article class="circle-card reveal" style="--d:1"><div class="circle-top"><span class="circle-ic">{circle_icon('tooth')}</span><span class="circle-tag">{e(m['tag'])}</span></div>
+      <h3>{e(m['title'])}</h3><a class="circle-where" href="{e(MAGALY['map'])}" target="_blank" rel="noopener">{e(m['where'])} <span aria-hidden="true">↗</span></a>
+      <p>{e(m['text'])}</p>
+      <div class="circle-acts"><a class="btn btn-gold btn-sm" href="https://wa.me/{MAGALY['wa'][1]}?text={urllib.parse.quote(m['wa_text'])}" target="_blank" rel="noopener">{WA_ICON} {e(m['wa_btn'])}</a>
+        <a class="circle-link" href="tel:{MAGALY['phone'][1]}" dir="ltr">{e(m['call_btn'])} · {MAGALY['phone'][0]}</a>
+        <a class="circle-link" href="{MAGALY['site']}" target="_blank" rel="noopener">{e(m['site_btn'])} ↗</a></div></article>
+    <article class="circle-card circle-more reveal" style="--d:2"><div class="circle-top"><span class="circle-ic">{circle_icon('key')}</span></div>
+      <h3>{e(mo['title'])}</h3><p>{e(mo['text'])}</p>
+      <div class="circle-acts"><a class="btn btn-glass btn-sm" href="{wa(c['concierge']['wa_text'])}" target="_blank" rel="noopener">{WA_ICON} {e(mo['btn'])}</a></div></article>
+  </div>
+</div></section>"""
+
+ROUTE_MAPS = {   # stops with a real address get a map link (the last Palermo stop is wherever the night goes)
+  "Oak Bar": "Oak Bar Palacio Duhau Park Hyatt Av. Alvear 1661 Buenos Aires",
+  "Alvear Roof Bar": "Alvear Roof Bar Alvear Palace Hotel Av. Alvear 1891 Buenos Aires",
+  "Presidente": "Presidente Bar Av. Presidente Manuel Quintana 188 Buenos Aires",
+  "Afrika": "Afrika Club Junín 1787 Buenos Aires",
+  "Don Julio": "Don Julio Guatemala 4699 Buenos Aires",
+  "Tres Monos": "Tres Monos Guatemala 4899 Buenos Aires",
+  "Victor Audio Bar": "Victor Audio Bar Soler 5130 Buenos Aires",
+}
+
+def route_where(nm, where):
+    if nm not in ROUTE_MAPS:
+        return f'<p class="route-where">{e(where)}</p>'
+    return f'<a class="route-where" href="{e(gmaps(ROUTE_MAPS[nm]))}" target="_blank" rel="noopener">{e(where)} <span aria-hidden="true">↗</span></a>'
+
+def routes(c):
+    t = lx(c)["routes"]; cards = []
+    for i, r in enumerate(t["items"]):
+        stops = "".join(f"""<li><span class="route-n">{j + 1}</span><div><h4>{e(nm)}</h4>{route_where(nm, where)}<p>{e(txt)}</p></div></li>"""
+                        for j, (nm, where, txt) in enumerate(r["stops"]))
+        prefill = t["prefill"].replace("{title}", r["title"])
+        cards.append(f"""<article class="route reveal" style="--d:{i}" id="route-{r['key']}">
+  <div class="route-head"><span class="route-num">{str(i + 1).zfill(2)}</span><div><h3>{e(r['title'])}</h3><p class="route-mood">{e(r['mood'])}</p><p class="route-meta">{e(r['meta'])}</p></div></div>
+  <ol class="route-stops">{stops}</ol>
+  <a class="btn btn-gold wide plan-ask" href="#request" data-services="{' '.join(ROUTE_KEYS[r['key']])}" data-prefill="{e(prefill)}">{e(t['ask'])}</a>
+</article>""")
+    return f"""<section class="lux-sec lux-routes" id="routes"><div class="wrap">
+  <div class="head reveal"><p class="eyebrow gold">{e(t['eyebrow'])}</p><h2>{e(t['title'])}</h2><p class="lead">{e(t['text'])}</p></div>
+  <div class="route-grid">{"".join(cards)}</div>
+  <p class="club-note reveal">{e(t['note'])}</p>
+</div></section>"""
+
 def load():
     langs = []
     for f in sorted(os.listdir(os.path.join(HERE, "content"))):
@@ -93,14 +287,14 @@ def ribbon(c):
 def plans(c):
     p = c["plans"]
     cards = []
-    for i, (title, mood, steps, keys) in enumerate(p["items"]):
+    for i, (title, mood, steps, keys) in enumerate(p["items"] + lx(c)["plans_extra"]):
         icons = "".join(svc_icon(k) for k in keys[:3])
         st = "".join(f"<li>{e(x)}</li>" for x in steps)
         prefill = p["prefill"].replace("{title}", title)
         cards.append(f"""<article class="plan reveal" style="--d:{i}" tabindex="0" aria-label="{e(title)}">
   <div class="plan-inner">
     <div class="plan-face plan-front"><div class="plan-glow" aria-hidden="true"></div><span class="plan-n">{str(i + 1).zfill(2)}</span>
-      <div class="plan-icons">{icons}</div><div class="plan-art" aria-hidden="true">{svc_icon(["tables", "helicopter", "transfers"][i % 3])}</div><h3>{e(title)}</h3><p>{e(mood)}</p><span class="plan-hint">{e(p['hint'])} ↻</span></div>
+      <div class="plan-icons">{icons}</div><div class="plan-art" aria-hidden="true">{svc_icon(["tables", "helicopter", "transfers", "nightlife", "tables", "restaurants"][i % 6])}</div><h3>{e(title)}</h3><p>{e(mood)}</p><span class="plan-hint">{e(p['hint'])} ↻</span></div>
     <div class="plan-face plan-back"><h3>{e(title)}</h3><ol>{st}</ol>
       <a class="btn btn-gold wide plan-ask" href="#request" data-services="{' '.join(keys)}" data-prefill="{e(prefill)}">{e(p['back'])}</a></div>
   </div>
@@ -244,8 +438,11 @@ def page(c):
   <div class="head reveal"><p class="eyebrow gold">{e(q['how_eyebrow'])}</p><h2>{e(q['how_title'])}</h2></div>
   <ol class="lux-steps">{how}</ol>
 </div></section>
+{dining_teaser(c)}
 {clubs(c)}
+{routes(c)}
 {plans(c)}
+{circle(c)}
 
 <section class="lux-sec lux-form-sec" id="request"><div class="wrap narrow">
   <div class="head reveal"><p class="eyebrow gold">{e(q['form_eyebrow'])}</p><h2>{e(q['form_title'])}</h2><p class="lead">{e(q['form_text'])}</p></div>
@@ -299,15 +496,17 @@ def notfound(c):
 <p class="eyebrow gold">{e(n['eyebrow'])}</p><h1>{e(n['title'])}</h1>
 <div class="btn-row center"><a class="btn btn-gold" href="/{c['lang']}/">{e(n['home'])}</a></div></div></section>"""
 
-def shell(c, langs, path, title, desc, body, page_key="home", noindex=False):
+def shell(c, langs, path, title, desc, body, page_key="home", noindex=False, sub=""):
     q = c["concierge"]; L = c["lang"]
     canonical = f"{SITE_URL}/" + (path[:-len("index.html")] if path.endswith("index.html") else f"{L}/")   # each page points to itself
     alts = ""
-    if page_key == "home":
-        alts = "".join(f'<link rel="alternate" hreflang="{l.get("html_lang", l["lang"])}" href="{SITE_URL}/{l["lang"]}/">' for l in langs) + f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/en/">'
-    switch = '<div class="lang">' + "".join(f'<a href="/{l["lang"]}/" lang="{l.get("html_lang", l["lang"])}"{" aria-current=true" if l["lang"] == L else ""}>{l.get("lang_label", l["lang"].upper())}</a>' for l in langs) + "</div>"
+    if page_key in ("home", "dining"):
+        alts = "".join(f'<link rel="alternate" hreflang="{l.get("html_lang", l["lang"])}" href="{SITE_URL}/{l["lang"]}/{sub}">' for l in langs) + f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/en/{sub}">'
+    switch = '<div class="lang">' + "".join(f'<a href="/{l["lang"]}/{sub}" lang="{l.get("html_lang", l["lang"])}"{" aria-current=true" if l["lang"] == L else ""}>{l.get("lang_label", l["lang"].upper())}</a>' for l in langs) + "</div>"
     home = f"/{L}/"
-    nav = "".join(f'<a href="{home}#{k}">{e(t)}</a>' for k, t in c["nav"])
+    t = lx(c)
+    links = [(f"{home}#services", c["nav"][0][1]), (f"{home}dining/", t["nav_dining"]), (f"{home}#routes", t["nav_routes"])] + [(f"{home}#{k}", v) for k, v in c["nav"][1:]]
+    nav = "".join(f'<a href="{h}"{" aria-current=page" if page_key == "dining" and h.endswith("dining/") else ""}>{e(v)}</a>' for h, v in links)
     robots = '<meta name="robots" content="noindex">\n' if noindex else ""
     fonts = ("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..400&family=Inter:wght@400;500;600"
              + ("&family=Frank+Ruhl+Libre:wght@400;500&family=Assistant:wght@400;500;600" if c["dir"] == "rtl" else "") + "&display=swap")
@@ -390,6 +589,8 @@ LANGS = load()
 for c in LANGS:
     q = c["concierge"]
     shell(c, LANGS, f"{c['lang']}/index.html", q["title"], q["description"], page(c))
+    d = lx(c)["dn"]
+    shell(c, LANGS, f"{c['lang']}/dining/index.html", d["title"], d["description"], dining_page(c), page_key="dining", sub="dining/")
     shell(c, LANGS, f"{c['lang']}/thanks/index.html", q["ok_title"] + " · Felix Concierge", q["ok_plain"], thanks(c), page_key="thanks", noindex=True)
     shell(c, LANGS, f"{c['lang']}/review-thanks/index.html", c["reviews"]["ok_title"] + " · Felix Concierge", c["reviews"]["ok_plain"], review_thanks(c), page_key="thanks", noindex=True)
 EN = LANGS[0]
@@ -399,6 +600,7 @@ today = date.today().isoformat()
 with open(os.path.join(OUT, "sitemap.xml"), "w") as fh:
     fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for c in LANGS: fh.write(f"  <url><loc>{SITE_URL}/{c['lang']}/</loc><lastmod>{today}</lastmod></url>\n")
+    for c in LANGS: fh.write(f"  <url><loc>{SITE_URL}/{c['lang']}/dining/</loc><lastmod>{today}</lastmod></url>\n")
     fh.write("</urlset>\n")
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /*/thanks/\nDisallow: /*/review-thanks/\n\nSitemap: {SITE_URL}/sitemap.xml\n")
 open(os.path.join(OUT, "_redirects"), "w").write("/    /en/    301\n/he    /en/    301\n/he/*    /en/    301\n")
