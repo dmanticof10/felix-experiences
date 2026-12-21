@@ -311,7 +311,7 @@ a.route-where:hover{color:#fff;text-decoration:underline}
 .circle-feat{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:center;margin-bottom:18px;border-color:var(--lux-line);background:radial-gradient(70% 90% at 0% 0%,rgba(201,164,92,.14),transparent 70%),var(--lux-panel)}
 @media (max-width:700px){.circle-feat{grid-template-columns:1fr}.circle-face{max-width:140px}}
 .circle-face{aspect-ratio:4/5;border-radius:20px;overflow:hidden;border:1px solid var(--lux-line);background:linear-gradient(150deg,rgba(201,164,92,.25),rgba(201,164,92,.04));display:grid;place-items:center}
-.circle-face img{width:100%;height:100%;object-fit:cover;display:block}
+.circle-face img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
 .circle-mono{font:400 3.4rem/1 var(--serif);color:var(--gold-l);letter-spacing:.04em}
 .circle-body{display:flex;flex-direction:column;gap:10px}
 .circle-feat .circle-top{justify-content:flex-start}

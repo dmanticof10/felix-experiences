@@ -223,7 +223,8 @@ def person_card(c, meta, i):
     chips = "".join(f"<li>{e(x)}</li>" for x in t.get("services", []))
     chips = f'<ul class="circle-chips">{chips}</ul>' if chips else ""
     if meta.get("featured"):
-        face = (f'<img src="/media/{meta["photo"]}" alt="{e(t["title"])}" loading="lazy" width="320" height="400">' if meta.get("photo")
+        photo = meta.get("photo") or ""
+        face = (f'<img src="{e(photo if photo.startswith("https://") else "/media/" + photo)}" alt="{e(t["title"])}" loading="lazy" width="320" height="400">' if photo
                 else f'<span class="circle-mono" aria-hidden="true">{e(meta.get("monogram", ""))}</span>')
         return f"""<article class="circle-card circle-feat reveal"><div class="circle-face">{face}</div><div class="circle-body">
   <div class="circle-top"><span class="circle-tag">{e(t['tag'])}</span></div><h3>{e(t['title'])}</h3>{where}<p>{e(t['text'])}</p>{chips}

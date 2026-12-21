@@ -5,14 +5,16 @@
 #   2. Add its text under the same id in TEXT, once per language (en, es, fr, pt, ru, zh).
 #   3. Rebuild: cd concierge && python3 build.py site
 # Optional per contact: "wa" (WhatsApp number, digits only) with "wa_btn" + "wa_text" in TEXT,
-# "phone" with "call_btn", "site" with "site_btn", "map", "photo" (a file in concierge/media/),
+# "phone" with "call_btn", "site" with "site_btn", "map", "photo" (a file in concierge/media/, or a full https address),
 # and "intro": True with "intro_btn" + "intro_msg" for an "Ask Daniel for an introduction" link.
 # "featured": True shows the contact as a wide card at the top.
 
 from il_guide import maps as gmaps
 
 CONTACTS = [
-  {"id": "rosa", "icon": "plane", "featured": True, "photo": None, "monogram": "RC",
+  # Rosa's photo: her official founder portrait from x-voyage.com, used with her permission (Dec 2026).
+  {"id": "rosa", "icon": "plane", "featured": True, "monogram": "RC",
+   "photo": "https://media.base44.com/images/public/6a1c2a2a160d26b4dd796da0/f84e97c41_FOunder.jpg",
    "site": "https://x-voyage.com/", "intro": True},
   {"id": "barber", "icon": "barber", "wa": "5491122552037", "site": "https://magnumbarbershouse.com/",
    "map": gmaps("Magnum Barber's House Jorge Newbery 1852 Buenos Aires"), "intro": True},
