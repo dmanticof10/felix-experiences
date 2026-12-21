@@ -9,7 +9,7 @@ T = {
     "description": "Les meilleurs restaurants de Buenos Aires réunis : étoiles Michelin, 50 Best d'Amérique latine, Bib Gourmand et grands classiques. Daniel réserve votre table.",
     "eyebrow": "Le carnet des restaurants",
     "h1": "Toutes les grandes tables de Buenos Aires",
-    "lead": "Du seul restaurant doublement étoilé d'Argentine à la parrilla que le monde entier veut réserver. Choisissez l'adresse, Daniel vous obtient la table, même quand elle semble complète.",
+    "lead": "Du seul restaurant doublement étoilé d'Argentine à la parrilla que le monde entier veut réserver. Choisissez l'adresse, Daniel s'occupe de décrocher la table, même quand elle semble complète.",
     "stats": {"stars": "Étoilés Michelin", "fifty": "50 Best Amérique latine", "bib": "Bib Gourmand", "michelin": "Guide Michelin", "total": "adresses"},
     "groups": {
       "stars": ("Étoiles Michelin", "La plus haute distinction de la ville. Les tables partent des semaines à l'avance : laissez Daniel s'en charger."),

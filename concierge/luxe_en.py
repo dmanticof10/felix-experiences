@@ -10,7 +10,7 @@ T = {
     "description": "The best restaurants in Buenos Aires in one place: Michelin stars, Latin America's 50 Best, Bib Gourmand and the city classics. Daniel books your table.",
     "eyebrow": "The Dining Book",
     "h1": "Every great table in Buenos Aires",
-    "lead": "From the only two-star restaurant in Argentina to the parrilla the whole world wants to book. Choose the place, and Daniel gets you the table, even when it looks full.",
+    "lead": "From the only two-star restaurant in Argentina to the parrilla the whole world wants to book. Choose the place and Daniel goes to work on the table, even when it looks full.",
     "stats": {"stars": "Michelin-starred", "fifty": "50 Best Latin America", "bib": "Bib Gourmand", "michelin": "Michelin Guide", "total": "places"},
     "groups": {
       "stars": ("Michelin stars", "The highest distinction in the city. Tables go weeks ahead: let Daniel handle it."),

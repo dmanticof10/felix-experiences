@@ -8,7 +8,7 @@ T = {
     "description": "Los mejores restaurantes de Buenos Aires en un solo lugar: estrellas Michelin, 50 Best de Latinoamérica, Bib Gourmand y los clásicos. Daniel te reserva la mesa.",
     "eyebrow": "El libro de restaurantes",
     "h1": "Las mejores mesas de Buenos Aires",
-    "lead": "Desde el único restaurante con dos estrellas de la Argentina hasta la parrilla que todo el mundo quiere reservar. Elegí el lugar y Daniel te consigue la mesa, aunque parezca completo.",
+    "lead": "Desde el único restaurante con dos estrellas de la Argentina hasta la parrilla que todo el mundo quiere reservar. Elegí el lugar y Daniel se ocupa de conseguir la mesa, aunque parezca completo.",
     "stats": {"stars": "Con estrella Michelin", "fifty": "50 Best Latinoamérica", "bib": "Bib Gourmand", "michelin": "Guía Michelin", "total": "lugares"},
     "groups": {
       "stars": ("Estrellas Michelin", "La máxima distinción de la ciudad. Las mesas se agotan con semanas de anticipación: dejalo en manos de Daniel."),
