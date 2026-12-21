@@ -585,7 +585,7 @@ body.page-concierge{background:var(--lux-bg);color:var(--lux-text)}
 [dir=rtl] .svc-ask:hover .ic{transform:scaleX(-1) translateX(4px)}
 .lux-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:s}
 .lux-steps li{position:relative;padding:28px;border-radius:24px;border:1px solid rgba(255,255,255,.07);background:var(--lux-panel)}
-.lux-steps .n{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);color:var(--gold-l);font-family:var(--serif);font-size:1.3rem;margin-bottom:18px}
+.lux-steps .n{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold-l);font-family:var(--serif);font-size:1.3rem;margin-bottom:18px}
 .lux-steps h3{color:#fff;font-size:1.35rem}
 .lux-steps p{color:var(--lux-muted);margin:0}
 

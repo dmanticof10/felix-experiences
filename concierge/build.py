@@ -23,6 +23,11 @@ SVC_KEYS = ["transfers", "restaurants", "entry", "tables", "nightlife", "flights
 ASSET_VERSION = hashlib.sha1(b"".join(open(os.path.join(HERE, f), "rb").read() for f in ("site.css", "site.js", "concierge.css", "concierge.js"))).hexdigest()[:10]
 e = html.escape
 
+def short_title(t):
+    """Search results cut titles at about 60 characters: drop the brand suffix when a title is too long."""
+    head, sep, brand = t.rpartition(" · ")
+    return head if sep and len(t) > 65 and brand.startswith("Felix") else t
+
 def wa(text=None):
     return f"https://wa.me/{WA}" + (f"?text={urllib.parse.quote(text)}" if text else "")
 
@@ -296,7 +301,7 @@ def notfound(c):
 
 def shell(c, langs, path, title, desc, body, page_key="home", noindex=False):
     q = c["concierge"]; L = c["lang"]
-    canonical = f"{SITE_URL}/{L}/" + ("" if page_key == "home" else "thanks/")
+    canonical = f"{SITE_URL}/" + (path[:-len("index.html")] if path.endswith("index.html") else f"{L}/")   # each page points to itself
     alts = ""
     if page_key == "home":
         alts = "".join(f'<link rel="alternate" hreflang="{l.get("html_lang", l["lang"])}" href="{SITE_URL}/{l["lang"]}/">' for l in langs) + f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/en/">'
@@ -317,7 +322,7 @@ def shell(c, langs, path, title, desc, body, page_key="home", noindex=False):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{e(title)}</title>
+<title>{e(short_title(title))}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canonical}">
 {alts}
@@ -397,5 +402,5 @@ with open(os.path.join(OUT, "sitemap.xml"), "w") as fh:
     fh.write("</urlset>\n")
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /*/thanks/\nDisallow: /*/review-thanks/\n\nSitemap: {SITE_URL}/sitemap.xml\n")
 open(os.path.join(OUT, "_redirects"), "w").write("/    /en/    301\n/he    /en/    301\n/he/*    /en/    301\n")
-open(os.path.join(OUT, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/assets/*\n  Cache-Control: public, max-age=3600\n")
+open(os.path.join(OUT, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()\n/assets/*\n  Cache-Control: public, max-age=604800\n/media/*\n  Cache-Control: public, max-age=604800\n")
 print("built", OUT, "| languages:", ",".join(c["lang"] for c in LANGS))
