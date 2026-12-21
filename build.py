@@ -61,6 +61,11 @@ def il_hebrew_hosting(c):
         return v
     return fix(c)
 
+def short_title(t):
+    """Search results cut titles at about 60 characters: drop the brand suffix when a title is too long."""
+    head, sep, brand = t.rpartition(" · ")
+    return head if sep and len(t) > 65 and brand.startswith("Felix") else t
+
 def wa(text=None):
     return f"https://wa.me/{WA}" + (f"?text={urllib.parse.quote(text)}" if text else "")
 
@@ -1362,7 +1367,7 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{e(title)}</title>
+<title>{e(short_title(title))}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canonical}">
 {alts}
@@ -1500,6 +1505,6 @@ else:
                 if L not in built and not (L == "he" and HE_SITE):
                     fh.write(f"/{L}/*                                 /en/:splat                302\n")
     with open(os.path.join(OUT, "_headers"), "w") as fh:
-        fh.write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/assets/*\n  Cache-Control: public, max-age=3600\n")
+        fh.write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()\n/assets/*\n  Cache-Control: public, max-age=604800\n/media/*\n  Cache-Control: public, max-age=604800\n")
 
 print("built", OUT, "| languages:", ",".join(c["lang"] for c in LANGS), "| preview" if PREVIEW else "", "| email shown:", bool(EMAIL))

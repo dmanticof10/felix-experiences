@@ -9,7 +9,7 @@
 .lux-footer .contact-list a{color:var(--lux-text)}
 .lux-footer .contact-list a:hover{color:var(--gold-l)}
 .lux-footer .fine{color:var(--lux-muted)}
-.lux-footer .foot-base{border-top:1px solid rgba(255,255,255,.08);color:#7E776C;margin-top:40px;padding-top:20px}
+.lux-footer .foot-base{border-top:1px solid rgba(255,255,255,.08);color:#8F887C;margin-top:40px;padding-top:20px}
 .concierge-site .logo .l2{color:var(--gold-l)}
 .lux-hero.short{min-height:min(70vh,640px);text-align:center}
 .lux-hero.short h1{color:#fff;font-size:clamp(2.4rem,5vw,4rem)}

@@ -17,11 +17,30 @@
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   var menuBtn = $('.menu-btn'), mnav = $('#mnav');
-  if (menuBtn && mnav) menuBtn.addEventListener('click', function () {
-    var open = mnav.classList.toggle('open');
+  var setMenu = function (open) {
+    mnav.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', open);
     $('.sr', menuBtn).textContent = open ? menuBtn.dataset.close : menuBtn.dataset.open;
-  });
+  };
+  if (menuBtn && mnav) {
+    menuBtn.addEventListener('click', function () { setMenu(!mnav.classList.contains('open')); });
+    // close the phone menu when a link in it is tapped (same-page links would otherwise leave it covering the page)
+    mnav.addEventListener('click', function (ev) { if (ev.target.closest('a')) setMenu(false); });
+    // Escape closes it and returns focus to the button
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && mnav.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+    });
+  }
+
+
+  // ---------- logo intro: tap or any key skips it; removed when it has faded ----------
+  var intro = document.querySelector('.intro');
+  if (intro && document.documentElement.classList.contains('intro-on')) {
+    var skip = function () { if (intro.classList.contains('skip')) return; intro.classList.add('skip'); document.documentElement.classList.add('intro-skipped'); };
+    intro.addEventListener('click', skip);
+    window.addEventListener('keydown', skip, { once: true });
+    intro.addEventListener('animationend', function (ev) { if (ev.target === intro) intro.remove(); });
+  }
 
   // ---------- headline appears word by word ----------
   $$('[data-words]').forEach(function (h) {

@@ -134,7 +134,7 @@
 .gd-tel,.gd-place,.gd-map,.gd-wa,.gd-copy{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;font:500 .92rem var(--sans);text-decoration:none;border:1px solid var(--sand-deep);background:#fff;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
 .gd-tel{background:var(--terra);border-color:var(--terra);color:#fff}
 .gd-tel:hover{background:var(--terra-glow)}
-.gd-wa{color:#128C4A}
+.gd-wa{color:#0E7A3F}
 .gd-place:hover,.gd-map:hover,.gd-wa:hover,.gd-copy:hover{border-color:var(--terra-light)}
 .gd-copy.done{background:#E7F6EC;border-color:#9AD3AE;color:#176B3A}
 .gd-feature{position:relative;border-radius:calc(var(--r) + 4px);padding:2px;margin-bottom:22px;background:conic-gradient(from var(--a,0deg),var(--terra),var(--sky),#fff,var(--terra-light),var(--terra));animation:il-spin 6s linear infinite;box-shadow:0 30px 60px -36px rgba(161,83,38,.8)}
@@ -347,7 +347,7 @@
 .pl-btn:hover{border-color:var(--terra-light)}
 .pl-go{background:var(--terra);border-color:var(--terra);color:#fff}
 .pl-go:hover{background:var(--terra-glow)}
-.pl-wa{color:#128C4A;padding:7px 10px}
+.pl-wa{color:#0E7A3F;padding:7px 10px}
 .pl-none{text-align:center;padding:40px 0;color:var(--ink-muted)}
 .pl-foot{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:34px;text-align:center}
 .pl-credit{font-size:.9rem;color:var(--ink-faint);max-width:44em;margin:0}
