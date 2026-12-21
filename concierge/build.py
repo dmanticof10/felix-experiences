@@ -79,10 +79,6 @@ XPL = {l: importlib.import_module(f"xp_{l}").PL for l in ("en", "es", "fr", "pt"
 DN_GROUPS = ["stars", "fifty", "bib", "michelin", "upscale", "more"]
 DN_DIST = ["star2", "star1", "fifty", "bib", "michelin"]          # distinctions, shown in gold
 DN_EXTRA = ["luxury", "classic", "romantic", "veg", "book", "queue", "late", "taxi"]
-BARBER = {"wa": ("+54 9 11 2255-2037", "5491122552037"), "site": "https://magnumbarbershouse.com/",
-          "map": gmaps("Magnum Barber's House Jorge Newbery 1852 Buenos Aires")}
-MAGALY = {"wa": ("+54 9 11 7236-7366", "5491172367366"), "phone": ("+54 9 11 2009-8655", "+5491120098655"),
-          "site": "https://checkup.com.ar/", "map": gmaps("Check-Up Consultorio Av. Corrientes 2783 Buenos Aires")}
 ROUTE_KEYS = {"recoleta": ["nightlife", "entry", "tables"], "palermo": ["restaurants", "nightlife", "tables", "transfers"]}
 
 def fr_fix(lang, v):
@@ -199,32 +195,66 @@ CIRCLE_ICONS = {
   "barber": '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>',
   "tooth": '<path d="M12 5.5C10 4 7.5 3.6 5.8 5 3.7 6.8 4.3 10 5.2 12.3c.8 2 1 4 1.4 6 .3 1.6 1 2.7 1.9 2.7 1.3 0 1.4-2 1.8-3.6.3-1.2.8-2 1.7-2s1.4.8 1.7 2c.4 1.6.5 3.6 1.8 3.6.9 0 1.6-1.1 1.9-2.7.4-2 .6-4 1.4-6 .9-2.3 1.5-5.5-.6-7.3C16.5 3.6 14 4 12 5.5Z"/>',
   "key": '<circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.7-8.7M16 6.5l2.5 2.5M14 8.5l2 2"/>',
+  "plane": '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
 }
 
 def circle_icon(k):
     return f'<svg class="svc-ic" viewBox="0 0 24 24" aria-hidden="true">{CIRCLE_ICONS[k]}</svg>'
 
+import people as PEOPLE
+
+def person_text(c, pid):
+    return _deep(c["lang"], PEOPLE.TEXT[c["lang"]][pid])
+
+def person_card(c, meta, i):
+    t = person_text(c, meta["id"]); acts = []
+    if meta.get("wa"):
+        acts.append(f'<a class="btn btn-gold btn-sm" href="https://wa.me/{meta["wa"]}?text={urllib.parse.quote(t["wa_text"])}" target="_blank" rel="noopener">{WA_ICON} {e(t["wa_btn"])}</a>')
+    if meta.get("intro") and not meta.get("wa"):
+        acts.append(f'<a class="btn btn-gold btn-sm" href="{e(wa(t["intro_msg"]))}" target="_blank" rel="noopener">{WA_ICON} {e(t["intro_btn"])}</a>')
+    if meta.get("phone"):
+        acts.append(f'<a class="circle-link" href="tel:{meta["phone"][1]}" dir="ltr">{e(t["call_btn"])} · {meta["phone"][0]}</a>')
+    if meta.get("site"):
+        acts.append(f'<a class="circle-link" href="{e(meta["site"])}" target="_blank" rel="noopener">{e(t["site_btn"])} ↗</a>')
+    if meta.get("intro") and meta.get("wa"):
+        acts.append(f'<a class="circle-link" href="{e(wa(t["intro_msg"]))}" target="_blank" rel="noopener">{e(t["intro_btn"])} →</a>')
+    where = (f'<a class="circle-where" href="{e(meta["map"])}" target="_blank" rel="noopener">{e(t["where"])} <span aria-hidden="true">↗</span></a>'
+             if meta.get("map") else f'<p class="circle-where">{e(t["where"])}</p>')
+    chips = "".join(f"<li>{e(x)}</li>" for x in t.get("services", []))
+    chips = f'<ul class="circle-chips">{chips}</ul>' if chips else ""
+    if meta.get("featured"):
+        face = (f'<img src="/media/{meta["photo"]}" alt="{e(t["title"])}" loading="lazy" width="320" height="400">' if meta.get("photo")
+                else f'<span class="circle-mono" aria-hidden="true">{e(meta.get("monogram", ""))}</span>')
+        return f"""<article class="circle-card circle-feat reveal"><div class="circle-face">{face}</div><div class="circle-body">
+  <div class="circle-top"><span class="circle-tag">{e(t['tag'])}</span></div><h3>{e(t['title'])}</h3>{where}<p>{e(t['text'])}</p>{chips}
+  <div class="circle-acts circle-acts-row">{"".join(acts)}</div></div></article>"""
+    return f"""<article class="circle-card reveal" style="--d:{i}"><div class="circle-top"><span class="circle-ic">{circle_icon(meta['icon'])}</span><span class="circle-tag">{e(t['tag'])}</span></div>
+  <h3>{e(t['title'])}</h3>{where}<p>{e(t['text'])}</p>{chips}<div class="circle-acts">{"".join(acts)}</div></article>"""
+
 def circle(c):
-    t = lx(c)["circle"]; b = t["barber"]; m = t["magaly"]; mo = t["more"]
-    chips = "".join(f"<li>{e(x)}</li>" for x in b["services"])
+    t = lx(c)["circle"]; mo = t["more"]
+    feat = "".join(person_card(c, m, 0) for m in PEOPLE.CONTACTS if m.get("featured"))
+    cards = "".join(person_card(c, m, i) for i, m in enumerate(m for m in PEOPLE.CONTACTS if not m.get("featured")))
     return f"""<section class="lux-sec lux-circle" id="circle"><div class="wrap">
   <div class="head reveal"><p class="eyebrow gold">{e(t['eyebrow'])}</p><h2>{e(t['title'])}</h2><p class="lead">{e(t['text'])}</p></div>
-  <div class="circle-grid">
-    <article class="circle-card reveal" style="--d:0"><div class="circle-top"><span class="circle-ic">{circle_icon('barber')}</span><span class="circle-tag">{e(b['tag'])}</span></div>
-      <h3>{e(b['title'])}</h3><a class="circle-where" href="{e(BARBER['map'])}" target="_blank" rel="noopener">{e(b['where'])} <span aria-hidden="true">↗</span></a>
-      <p>{e(b['text'])}</p><ul class="circle-chips">{chips}</ul>
-      <div class="circle-acts"><a class="btn btn-gold btn-sm" href="https://wa.me/{BARBER['wa'][1]}?text={urllib.parse.quote(b['wa_text'])}" target="_blank" rel="noopener">{WA_ICON} {e(b['wa_btn'])}</a>
-        <a class="circle-link" href="{BARBER['site']}" target="_blank" rel="noopener">{e(b['site_btn'])} ↗</a>
-        <a class="circle-link" href="{e(wa(t['ask_msg']))}" target="_blank" rel="noopener">{e(t['ask_btn'])} →</a></div></article>
-    <article class="circle-card reveal" style="--d:1"><div class="circle-top"><span class="circle-ic">{circle_icon('tooth')}</span><span class="circle-tag">{e(m['tag'])}</span></div>
-      <h3>{e(m['title'])}</h3><a class="circle-where" href="{e(MAGALY['map'])}" target="_blank" rel="noopener">{e(m['where'])} <span aria-hidden="true">↗</span></a>
-      <p>{e(m['text'])}</p>
-      <div class="circle-acts"><a class="btn btn-gold btn-sm" href="https://wa.me/{MAGALY['wa'][1]}?text={urllib.parse.quote(m['wa_text'])}" target="_blank" rel="noopener">{WA_ICON} {e(m['wa_btn'])}</a>
-        <a class="circle-link" href="tel:{MAGALY['phone'][1]}" dir="ltr">{e(m['call_btn'])} · {MAGALY['phone'][0]}</a>
-        <a class="circle-link" href="{MAGALY['site']}" target="_blank" rel="noopener">{e(m['site_btn'])} ↗</a></div></article>
-    <article class="circle-card circle-more reveal" style="--d:2"><div class="circle-top"><span class="circle-ic">{circle_icon('key')}</span></div>
+  {feat}
+  <div class="circle-grid">{cards}
+    <article class="circle-card circle-more reveal"><div class="circle-top"><span class="circle-ic">{circle_icon('key')}</span></div>
       <h3>{e(mo['title'])}</h3><p>{e(mo['text'])}</p>
       <div class="circle-acts"><a class="btn btn-glass btn-sm" href="{wa(c['concierge']['wa_text'])}" target="_blank" rel="noopener">{WA_ICON} {e(mo['btn'])}</a></div></article>
+  </div>
+</div></section>"""
+
+def meet_daniel(c):
+    t = _deep(c["lang"], PEOPLE.DANIEL[c["lang"]])
+    src = PEOPLE.DANIEL_PHOTO
+    srcset = ", ".join(f"{e(src.format(w=w))} {w}w" for w in (640, 1080))
+    return f"""<section class="lux-sec lux-daniel" id="daniel"><div class="wrap daniel-grid">
+  <figure class="daniel-photo reveal"><img src="{e(src.format(w=640))}" srcset="{srcset}" sizes="(max-width: 820px) 90vw, 420px" alt="{e(t['alt'])}" loading="lazy" width="640" height="960"></figure>
+  <div class="daniel-text reveal"><p class="eyebrow gold">{e(t['eyebrow'])}</p><h2>{e(t['title'])}</h2>
+    <p class="lead">{e(t['p1'])}</p><p>{e(t['p2'])}</p>
+    <p class="daniel-sign"><span>Daniel Manticof</span>{e(t['role'])}</p>
+    <div class="btn-row"><a class="btn btn-gold magnetic" href="{wa(c['concierge']['wa_text'])}" target="_blank" rel="noopener">{WA_ICON} {e(c['concierge']['wa'])}</a></div>
   </div>
 </div></section>"""
 
@@ -438,6 +468,7 @@ def page(c):
   <div class="head reveal"><p class="eyebrow gold">{e(q['how_eyebrow'])}</p><h2>{e(q['how_title'])}</h2></div>
   <ol class="lux-steps">{how}</ol>
 </div></section>
+{meet_daniel(c)}
 {dining_teaser(c)}
 {clubs(c)}
 {routes(c)}
@@ -578,6 +609,7 @@ def shell(c, langs, path, title, desc, body, page_key="home", noindex=False, sub
 
 # ---------------- build ----------------
 if os.path.exists(OUT): shutil.rmtree(OUT)
+if os.path.isdir(os.path.join(HERE, "media")): shutil.copytree(os.path.join(HERE, "media"), os.path.join(OUT, "media"))
 os.makedirs(os.path.join(OUT, "assets"))
 for f in ("site.css", "site.js", "concierge.css", "concierge.js"):
     shutil.copy(os.path.join(HERE, f), os.path.join(OUT, "assets", f))

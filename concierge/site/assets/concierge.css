@@ -294,3 +294,26 @@ a.route-where:hover{color:#fff;text-decoration:underline}
 @media (max-width:820px){.concierge-site .mnav.open{max-height:600px}}
 @media (min-width:821px) and (max-width:900px){.concierge-site .nav{gap:12px}.concierge-site .nav a{font-size:.84rem}}
 .route-where,.circle-where,.circle-link{padding-block:5px}
+
+/* ---------- Meet Daniel ---------- */
+.daniel-grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+@media (max-width:820px){.daniel-grid{grid-template-columns:1fr}.daniel-photo{max-width:360px;margin-inline:auto}}
+.daniel-photo{position:relative;margin:0;border-radius:28px;overflow:hidden;border:1px solid var(--lux-line);box-shadow:0 30px 80px rgba(0,0,0,.45);aspect-ratio:2/3;background:var(--lux-panel)}
+.daniel-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(13,14,18,.45));pointer-events:none}
+.daniel-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.daniel-text h2{margin:0 0 18px;color:#fff;font:400 clamp(2rem,4vw,3rem)/1.1 var(--serif)}
+.daniel-text p{color:var(--lux-muted);max-width:56ch}
+.daniel-text .lead{color:#E6DED1}
+.daniel-sign{display:flex;flex-direction:column;gap:2px;margin:22px 0 26px;font:500 .74rem/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.daniel-sign span{font:italic 400 1.6rem/1.2 var(--serif);letter-spacing:0;text-transform:none;color:var(--gold-l)}
+
+/* ---------- Featured contact (wide card) ---------- */
+.circle-feat{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:center;margin-bottom:18px;border-color:var(--lux-line);background:radial-gradient(70% 90% at 0% 0%,rgba(201,164,92,.14),transparent 70%),var(--lux-panel)}
+@media (max-width:700px){.circle-feat{grid-template-columns:1fr}.circle-face{max-width:140px}}
+.circle-face{aspect-ratio:4/5;border-radius:20px;overflow:hidden;border:1px solid var(--lux-line);background:linear-gradient(150deg,rgba(201,164,92,.25),rgba(201,164,92,.04));display:grid;place-items:center}
+.circle-face img{width:100%;height:100%;object-fit:cover;display:block}
+.circle-mono{font:400 3.4rem/1 var(--serif);color:var(--gold-l);letter-spacing:.04em}
+.circle-body{display:flex;flex-direction:column;gap:10px}
+.circle-feat .circle-top{justify-content:flex-start}
+.circle-acts-row{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 18px}
+p.circle-where{margin:0;border:0}
