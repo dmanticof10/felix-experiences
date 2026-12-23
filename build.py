@@ -1361,7 +1361,7 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
     bar = "" if key == "book" else bar_left + f"""<a class="mbar-wa" href="{wa(c['wa_hello'])}" target="_blank" rel="noopener" aria-label="{e(c['wa_label'])}">{WA_ICON}</a></div>"""
     flag = "<script>window.FELIX_PREVIEW=true</script>\n" if PREVIEW else ""
     fonts = ("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..400"
-             "&family=Inter:wght@400;500;600" + ("&family=Frank+Ruhl+Libre:wght@400;500&family=Assistant:wght@400;500;600" if c["dir"] == "rtl" else "") + "&display=swap")
+             "&family=Inter:wght@400;500;600" + ("&family=Rubik:wght@300..700&family=Heebo:wght@300..700" if c["dir"] == "rtl" else "") + "&display=swap")
     doc = f"""<!DOCTYPE html>
 <html lang="{c.get('html_lang', c['lang'])}" dir="{c['dir']}" class="no-js" data-assets="{x.url('assets/')}"{fx_attr}>
 <head>

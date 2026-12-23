@@ -8,7 +8,11 @@
   --serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --r:26px;--wrap:1240px;--ease:cubic-bezier(.2,.7,.2,1);
 }
-[dir=rtl]{--serif:"Frank Ruhl Libre","Fraunces",Georgia,serif;--sans:"Assistant","Inter",system-ui,sans-serif}
+[dir=rtl]{--serif:"Rubik","Heebo",system-ui,sans-serif;--sans:"Heebo","Rubik",system-ui,-apple-system,"Segoe UI",sans-serif}
+/* Hebrew: modern Israeli type (Rubik headings, Heebo text); no slanted Hebrew, tighter headings */
+[dir=rtl] :is(.marquee-track,.pull cite,.il-polaroid-tag,.il-sign b,.gd-daniel-sign,em,i){font-style:normal}
+[dir=rtl] :is(h1,h2,h3){font-weight:500;letter-spacing:-.01em;line-height:1.15}
+[dir=rtl] body{line-height:1.65}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
 body{margin:0;background:var(--bone);color:var(--ink);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
