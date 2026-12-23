@@ -291,6 +291,81 @@ def routes(c):
   <p class="club-note reveal">{e(t['note'])}</p>
 </div></section>"""
 
+# ---------------- "Plan your experience" questionnaire (/<lang>/plan/) ----------------
+import plan_text as PLAN
+
+def pl(c):
+    return _deep(c["lang"], PLAN.T[c["lang"]])
+
+def plan_choices(c, key, kind="checkbox"):
+    t = pl(c)
+    return "".join(f'<label class="svc-check"><input type="{kind}" name="{key}" value="{e(v)}"><span>{e(lab)}</span></label>'
+                   for v, lab in zip(PLAN.CHOICES[key], t["labels"][key]))
+
+def plan_page(c):
+    L = c["lang"]; t = pl(c); fm = c["form"]; opt = f' <span class="opt">{e(fm["optional"])}</span>'
+    people = "".join(f'<option value="{v}"{" selected" if v == "2" else ""}>{v}</option>' for v in [str(i) for i in range(1, 13)] + ["13+"])
+    def group(label, key, kind="checkbox"):
+        return f'<fieldset class="field plan-set"><legend class="label">{e(t[label])}{opt}</legend><div class="svc-checks plan-checks">{plan_choices(c, key, kind)}</div></fieldset>'
+    return f"""<section class="lux-hero short"><div class="lux-dust" aria-hidden="true"></div><div class="wrap narrow center-text">
+  <p class="eyebrow gold reveal">{e(t['eyebrow'])}</p><h1 data-words>{e(t['h1'])}</h1><p class="lead reveal">{e(t['lead'])}</p>
+</div></section>
+<section class="lux-sec lux-form-sec plan-sec"><div class="wrap narrow"><div class="form-card lux-card">
+<form id="plan-form" name="client-profile" method="POST" action="/{L}/plan/thanks/" data-netlify="true" netlify-honeypot="company" novalidate>
+  <input type="hidden" name="form-name" value="client-profile"><input type="hidden" name="language" value="{L}">
+  <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+  <h2 class="plan-h"><span>01</span>{e(t['s1'])}</h2>
+  <div class="field"><label for="p-name">{e(t['name'])}</label><input type="text" id="p-name" name="name" autocomplete="name" required><p class="err">{e(t['err_name'])}</p></div>
+  <div class="two" id="p-contact">
+    <div class="field"><label for="p-email">{e(t['email'])}</label><input type="email" id="p-email" name="email" autocomplete="email" dir="ltr"></div>
+    <div class="field"><label for="p-wa">{e(t['whatsapp'])}</label><input type="tel" id="p-wa" name="whatsapp" autocomplete="tel" placeholder="{e(fm['phone_placeholder'])}" dir="ltr"></div>
+  </div>
+  <p class="err" id="p-contact-err">{e(t['err_contact'])}</p>
+  <div class="field"><label for="p-from">{e(t['from'])}{opt}</label><input type="text" id="p-from" name="from" autocomplete="country-name"></div>
+
+  <h2 class="plan-h"><span>02</span>{e(t['s2'])}</h2>
+  <div class="two">
+    <div class="field"><label for="p-arrive">{e(t['arrive'])}{opt}</label><input type="date" id="p-arrive" name="arriving"></div>
+    <div class="field"><label for="p-depart">{e(t['depart'])}{opt}</label><input type="date" id="p-depart" name="leaving"></div>
+  </div>
+  <div class="two">
+    <div class="field"><label for="p-stay">{e(t['stay'])}{opt}</label><input type="text" id="p-stay" name="staying" placeholder="{e(t['stay_ph'])}"></div>
+    <div class="field"><label for="p-people">{e(t['people'])}</label><select id="p-people" name="people">{people}</select></div>
+  </div>
+  {group('group', 'group', 'radio')}
+  {group('occasion', 'occasion')}
+
+  <h2 class="plan-h"><span>03</span>{e(t['s3'])}</h2>
+  {group('food', 'food')}
+  {group('drinks', 'drinks')}
+  {group('nights', 'nights')}
+  {group('pace', 'pace', 'radio')}
+  {group('budget', 'budget', 'radio')}
+  <div class="field"><label for="p-diet">{e(t['diet'])}{opt}</label><input type="text" id="p-diet" name="diet" placeholder="{e(t['diet_ph'])}"></div>
+
+  <h2 class="plan-h"><span>04</span>{e(t['s4'])}</h2>
+  {group('touches', 'touches')}
+  <div class="field"><label for="p-dream">{e(t['dream'])}{opt}</label><textarea id="p-dream" name="dream" rows="4" placeholder="{e(t['dream_ph'])}"></textarea></div>
+  <div class="field"><label for="p-avoid">{e(t['avoid'])}{opt}</label><input type="text" id="p-avoid" name="avoid"></div>
+
+  <button class="btn btn-gold wide" type="submit">{e(t['submit'])}</button>
+  <p class="fine">{e(t['privacy'])}</p>
+</form>
+</div></div></section>"""
+
+def plan_thanks(c):
+    t = pl(c); q = c["concierge"]
+    return f"""<section class="lux-hero short"><div class="lux-dust" aria-hidden="true"></div><div class="wrap narrow center-text">
+<div class="mark gold-mark">✓</div><h1>{e(t['ok_title'])}</h1><p class="lead">{e(t['ok_text'])}</p>
+<div class="btn-row center"><a class="btn btn-gold" href="/{c['lang']}/">{e(c['form']['thanks_home'])}</a><a class="btn btn-glass" href="{wa(q['wa_text'])}" target="_blank" rel="noopener">{WA_ICON} {e(q['wa'])}</a></div></div></section>"""
+
+def plan_band(c):
+    t = pl(c)
+    return f"""<section class="lux-sec plan-band"><div class="wrap"><div class="plan-band-in reveal">
+  <div><h2>{e(t['band_title'])}</h2><p>{e(t['band_text'])}</p></div>
+  <a class="btn btn-gold magnetic" href="/{c['lang']}/plan/">{e(t['band_button'])} {ARROW}</a>
+</div></div></section>"""
+
 def load():
     langs = []
     for f in sorted(os.listdir(os.path.join(HERE, "content"))):
@@ -474,6 +549,7 @@ def page(c):
 {clubs(c)}
 {routes(c)}
 {plans(c)}
+{plan_band(c)}
 {circle(c)}
 
 <section class="lux-sec lux-form-sec" id="request"><div class="wrap narrow">
@@ -498,6 +574,7 @@ def page(c):
     <button class="btn btn-gold wide" type="submit">{e(q['submit'])}</button>
     <div class="form-status" id="concierge-status" role="alert"></div>
     <p class="fine">{e(q['fine'])}</p>
+    <p class="plan-link"><a href="/{c['lang']}/plan/">{e(pl(c)['form_link'])} →</a></p>
   </form>
   <div class="success" id="concierge-success" role="status" aria-live="polite">
     <div class="mark">✓</div><h2>{e(q['ok_title'])}</h2><p class="lead" data-ok></p>
@@ -532,7 +609,7 @@ def shell(c, langs, path, title, desc, body, page_key="home", noindex=False, sub
     q = c["concierge"]; L = c["lang"]
     canonical = f"{SITE_URL}/" + (path[:-len("index.html")] if path.endswith("index.html") else f"{L}/")   # each page points to itself
     alts = ""
-    if page_key in ("home", "dining"):
+    if page_key in ("home", "dining", "plan"):
         alts = "".join(f'<link rel="alternate" hreflang="{l.get("html_lang", l["lang"])}" href="{SITE_URL}/{l["lang"]}/{sub}">' for l in langs) + f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/en/{sub}">'
     switch = '<div class="lang">' + "".join(f'<a href="/{l["lang"]}/{sub}" lang="{l.get("html_lang", l["lang"])}"{" aria-current=true" if l["lang"] == L else ""}>{l.get("lang_label", l["lang"].upper())}</a>' for l in langs) + "</div>"
     home = f"/{L}/"
@@ -624,6 +701,9 @@ for c in LANGS:
     shell(c, LANGS, f"{c['lang']}/index.html", q["title"], q["description"], page(c))
     d = lx(c)["dn"]
     shell(c, LANGS, f"{c['lang']}/dining/index.html", d["title"], d["description"], dining_page(c), page_key="dining", sub="dining/")
+    pt_ = pl(c)
+    shell(c, LANGS, f"{c['lang']}/plan/index.html", pt_["title"], pt_["description"], plan_page(c), page_key="plan", sub="plan/")
+    shell(c, LANGS, f"{c['lang']}/plan/thanks/index.html", pt_["ok_title"] + " · Felix Concierge", pt_["ok_text"], plan_thanks(c), page_key="thanks", noindex=True)
     shell(c, LANGS, f"{c['lang']}/thanks/index.html", q["ok_title"] + " · Felix Concierge", q["ok_plain"], thanks(c), page_key="thanks", noindex=True)
     shell(c, LANGS, f"{c['lang']}/review-thanks/index.html", c["reviews"]["ok_title"] + " · Felix Concierge", c["reviews"]["ok_plain"], review_thanks(c), page_key="thanks", noindex=True)
 EN = LANGS[0]
@@ -634,8 +714,9 @@ with open(os.path.join(OUT, "sitemap.xml"), "w") as fh:
     fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for c in LANGS: fh.write(f"  <url><loc>{SITE_URL}/{c['lang']}/</loc><lastmod>{today}</lastmod></url>\n")
     for c in LANGS: fh.write(f"  <url><loc>{SITE_URL}/{c['lang']}/dining/</loc><lastmod>{today}</lastmod></url>\n")
+    for c in LANGS: fh.write(f"  <url><loc>{SITE_URL}/{c['lang']}/plan/</loc><lastmod>{today}</lastmod></url>\n")
     fh.write("</urlset>\n")
-open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /*/thanks/\nDisallow: /*/review-thanks/\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /*/thanks/\nDisallow: /*/review-thanks/\nDisallow: /*/plan/thanks/\n\nSitemap: {SITE_URL}/sitemap.xml\n")
 open(os.path.join(OUT, "_redirects"), "w").write("/    /en/    301\n/he    /en/    301\n/he/*    /en/    301\n")
 open(os.path.join(OUT, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()\n/assets/*\n  Cache-Control: public, max-age=604800\n/media/*\n  Cache-Control: public, max-age=604800\n")
 print("built", OUT, "| languages:", ",".join(c["lang"] for c in LANGS))

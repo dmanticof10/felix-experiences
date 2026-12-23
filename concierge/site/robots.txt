@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /*/thanks/
 Disallow: /*/review-thanks/
+Disallow: /*/plan/thanks/
 
 Sitemap: https://felixconcierge.com/sitemap.xml

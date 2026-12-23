@@ -317,3 +317,20 @@ a.route-where:hover{color:#fff;text-decoration:underline}
 .circle-feat .circle-top{justify-content:flex-start}
 .circle-acts-row{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 18px}
 p.circle-where{margin:0;border:0}
+
+/* ---------- Plan your experience ---------- */
+.plan-h{display:flex;align-items:baseline;gap:12px;margin:34px 0 18px;padding-top:26px;border-top:1px solid var(--lux-line);color:#fff;font:400 clamp(1.35rem,2.6vw,1.7rem)/1.2 var(--serif)}
+.plan-h:first-of-type{margin-top:6px;padding-top:0;border-top:0}
+.plan-h span{font:500 .8rem/1 var(--sans);letter-spacing:.14em;color:var(--gold)}
+.plan-set{border:0;padding:0;margin:0 0 18px;min-width:0}
+.plan-set legend{padding:0;margin-bottom:10px;font:500 .92rem/1.4 var(--sans);color:var(--lux-text)}
+.plan-checks .svc-check>span{justify-content:center;text-align:center;min-height:44px}
+#p-contact-err{display:none}
+#p-contact-err.show{display:block;color:#F0A8A0}
+.plan-link{margin:14px 0 0;text-align:center}
+.plan-link a{color:var(--gold-l);text-decoration:none;border-bottom:1px solid var(--lux-line)}
+.plan-link a:hover{color:#fff;border-color:var(--gold)}
+.plan-band{padding-block:clamp(30px,5vw,50px)}
+.plan-band-in{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:clamp(26px,4vw,40px);border-radius:28px;border:1px solid var(--lux-line);background:radial-gradient(70% 120% at 100% 0%,rgba(201,164,92,.2),transparent 70%),var(--lux-panel)}
+.plan-band-in h2{margin:0 0 6px;color:#fff;font:400 clamp(1.5rem,3vw,2.1rem)/1.15 var(--serif)}
+.plan-band-in p{margin:0;color:var(--lux-muted);max-width:56ch}
