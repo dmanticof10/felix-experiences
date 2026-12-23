@@ -581,8 +581,8 @@ def request_form(c):
     <div class="req-alt req-plan"><a class="link-go" href="/{L}/plan/">{e(pl(c)['form_link'])} {ARROW}</a></div>
   </div>
   <div class="form-card lux-card">
-  <form id="concierge-form" name="concierge-request" method="POST" action="/{L}/thanks/" data-netlify="true" netlify-honeypot="company" novalidate>
-    <input type="hidden" name="form-name" value="concierge-request"><input type="hidden" name="language" value="{L}">
+  <form id="concierge-form" name="concierge" method="POST" action="/{L}/thanks/" data-netlify="true" netlify-honeypot="company" novalidate>
+    <input type="hidden" name="form-name" value="concierge"><input type="hidden" name="language" value="{L}">
     <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
     <script type="application/json" id="concierge-text">{json.dumps(js, ensure_ascii=False)}</script>
     <div class="field"><span class="label">{e(q['f_services'])}</span><div class="svc-checks">{checks}</div></div>
