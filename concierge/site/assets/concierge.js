@@ -108,3 +108,23 @@
     });
   });
 })();
+
+/* ---------- Plan your experience: name + one way to reply before sending ---------- */
+(function () {
+  'use strict';
+  var form = document.getElementById('plan-form');
+  if (!form) return;
+  form.addEventListener('submit', function (ev) {
+    var name = form.querySelector('#p-name'), email = form.querySelector('#p-email'), wa = form.querySelector('#p-wa');
+    var badName = !name.value.trim();
+    var emailOk = email.value.trim() && email.checkValidity();
+    var badContact = !(emailOk || wa.value.trim().replace(/\D/g, '').length >= 7);
+    name.closest('.field').classList.toggle('invalid', badName);
+    document.getElementById('p-contact').classList.toggle('invalid', badContact);
+    document.getElementById('p-contact-err').classList.toggle('show', badContact);
+    if (badName || badContact) {
+      ev.preventDefault();
+      (badName ? name : email).focus();
+    }
+  });
+})();
