@@ -14,7 +14,7 @@ from icons import ARROW, WA_ICON, SVC_ICONS
 
 OUT = sys.argv[1]
 SAMPLE = "--sample-reviews" in sys.argv   # only for a labelled screenshot of the design; never published
-SITE_URL = "https://felix-concierge.netlify.app"
+SITE_URL = os.environ.get("FELIX_SITE_URL", "https://felixconcierge.com")
 OG_IMAGE = SITE_URL + "/og.jpg"
 WA = "5491125816767"
 WA_DISPLAY = "+54 9 11 2581-6767"

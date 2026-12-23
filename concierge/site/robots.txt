@@ -3,4 +3,4 @@ Allow: /
 Disallow: /*/thanks/
 Disallow: /*/review-thanks/
 
-Sitemap: https://felix-concierge.netlify.app/sitemap.xml
+Sitemap: https://felixconcierge.com/sitemap.xml
