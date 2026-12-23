@@ -94,10 +94,23 @@
 /* ---------- Dining Book: filter by neighbourhood ---------- */
 (function () {
   'use strict';
+  // long groups: "Show all" opens the rest
+  Array.prototype.forEach.call(document.querySelectorAll('[data-more]'), function (b) {
+    b.addEventListener('click', function () {
+      var grid = b.closest('.dine-group').querySelector('.dine-grid');
+      grid.classList.remove('clip'); grid.classList.add('opened'); b.parentNode.hidden = true;
+    });
+  });
   var sel = document.querySelector('[data-hood-filter]');
   if (!sel) return;
   sel.addEventListener('change', function () {
     var h = sel.value;
+    // a neighbourhood shows all its places; back to "all" folds the long groups again
+    Array.prototype.forEach.call(document.querySelectorAll('.dine-group'), function (g) {
+      var grid = g.querySelector('.dine-grid'), row = g.querySelector('.dine-more-row');
+      if (!row || grid.classList.contains('opened')) return;
+      grid.classList.toggle('clip', !h); row.hidden = !!h;
+    });
     Array.prototype.forEach.call(document.querySelectorAll('.dine-group'), function (g) {
       var shown = 0;
       Array.prototype.forEach.call(g.querySelectorAll('.dine[data-hood]'), function (card) {

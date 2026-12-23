@@ -25,57 +25,55 @@
  "concierge": {
   "title": "Felix Concierge · Traslados privados, mesas, vuelos y más en Buenos Aires",
   "description": "Traslados privados, reservas en restaurantes, entrada rápida, mesas VIP, noche, vuelos privados, paseos en helicóptero, alquiler de barcos y tours privados en Buenos Aires. Contale a Daniel qué necesitás y él lo organiza.",
-  "eyebrow": "Felix Concierge · Buenos Aires · 24/7",
-  "h1": "Tu Buenos Aires, resuelto a la perfección",
-  "lead": "Traslados privados, la mesa indicada, entrar sin hacer fila, el cielo y el río. Contanos qué tenés en mente y nosotros nos ocupamos de todo lo demás.",
-  "primary": "Contanos qué necesitás",
-  "wa": "Consultá por WhatsApp",
+  "eyebrow": "Felix Concierge · Buenos Aires",
+  "h1": "Tu concierge privado en Buenos Aires",
+  "lead": "Restaurantes, mesas en boliches, choferes, vuelos privados y tours, organizados por alguien que conoce la ciudad. Contale a Daniel qué tenés en mente y te responde con opciones y precios.",
+  "primary": "Enviar una consulta",
+  "wa": "Escribile por WhatsApp",
   "wa_text": "¡Hola Daniel! Quisiera ayuda con Felix Concierge.",
-  "ring_label": "Los servicios de concierge girando en 3D: traslados privados, reservas en restaurantes, entrada rápida, mesas VIP, noche, vuelos privados, paseos en helicóptero, alquiler de barcos y tours privados.",
-  "hint": "Arrastrá para girar",
-  "services_eyebrow": "Qué organizamos",
-  "services_title": "Un mensaje. Todo resuelto.",
-  "services_text": "Desde que aterrizás hasta la última canción de la noche. Cada pedido es personal, y cada precio lo confirmamos con vos antes.",
+  "services_eyebrow": "Servicios",
+  "services_title": "Lo que organizamos",
+  "services_text": "Elegí un servicio para empezar tu consulta. Cada precio se confirma con vos antes de reservar.",
   "services": [
    [
     "transfers",
     "Traslados privados",
-    "Te buscamos en el aeropuerto y tenés chofer privado para el día o la noche, puerta a puerta."
+    "Traslados desde el aeropuerto y un chofer privado para el día o la noche."
    ],
    [
     "restaurants",
     "Reservas en restaurantes",
-    "La parrilla de la que todos hablan, la mesa difícil de conseguir, el lugar tranquilo que aman los porteños."
+    "Mesas en los mejores restaurantes de la ciudad, incluso en los más difíciles."
    ],
    [
     "entry",
     "Entrada rápida",
-    "Sin hacer fila en los boliches y lugares de la ciudad: entrás directo."
+    "Sin filas en los boliches y lugares de la ciudad."
    ],
    [
     "tables",
     "Mesas VIP",
-    "Una mesa reservada en el boliche, con servicio de botellas y vista a la pista."
+    "Una mesa reservada en el boliche, con servicio de botellas."
    ],
    [
     "nightlife",
     "Noche",
-    "Bares, boliches y fiestas pensados para vos, en los mejores lugares de la ciudad."
+    "Una salida armada según lo que te gusta."
    ],
    [
     "flights",
     "Vuelos privados",
-    "Aviones privados a Iguazú, la Patagonia, Mendoza o Uruguay, en tus horarios."
+    "Aviones privados a Iguazú, la Patagonia, Mendoza o Uruguay."
    ],
    [
     "helicopter",
     "Paseos en helicóptero",
-    "Buenos Aires y el río desde arriba, en un vuelo al atardecer o para un momento especial."
+    "Un vuelo sobre la ciudad y el río."
    ],
    [
     "boats",
     "Alquiler de barcos",
-    "Un barco o un yate privado en el Río de la Plata o por el delta del Tigre."
+    "Un barco privado en el Río de la Plata o en el delta del Tigre."
    ],
    [
     "tours",
@@ -85,24 +83,24 @@
   ],
   "ask": "Consultar",
   "how_eyebrow": "Cómo funciona",
-  "how_title": "Simple, personal y discreto",
+  "how_title": "Tres pasos, sin sorpresas",
   "how": [
    [
-    "Contanos qué necesitás",
-    "Un mensaje por WhatsApp o el formulario de abajo: el plan, la fecha y cuántos son."
+    "Mandá un mensaje",
+    "Por WhatsApp o con el formulario: qué te gustaría hacer, la fecha y cuántos son."
    ],
    [
-    "Te mandamos opciones",
-    "Con precios, antes de reservar nada. Cuando decís que sí y pagás, queda confirmado."
+    "Recibí opciones y precios",
+    "No se reserva nada hasta que veas el precio y digas que sí."
    ],
    [
-    "Lo disfrutás",
-    "Estamos a un mensaje de distancia, 24/7, durante toda tu estadía en Buenos Aires."
+    "Disfrutá",
+    "Daniel está a un mensaje de distancia durante toda tu estadía."
    ]
   ],
-  "form_eyebrow": "Tu pedido",
-  "form_title": "¿Qué te organizamos?",
-  "form_text": "Elegí uno o más servicios y contanos un poco de tus planes. Daniel responde personalmente lo más rápido posible.",
+  "form_eyebrow": "Consulta",
+  "form_title": "Contanos qué necesitás",
+  "form_text": "Elegí uno o más servicios y sumá algunos detalles. Daniel responde personalmente, por email o por WhatsApp.",
   "f_services": "¿Qué te interesa?",
   "f_date": "Fecha",
   "f_people": "¿Cuántas personas?",
@@ -111,7 +109,7 @@
   "f_contact_hint": "Dejá un email o un número de WhatsApp, lo que te quede más cómodo.",
   "submit": "Enviar mi pedido",
   "sending": "Enviando…",
-  "fine": "El pedido es gratis y no te compromete a nada. Cada precio lo confirmamos primero con vos y se paga por adelantado, antes de reservar. Los vuelos, los paseos en helicóptero y los barcos dependen de la disponibilidad y del clima.",
+  "fine": "Enviar una consulta es gratis y no te compromete a nada. Los precios se confirman con vos primero y se pagan por adelantado, antes de reservar. Los vuelos, los paseos en helicóptero y los barcos dependen de la disponibilidad y del clima.",
   "err_details": "Contanos en pocas palabras qué necesitás.",
   "err_name": "Escribí tu nombre.",
   "err_contact": "Dejá un email o un número de WhatsApp para que podamos responderte.",
@@ -124,7 +122,10 @@
   "tables_note": {
    "title": "Mesas en boliches: reservá con tiempo",
    "text": "Siempre podemos conseguirte una mesa a último momento, pero si reservás con tiempo te conseguimos las mejores ubicaciones, las mejores promos y el mejor servicio en los boliches top de la ciudad."
-  }
+  },
+  "by_role": "Fundador · responde cada mensaje él mismo",
+  "form_alt_title": "¿Preferís hablar?",
+  "form_alt_text": "Escribile a Daniel directamente por WhatsApp, a cualquier hora."
  },
  "nav": [
   [
@@ -151,19 +152,19 @@
  "strip": [
   [
    "clock",
-   "24/7 por WhatsApp"
+   "Respuesta 24/7 por WhatsApp"
   ],
   [
    "shield",
-   "Cada precio confirmado antes de reservar"
+   "Precios confirmados antes de reservar"
   ],
   [
-   "card",
-   "Pago por adelantado, con link seguro"
+   "lock",
+   "Privacidad total"
   ],
   [
    "chat",
-   "Español e inglés"
+   "Inglés y español"
   ]
  ],
  "plans": {
@@ -225,8 +226,8 @@
  },
  "reviews": {
   "eyebrow": "Reseñas",
-  "title": "Lo que dicen nuestros clientes",
-  "text": "Reseñas reales de clientes reales. Leemos cada una antes de publicarla.",
+  "title": "Lo que dicen los clientes",
+  "text": "Compartidas por los clientes, con su permiso.",
   "empty_title": "Sé de las primeras reseñas",
   "empty_text": "Felix Concierge es nuevo. Si te organizamos algo, contales a otros cómo te fue.",
   "button": "Dejá tu reseña",
@@ -255,14 +256,22 @@
   "example": "Ejemplo",
   "list": [
    {
+    "name": "Marco",
+    "from": "Croacia",
+    "date": "Diciembre 2026",
+    "text": "I spoke to Daniel last Saturday morning and told him that I wanted to see what a night in Buenos Aires is like. Daniel answered me very quickly and was able to organize an itinerary customized to what I like. He picked me up and took me to a really high-class bar (Bimbi Nilo) and then to a table inside Afrika, where I was introduced to the owners. The night was a blast, thank you Daniel!"
+   },
+   {
     "name": "Susan",
     "text": "We came to Buenos Aires for the weekend and a friend of ours recommended Daniel. He booked restaurants and organized fun nights for my friends and me. He makes friends quickly and really understands this city that never sleeps. I really recommend him!",
-    "date": "Mayo 2026"
+    "date": "Mayo 2026",
+    "from": "Estados Unidos"
    },
    {
     "name": "Michael",
     "text": "Daniel has every connection and a great way of communicating. Very easy going, very organized and always on time. He worries about everyone in the group and makes sure that everyone is taken care of.",
-    "date": "Marzo 2025"
+    "date": "Marzo 2025",
+    "from": "Canadá"
    }
   ]
  },
@@ -272,34 +281,33 @@
   "items": [
    [
     "¿Consultar tiene costo?",
-    "No. El pedido es gratis y no te compromete a nada. Solo pagás cuando viste las opciones y dijiste que sí."
+    "No. Una consulta es gratis y no te compromete a nada. Solo pagás después de ver las opciones y decir que sí."
+   ],
+   [
+    "¿Mis datos quedan en privado?",
+    "Sí. Tu nombre, tus planes y tus mensajes quedan con Daniel. Los lugares y los choferes reciben solo lo necesario para la reserva."
    ],
    [
     "¿Cómo se paga?",
-    "Por adelantado, antes de reservar nada. Daniel te manda un link de pago seguro que acepta cualquier medio de pago, o se puede coordinar el efectivo antes."
+    "Por adelantado, antes de reservar. Daniel te manda un link de pago seguro, o se puede coordinar el pago en efectivo antes."
    ],
    [
     "¿Qué tan rápido responden?",
-    "Daniel responde personalmente lo más rápido posible, y está a un mensaje de WhatsApp durante toda tu estadía."
+    "Daniel responde personalmente lo antes posible y queda a un mensaje de WhatsApp durante toda tu estadía."
    ],
    [
-    "¿Pueden organizar algo a último momento?",
-    "Muchas veces sí. Para las mesas en boliches, reservar con tiempo te asegura las mejores ubicaciones, promos y servicio, pero siempre podemos conseguir algo a último momento."
+    "¿Se puede organizar algo a último momento?",
+    "Muchas veces, sí. Para las mesas en boliches, reservar con tiempo te da los mejores lugares y el mejor servicio, pero casi siempre se consigue algo esa misma noche."
    ],
    [
     "¿Y si cambian mis planes?",
-    "Las condiciones de cancelación dependen del lugar o del proveedor, así que te las confirmamos antes de que pagues."
+    "Las condiciones de cancelación dependen de cada lugar u operador, así que se confirman con vos antes de pagar."
    ],
    [
-    "¿En qué idiomas atienden?",
-    "En español y en inglés."
+    "¿Qué idiomas hablan?",
+    "Inglés y español."
    ]
   ]
- },
- "cta": {
-  "title": "Contanos qué tenés en mente",
-  "text": "Con un mensaje alcanza. Daniel te responde con opciones y precios.",
-  "primary": "Enviar un pedido"
  },
  "tips": {
   "eyebrow": "Antes de salir",
@@ -447,5 +455,76 @@
     ]
    }
   ]
+ },
+ "nav2": {
+  "services": "Servicios",
+  "dining": "Restaurantes",
+  "nights": "Salidas",
+  "plans": "Planes",
+  "about": "Daniel"
+ },
+ "pp": {
+  "eyebrow": "Quién te atiende",
+  "title": "Tratás directamente con Daniel",
+  "text": "Nacido en la Argentina y criado en Nueva Jersey, Daniel vive en Buenos Aires. Desde hace años, sus amigos, y después los amigos de sus amigos, lo llaman para conseguir la mesa justa y una buena salida. Responde él mismo cada mensaje y trabaja solo con gente de su confianza.",
+  "more": "Más sobre Daniel y sus contactos"
+ },
+ "privacy": {
+  "eyebrow": "Privacidad",
+  "title": "Tu privacidad, ante todo",
+  "text": "La discreción es lo más importante de este trabajo. Lo que pedís, y con quién estás, queda entre vos y Daniel.",
+  "points": [
+   "Tu nombre, tus planes y con quién estás nunca se comparten.",
+   "Los lugares y los choferes reciben solo lo necesario para la reserva.",
+   "No se publica nada sobre vos, y ninguna reseña ni foto sale sin tu permiso."
+  ],
+  "info_title": "Tus datos",
+  "info_text": "Cuando enviás una consulta o completás el formulario de planificación, tus datos le llegan a Daniel y se usan solo para responderte y organizar lo que pediste. Nunca se venden ni se comparten con fines comerciales. Si querés que se borren, mandale un mensaje a Daniel y los elimina."
+ },
+ "explore": {
+  "eyebrow": "Explorar",
+  "title": "Encontrá lo que buscás",
+  "open": "Ver",
+  "items": {
+   "dining": [
+    "El libro de restaurantes",
+    "Restaurantes con estrellas Michelin y de los 50 Best, clásicos de la ciudad y favoritos locales. Daniel reserva la mesa."
+   ],
+   "nights": [
+    "Salidas",
+    "Los boliches donde reservamos, ordenados por precio, mesas VIP y dos recorridos de bares que Daniel arma para sus clientes."
+   ],
+   "plans": [
+    "Planes e ideas",
+    "Planes listos para una gran noche, una celebración o un viaje de negocios, y consejos para la ciudad."
+   ],
+   "about": [
+    "Daniel y sus contactos",
+    "Quién es Daniel, cómo se cuida tu privacidad y la gente en la que confía."
+   ]
+  }
+ },
+ "pages": {
+  "nights": {
+   "title": "Salidas en Buenos Aires · boliches, mesas VIP y recorridos de bares · Felix Concierge",
+   "description": "Los boliches de Buenos Aires donde reserva Felix Concierge, ordenados por precio, mesas VIP, entrada rápida y dos recorridos de bares en Recoleta y Palermo. Daniel se ocupa de la mesa, la entrada y el traslado.",
+   "eyebrow": "Salidas",
+   "h1": "Salir de noche en Buenos Aires",
+   "lead": "Los boliches donde reservamos, ordenados por precio, y dos recorridos de bares que Daniel arma para sus clientes. Contale qué noche tenés en mente y él se ocupa de la mesa, la entrada y el traslado."
+  },
+  "plans": {
+   "title": "Planes e ideas para tu estadía en Buenos Aires · Felix Concierge",
+   "description": "Planes listos para Buenos Aires, desde una gran noche hasta una celebración o un viaje de negocios, y consejos locales. Cada plan se adapta a tus fechas y a tu grupo.",
+   "eyebrow": "Planes e ideas",
+   "h1": "Planes e ideas",
+   "lead": "Algunos ejemplos de lo que los clientes le piden a Daniel. Cada plan se adapta a tus fechas y a tu grupo."
+  },
+  "about": {
+   "title": "Sobre Daniel · privacidad y contactos de confianza · Felix Concierge",
+   "description": "Felix Concierge es el servicio de concierge personal de Daniel Manticof en Buenos Aires. Cómo se cuida tu privacidad y la gente en la que Daniel confía.",
+   "eyebrow": "Sobre Daniel",
+   "h1": "Daniel y la gente con la que trabaja",
+   "lead": "Felix Concierge es un servicio personal. Hablás con Daniel, y él organiza todo con gente que conoce y en la que confía."
+  }
  }
 }

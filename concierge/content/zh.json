@@ -1,453 +1,532 @@
 {
-  "lang": "zh",
-  "dir": "ltr",
-  "locale": "zh_CN",
-  "html_lang": "zh-Hans",
-  "lang_label": "中文",
-  "skip": "跳到正文",
-  "menu": "菜单",
-  "close": "关闭",
-  "wa_label": "通过 WhatsApp 联系我们",
-  "contact_title": "联系 Daniel",
-  "contact_text": "你的消息会直接发给 Daniel，他会尽快回复。",
-  "form": {
-    "name": "你的姓名",
-    "email": "Email",
-    "phone": "WhatsApp 号码",
-    "phone_placeholder": "+86 138 0013 8000",
-    "optional": "（选填）",
-    "thanks_home": "返回首页"
-  },
-  "notfound": {
-    "eyebrow": "页面未找到",
-    "title": "这把椅子空着",
-    "text": "你要找的页面不在这里，但餐桌还在。",
-    "home": "前往首页"
-  },
-  "concierge": {
-    "title": "Felix Concierge · 布宜诺斯艾利斯专车接送、订位、私人飞机等服务",
-    "description": "布宜诺斯艾利斯的专车接送、餐厅订位、快速入场、夜店 VIP 卡座、夜生活、私人飞机、直升机观光、游船租赁和私人导览。告诉 Daniel 你的需求，他来安排。",
-    "eyebrow": "Felix Concierge · Buenos Aires · 24/7",
-    "h1": "你的布宜诺斯艾利斯，安排得妥妥当当",
-    "lead": "专车接送、合适的餐桌、快速入场、天空与河流。告诉我们你的想法，其余的都交给我们。",
-    "primary": "告诉我们你的需求",
-    "wa": "在 WhatsApp 上咨询",
-    "wa_text": "Daniel 你好！我想咨询 Felix Concierge 的服务。",
-    "ring_label": "以 3D 方式旋转展示的礼宾服务：专车接送、餐厅订位、快速入场、VIP 卡座、夜生活、私人飞机、直升机观光、游船租赁和私人导览。",
-    "hint": "拖动旋转",
-    "services_eyebrow": "我们能安排什么",
-    "services_title": "一条消息，全部搞定。",
-    "services_text": "从你落地的那一刻，到夜晚的最后一首歌。每个需求都量身安排，每个价格都会先和你确认。",
-    "services": [
-      [
-        "transfers",
-        "专车接送",
-        "机场接机，白天或夜晚的私人司机，门到门服务。"
-      ],
-      [
-        "restaurants",
-        "餐厅订位",
-        "人人都在谈论的烤肉馆、一位难求的餐桌、本地人喜爱的安静小店。"
-      ],
-      [
-        "entry",
-        "快速入场",
-        "在城里的夜店和场所免排队，直接进场。"
-      ],
-      [
-        "tables",
-        "VIP 卡座",
-        "夜店预留卡座，含酒水服务，可俯瞰舞池。"
-      ],
-      [
-        "nightlife",
-        "夜生活",
-        "围绕你安排的酒吧、夜店和派对，都在城里最好的地方。"
-      ],
-      [
-        "flights",
-        "私人飞机",
-        "按你的时间，乘私人飞机前往伊瓜苏、巴塔哥尼亚、门多萨或乌拉圭。"
-      ],
-      [
-        "helicopter",
-        "直升机观光",
-        "从空中俯瞰布宜诺斯艾利斯和拉普拉塔河，适合日落飞行或特别时刻。"
-      ],
-      [
-        "boats",
-        "游船租赁",
-        "在拉普拉塔河上或蒂格雷三角洲乘私人船只或游艇。"
-      ],
-      [
-        "tours",
-        "私人导览",
-        "城市游、庄园游、葡萄酒之旅或足球比赛，配私人导游。"
-      ]
-    ],
-    "ask": "咨询这项服务",
-    "how_eyebrow": "服务流程",
-    "how_title": "简单、贴心、私密",
-    "how": [
-      [
-        "告诉我们你的需求",
-        "发一条 WhatsApp 消息或填写下方表单：计划、日期和人数。"
-      ],
-      [
-        "我们发送方案",
-        "预订前附上价格。你同意并付款后即确认。"
-      ],
-      [
-        "尽情享受",
-        "在你停留布宜诺斯艾利斯期间，我们 24 小时随时待命，一条消息就到。"
-      ]
-    ],
-    "form_eyebrow": "你的请求",
-    "form_title": "我们能为你安排什么？",
-    "form_text": "选择一项或多项服务，简单介绍你的计划。Daniel 会尽快亲自回复。",
-    "f_services": "你对哪些服务感兴趣？",
-    "f_date": "日期",
-    "f_people": "几位？",
-    "f_details": "详细说明",
-    "f_details_ph": "例如：20 号四人机场接机，然后在特别的地方吃晚餐，再订一个夜店卡座。",
-    "f_contact_hint": "留下电子邮箱或 WhatsApp 号码，任选其一。",
-    "submit": "提交我的请求",
-    "sending": "正在发送…",
-    "fine": "提交请求免费，不需要任何承诺。每个价格都会先和你确认，并在预订前提前支付。私人飞机、直升机和游船视空位和天气而定。",
-    "err_details": "请简单说明你的需求。",
-    "err_name": "请输入你的姓名。",
-    "err_contact": "请留下电子邮箱或 WhatsApp 号码，方便我们回复。",
-    "err_send": "发送失败。请再试一次，或通过 WhatsApp 联系 Daniel。",
-    "ok_title": "已收到请求",
-    "ok_text": "谢谢你，{name}。Daniel 会尽快亲自回复你，附上方案和价格。",
-    "ok_plain": "Daniel 会尽快亲自回复你，附上方案和价格。",
-    "bar_note": "Felix Concierge · 24/7",
-    "bar_button": "请求",
-    "tables_note": {
-      "title": "夜店卡座：请提前预订",
-      "text": "临时订卡座我们也总能安排，但提前预订，就能在城里的高端夜店拿到最好的位置、最优惠的价格和最好的服务。"
-    }
-  },
-  "nav": [
-    [
-      "services",
-      "服务"
-    ],
-    [
-      "clubs",
-      "夜店"
-    ],
-    [
-      "plans",
-      "精选方案"
-    ],
-    [
-      "reviews",
-      "评价"
-    ]
+ "lang": "zh",
+ "dir": "ltr",
+ "locale": "zh_CN",
+ "html_lang": "zh-Hans",
+ "lang_label": "中文",
+ "skip": "跳到正文",
+ "menu": "菜单",
+ "close": "关闭",
+ "wa_label": "通过 WhatsApp 联系我们",
+ "contact_title": "联系 Daniel",
+ "contact_text": "你的消息会直接发给 Daniel，他会尽快回复。",
+ "form": {
+  "name": "你的姓名",
+  "email": "Email",
+  "phone": "WhatsApp 号码",
+  "phone_placeholder": "+86 138 0013 8000",
+  "optional": "（选填）",
+  "thanks_home": "返回首页"
+ },
+ "notfound": {
+  "eyebrow": "页面未找到",
+  "title": "这把椅子空着",
+  "text": "你要找的页面不在这里，但餐桌还在。",
+  "home": "前往首页"
+ },
+ "concierge": {
+  "title": "Felix Concierge · 布宜诺斯艾利斯专车接送、订位、私人飞机等服务",
+  "description": "布宜诺斯艾利斯的专车接送、餐厅订位、快速入场、夜店 VIP 卡座、夜生活、私人飞机、直升机观光、游船租赁和私人导览。告诉 Daniel 你的需求，他来安排。",
+  "eyebrow": "Felix Concierge · 布宜诺斯艾利斯",
+  "h1": "你在布宜诺斯艾利斯的私人礼宾",
+  "lead": "餐厅、夜店卡座、专车司机、私人飞机和私人导览，由熟悉这座城市的人为你安排。告诉 Daniel 你的想法，他会给你几个方案和报价。",
+  "primary": "提交需求",
+  "wa": "WhatsApp 联系 Daniel",
+  "wa_text": "Daniel 你好！我想咨询 Felix Concierge 的服务。",
+  "services_eyebrow": "服务",
+  "services_title": "我们可以安排",
+  "services_text": "选择一项服务即可开始提交需求。每一笔费用都会在预订前与你确认。",
+  "services": [
+   [
+    "transfers",
+    "专车接送",
+    "机场接送，以及白天或夜晚的专属司机。"
+   ],
+   [
+    "restaurants",
+    "餐厅订位",
+    "城中顶级餐厅的座位，包括最难订的那些。"
+   ],
+   [
+    "entry",
+    "快速入场",
+    "城中夜店和场所免排队入场。"
+   ],
+   [
+    "tables",
+    "VIP 卡座",
+    "夜店预留卡座，含酒水服务。"
+   ],
+   [
+    "nightlife",
+    "夜生活",
+    "按你的喜好安排一整晚。"
+   ],
+   [
+    "flights",
+    "私人飞机",
+    "私人飞机前往伊瓜苏、巴塔哥尼亚、门多萨或乌拉圭。"
+   ],
+   [
+    "helicopter",
+    "直升机观光",
+    "从空中俯瞰城市和拉普拉塔河。"
+   ],
+   [
+    "boats",
+    "游船租赁",
+    "在拉普拉塔河或蒂格雷三角洲乘私人游船。"
+   ],
+   [
+    "tours",
+    "私人导览",
+    "城市、庄园、葡萄酒之旅或足球比赛，配私人导游。"
+   ]
   ],
-  "logo_label": "Felix Concierge，回到页首",
-  "hours": "24 小时服务",
-  "copyright": "© 2026 Felix Concierge. Buenos Aires, Argentina.",
-  "tagline": "布宜诺斯艾利斯的专车接送、餐厅订位、快速入场、VIP 卡座、夜生活、私人飞机、直升机观光、游船和私人导览。",
-  "strip": [
-    [
-      "clock",
-      "WhatsApp 24 小时在线"
-    ],
-    [
-      "shield",
-      "预订前确认每一个价格"
-    ],
-    [
-      "card",
-      "通过安全链接提前付款"
-    ],
-    [
-      "chat",
-      "英语和西班牙语"
-    ]
+  "ask": "咨询",
+  "how_eyebrow": "流程",
+  "how_title": "三步完成，没有意外",
+  "how": [
+   [
+    "发一条消息",
+    "通过 WhatsApp 或表单告诉我们：想做什么、日期和人数。"
+   ],
+   [
+    "收到方案和报价",
+    "在你看到价格并确认之前，不会预订任何东西。"
+   ],
+   [
+    "尽情享受",
+    "整个旅程中，Daniel 随时都在。"
+   ]
   ],
-  "plans": {
-    "eyebrow": "招牌方案",
-    "title": "在这里度过时光的几种方式",
-    "text": "供你参考的例子。每个方案都会根据你、你的日期和你的同行人员量身定制。",
-    "hint": "查看方案",
-    "back": "咨询此方案",
-    "prefill": "我想要这个方案：{title}。",
-    "items": [
-      [
-        "布宜诺斯艾利斯之夜",
-        "晚餐、VIP 卡座，还有司机在门外等候。",
-        [
-          "酒店专车接送",
-          "在本地人喜爱的烤肉馆用晚餐",
-          "顶级夜店快速入场和 VIP 卡座",
-          "司机送你回去"
-        ],
-        [
-          "transfers",
-          "restaurants",
-          "entry",
-          "tables"
-        ]
-      ],
-      [
-        "天空与河流",
-        "先从空中俯瞰城市，再到水上看日落。",
-        [
-          "布宜诺斯艾利斯上空直升机飞行",
-          "日落时分乘私人船游蒂格雷三角洲",
-          "在特别的地方预订晚餐",
-          "门到门接送"
-        ],
-        [
-          "helicopter",
-          "boats",
-          "restaurants",
-          "transfers"
-        ]
-      ],
-      [
-        "像 VIP 一样抵达",
-        "从下飞机到第一顿美味晚餐，什么都不用操心。",
-        [
-          "私人司机机场接机",
-          "为你的第一晚预订餐桌",
-          "私人导游带你游览城市",
-          "Daniel 24 小时随时待命，一条消息就到"
-        ],
-        [
-          "transfers",
-          "restaurants",
-          "tours"
-        ]
-      ]
-    ]
+  "form_eyebrow": "提交需求",
+  "form_title": "告诉我们你的需求",
+  "form_text": "选择一项或多项服务，再写几句细节。Daniel 会通过邮件或 WhatsApp 亲自回复。",
+  "f_services": "你对哪些服务感兴趣？",
+  "f_date": "日期",
+  "f_people": "几位？",
+  "f_details": "详细说明",
+  "f_details_ph": "例如：20 号四人机场接机，然后在特别的地方吃晚餐，再订一个夜店卡座。",
+  "f_contact_hint": "留下电子邮箱或 WhatsApp 号码，任选其一。",
+  "submit": "提交我的请求",
+  "sending": "正在发送…",
+  "fine": "提交需求免费，也没有任何约束。所有价格都会先与你确认，并在预订前预先付款。私人飞机、直升机和游船视空位和天气而定。",
+  "err_details": "请简单说明你的需求。",
+  "err_name": "请输入你的姓名。",
+  "err_contact": "请留下电子邮箱或 WhatsApp 号码，方便我们回复。",
+  "err_send": "发送失败。请再试一次，或通过 WhatsApp 联系 Daniel。",
+  "ok_title": "已收到请求",
+  "ok_text": "谢谢你，{name}。Daniel 会尽快亲自回复你，附上方案和价格。",
+  "ok_plain": "Daniel 会尽快亲自回复你，附上方案和价格。",
+  "bar_note": "Felix Concierge · 24/7",
+  "bar_button": "请求",
+  "tables_note": {
+   "title": "夜店卡座：请提前预订",
+   "text": "临时订卡座我们也总能安排，但提前预订，就能在城里的高端夜店拿到最好的位置、最优惠的价格和最好的服务。"
   },
-  "reviews": {
-    "eyebrow": "评价",
-    "title": "客户怎么说",
-    "text": "真实客户的真实评价。每条评价上线前我们都会阅读。",
-    "empty_title": "成为我们最早的评价者之一",
-    "empty_text": "Felix Concierge 刚刚起步。如果我们为你安排过服务，请告诉大家体验如何。",
-    "button": "留下评价",
-    "form_title": "留下评价",
-    "which": "你使用了哪项服务？",
-    "other": "其他",
-    "rating": "你的评分",
-    "text_label": "你的评价",
-    "text_ph": "体验如何？有什么让你印象深刻？",
-    "name": "你的名字",
-    "from": "你来自哪里？",
-    "from_ph": "例如：中国北京",
-    "email": "Email",
-    "email_hint": "只用于 Daniel 向你致谢，绝不会在网站上显示。",
-    "consent": "Felix Concierge 可以在本网站展示我的评价，以及我的名字和来自哪里。",
-    "submit": "提交我的评价",
-    "sending": "正在发送…",
-    "fine": "评价会经过阅读后才显示。我们可能会修正错别字，但绝不会改变你的原意。",
-    "err_rating": "请选择评分。",
-    "err_text": "请写几句话。",
-    "err_name": "请输入你的名字。",
-    "err_send": "发送失败。请再试一次，或通过 WhatsApp 把评价发给 Daniel。",
-    "ok_title": "谢谢！",
-    "ok_text": "谢谢你，{name}。你的评价已送达 Daniel。",
-    "ok_plain": "你的评价已送达 Daniel。感谢你抽出时间。",
-    "example": "示例",
-    "list": [
-      {
-        "name": "Susan",
-        "text": "We came to Buenos Aires for the weekend and a friend of ours recommended Daniel. He booked restaurants and organized fun nights for my friends and me. He makes friends quickly and really understands this city that never sleeps. I really recommend him!",
-        "date": "2026 年 5 月"
-      },
-      {
-        "name": "Michael",
-        "text": "Daniel has every connection and a great way of communicating. Very easy going, very organized and always on time. He worries about everyone in the group and makes sure that everyone is taken care of.",
-        "date": "2025 年 3 月"
-      }
+  "by_role": "创始人 · 每条消息都亲自回复",
+  "form_alt_title": "更想直接聊？",
+  "form_alt_text": "随时在 WhatsApp 上直接联系 Daniel。"
+ },
+ "nav": [
+  [
+   "services",
+   "服务"
+  ],
+  [
+   "clubs",
+   "夜店"
+  ],
+  [
+   "plans",
+   "精选方案"
+  ],
+  [
+   "reviews",
+   "评价"
+  ]
+ ],
+ "logo_label": "Felix Concierge，回到页首",
+ "hours": "24 小时服务",
+ "copyright": "© 2026 Felix Concierge. Buenos Aires, Argentina.",
+ "tagline": "布宜诺斯艾利斯的专车接送、餐厅订位、快速入场、VIP 卡座、夜生活、私人飞机、直升机观光、游船和私人导览。",
+ "strip": [
+  [
+   "clock",
+   "WhatsApp 24/7 回复"
+  ],
+  [
+   "shield",
+   "预订前确认价格"
+  ],
+  [
+   "lock",
+   "严格保护隐私"
+  ],
+  [
+   "chat",
+   "英语和西班牙语"
+  ]
+ ],
+ "plans": {
+  "eyebrow": "招牌方案",
+  "title": "在这里度过时光的几种方式",
+  "text": "供你参考的例子。每个方案都会根据你、你的日期和你的同行人员量身定制。",
+  "hint": "查看方案",
+  "back": "咨询此方案",
+  "prefill": "我想要这个方案：{title}。",
+  "items": [
+   [
+    "布宜诺斯艾利斯之夜",
+    "晚餐、VIP 卡座，还有司机在门外等候。",
+    [
+     "酒店专车接送",
+     "在本地人喜爱的烤肉馆用晚餐",
+     "顶级夜店快速入场和 VIP 卡座",
+     "司机送你回去"
+    ],
+    [
+     "transfers",
+     "restaurants",
+     "entry",
+     "tables"
     ]
-  },
-  "faq": {
-    "eyebrow": "常见问题",
-    "title": "须知",
-    "items": [
-      [
-        "咨询收费吗？",
-        "不收费。提交请求免费，不需要任何承诺。只有在看过方案并同意后才需要付款。"
-      ],
-      [
-        "怎么付款？",
-        "提前支付，在预订之前。Daniel 会发送安全的付款链接，支持各种付款方式，也可以提前约定现金支付。"
-      ],
-      [
-        "多久回复？",
-        "Daniel 会尽快亲自回复，并在你整个停留期间随时通过 WhatsApp 联系得上。"
-      ],
-      [
-        "可以临时安排吗？",
-        "通常可以。夜店卡座提前预订能拿到最好的位置、优惠和服务，但临时我们也总能找到合适的选择。"
-      ],
-      [
-        "如果计划有变怎么办？",
-        "取消条款取决于各场所或服务商，所以我们会在你付款前和你确认。"
-      ],
-      [
-        "你们说什么语言？",
-        "英语和西班牙语。"
-      ]
+   ],
+   [
+    "天空与河流",
+    "先从空中俯瞰城市，再到水上看日落。",
+    [
+     "布宜诺斯艾利斯上空直升机飞行",
+     "日落时分乘私人船游蒂格雷三角洲",
+     "在特别的地方预订晚餐",
+     "门到门接送"
+    ],
+    [
+     "helicopter",
+     "boats",
+     "restaurants",
+     "transfers"
     ]
-  },
-  "cta": {
-    "title": "告诉我们你的想法",
-    "text": "一条消息就够了。Daniel 会给你回复方案和价格。",
-    "primary": "提交请求"
-  },
-  "tips": {
-    "eyebrow": "出发前须知",
-    "title": "用本地人的方式玩转布宜诺斯艾利斯",
-    "text": "Daniel 的九条速记规矩，从夜生活说起。",
-    "night": "夜生活",
-    "items": [
-      [
-        "dress",
-        "晚上出门要打扮",
-        "深色衬衫，深色皮鞋。顶级夜店不喜欢白色鞋子。",
-        true
-      ],
-      [
-        "dinner",
-        "晚餐吃得晚",
-        "晚餐在 21–22 点。夜店凌晨 1–2 点后才热闹。",
-        true
-      ],
-      [
-        "tip",
-        "早给小费",
-        "一开始给 2–10 美元，服务又快又周到。",
-        true
-      ],
-      [
-        "taxi",
-        "夜里用软件打车",
-        "用 Uber 或 Cabify。不要在街边拦车。",
-        true
-      ],
-      [
-        "cash",
-        "带些现金",
-        "几乎到处都能刷卡。备些现金以防万一。",
-        false
-      ],
-      [
-        "phone",
-        "手机不离身",
-        "拿在手里或放在口袋里，绝不放在露天桌上。",
-        false
-      ],
-      [
-        "patience",
-        "要有耐心",
-        "一杯咖啡可能要等十分钟。这就是这里的节奏。",
-        false
-      ],
-      [
-        "kiss",
-        "贴脸打招呼",
-        "脸颊轻吻一下，男性之间也是如此。",
-        false
-      ],
-      [
-        "smile",
-        "微笑并打招呼",
-        "这里的人好奇又友善。善待每一个人。",
-        false
-      ]
+   ],
+   [
+    "像 VIP 一样抵达",
+    "从下飞机到第一顿美味晚餐，什么都不用操心。",
+    [
+     "私人司机机场接机",
+     "为你的第一晚预订餐桌",
+     "私人导游带你游览城市",
+     "Daniel 24 小时随时待命，一条消息就到"
+    ],
+    [
+     "transfers",
+     "restaurants",
+     "tours"
     ]
-  },
-  "clubs": {
-    "eyebrow": "夜生活",
-    "title": "我们可预订的夜店",
-    "text": "从城里最高端的卡座，到轻松随意的夜晚。告诉 Daniel 你想去哪家，卡座、入场和接送他都会安排好。",
-    "button": "预订卡座",
-    "prefill": "我想在 {club} 订一个卡座。",
-    "note": "Felix Concierge 是独立服务，与这些夜店没有隶属关系。各场所自行决定入场政策、价格和营业日。",
-    "tiers": [
-      {
-        "key": "top",
-        "label": "顶级",
-        "price": "$$$",
-        "clubs": [
-          {
-            "id": "caramelo",
-            "name": "Caramelo",
-            "area": "Costanera Norte",
-            "line": "Costanera 滨河区最新的名店：金色装饰、大舞池，雷鬼顿一直放到日出。"
-          },
-          {
-            "id": "costa7070",
-            "name": "Costa 7070",
-            "area": "Costanera Norte",
-            "line": "河畔的餐厅、酒吧和舞厅三合一。被《时代》杂志评为 2025 年“世界最佳地点”之一。"
-          }
-        ]
-      },
-      {
-        "key": "mid",
-        "label": "中档",
-        "price": "$$",
-        "clubs": [
-          {
-            "id": "tequila",
-            "name": "Tequila",
-            "area": "Costanera Norte",
-            "line": "自上世纪 90 年代起的 Costanera 传奇夜店，明星们在灯光、镜面、流行乐和雷鬼顿中起舞。"
-          },
-          {
-            "id": "jet",
-            "name": "Jet",
-            "area": "Costanera Norte",
-            "line": "河景时尚夜店：早些时候是鸡尾酒和寿司，晚些时候有顶级 DJ 和时髦人群。"
-          },
-          {
-            "id": "bananna",
-            "name": "Bananna (BNN)",
-            "area": "Costanera Norte",
-            "line": "Costanera 滨河区的大型高能量夜晚，电子乐和拉丁音乐。"
-          },
-          {
-            "id": "afrika",
-            "name": "Afrika",
-            "area": "Recoleta",
-            "line": "雷科莱塔的经典夜店，门口有筛选，深受游客喜爱，适合一个漫长而高档的夜晚。"
-          }
-        ]
-      },
-      {
-        "key": "easy",
-        "label": "更实惠",
-        "price": "$",
-        "clubs": [
-          {
-            "id": "moscu",
-            "name": "Moscú",
-            "area": "Costanera Norte",
-            "line": "Costanera 滨河区的浩室和电子乐之夜，有国际 DJ。"
-          },
-          {
-            "id": "cruza",
-            "name": "Cruza Polo",
-            "area": "Palermo",
-            "line": "阿根廷马球场的马球主题酒吧，到了晚上变成舞池。"
-          },
-          {
-            "id": "mobydick",
-            "name": "Moby Dick",
-            "area": "Costanera Norte",
-            "line": "Costanera 滨河区的人气去处，日落时分有浩室 DJ，一直持续到深夜。"
-          }
-        ]
-      }
+   ]
+  ]
+ },
+ "reviews": {
+  "eyebrow": "评价",
+  "title": "客户怎么说",
+  "text": "经客户同意后分享。",
+  "empty_title": "成为我们最早的评价者之一",
+  "empty_text": "Felix Concierge 刚刚起步。如果我们为你安排过服务，请告诉大家体验如何。",
+  "button": "留下评价",
+  "form_title": "留下评价",
+  "which": "你使用了哪项服务？",
+  "other": "其他",
+  "rating": "你的评分",
+  "text_label": "你的评价",
+  "text_ph": "体验如何？有什么让你印象深刻？",
+  "name": "你的名字",
+  "from": "你来自哪里？",
+  "from_ph": "例如：中国北京",
+  "email": "Email",
+  "email_hint": "只用于 Daniel 向你致谢，绝不会在网站上显示。",
+  "consent": "Felix Concierge 可以在本网站展示我的评价，以及我的名字和来自哪里。",
+  "submit": "提交我的评价",
+  "sending": "正在发送…",
+  "fine": "评价会经过阅读后才显示。我们可能会修正错别字，但绝不会改变你的原意。",
+  "err_rating": "请选择评分。",
+  "err_text": "请写几句话。",
+  "err_name": "请输入你的名字。",
+  "err_send": "发送失败。请再试一次，或通过 WhatsApp 把评价发给 Daniel。",
+  "ok_title": "谢谢！",
+  "ok_text": "谢谢你，{name}。你的评价已送达 Daniel。",
+  "ok_plain": "你的评价已送达 Daniel。感谢你抽出时间。",
+  "example": "示例",
+  "list": [
+   {
+    "name": "Marco",
+    "from": "克罗地亚",
+    "date": "2026 年 12 月",
+    "text": "I spoke to Daniel last Saturday morning and told him that I wanted to see what a night in Buenos Aires is like. Daniel answered me very quickly and was able to organize an itinerary customized to what I like. He picked me up and took me to a really high-class bar (Bimbi Nilo) and then to a table inside Afrika, where I was introduced to the owners. The night was a blast, thank you Daniel!"
+   },
+   {
+    "name": "Susan",
+    "text": "We came to Buenos Aires for the weekend and a friend of ours recommended Daniel. He booked restaurants and organized fun nights for my friends and me. He makes friends quickly and really understands this city that never sleeps. I really recommend him!",
+    "date": "2026 年 5 月",
+    "from": "美国"
+   },
+   {
+    "name": "Michael",
+    "text": "Daniel has every connection and a great way of communicating. Very easy going, very organized and always on time. He worries about everyone in the group and makes sure that everyone is taken care of.",
+    "date": "2025 年 3 月",
+    "from": "加拿大"
+   }
+  ]
+ },
+ "faq": {
+  "eyebrow": "常见问题",
+  "title": "须知",
+  "items": [
+   [
+    "咨询要收费吗？",
+    "不收费。提交需求免费，也没有任何约束。只有在你看过方案并确认后才需要付款。"
+   ],
+   [
+    "我的信息会保密吗？",
+    "会。你的姓名、行程和消息只留在 Daniel 这里。场所和司机只会收到预订所需的信息。"
+   ],
+   [
+    "怎么付款？",
+    "在预订前预先付款。Daniel 会发给你一个安全的付款链接，也可以提前约好用现金支付。"
+   ],
+   [
+    "多久能回复？",
+    "Daniel 会尽快亲自回复，并在你整个旅程中随时在 WhatsApp 上待命。"
+   ],
+   [
+    "临时安排可以吗？",
+    "很多时候可以。夜店卡座提前预订能拿到最好的位置和服务，但当晚通常也能找到合适的。"
+   ],
+   [
+    "如果行程有变怎么办？",
+    "取消条款取决于各个场所或服务商，所以会在付款前与你确认。"
+   ],
+   [
+    "你们说哪些语言？",
+    "英语和西班牙语。"
+   ]
+  ]
+ },
+ "tips": {
+  "eyebrow": "出发前须知",
+  "title": "用本地人的方式玩转布宜诺斯艾利斯",
+  "text": "Daniel 的九条速记规矩，从夜生活说起。",
+  "night": "夜生活",
+  "items": [
+   [
+    "dress",
+    "晚上出门要打扮",
+    "深色衬衫，深色皮鞋。顶级夜店不喜欢白色鞋子。",
+    true
+   ],
+   [
+    "dinner",
+    "晚餐吃得晚",
+    "晚餐在 21–22 点。夜店凌晨 1–2 点后才热闹。",
+    true
+   ],
+   [
+    "tip",
+    "早给小费",
+    "一开始给 2–10 美元，服务又快又周到。",
+    true
+   ],
+   [
+    "taxi",
+    "夜里用软件打车",
+    "用 Uber 或 Cabify。不要在街边拦车。",
+    true
+   ],
+   [
+    "cash",
+    "带些现金",
+    "几乎到处都能刷卡。备些现金以防万一。",
+    false
+   ],
+   [
+    "phone",
+    "手机不离身",
+    "拿在手里或放在口袋里，绝不放在露天桌上。",
+    false
+   ],
+   [
+    "patience",
+    "要有耐心",
+    "一杯咖啡可能要等十分钟。这就是这里的节奏。",
+    false
+   ],
+   [
+    "kiss",
+    "贴脸打招呼",
+    "脸颊轻吻一下，男性之间也是如此。",
+    false
+   ],
+   [
+    "smile",
+    "微笑并打招呼",
+    "这里的人好奇又友善。善待每一个人。",
+    false
+   ]
+  ]
+ },
+ "clubs": {
+  "eyebrow": "夜生活",
+  "title": "我们可预订的夜店",
+  "text": "从城里最高端的卡座，到轻松随意的夜晚。告诉 Daniel 你想去哪家，卡座、入场和接送他都会安排好。",
+  "button": "预订卡座",
+  "prefill": "我想在 {club} 订一个卡座。",
+  "note": "Felix Concierge 是独立服务，与这些夜店没有隶属关系。各场所自行决定入场政策、价格和营业日。",
+  "tiers": [
+   {
+    "key": "top",
+    "label": "顶级",
+    "price": "$$$",
+    "clubs": [
+     {
+      "id": "caramelo",
+      "name": "Caramelo",
+      "area": "Costanera Norte",
+      "line": "Costanera 滨河区最新的名店：金色装饰、大舞池，雷鬼顿一直放到日出。"
+     },
+     {
+      "id": "costa7070",
+      "name": "Costa 7070",
+      "area": "Costanera Norte",
+      "line": "河畔的餐厅、酒吧和舞厅三合一。被《时代》杂志评为 2025 年“世界最佳地点”之一。"
+     }
     ]
+   },
+   {
+    "key": "mid",
+    "label": "中档",
+    "price": "$$",
+    "clubs": [
+     {
+      "id": "tequila",
+      "name": "Tequila",
+      "area": "Costanera Norte",
+      "line": "自上世纪 90 年代起的 Costanera 传奇夜店，明星们在灯光、镜面、流行乐和雷鬼顿中起舞。"
+     },
+     {
+      "id": "jet",
+      "name": "Jet",
+      "area": "Costanera Norte",
+      "line": "河景时尚夜店：早些时候是鸡尾酒和寿司，晚些时候有顶级 DJ 和时髦人群。"
+     },
+     {
+      "id": "bananna",
+      "name": "Bananna (BNN)",
+      "area": "Costanera Norte",
+      "line": "Costanera 滨河区的大型高能量夜晚，电子乐和拉丁音乐。"
+     },
+     {
+      "id": "afrika",
+      "name": "Afrika",
+      "area": "Recoleta",
+      "line": "雷科莱塔的经典夜店，门口有筛选，深受游客喜爱，适合一个漫长而高档的夜晚。"
+     }
+    ]
+   },
+   {
+    "key": "easy",
+    "label": "更实惠",
+    "price": "$",
+    "clubs": [
+     {
+      "id": "moscu",
+      "name": "Moscú",
+      "area": "Costanera Norte",
+      "line": "Costanera 滨河区的浩室和电子乐之夜，有国际 DJ。"
+     },
+     {
+      "id": "cruza",
+      "name": "Cruza Polo",
+      "area": "Palermo",
+      "line": "阿根廷马球场的马球主题酒吧，到了晚上变成舞池。"
+     },
+     {
+      "id": "mobydick",
+      "name": "Moby Dick",
+      "area": "Costanera Norte",
+      "line": "Costanera 滨河区的人气去处，日落时分有浩室 DJ，一直持续到深夜。"
+     }
+    ]
+   }
+  ]
+ },
+ "nav2": {
+  "services": "服务",
+  "dining": "餐厅",
+  "nights": "夜生活",
+  "plans": "方案",
+  "about": "关于"
+ },
+ "pp": {
+  "eyebrow": "关于 Daniel",
+  "title": "你直接和 Daniel 联系",
+  "text": "Daniel 生于阿根廷，在美国新泽西长大，现在住在布宜诺斯艾利斯。多年来，朋友们、以及朋友的朋友，都会找他订到合适的餐桌、安排一个愉快的夜晚。他亲自回复每一条消息，只与自己信任的人合作。",
+  "more": "了解 Daniel 和他的联系人"
+ },
+ "privacy": {
+  "eyebrow": "隐私",
+  "title": "隐私永远第一",
+  "text": "谨慎是这份工作中最重要的部分。你提出的需求、和谁在一起，都只在你和 Daniel 之间。",
+  "points": [
+   "你的姓名、行程以及同行的人，绝不会外泄。",
+   "场所和司机只会收到预订所需的信息。",
+   "不会发布任何关于你的内容；评价和照片只在你同意后才会公开。"
+  ],
+  "info_title": "你的信息",
+  "info_text": "当你提交需求或填写行程规划表时，你的信息会发送给 Daniel，仅用于回复你并安排你要求的内容。绝不会出售，也不会用于营销。如果你希望删除自己的信息，给 Daniel 发一条消息，他就会删除。"
+ },
+ "explore": {
+  "eyebrow": "探索",
+  "title": "找到你想要的",
+  "open": "查看",
+  "items": {
+   "dining": [
+    "餐厅指南",
+    "米其林星级与 50 Best 餐厅、城中经典和本地人最爱的去处。由 Daniel 帮你订位。"
+   ],
+   "nights": [
+    "夜生活",
+    "我们可预订的夜店（按价位分类）、VIP 卡座，以及 Daniel 为客户设计的两条酒吧路线。"
+   ],
+   "plans": [
+    "方案与灵感",
+    "适合狂欢之夜、庆祝或商务出行的现成方案，以及城市小贴士。"
+   ],
+   "about": [
+    "Daniel 和他的联系人",
+    "Daniel 是谁、你的隐私如何得到保护，以及他信任的人。"
+   ]
   }
+ },
+ "pages": {
+  "nights": {
+   "title": "布宜诺斯艾利斯夜生活 · 夜店、VIP 卡座和酒吧路线 · Felix Concierge",
+   "description": "Felix Concierge 可预订的布宜诺斯艾利斯夜店（按价位分类）、VIP 卡座、免排队入场，以及雷科莱塔和巴勒莫的两条酒吧路线。卡座、入场和接送都由 Daniel 安排。",
+   "eyebrow": "夜生活",
+   "h1": "布宜诺斯艾利斯的夜晚",
+   "lead": "我们可预订的夜店（按价位分类），以及 Daniel 为客户设计的两条酒吧路线。告诉他你想要怎样的夜晚，卡座、入场和接送都交给他。"
+  },
+  "plans": {
+   "title": "布宜诺斯艾利斯行程方案与灵感 · Felix Concierge",
+   "description": "布宜诺斯艾利斯的现成方案：从狂欢之夜到庆祝活动或商务出行，还有本地小贴士。每个方案都会根据你的日期和同行人数调整。",
+   "eyebrow": "方案与灵感",
+   "h1": "方案与灵感",
+   "lead": "以下是客户常请 Daniel 安排的一些例子。每个方案都会根据你的日期和同行人数调整。"
+  },
+  "about": {
+   "title": "关于 Daniel · 隐私与可信赖的联系人 · Felix Concierge",
+   "description": "Felix Concierge 是 Daniel Manticof 在布宜诺斯艾利斯的私人礼宾服务。了解你的隐私如何得到保护，以及 Daniel 信任的人。",
+   "eyebrow": "关于",
+   "h1": "Daniel 和与他合作的人",
+   "lead": "Felix Concierge 是一项私人服务。你直接和 Daniel 沟通，他与自己熟悉、信任的人一起为你安排一切。"
+  }
+ }
 }

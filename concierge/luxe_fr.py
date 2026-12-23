@@ -19,6 +19,7 @@ T = {
       "upscale": ("Adresses chic et grands classiques", "De belles salles élégantes et les lieux historiques à voir au moins une fois."),
       "more": ("Aussi recommandés", "Parrillas, pizzas, cuisines du monde, cafés et bars que les Porteños adorent."),
     },
+    "show_all": "Voir les {n}",
     "jump": "Aller à",
     "hood_label": "Quartier",
     "hood_all": "Tous les quartiers",

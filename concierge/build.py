@@ -39,6 +39,9 @@ UI_ICONS = {
   "shield": '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/>',
   "card": '<rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/>',
   "chat": '<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.2A8 8 0 1 1 20 12Z"/><path d="M8.5 11h7M8.5 14h4.5"/>',
+  "lock": '<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/>',
+  "check": '<path d="m5 12.5 4.2 4.2L19 7"/>',
+  "plans": '<rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4M8 13.5h3M8 16.5h6"/>',
 }
 STAR = '<svg class="star-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg>'
 
@@ -76,6 +79,7 @@ import il_places_data, places_intl, places_i18n, places_more, xp_fr
 from il_guide import maps as gmaps
 LUXE = {l: importlib.import_module(f"luxe_{l}").T for l in ("en", "es", "fr", "pt", "ru", "zh")}
 XPL = {l: importlib.import_module(f"xp_{l}").PL for l in ("en", "es", "fr", "pt", "ru", "zh")}
+DN_SHOW = 6   # cards shown per Dining Book group before "Show all"
 DN_GROUPS = ["stars", "fifty", "bib", "michelin", "upscale", "more"]
 DN_DIST = ["star2", "star1", "fifty", "bib", "michelin"]          # distinctions, shown in gold
 DN_EXTRA = ["luxury", "classic", "romantic", "veg", "book", "queue", "late", "taxi"]
@@ -165,11 +169,14 @@ def dining_page(c):
     chips = "".join(f'<a href="#g-{g}">{e(t["groups"][g][0])}</a>' for g in DN_GROUPS)
     groups = []
     for g in DN_GROUPS:
-        cards = "".join(dn_card(c, p) for p in P if dn_group(p) == g)
+        mine = [p for p in P if dn_group(p) == g]
+        cards = "".join(dn_card(c, p) for p in mine)
         title, text = t["groups"][g]
+        clip = len(mine) > DN_SHOW   # long groups show the first few, with a button for the rest
+        more = f'<div class="dine-more-row"><button class="btn btn-glass dine-more" type="button" data-more>{e(t["show_all"].replace("{n}", str(len(mine))))}</button></div>' if clip else ""
         groups.append(f"""<section class="dine-group" id="g-{g}"><div class="wrap">
   <div class="dine-head reveal"><h2>{e(title)}</h2><p>{e(text)}</p></div>
-  <div class="dine-grid">{cards}</div><p class="dine-none" hidden>{e(t['none'])}</p>
+  <div class="dine-grid{' clip' if clip else ''}">{cards}</div>{more}<p class="dine-none" hidden>{e(t['none'])}</p>
 </div></section>""")
     return f"""<section class="lux-hero short dine-hero"><div class="lux-dust" aria-hidden="true"></div><div class="wrap">
   <p class="eyebrow gold reveal">{e(t['eyebrow'])}</p><h1 data-words>{e(t['h1'])}</h1><p class="lead reveal">{e(t['lead'])}</p>
@@ -372,23 +379,8 @@ def load():
         if f.endswith(".json"):
             langs.append(json.load(open(os.path.join(HERE, "content", f), encoding="utf-8")))
     langs.sort(key=lambda c: c["lang"] != "en")
-    return langs
-
-def ring(q):
-    names = {k: t for k, t, _ in q["services"]}
-    cards = "".join(f'<div class="ring-card" style="--i:{i}">{svc_icon(k)}<span>{e(names[k])}</span></div>' for i, k in enumerate(SVC_KEYS))
-    return (f'<div class="ring-stage" data-ring role="img" aria-label="{e(q["ring_label"])}"><div class="ring-glow" aria-hidden="true"></div>'
-            f'<div class="ring" style="--n:{len(SVC_KEYS)}">{cards}</div><div class="ring-floor" aria-hidden="true"></div>'
-            f'<p class="ring-hint" aria-hidden="true">{e(q["hint"])}</p></div>')
-
-def strip(c):
-    items = "".join(f'<li>{ui_icon(k)}<span>{e(t)}</span></li>' for k, t in c["strip"])
-    return f'<div class="lux-strip"><div class="wrap"><ul class="reveal">{items}</ul></div></div>'
-
-def ribbon(c):
-    names = [t for _, t, _ in c["concierge"]["services"]]
-    row = "".join(f'<span>{e(n)}</span><i aria-hidden="true">✦</i>' for n in names)
-    return f'<div class="lux-ribbon" aria-hidden="true"><div class="lux-ribbon-track">{row}{row}</div></div>'
+    only = os.environ.get("CONCIERGE_LANGS")   # e.g. "en" for a quick local preview; the real build uses every language
+    return [c for c in langs if c["lang"] in only.split(",")] if only else langs
 
 def plans(c):
     p = c["plans"]
@@ -496,67 +488,101 @@ def city_tips(c):
 def faq(c):
     f = c["faq"]
     items = "".join(f'<details class="reveal"><summary>{e(q)}<span aria-hidden="true">+</span></summary><p>{e(a)}</p></details>' for q, a in f["items"])
-    return f"""<section class="lux-sec lux-faq" id="faq"><div class="wrap narrow">
+    return f"""<section class="lux-sec lux-faq" id="faq"><div class="wrap faq2">
   <div class="head reveal"><p class="eyebrow gold">{e(f['eyebrow'])}</p><h2>{e(f['title'])}</h2></div>
   <div class="faq-list">{items}</div>
 </div></section>"""
 
-def final_cta(c):
-    t = c["cta"]; q = c["concierge"]
-    return f"""<section class="lux-final"><div class="lux-dust" aria-hidden="true"></div><div class="wrap narrow center-text reveal">
-  <h2>{e(t['title'])}</h2><p class="lead">{e(t['text'])}</p>
-  <div class="btn-row center"><a class="btn btn-gold magnetic" href="#request">{e(t['primary'])}</a><a class="btn btn-glass" href="{wa(q['wa_text'])}" target="_blank" rel="noopener">{WA_ICON} {e(q['wa'])}</a></div>
+def daniel_img(c, cls, sizes, w=640):
+    """Daniel's portrait (the same photo as the workshop sites)."""
+    t = PEOPLE.DANIEL[c["lang"]]; src = PEOPLE.DANIEL_PHOTO
+    srcset = ", ".join(f"{e(src.format(w=x))} {x}w" for x in (256, 640, 1080))
+    return f'<img class="{cls}" src="{e(src.format(w=w))}" srcset="{srcset}" sizes="{sizes}" alt="{e(t["alt"])}" width="640" height="960">'
+
+def head(eyebrow, title, text="", cls=""):
+    eb = f'<p class="eyebrow gold">{e(eyebrow)}</p>' if eyebrow else ""
+    tx = f'<p class="lead">{e(text)}</p>' if text else ""
+    return f'<div class="head reveal {cls}">{eb}<h2>{e(title)}</h2>{tx}</div>'
+
+def hero(c):
+    q = c["concierge"]
+    trust = "".join(f'<li>{ui_icon(k)}<span>{e(t)}</span></li>' for k, t in c["strip"])
+    return f"""<section class="lux-hero hero2" id="top"><div class="lux-dust" aria-hidden="true"></div>
+  <div class="wrap hero2-grid">
+    <div class="hero2-text">
+      <p class="hero2-by">{daniel_img(c, "hero2-avatar", "56px", 256)}<span><strong>Daniel Manticof</strong>{e(q['by_role'])}</span></p>
+      <p class="eyebrow gold">{e(q['eyebrow'])}</p>
+      <h1>{e(q['h1'])}</h1>
+      <p class="lead">{e(q['lead'])}</p>
+      <div class="btn-row"><a class="btn btn-gold" href="#request">{e(q['primary'])}</a><a class="btn btn-glass" href="{wa(q['wa_text'])}" target="_blank" rel="noopener">{WA_ICON} {e(q['wa'])}</a></div>
+      <ul class="hero-trust">{trust}</ul>
+    </div>
+    <figure class="hero2-photo">{daniel_img(c, "", "(max-width: 1100px) 38vw, 420px")}
+      <figcaption><strong>Daniel Manticof</strong><span>{e(q['by_role'])}</span></figcaption></figure>
+  </div>
+</section>"""
+
+def services(c):
+    q = c["concierge"]
+    cards = "".join(
+        f'<a class="svc2 reveal" style="--d:{i % 3}" href="#request" data-service="{k}" id="svc-{k}"><span class="svc2-ic">{svc_icon(k)}</span>'
+        f'<span class="svc2-tx"><strong>{e(t)}</strong><small>{e(p)}</small></span><span class="svc2-go" aria-hidden="true">{ARROW}</span></a>'
+        for i, (k, t, p) in enumerate(q["services"]))
+    return f"""<section class="lux-sec" id="services"><div class="wrap">
+  {head(q['services_eyebrow'], q['services_title'], q['services_text'])}
+  <div class="svc2-grid">{cards}</div>
 </div></section>"""
 
-def page(c):
-    q = c["concierge"]; fm = c["form"]
-    cards = "".join(
-        f'<article class="svc reveal" data-tilt style="--d:{i % 3}" id="svc-{k}"><div class="svc-top">{svc_icon(k)}<span class="svc-n">{str(i + 1).zfill(2)}</span></div>'
-        f'<h3>{e(t)}</h3><p>{e(p)}</p><a class="svc-ask" href="#request" data-service="{k}">{e(q["ask"])} {ARROW}</a></article>'
-        for i, (k, t, p) in enumerate(q["services"]))
-    how = "".join(f'<li class="reveal"><span class="n">{i + 1}</span><h3>{e(a)}</h3><p>{e(b)}</p></li>' for i, (a, b) in enumerate(q["how"]))
+def privacy_card(c, full=False):
+    t = c["privacy"]
+    pts = "".join(f'<li>{ui_icon("check")}<span>{e(x)}</span></li>' for x in t["points"])
+    info = f'<div class="priv-info"><h4>{e(t["info_title"])}</h4><p>{e(t["info_text"])}</p></div>' if full else ""
+    return f"""<div class="priv-card reveal" id="privacy"><span class="priv-ic">{ui_icon('lock')}</span>
+  <h3>{e(t['title'])}</h3><p>{e(t['text'])}</p><ul class="priv-list">{pts}</ul>{info}</div>"""
+
+def personal(c):
+    t = c["pp"]; L = c["lang"]
+    return f"""<section class="lux-sec pp-sec" id="about"><div class="wrap pp-grid">
+  <div class="pp-text reveal"><p class="eyebrow gold">{e(t['eyebrow'])}</p><h2>{e(t['title'])}</h2><p class="lead">{e(t['text'])}</p>
+    <a class="link-go" href="/{L}/about/">{e(t['more'])} {ARROW}</a></div>
+  {privacy_card(c)}
+</div></section>"""
+
+def how(c):
+    q = c["concierge"]
+    steps = "".join(f'<li class="reveal" style="--d:{i}"><span class="n">{i + 1}</span><div><h3>{e(a)}</h3><p>{e(b)}</p></div></li>' for i, (a, b) in enumerate(q["how"]))
+    return f"""<section class="lux-sec lux-how" id="how"><div class="wrap">
+  {head(q['how_eyebrow'], q['how_title'])}
+  <ol class="how2">{steps}</ol>
+</div></section>"""
+
+EXPLORE = [("dining", "dining/", lambda: svc_icon("restaurants")), ("nights", "nights/", lambda: svc_icon("nightlife")),
+           ("plans", "plans/", lambda: ui_icon("plans")), ("about", "about/", lambda: ui_icon("shield"))]
+
+def explore(c):
+    t = c["explore"]; L = c["lang"]
+    cards = "".join(f"""<a class="ex-card reveal" style="--d:{i}" href="/{L}/{href}"><span class="ex-ic">{ic()}</span>
+  <h3>{e(t['items'][k][0])}</h3><p>{e(t['items'][k][1])}</p><span class="ex-go">{e(t['open'])} {ARROW}</span></a>""" for i, (k, href, ic) in enumerate(EXPLORE))
+    return f"""<section class="lux-sec" id="explore"><div class="wrap">
+  {head(t['eyebrow'], t['title'])}
+  <div class="ex-grid">{cards}</div>
+</div></section>"""
+
+def request_form(c):
+    q = c["concierge"]; fm = c["form"]; L = c["lang"]
     checks = "".join(f'<label class="svc-check"><input type="checkbox" name="services" value="{e(t)}" data-key="{k}"><span>{svc_icon(k)}{e(t)}</span></label>' for k, t, _ in q["services"])
     people = "".join(f'<option value="{v}"{" selected" if v == "2" else ""}>{v}</option>' for v in [str(i) for i in range(1, 13)] + ["13+"])
     js = {k: q[k] for k in ("err_details", "err_name", "err_contact", "sending", "err_send", "ok_text")}
-    tn = q["tables_note"]
-    return f"""
-<section class="lux-hero" id="top"><div class="lux-dust" aria-hidden="true"></div><div class="lux-spot" aria-hidden="true"></div>
-  <div class="wrap lux-hero-grid">
-    <div class="lux-hero-text">
-      <p class="eyebrow gold reveal">{e(q['eyebrow'])}</p>
-      <h1 data-words>{e(q['h1'])}</h1>
-      <p class="lead reveal">{e(q['lead'])}</p>
-      <div class="btn-row reveal"><a class="btn btn-gold magnetic" href="#request">{e(q['primary'])}</a><a class="btn btn-glass" href="{wa(q['wa_text'])}" target="_blank" rel="noopener">{WA_ICON} {e(q['wa'])}</a></div>
-    </div>
-    {ring(q)}
+    return f"""<section class="lux-sec lux-form-sec" id="request"><div class="wrap req-grid">
+  <div class="req-side reveal">
+    <p class="eyebrow gold">{e(q['form_eyebrow'])}</p><h2>{e(q['form_title'])}</h2><p class="lead">{e(q['form_text'])}</p>
+    <div class="req-alt req-talk"><h3>{e(q['form_alt_title'])}</h3><p>{e(q['form_alt_text'])}</p>
+      <a class="btn btn-glass btn-sm" href="{wa(q['wa_text'])}" target="_blank" rel="noopener">{WA_ICON} {e(q['wa'])}</a></div>
+    <div class="req-alt req-plan"><a class="link-go" href="/{L}/plan/">{e(pl(c)['form_link'])} {ARROW}</a></div>
   </div>
-</section>
-{strip(c)}
-{ribbon(c)}
-
-<section class="lux-sec" id="services"><div class="wrap">
-  <div class="head reveal"><p class="eyebrow gold">{e(q['services_eyebrow'])}</p><h2>{e(q['services_title'])}</h2><p class="lead">{e(q['services_text'])}</p></div>
-  <div class="svc-grid">{cards}</div>
-  <div class="lux-note reveal"><span class="lux-note-ic">{svc_icon('tables')}</span><div><h3>{e(tn['title'])}</h3><p>{e(tn['text'])}</p></div></div>
-</div></section>
-
-<section class="lux-sec lux-how" id="how"><div class="wrap">
-  <div class="head reveal"><p class="eyebrow gold">{e(q['how_eyebrow'])}</p><h2>{e(q['how_title'])}</h2></div>
-  <ol class="lux-steps">{how}</ol>
-</div></section>
-{meet_daniel(c)}
-{dining_teaser(c)}
-{clubs(c)}
-{routes(c)}
-{plans(c)}
-{plan_band(c)}
-{circle(c)}
-
-<section class="lux-sec lux-form-sec" id="request"><div class="wrap narrow">
-  <div class="head reveal"><p class="eyebrow gold">{e(q['form_eyebrow'])}</p><h2>{e(q['form_title'])}</h2><p class="lead">{e(q['form_text'])}</p></div>
-  <div class="form-card lux-card reveal">
-  <form id="concierge-form" name="concierge" method="POST" action="/{c['lang']}/thanks/" data-netlify="true" netlify-honeypot="company" novalidate>
-    <input type="hidden" name="form-name" value="concierge"><input type="hidden" name="language" value="{c['lang']}">
+  <div class="form-card lux-card">
+  <form id="concierge-form" name="concierge-request" method="POST" action="/{L}/thanks/" data-netlify="true" netlify-honeypot="company" novalidate>
+    <input type="hidden" name="form-name" value="concierge-request"><input type="hidden" name="language" value="{L}">
     <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
     <script type="application/json" id="concierge-text">{json.dumps(js, ensure_ascii=False)}</script>
     <div class="field"><span class="label">{e(q['f_services'])}</span><div class="svc-checks">{checks}</div></div>
@@ -574,18 +600,55 @@ def page(c):
     <button class="btn btn-gold wide" type="submit">{e(q['submit'])}</button>
     <div class="form-status" id="concierge-status" role="alert"></div>
     <p class="fine">{e(q['fine'])}</p>
-    <p class="plan-link"><a href="/{c['lang']}/plan/">{e(pl(c)['form_link'])} →</a></p>
   </form>
   <div class="success" id="concierge-success" role="status" aria-live="polite">
     <div class="mark">✓</div><h2>{e(q['ok_title'])}</h2><p class="lead" data-ok></p>
     <div class="btn-row center"><a class="btn btn-ghost" href="{wa(q['wa_text'])}" target="_blank" rel="noopener">{WA_ICON} {e(q['wa'])}</a></div>
   </div>
   </div>
-</div></section>
+</div></section>"""
+
+def page(c):
+    return f"""
+{hero(c)}
+{services(c)}
+{personal(c)}
+{how(c)}
+{explore(c)}
 {reviews(c)}
+{request_form(c)}
+{faq(c)}"""
+
+def sub_hero(c, key):
+    t = c["pages"][key]
+    return f"""<section class="lux-hero short sub-hero"><div class="lux-dust" aria-hidden="true"></div><div class="wrap">
+  <p class="eyebrow gold">{e(t['eyebrow'])}</p><h1>{e(t['h1'])}</h1><p class="lead">{e(t['lead'])}</p>
+</div></section>"""
+
+def tables_note(c):
+    tn = c["concierge"]["tables_note"]
+    return f'<div class="lux-note reveal"><span class="lux-note-ic">{svc_icon("tables")}</span><div><h3>{e(tn["title"])}</h3><p>{e(tn["text"])}</p></div></div>'
+
+def nights_page(c):
+    return f"""{sub_hero(c, 'nights')}
+{clubs(c).replace(f'<p class="lead">{e(c["clubs"]["text"])}</p>', '', 1).replace('<p class="club-note', tables_note(c) + '<p class="club-note', 1)}
+{routes(c)}
+{request_form(c)}"""
+
+def plans_page(c):
+    return f"""{sub_hero(c, 'plans')}
+{plans(c)}
+{plan_band(c)}
 {city_tips(c)}
-{faq(c)}
-{final_cta(c)}"""
+{request_form(c)}"""
+
+def about_page(c):
+    t = c["privacy"]
+    return f"""{sub_hero(c, 'about')}
+{meet_daniel(c)}
+<section class="lux-sec priv-sec"><div class="wrap narrow">{privacy_card(c, full=True)}</div></section>
+{circle(c)}
+{request_form(c)}"""
 
 def review_thanks(c):
     r = c["reviews"]
@@ -609,16 +672,16 @@ def shell(c, langs, path, title, desc, body, page_key="home", noindex=False, sub
     q = c["concierge"]; L = c["lang"]
     canonical = f"{SITE_URL}/" + (path[:-len("index.html")] if path.endswith("index.html") else f"{L}/")   # each page points to itself
     alts = ""
-    if page_key in ("home", "dining", "plan"):
+    if page_key in ("home", "dining", "plan", "nights", "plans", "about"):
         alts = "".join(f'<link rel="alternate" hreflang="{l.get("html_lang", l["lang"])}" href="{SITE_URL}/{l["lang"]}/{sub}">' for l in langs) + f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/en/{sub}">'
     switch = '<div class="lang">' + "".join(f'<a href="/{l["lang"]}/{sub}" lang="{l.get("html_lang", l["lang"])}"{" aria-current=true" if l["lang"] == L else ""}>{l.get("lang_label", l["lang"].upper())}</a>' for l in langs) + "</div>"
     home = f"/{L}/"
-    t = lx(c)
-    links = [(f"{home}#services", c["nav"][0][1]), (f"{home}dining/", t["nav_dining"]), (f"{home}#routes", t["nav_routes"])] + [(f"{home}#{k}", v) for k, v in c["nav"][1:]]
-    nav = "".join(f'<a href="{h}"{" aria-current=page" if page_key == "dining" and h.endswith("dining/") else ""}>{e(v)}</a>' for h, v in links)
+    n = c["nav2"]
+    links = [("services", f"{home}#services"), ("dining", f"{home}dining/"), ("nights", f"{home}nights/"), ("plans", f"{home}plans/"), ("about", f"{home}about/")]
+    nav = "".join(f'<a href="{h}"{" aria-current=page" if page_key == k else ""}>{e(n[k])}</a>' for k, h in links)
     robots = '<meta name="robots" content="noindex">\n' if noindex else ""
     fonts = ("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..400&family=Inter:wght@400;500;600"
-             + ("&family=Frank+Ruhl+Libre:wght@400;500&family=Assistant:wght@400;500;600" if c["dir"] == "rtl" else "") + "&display=swap")
+             + ("&family=Rubik:wght@300..700&family=Heebo:wght@300..700" if c["dir"] == "rtl" else "") + "&display=swap")
     ld = {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Felix Concierge", "description": q["description"],
           "url": f"{SITE_URL}/{L}/", "image": OG_IMAGE, "telephone": "+" + WA,
           "address": {"@type": "PostalAddress", "addressLocality": "Buenos Aires", "addressCountry": "AR"},
@@ -642,10 +705,9 @@ def shell(c, langs, path, title, desc, body, page_key="home", noindex=False, sub
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{fonts}" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css{v}"><link rel="stylesheet" href="/assets/concierge.css{v}">
-<script>document.documentElement.classList.replace('no-js','js');try{{if(sessionStorage.getItem('fc-intro'))document.documentElement.classList.add('seen');else sessionStorage.setItem('fc-intro','1')}}catch(e){{}}</script>
+<script>document.documentElement.classList.replace('no-js','js')</script>
 {ld_tag}</head>
 <body class="page-concierge concierge-site">
-<div class="lux-intro" aria-hidden="true"><span class="lux-intro-mark">F</span><span class="lux-intro-line"></span></div>
 <div class="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">{e(c['skip'])}</a>
 <header class="site-header">
@@ -666,6 +728,11 @@ def shell(c, langs, path, title, desc, body, page_key="home", noindex=False, sub
       <a class="logo" href="{home}"><span class="l1">Felix</span><span class="l2">Concierge</span></a>
       <p class="lux-foot-tag">{e(c['tagline'])}</p>
     </div>
+    <nav class="foot-links" aria-label="{e(c['explore']['eyebrow'])}">
+      <h2>{e(c['explore']['eyebrow'])}</h2>
+      <a href="{home}#services">{e(c['nav2']['services'])}</a><a href="{home}dining/">{e(c['nav2']['dining'])}</a><a href="{home}nights/">{e(c['nav2']['nights'])}</a>
+      <a href="{home}plans/">{e(c['nav2']['plans'])}</a><a href="{home}about/">{e(c['nav2']['about'])}</a><a href="{home}about/#privacy">{e(c['privacy']['eyebrow'])}</a>
+    </nav>
     <div>
       <h2>{e(c['contact_title'])}</h2><p>{e(c['contact_text'])}</p>
       <ul class="contact-list"><li><a href="{wa(q['wa_text'])}" target="_blank" rel="noopener" dir="ltr">{WA_ICON} {WA_DISPLAY}</a></li><li><a href="https://instagram.com/{IG}" target="_blank" rel="noopener" dir="ltr">@{IG}</a></li></ul>
@@ -701,6 +768,9 @@ for c in LANGS:
     shell(c, LANGS, f"{c['lang']}/index.html", q["title"], q["description"], page(c))
     d = lx(c)["dn"]
     shell(c, LANGS, f"{c['lang']}/dining/index.html", d["title"], d["description"], dining_page(c), page_key="dining", sub="dining/")
+    for key, fn in (("nights", nights_page), ("plans", plans_page), ("about", about_page)):
+        pg = c["pages"][key]
+        shell(c, LANGS, f"{c['lang']}/{key}/index.html", pg["title"], pg["description"], fn(c), page_key=key, sub=f"{key}/")
     pt_ = pl(c)
     shell(c, LANGS, f"{c['lang']}/plan/index.html", pt_["title"], pt_["description"], plan_page(c), page_key="plan", sub="plan/")
     shell(c, LANGS, f"{c['lang']}/plan/thanks/index.html", pt_["ok_title"] + " · Felix Concierge", pt_["ok_text"], plan_thanks(c), page_key="thanks", noindex=True)
@@ -714,7 +784,8 @@ with open(os.path.join(OUT, "sitemap.xml"), "w") as fh:
     fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for c in LANGS: fh.write(f"  <url><loc>{SITE_URL}/{c['lang']}/</loc><lastmod>{today}</lastmod></url>\n")
     for c in LANGS: fh.write(f"  <url><loc>{SITE_URL}/{c['lang']}/dining/</loc><lastmod>{today}</lastmod></url>\n")
-    for c in LANGS: fh.write(f"  <url><loc>{SITE_URL}/{c['lang']}/plan/</loc><lastmod>{today}</lastmod></url>\n")
+    for sub in ("nights/", "plans/", "about/", "plan/"):
+        for c in LANGS: fh.write(f"  <url><loc>{SITE_URL}/{c['lang']}/{sub}</loc><lastmod>{today}</lastmod></url>\n")
     fh.write("</urlset>\n")
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /*/thanks/\nDisallow: /*/review-thanks/\nDisallow: /*/plan/thanks/\n\nSitemap: {SITE_URL}/sitemap.xml\n")
 open(os.path.join(OUT, "_redirects"), "w").write("/    /en/    301\n/he    /en/    301\n/he/*    /en/    301\n")

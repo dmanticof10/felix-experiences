@@ -20,6 +20,7 @@ T = {
       "upscale": ("Upscale & city classics", "Elegant dining rooms and the historic places every visitor should see once."),
       "more": ("Also recommended", "Parrillas, pizza, world food, cafés and bars that locals love."),
     },
+    "show_all": "Show all {n}",
     "jump": "Go to",
     "hood_label": "Neighbourhood",
     "hood_all": "All neighbourhoods",

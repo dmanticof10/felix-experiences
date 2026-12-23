@@ -18,6 +18,7 @@ T = {
       "upscale": ("Sofisticados e clássicos da cidade", "Salões elegantes e os lugares históricos que todo visitante deve conhecer."),
       "more": ("Também recomendados", "Parrillas, pizza, cozinhas do mundo, cafés e bares que os portenhos adoram."),
     },
+    "show_all": "Ver os {n}",
     "jump": "Ir para",
     "hood_label": "Bairro",
     "hood_all": "Todos os bairros",

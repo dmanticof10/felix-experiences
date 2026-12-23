@@ -18,6 +18,7 @@ T = {
       "upscale": ("Elegantes y clásicos porteños", "Salones elegantes y los lugares históricos que hay que conocer al menos una vez."),
       "more": ("También recomendados", "Parrillas, pizza, cocinas del mundo, cafés y bares que los porteños aman."),
     },
+    "show_all": "Ver los {n}",
     "jump": "Ir a",
     "hood_label": "Barrio",
     "hood_all": "Todos los barrios",
