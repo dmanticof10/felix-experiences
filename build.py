@@ -594,6 +594,9 @@ STAR_IC = '<svg class="star-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="
 def review(x):
     r = x.c["review"]; ex = x.c["exp"]
     opts = "".join(f'<label class="choice"><input type="radio" name="experience" value="{e(ex[k]["title"])}"{" checked" if k == "empanada" else ""}><span>{e(ex[k]["title"])}</span></label>' for k in ("empanada", "mate"))
+    if IL:      # the Israeli site also offers nights out and the Shabbat dinner (24 Dec 2026)
+        more = {"he": ("בר קראול", "לילה במועדון", "ארוחת שבת"), "en": ("Bar crawl", "Club night", "Shabbat dinner")}[x.c["lang"]]
+        opts += "".join(f'<label class="choice"><input type="radio" name="experience" value="{e(m)}"><span>{e(m)}</span></label>' for m in more)
     stars = "".join(f'<input type="radio" id="star{i}" name="rating" value="{i}"{" required" if i == 5 else ""}><label for="star{i}" title="{i}/5">{STAR_IC}<span class="sr">{i}/5</span></label>' for i in range(5, 0, -1))
     js = {k: r[k] for k in ("err_rating", "err_text", "err_name", "sending", "err_send", "ok_text")}
     return f"""
