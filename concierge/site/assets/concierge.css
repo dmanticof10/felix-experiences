@@ -569,3 +569,4 @@ p.circle-where{margin:0;border:0}
 }
 .film-home .client-story{padding-top:clamp(64px,9vw,120px)}
 .dusk-img{object-position:50% 40%}
+.film h1:lang(zh){max-width:none;word-break:keep-all;font-size:clamp(2rem,5.4vw,4.4rem);line-height:1.25}
