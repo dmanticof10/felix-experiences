@@ -651,7 +651,7 @@ def promise(c):
 def story(c):
     t = ht(c)
     beats = "".join(f'<li class="reveal" style="--d:{i}"><h3>{e(a)}</h3><p>{e(b)}</p></li>' for i, (a, b) in enumerate(t["story"]))
-    return f"""<section class="calm story" id="story"><div class="wrap">
+    return f"""<section class="calm client-story" id="story"><div class="wrap">
   <h2 class="calm-h reveal">{e(t['story_title'])}</h2><ol class="beats">{beats}</ol>
   <p class="calm-links reveal"><a class="line-link" href="#reviews">{e(t['story_more'])}</a></p></div></section>"""
 

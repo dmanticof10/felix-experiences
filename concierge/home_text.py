@@ -3,10 +3,10 @@ FILM = {
  # Free Pexels clips (free licence, commercial use, no credit needed). Swap for Daniel's own film when he has it.
  "video": "https://videos.pexels.com/video-files/36422291/15443516_2560_1440_25fps.mp4",            # Andres Idda Bianchi
  "poster": "https://images.pexels.com/videos/36422291/pexels-photo-36422291.jpeg?auto=compress&cs=tinysrgb&w={w}",
- "dusk": "https://images.pexels.com/videos/19909620/pexels-photo-19909620.jpeg?auto=compress&cs=tinysrgb&w={w}",  # Aaron Hairston
+ "dusk": "https://images.pexels.com/videos/19909620/aerial-argentina-buenos-aires-city-19909620.jpeg?auto=compress&cs=tinysrgb&w={w}",  # Aaron Hairston
 }
 HOME = {
- "en": {"h1": "In Buenos Aires, it's who you call.", "sub": "One person for your restaurants, nights out, drivers and private flights.", "meet": "Meet Daniel", "pause": "Pause the film", "play": "Play the film",
+ "en": {"h1": "In Buenos Aires, it’s who you call.", "sub": "One person for your restaurants, nights out, drivers and private flights.", "meet": "Meet Daniel", "pause": "Pause the film", "play": "Play the film",
   "story_eyebrow": "A client story", "story_title": "One Saturday in Buenos Aires",
   "story": [["Morning", "Marco, visiting from Croatia, writes to Daniel. He wants to see what a night in Buenos Aires is like."], ["Evening", "Daniel picks him up, and they start at Bimbi Nilo."], ["Night", "A table inside Afrika, and an introduction to the owners."]], "story_more": "Read what Marco wrote"},
  "es": {"h1": "En Buenos Aires, todo es saber a quién llamar.", "sub": "Una sola persona para tus restaurantes, salidas, choferes y vuelos privados.", "meet": "Conocé a Daniel", "pause": "Pausar el video", "play": "Reproducir el video",

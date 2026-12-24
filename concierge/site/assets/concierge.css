@@ -567,3 +567,5 @@ p.circle-where{margin:0;border:0}
   .lux-hero.film{padding-bottom:120px}
   .big-links ul{flex-direction:column;align-items:flex-start}
 }
+.film-home .client-story{padding-top:clamp(64px,9vw,120px)}
+.dusk-img{object-position:50% 40%}
