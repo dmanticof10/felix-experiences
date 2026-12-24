@@ -48,8 +48,33 @@ def load_langs():
 # The international site keeps "English or Spanish".
 IL_HOSTING = {"en": [("English or Spanish", "Hebrew, English or Spanish")],
               "he": [("באנגלית או בספרדית", "בעברית, באנגלית או בספרדית"), ("אנגלית או ספרדית", "עברית, אנגלית או ספרדית")]}
+# Israeli site only (23 Dec 2026): careful wording until Daniel confirms gluten-free cooking and food-safe mate paint,
+# and Daniel's own mate photo instead of one loaded from the old site.
+IL_CAREFUL = {
+  "en": [
+    ("No problem. Vegetarian and gluten-free versions are made properly, and there are full alcohol-free pairings. Just tell us when you reserve.",
+     "Vegetarian and alcohol-free are no problem, just tell us when you reserve. If you eat gluten-free or have an allergy, message Daniel before you book and he will tell you honestly what he can prepare."),
+    ("classic beef, with vegetarian and gluten-free versions made properly alongside.", "classic beef, with a vegetarian version alongside."),
+    ("Vegetarian, gluten-free and alcohol-free, made properly.", "Vegetarian and alcohol-free options. Gluten-free or an allergy? Ask Daniel before you book."),
+    ("Vegetarian, gluten-free, alcohol-free, all ages, step-free.", "Vegetarian, alcohol-free, all ages, step-free."),
+    ("share the first round from the cup you made.", "share the first round of mate together."),
+    ("Brewed properly and shared from the cups you made, with facturas on the table.", "Brewed properly and passed around the table, with facturas to go with it."),
+    ("A leather-bound mate gourd and a thermos, ready for a round in the sun", "A wooden mate cup and its bombilla beside little pots of paint and a pack of brushes"),
+    ("mate/yerba.jpg", "media:mate-paints"),
+  ],
+  "he": [
+    ("בהחלט. מכינים גרסה צמחונית וגרסה ללא גלוטן כמו שצריך, ויש גם שתייה ללא אלכוהול שמתאימה לאוכל. פשוט ציינו את זה בהזמנה.",
+     "צמחוני וללא אלכוהול זה בלי בעיה, פשוט ציינו את זה בהזמנה. אוכלים ללא גלוטן או שיש לכם אלרגיה? כתבו לדניאל לפני שאתם מזמינים, והוא יגיד לכם בכנות מה הוא יכול להכין."),
+    ("בשר בקר קלאסי, ולצדו גרסה צמחונית וגרסה ללא גלוטן, מוכנות כמו שצריך.", "בשר בקר קלאסי, ולצדו גרסה צמחונית."),
+    ("צמחוני, ללא גלוטן וללא אלכוהול, מוכן כמו שצריך.", "יש אפשרות צמחונית וללא אלכוהול. ללא גלוטן או אלרגיה? שאלו את דניאל לפני ההזמנה."),
+    ("צמחוני, ללא גלוטן, ללא אלכוהול, לכל הגילים ובלי מדרגות.", "צמחוני, ללא אלכוהול, לכל הגילים ובלי מדרגות."),
+    ("ושותים את הסבב הראשון מהכוס שעיצבתם.", "ושותים יחד את הסבב הראשון."),
+    ("מכינים את המאטה כמו שצריך ושותים מהכוסות שעיצבתם, עם פקטורות על השולחן.", "מכינים את המאטה כמו שצריך ומעבירים אותו סביב השולחן, עם פקטורות ליד."),
+    ("כוס מאטה בעטיפת עור ותרמוס, מוכנים לסבב בשמש", "כוס מאטה מעץ והבומביז׳ה שלה, ליד קופסאות צבע קטנות וחבילת מכחולים"),
+    ("mate/yerba.jpg", "media:mate-paints"),
+  ]}
 def il_hebrew_hosting(c):
-    pairs = IL_HOSTING.get(c["lang"], [])
+    pairs = IL_HOSTING.get(c["lang"], []) + IL_CAREFUL.get(c["lang"], [])
     def fix(v):
         if isinstance(v, str):
             for a, b in pairs:
@@ -623,6 +648,11 @@ if IL:
     PAGE_PATHS["nights"] = "nights/"
     PAGE_PATHS["sos"] = "sos/"
     import il_nights_data
+    # Club 69 is a Saturday party now (nicetoclub.com agenda, checked 23 Dec 2026). Israeli site only for now;
+    # the workshops site reads the same list and still shows Thursday too.
+    for _v in il_nights_data.V:
+        if _v["key"] == "niceto":
+            _v["days"] = {"sat": "00:00"}
 
 # ---------------- international site (felix-experiences): the same city pages, in the site's own warm colours ----------------
 XP = not IL
