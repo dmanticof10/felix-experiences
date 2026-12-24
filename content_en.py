@@ -20,7 +20,7 @@ C = {
   "whatsapp": "WhatsApp",
   "your_photo": "Your photo",
   "place_city": "Buenos Aires",
-  "place_name": "Caballito<br>Parque Centenario",
+  "place_name": "Buenos Aires<br>Argentina",
 
   "cta": {
     "eyebrow": "Come over", "title": "There is always one more chair",
@@ -30,8 +30,8 @@ C = {
   },
 
   "footer": {
-    "tagline": "Small-group Argentine cultural experiences in Caballito, Buenos Aires. Hosted by a local, named after a grandfather.",
-    "where": "Caballito, two blocks from Parque Centenario",
+    "tagline": "Small-group Argentine cultural experiences in Buenos Aires. Hosted by a local, named after a grandfather.",
+    "where": "Buenos Aires",
     "faq_title": "Quick answers",
     "contact_title": "Talk to Daniel",
     "contact_text": "No call centre, no booking desk. Messages go straight to your host, in English or Spanish, usually answered within a few hours.",
@@ -45,7 +45,7 @@ C = {
     ("Do I pay when I reserve?", "No. Reserving is free and needs no card. You pay on the evening by card, cash (pesos or dollars), Mercado Pago or PayPal."),
     ("How many people will be there?", "Shared evenings have up to twelve guests, often fewer. Any experience can also be booked privately, from 2 up to 20 guests."),
     ("I'm vegetarian, gluten-free or not drinking.", "No problem. Vegetarian and gluten-free versions are made properly, and there are full alcohol-free pairings. Just tell us when you reserve."),
-    ("Where are you, and is it accessible?", "Caballito, two blocks from Parque Centenario, about fifteen minutes from Palermo by taxi. Ground floor, no stairs, wheelchair accessible. The exact address comes by WhatsApp once you're confirmed."),
+    ("Where are you, and is it accessible?", "In Buenos Aires. Ground floor, no stairs, wheelchair accessible. The exact address comes by WhatsApp once you're confirmed."),
     ("What if I need to cancel?", "Cancel up to 24 hours before and you owe nothing. Inside 24 hours, please tell us as soon as you can, because the shopping for your group is already done."),
     ("Can I book for tonight?", "Sometimes. WhatsApp is the fastest way to find out."),
   ],
@@ -102,20 +102,20 @@ C = {
     "label": "A 3D wooden mate cup with a steel bombilla, slowly turning",
   },
 
-  "marquee": ["Empanadas", "Mate", "Mendoza red", "Caballito", "Small groups", "Hosted by a local"],
+  "marquee": ["Empanadas", "Mate", "Mendoza red", "Buenos Aires", "Small groups", "Hosted by a local"],
 
   # ---------- HOME ----------
   "home": {
     "title": "Felix Experiences | Empanada and mate workshops in Buenos Aires",
     "description": "Small-group workshops in a Buenos Aires home. Fold empanadas with Mendoza wine, or paint your own mate cup and learn the ritual. From $30, free to reserve, pay when you arrive.",
-    "eyebrow": "Caballito, Buenos Aires · Small groups",
+    "eyebrow": "Buenos Aires · Small groups",
     "h1": "Experience Argentina like a local",
     "lead": "Not a tour. An evening in a Buenos Aires home where you cook, paint, pour and talk with people who actually live here.",
     "primary": "See the experiences",
     "trust": ["Free to reserve", "Pay when you arrive", "From $30"],
     "hero_video": None,            # e.g. "hero-cooking" once media/hero-cooking.mp4 exists
     "hero_video_poster": "",       # e.g. "hero-cooking-poster.jpg"
-    "hero_photo": ("home/hero.jpg", "Daniel cooking with guests in his kitchen in Caballito, Buenos Aires, everyone laughing"),
+    "hero_photo": ("home/hero.jpg", "Daniel cooking with guests in his kitchen in Buenos Aires, everyone laughing"),
     "exp_eyebrow": "The experiences", "exp_title": "Two workshops, pick yours",
     "exp_text": "About two to three hours in a small group, everything you eat and drink included.",
     "scroll": "Scroll",
@@ -143,10 +143,10 @@ C = {
   # ---------- EXPERIENCES ----------
   "experiences": {
     "title": "Empanada and mate workshops · Felix Experiences",
-    "description": "Two evenings in a Buenos Aires home: an empanada workshop with Mendoza wine ($40) and a mate workshop where you paint your own cup ($30). Small groups in Caballito.",
+    "description": "Two evenings in a Buenos Aires home: an empanada workshop with Mendoza wine ($40) and a mate workshop where you paint your own cup ($30). Small groups in Buenos Aires.",
     "eyebrow": "Experiences",
     "h1": "Two ways to spend an evening like a porteño",
-    "lead": "Both happen in Caballito, two blocks from Parque Centenario. About two to three hours, everything you eat and drink included, hosted by Daniel. Shared evenings of up to 12, or private from 2 to 20.",
+    "lead": "Both happen in Buenos Aires. About two to three hours, everything you eat and drink included, hosted by Daniel. Shared evenings of up to 12, or private from 2 to 20.",
     "jump": [("empanada", "Empanadas"), ("mate", "Mate")],
     "how": "How the evening goes",
     "included": "What is included",
@@ -167,15 +167,15 @@ C = {
     ],
     "quote": "There is always one more chair. That was his rule, and it is the only rule this company really has.",
     "sign": "Daniel, founder and host",
-    "caption": "Daniel, your host. Every experience happens in his kitchen in Caballito.",
+    "caption": "Daniel, your host. Every experience happens in his kitchen in Buenos Aires.",
     "values_eyebrow": "How we host", "values_title": "Three things we won't compromise on",
     "values": [
       ("Real, not performed", "The recipes my family actually cooks. Nothing is staged."),
       ("Small enough to talk", "Shared evenings stop at twelve, so it stays a conversation, not a demonstration."),
       ("Everyone at the table", "Vegetarian, gluten-free, alcohol-free, all ages, step-free. Being included is the point."),
     ],
-    "hood_eyebrow": "The neighbourhood", "hood_title": "Caballito, where porteños actually live",
-    "hood_text": "Two blocks from Parque Centenario, in a residential neighbourhood rather than a tourist one. The walk to the door already feels like the real Buenos Aires. The exact address comes by WhatsApp once you're confirmed.",
+    "hood_eyebrow": "The neighbourhood", "hood_title": "Buenos Aires, where porteños actually live",
+    "hood_text": "In a residential neighbourhood rather than a tourist one. The walk to the door already feels like the real Buenos Aires. The exact address comes by WhatsApp once you're confirmed.",
   },
 
   # ---------- BOOK ----------

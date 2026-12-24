@@ -27,7 +27,7 @@ C = {
   "whatsapp": "WhatsApp",
   "your_photo": "Tu foto",
   "place_city": "Buenos Aires",
-  "place_name": "Caballito<br>Parque Centenario",
+  "place_name": "Buenos Aires<br>Argentina",
 
   "cta": {
     "eyebrow": "Vení", "title": "Siempre hay una silla más",
@@ -37,8 +37,8 @@ C = {
   },
 
   "footer": {
-    "tagline": "Experiencias culturales argentinas en grupos chicos, en Caballito, Buenos Aires. Con un anfitrión local y el nombre de un abuelo.",
-    "where": "Caballito, a dos cuadras del Parque Centenario",
+    "tagline": "Experiencias culturales argentinas en grupos chicos, en Buenos Aires. Con un anfitrión local y el nombre de un abuelo.",
+    "where": "Buenos Aires",
     "faq_title": "Respuestas rápidas",
     "contact_title": "Hablá con Daniel",
     "contact_text": "Sin call center ni mostrador de reservas. Los mensajes le llegan directo a tu anfitrión, en español o en inglés, y en general responde en pocas horas.",
@@ -52,7 +52,7 @@ C = {
     ("¿Tengo que pagar al reservar?", "No. Reservar es gratis y no hace falta tarjeta. Pagás el mismo día con tarjeta, efectivo (pesos o dólares), Mercado Pago o PayPal."),
     ("¿Cuántas personas va a haber?", "Las experiencias compartidas son de hasta doce personas, muchas veces menos. Cualquier experiencia también se puede reservar en privado, de 2 a 20 personas."),
     ("Soy vegetariano, celíaco o no tomo alcohol.", "No hay problema. Las versiones vegetarianas y sin TACC se hacen como corresponde, y hay opciones completas sin alcohol. Solo avisanos al reservar."),
-    ("¿Dónde queda y es accesible?", "En Caballito, a dos cuadras del Parque Centenario, a unos quince minutos de Palermo en taxi. Planta baja, sin escalones, accesible en silla de ruedas. La dirección exacta te llega por WhatsApp cuando confirmamos."),
+    ("¿Dónde queda y es accesible?", "En Buenos Aires. Planta baja, sin escalones, accesible en silla de ruedas. La dirección exacta te llega por WhatsApp cuando confirmamos."),
     ("¿Y si tengo que cancelar?", "Si cancelás hasta 24 horas antes, no pagás nada. Con menos de 24 horas, avisanos lo antes posible, porque las compras para tu grupo ya están hechas."),
     ("¿Puedo reservar para hoy?", "A veces sí. WhatsApp es la forma más rápida de saberlo."),
     ("¿Quién puede ir a la noche secreta?", "Cualquier persona mayor de 18 años. Traé tu pasaporte o DNI, porque en los boliches lo piden en la puerta. Los lugares son secretos hasta esa misma noche."),
@@ -125,20 +125,20 @@ C = {
     "label": "Un mate de madera en 3D con bombilla de acero, girando despacio",
   },
 
-  "marquee": ["Empanadas", "Mate", "Tinto de Mendoza", "Caballito", "Grupos chicos", "Con un anfitrión local"],
+  "marquee": ["Empanadas", "Mate", "Tinto de Mendoza", "Buenos Aires", "Grupos chicos", "Con un anfitrión local"],
 
   # ---------- INICIO ----------
   "home": {
     "title": "Felix Experiences | Talleres de empanadas y mate en Buenos Aires",
     "description": "Talleres en grupos chicos en una casa de Buenos Aires. Hacé empanadas con vino de Mendoza, o pintá tu propio mate y aprendé el ritual. Desde US$" + NB + "30, reservar es gratis y pagás al llegar.",
-    "eyebrow": "Caballito, Buenos Aires · Grupos chicos",
+    "eyebrow": "Buenos Aires · Grupos chicos",
     "h1": "Viví la Argentina como un local",
     "lead": "No es un tour. Es una noche en una casa porteña donde cocinás, pintás, servís y charlás con gente que vive acá de verdad.",
     "primary": "Ver las experiencias",
     "trust": ["Reservar es gratis", "Pagás al llegar", "Desde US$" + NB + "30"],
     "hero_video": EN["home"]["hero_video"],
     "hero_video_poster": EN["home"]["hero_video_poster"],
-    "hero_photo": (EN["home"]["hero_photo"][0], "Daniel cocinando con invitados en su cocina de Caballito, Buenos Aires, todos riéndose"),
+    "hero_photo": (EN["home"]["hero_photo"][0], "Daniel cocinando con invitados en su cocina de Buenos Aires, todos riéndose"),
     "exp_eyebrow": "Los talleres", "exp_title": "Dos talleres, elegí el tuyo",
     "exp_text": "Unas dos a tres horas en grupo chico, con todo lo que comés y tomás incluido.",
     "scroll": "Bajá",
@@ -167,10 +167,10 @@ C = {
   # ---------- EXPERIENCIAS ----------
   "experiences": {
     "title": "Talleres de empanadas y mate · Felix Experiences",
-    "description": "Un taller de empanadas con vino de Mendoza (US$" + NB + "40) y un taller de mate donde pintás tu propio mate (US$" + NB + "30). Grupos chicos en una casa de Caballito, Buenos Aires.",
+    "description": "Un taller de empanadas con vino de Mendoza (US$" + NB + "40) y un taller de mate donde pintás tu propio mate (US$" + NB + "30). Grupos chicos en una casa de Buenos Aires.",
     "eyebrow": "Experiencias",
     "h1": "Dos formas de vivir una noche como un porteño",
-    "lead": "Los dos son en casa, en Caballito, a dos cuadras del Parque Centenario. Grupos chicos, con Daniel como anfitrión.",
+    "lead": "Los dos son en casa, en Buenos Aires. Grupos chicos, con Daniel como anfitrión.",
     "jump": [("empanada", "Empanadas"), ("mate", "Mate")],
     "how": "Cómo es la experiencia",
     "included": "Qué incluye",
@@ -191,15 +191,15 @@ C = {
     ],
     "quote": "Siempre hay una silla más. Esa era su regla, y es la única regla que de verdad tiene esta empresa.",
     "sign": "Daniel, fundador y anfitrión",
-    "caption": "Daniel, tu anfitrión. Los talleres se hacen en su cocina de Caballito.",
+    "caption": "Daniel, tu anfitrión. Los talleres se hacen en su cocina de Buenos Aires.",
     "values_eyebrow": "Cómo recibimos", "values_title": "Tres cosas que no negociamos",
     "values": [
       ("Real, no actuado", "Las recetas que de verdad cocina mi familia. Nada está armado para la foto."),
       ("Chico para poder charlar", "Las experiencias compartidas llegan hasta doce personas, para que sea una charla y no una demostración."),
       ("Todos a la mesa", "Vegetariano, sin TACC, sin alcohol, todas las edades, sin escalones. Sentirse incluido es la idea."),
     ],
-    "hood_eyebrow": "El barrio", "hood_title": "Caballito, donde viven los porteños",
-    "hood_text": "A dos cuadras del Parque Centenario, en un barrio residencial y no turístico. Caminar hasta la puerta ya se siente como la verdadera Buenos Aires. La dirección exacta te llega por WhatsApp cuando confirmamos.",
+    "hood_eyebrow": "El barrio", "hood_title": "Buenos Aires, donde viven los porteños",
+    "hood_text": "En un barrio residencial y no turístico. Caminar hasta la puerta ya se siente como la verdadera Buenos Aires. La dirección exacta te llega por WhatsApp cuando confirmamos.",
   },
 
   # ---------- RESERVAR ----------
@@ -380,7 +380,6 @@ C["faq"][5] = ("¿Y si tengo que cancelar?", "Si cancelás hasta 24 horas antes,
 C["pay_methods"] = ["Link de pago", "Visa", "Mastercard", "American Express", "PayPal", "Mercado Pago", "Efectivo, coordinado antes"]
 for _k in ("empanada", "mate"):
     C["exp"][_k]["facts"] = ["Unas 2 a 3 horas", "Hasta 12 personas, o en privado desde 2"]
-C["marquee"] = ["Buenos Aires" if m == "Caballito" else m for m in C["marquee"]]
 C["home"]["description"] = "Talleres en grupos chicos en una casa de Buenos Aires. Hacé empanadas con vino de Mendoza, o pintá tu propio mate y aprendé el ritual. Desde US$" + NB + "30."
 C["home"]["eyebrow"] = "Buenos Aires · Grupos chicos"
 C["home"]["trust"] = ["Grupos chicos", "Con un anfitrión local", "Desde US$" + NB + "30"]

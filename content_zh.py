@@ -142,8 +142,8 @@ C = {'lang': 'zh',
            'values_title': '我们绝不妥协的三件事',
            'values': [('真实，不做作', '都是我家里真正在做的菜。没有任何摆拍。'), ('人少，才能好好聊', '拼团最多十二人，让它始终是一场交谈，而不是一场表演。'), ('人人都能入座', '素食、无麸质、无酒精、老少皆宜、无台阶。让每个人都被接纳，这才是重点。')],
            'hood_eyebrow': 'The neighbourhood',
-           'hood_title': 'Caballito, where porteños actually live',
-           'hood_text': 'Two blocks from Parque Centenario, in a residential neighbourhood rather than a tourist one. The walk to the door already feels like the real Buenos Aires. The exact address '
+           'hood_title': 'Buenos Aires, where porteños actually live',
+           'hood_text': 'In a residential neighbourhood rather than a tourist one. The walk to the door already feels like the real Buenos Aires. The exact address '
                         "comes by WhatsApp once you're confirmed."},
  'book': {'title': '预订名额 · Felix Experiences',
           'description': '一分钟内即可提交预订请求。Daniel 会亲自通过 WhatsApp 确认，并发送付款链接。',

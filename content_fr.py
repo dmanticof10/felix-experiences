@@ -28,7 +28,7 @@ C = {
   "whatsapp": "WhatsApp",
   "your_photo": "Votre photo",
   "place_city": "Buenos Aires",
-  "place_name": "Caballito<br>Parque Centenario",
+  "place_name": "Buenos Aires<br>Argentine",
 
   "cta": {
     "eyebrow": "Venez nous voir", "title": "Il y a toujours une chaise de plus",
@@ -38,8 +38,8 @@ C = {
   },
 
   "footer": {
-    "tagline": "Des expériences culturelles argentines en petit groupe, à Caballito, Buenos Aires. Un hôte du quartier, et un nom hérité d'un grand-père.",
-    "where": "Caballito, à deux rues du Parque Centenario",
+    "tagline": "Des expériences culturelles argentines en petit groupe, à Buenos Aires. Un hôte du quartier, et un nom hérité d'un grand-père.",
+    "where": "Buenos Aires",
     "faq_title": "Questions fréquentes",
     "contact_title": "Écrivez directement à Daniel",
     "contact_text": "Pas de centre d'appels, pas de service de réservation. Vos messages arrivent directement chez votre hôte, qui répond en anglais ou en espagnol, en général en quelques heures.",
@@ -53,7 +53,7 @@ C = {
     ("Faut-il payer à la réservation" + NB + "?", "Non. La réservation est gratuite et ne demande aucune carte bancaire. Vous réglez sur place le soir même, par carte, en espèces (pesos ou dollars), avec Mercado Pago ou PayPal."),
     ("Combien de participants y aura-t-il" + NB + "?", "Les soirées partagées accueillent jusqu'à douze personnes, souvent moins. Chaque atelier peut aussi se réserver en privé, de 2 à 20 personnes."),
     ("Des options végétariennes, sans gluten ou sans alcool" + NB + "?", "Bien sûr. Les versions végétarienne et sans gluten sont préparées avec le même soin, et il y a de vrais accords sans alcool. Précisez-le simplement lors de la réservation."),
-    ("Où êtes-vous, et le lieu est-il accessible" + NB + "?", "À Caballito, à deux rues du Parque Centenario, à environ quinze minutes de Palermo en taxi. Tout se passe au rez-de-chaussée, sans marches, accessible en fauteuil roulant. L'adresse exacte vous est envoyée par WhatsApp une fois la réservation confirmée."),
+    ("Où êtes-vous, et le lieu est-il accessible" + NB + "?", "À Buenos Aires. Tout se passe au rez-de-chaussée, sans marches, accessible en fauteuil roulant. L'adresse exacte vous est envoyée par WhatsApp une fois la réservation confirmée."),
     ("Et si je dois annuler" + NB + "?", "L'annulation est gratuite jusqu'à 24" + NB + "heures avant. Au-delà, prévenez-nous dès que possible, car les courses pour votre groupe sont déjà faites."),
     ("Peut-on réserver pour ce soir" + NB + "?", "Parfois. Le plus rapide est de nous écrire sur WhatsApp."),
   ],
@@ -110,20 +110,20 @@ C = {
     "label": "Une tasse à maté en bois en 3D, avec sa bombilla en acier, qui tourne lentement",
   },
 
-  "marquee": ["Empanadas", "Maté", "Rouge de Mendoza", "Caballito", "Petits groupes", "Chez un habitant"],
+  "marquee": ["Empanadas", "Maté", "Rouge de Mendoza", "Buenos Aires", "Petits groupes", "Chez un habitant"],
 
   # ---------- ACCUEIL ----------
   "home": {
     "title": "Felix Experiences | Ateliers empanadas et maté à Buenos Aires",
     "description": "Des ateliers en petit groupe dans une maison de Buenos Aires : préparez des empanadas avec un vin de Mendoza, ou peignez votre tasse à maté et découvrez le rituel. Dès 30 $, réservation gratuite, paiement sur place.",
-    "eyebrow": "Caballito, Buenos Aires · Petits groupes",
+    "eyebrow": "Buenos Aires · Petits groupes",
     "h1": "Vivez l'Argentine comme un habitant",
     "lead": "Pas une visite guidée. Une soirée dans une maison de Buenos Aires, où l'on cuisine, peint, trinque et discute avec des gens qui vivent vraiment ici.",
     "primary": "Voir les ateliers",
     "trust": ["Réservation gratuite", "Paiement sur place", "Dès 30" + NB + "$"],
     "hero_video": EN["home"]["hero_video"],
     "hero_video_poster": EN["home"]["hero_video_poster"],
-    "hero_photo": (EN["home"]["hero_photo"][0], "Daniel aux fourneaux avec des invités, chez lui à Caballito, Buenos Aires, tout le monde rit"),
+    "hero_photo": (EN["home"]["hero_photo"][0], "Daniel aux fourneaux avec des invités, chez lui à Buenos Aires, tout le monde rit"),
     "exp_eyebrow": "Les ateliers", "exp_title": "Deux ateliers, à vous de choisir",
     "exp_text": "Environ deux à trois heures en petit groupe, tout ce que vous mangez et buvez est compris.",
     "scroll": "Défiler",
@@ -152,10 +152,10 @@ C = {
   # ---------- LES ATELIERS ----------
   "experiences": {
     "title": "Ateliers empanadas et maté · Felix Experiences",
-    "description": "Deux soirées dans une maison de Buenos Aires : un atelier empanadas avec du vin de Mendoza (40 $) et un atelier maté où vous peignez votre propre tasse (30 $). Petits groupes à Caballito.",
+    "description": "Deux soirées dans une maison de Buenos Aires : un atelier empanadas avec du vin de Mendoza (40 $) et un atelier maté où vous peignez votre propre tasse (30 $). Petits groupes à Buenos Aires.",
     "eyebrow": "Les ateliers",
     "h1": "Deux façons de passer la soirée comme un Porteño",
-    "lead": "Les deux ont lieu à Caballito, à deux rues du Parque Centenario. Environ deux à trois heures, tout ce que vous mangez et buvez est compris, et c'est Daniel qui vous reçoit. Soirées partagées jusqu'à 12 personnes, ou en privé de 2 à 20.",
+    "lead": "Les deux ont lieu à Buenos Aires. Environ deux à trois heures, tout ce que vous mangez et buvez est compris, et c'est Daniel qui vous reçoit. Soirées partagées jusqu'à 12 personnes, ou en privé de 2 à 20.",
     "jump": [("empanada", "Empanadas"), ("mate", "Maté")],
     "how": "Le déroulé de la soirée",
     "included": "Ce qui est compris",
@@ -176,15 +176,15 @@ C = {
     ],
     "quote": "Il y a toujours une chaise de plus. C'était sa règle, et c'est la seule vraie règle de la maison.",
     "sign": "Daniel, fondateur et hôte",
-    "caption": "Daniel, votre hôte. Chaque atelier a lieu dans sa cuisine, à Caballito.",
+    "caption": "Daniel, votre hôte. Chaque atelier a lieu dans sa cuisine, à Buenos Aires.",
     "values_eyebrow": "Notre façon de recevoir", "values_title": "Trois choses sur lesquelles on ne transige pas",
     "values": [
       ("Vrai, pas mis en scène", "Les recettes que ma famille cuisine vraiment. Rien n'est joué."),
       ("Assez petit pour se parler", "Les soirées partagées s'arrêtent à douze, pour rester une conversation et pas une démonstration."),
       ("Une place pour chacun", "Végétarien, sans gluten, sans alcool, à tout âge et sans marches. Être inclus, c'est tout le principe."),
     ],
-    "hood_eyebrow": "Le quartier", "hood_title": "Caballito, là où vivent les Porteños",
-    "hood_text": "À deux rues du Parque Centenario, dans un quartier résidentiel plutôt que touristique. Le simple trajet jusqu'à la porte ressemble déjà au vrai Buenos Aires. L'adresse exacte vous est envoyée par WhatsApp une fois la réservation confirmée.",
+    "hood_eyebrow": "Le quartier", "hood_title": "Buenos Aires, là où vivent les Porteños",
+    "hood_text": "Dans un quartier résidentiel plutôt que touristique. Le simple trajet jusqu'à la porte ressemble déjà au vrai Buenos Aires. L'adresse exacte vous est envoyée par WhatsApp une fois la réservation confirmée.",
   },
 
   # ---------- RÉSERVER ----------
@@ -382,7 +382,6 @@ C["faq"][5] = ("Et si je dois annuler" + NB + "?", "Annulez jusqu'à 24" + NB + 
 C["pay_methods"] = ["Lien de paiement", "Visa", "Mastercard", "American Express", "PayPal", "Mercado Pago", "Espèces, à organiser à l'avance"]
 for _k in ("empanada", "mate"):
     C["exp"][_k]["facts"] = ["Environ 2 à 3" + NB + "heures", "Jusqu'à 12" + NB + "personnes, ou en privé dès 2"]
-C["marquee"] = ["Buenos Aires" if m == "Caballito" else m for m in C["marquee"]]
 C["home"]["description"] = "Des ateliers en petit groupe dans une maison de Buenos Aires. Pliez des empanadas avec du vin de Mendoza, ou peignez votre propre calebasse et apprenez le rituel du maté. Dès 30" + NB + "$."
 C["home"]["eyebrow"] = "Buenos Aires · Petits groupes"
 C["home"]["trust"] = ["Petits groupes", "Avec un hôte local", "Dès 30" + NB + "$"]

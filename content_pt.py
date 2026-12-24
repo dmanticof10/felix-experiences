@@ -172,8 +172,8 @@ C = {'lang': 'pt',
                       ('Pequeno o bastante para conversar', 'As experiências compartilhadas param em doze pessoas, para continuar sendo uma conversa, e não uma demonstração.'),
                       ('Todos à mesa', 'Vegetariano, sem glúten, sem álcool, todas as idades, sem degraus. Ser incluído é o objetivo.')],
            'hood_eyebrow': 'The neighbourhood',
-           'hood_title': 'Caballito, where porteños actually live',
-           'hood_text': 'Two blocks from Parque Centenario, in a residential neighbourhood rather than a tourist one. The walk to the door already feels like the real Buenos Aires. The exact address '
+           'hood_title': 'Buenos Aires, where porteños actually live',
+           'hood_text': 'In a residential neighbourhood rather than a tourist one. The walk to the door already feels like the real Buenos Aires. The exact address '
                         "comes by WhatsApp once you're confirmed."},
  'book': {'title': 'Reserve seu lugar · Felix Experiences',
           'description': 'Peça sua experiência em menos de um minuto. O Daniel confirma pessoalmente pelo WhatsApp e envia um link de pagamento.',

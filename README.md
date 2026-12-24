@@ -1,6 +1,6 @@
 # Felix Experiences website
 
-Small-group empanada and mate workshops in Caballito, Buenos Aires.
+Small-group empanada and mate workshops in Buenos Aires.
 
 ## What is in here
 - `content_en.py`: every word on the English site. A Hebrew file (`content_he.py`) will sit next to it.
