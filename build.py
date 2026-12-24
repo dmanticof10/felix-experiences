@@ -1304,6 +1304,18 @@ def sos_page(x):
   <p class="gd-note">{e(em['text'])}</p>
   <div class="btn-row"><a class="btn btn-primary" href="{em['url']}" target="_blank" rel="noopener">{e(em['button'])} {ilic("ext", "il-ic sm")}</a></div></div>"""
         chabad = ""
+    hatz = ""
+    if "hatzalah" in s:      # Israeli site only
+        hz = s["hatzalah"]
+        hz_call = f'<a class="btn btn-primary" href="tel:{hz["phone"][1]}">{ilic("call", "il-ic sm")} {e(hz["call"])} <bdi dir="ltr">{e(hz["phone"][0])}</bdi></a>' if hz["phone"][1] else ""
+        hz_bases = "".join(f'<div class="gd-place-row"><div><h4>{e(n)}</h4><p dir="ltr">{e(a)}</p></div><div class="gd-actions"><a class="gd-map" href="{u}" target="_blank" rel="noopener">{ilic("pin", "il-ic sm")}<span>{e(g["map"])}</span></a></div></div>' for n, a, u in hz["bases"])
+        hatz = f"""<div class="gd-chabad hz reveal"><div><p class="il-tag">{e(hz['tag'])}</p><p>{e(hz['text'])}</p><p class="hz-first"><b>{e(hz['first'])}</b></p>
+  <h4>{e(hz['when_title'])}</h4><ul class="hz-when">{"".join(f"<li>{e(w)}</li>" for w in hz["when"])}</ul>
+  <div class="btn-row">{hz_call}<a class="btn btn-ghost" href="{wa_link(hz['wa'])}" target="_blank" rel="noopener">{WA_ICON} {e(hz['wa_label'])}</a>
+  <a class="btn btn-ghost" href="{hz['site']}" target="_blank" rel="noopener">{e(hz['site_label'])} {ilic("ext", "il-ic sm")}</a></div>
+  <p class="hz-note">{e(hz['wa_note'])}</p>
+  <p class="hz-links"><a href="{hz['ig']}" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:{hz['email']}" dir="ltr">{e(hz['email'])}</a></p></div></div>
+  <div class="gd-block">{hz_bases}</div>"""
     m = s["magaly"]
     import urllib.parse as up
     mwa = f'https://wa.me/{m["wa"][1].lstrip("+")}?text={up.quote(m["wa_text"])}'
@@ -1332,7 +1344,7 @@ def sos_page(x):
 </div></section>
 <nav class="gd-nav" aria-label="{e(s['jump'])}"><div class="wrap gd-nav-in">{chips}</div></nav>
 {block("call", "siren", sec["call"], '<div class="gd-sos-row sos-row">' + tiles + '</div>', s["save"])}
-{block("daniel", "call", sec["daniel"], daniel)}
+{block("daniel", "call", sec["daniel"], daniel)}{chr(10) + block("hatzalah", "siren", s["hatzalah"]["title"], hatz) if hatz else ""}
 {block("police", "shield", s["police_title"], '<div class="gd-contact-list">' + police + '</div>', s["police_text"])}
 {block("embassy", "pin", sec["embassy"], embassy + chabad)}
 {block("dental", "tooth", s["dental_title"], dental)}

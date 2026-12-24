@@ -615,3 +615,11 @@
 .pl-btn.pl-daniel:hover{filter:brightness(.92);border-color:var(--terra)}
 .pl-btn.pl-daniel svg{width:16px;height:16px;fill:currentColor}
 @media (max-width:560px){.pl-dn-box .btn{width:100%}}
+
+/* Hatzalah block on the Israeli emergency page */
+.hz h4{margin:14px 0 6px}
+.hz .hz-when{margin:0 0 16px;padding-inline-start:20px}
+.hz .hz-when li{margin:4px 0}
+.hz .hz-first{color:var(--ink)}
+.hz .hz-note{margin:12px 0 4px;font-size:.92rem}
+.hz .hz-links{margin:0;overflow-wrap:anywhere}
