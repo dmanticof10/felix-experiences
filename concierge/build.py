@@ -19,6 +19,7 @@ OG_IMAGE = SITE_URL + "/og.jpg"
 WA = "5491125816767"
 WA_DISPLAY = "+54 9 11 2581-6767"
 IG = "felixconcierge_"
+EMAIL = "info@felixconcierge.com"
 SVC_KEYS = ["transfers", "restaurants", "entry", "tables", "nightlife", "flights", "helicopter", "boats", "tours"]
 ASSET_VERSION = hashlib.sha1(b"".join(open(os.path.join(HERE, f), "rb").read() for f in ("site.css", "site.js", "concierge.css", "concierge.js"))).hexdigest()[:10]
 e = html.escape
@@ -31,10 +32,14 @@ def short_title(t):
 def wa(text=None):
     return f"https://wa.me/{WA}" + (f"?text={urllib.parse.quote(text)}" if text else "")
 
+def mail_link(cls=""):
+    return f'<a class="mail-link{" " + cls if cls else ""}" href="mailto:{EMAIL}" dir="ltr">{ui_icon("mail")} {EMAIL}</a>'
+
 def svc_icon(k):
     return f'<svg class="svc-ic" viewBox="0 0 24 24" aria-hidden="true">{SVC_ICONS[k]}</svg>'
 
 UI_ICONS = {
+  "mail": '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/>',
   "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   "shield": '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/>',
   "card": '<rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/>',
@@ -577,7 +582,8 @@ def request_form(c):
   <div class="req-side reveal">
     <p class="eyebrow gold">{e(q['form_eyebrow'])}</p><h2>{e(q['form_title'])}</h2><p class="lead">{e(q['form_text'])}</p>
     <div class="req-alt req-talk"><h3>{e(q['form_alt_title'])}</h3><p>{e(q['form_alt_text'])}</p>
-      <a class="btn btn-glass btn-sm" href="{wa(q['wa_text'])}" target="_blank" rel="noopener">{WA_ICON} {e(q['wa'])}</a></div>
+      <a class="btn btn-glass btn-sm" href="{wa(q['wa_text'])}" target="_blank" rel="noopener">{WA_ICON} {e(q['wa'])}</a>
+      {mail_link()}</div>
     <div class="req-alt req-plan"><a class="link-go" href="/{L}/plan/">{e(pl(c)['form_link'])} {ARROW}</a></div>
   </div>
   <div class="form-card lux-card">
@@ -683,7 +689,7 @@ def shell(c, langs, path, title, desc, body, page_key="home", noindex=False, sub
     fonts = ("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..400&family=Inter:wght@400;500;600"
              + ("&family=Rubik:wght@300..700&family=Heebo:wght@300..700" if c["dir"] == "rtl" else "") + "&display=swap")
     ld = {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Felix Concierge", "description": q["description"],
-          "url": f"{SITE_URL}/{L}/", "image": OG_IMAGE, "telephone": "+" + WA,
+          "url": f"{SITE_URL}/{L}/", "image": OG_IMAGE, "telephone": "+" + WA, "email": EMAIL,
           "address": {"@type": "PostalAddress", "addressLocality": "Buenos Aires", "addressCountry": "AR"},
           "openingHours": "Mo-Su 00:00-23:59", "sameAs": [f"https://instagram.com/{IG}"]}
     ld_tag = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' if page_key == "home" else ""
@@ -735,7 +741,7 @@ def shell(c, langs, path, title, desc, body, page_key="home", noindex=False, sub
     </nav>
     <div>
       <h2>{e(c['contact_title'])}</h2><p>{e(c['contact_text'])}</p>
-      <ul class="contact-list"><li><a href="{wa(q['wa_text'])}" target="_blank" rel="noopener" dir="ltr">{WA_ICON} {WA_DISPLAY}</a></li><li><a href="https://instagram.com/{IG}" target="_blank" rel="noopener" dir="ltr">@{IG}</a></li></ul>
+      <ul class="contact-list"><li><a href="{wa(q['wa_text'])}" target="_blank" rel="noopener" dir="ltr">{WA_ICON} {WA_DISPLAY}</a></li><li>{mail_link()}</li><li><a href="https://instagram.com/{IG}" target="_blank" rel="noopener" dir="ltr">@{IG}</a></li></ul>
       <p class="fine">{e(c.get('city', 'Buenos Aires'))} · {e(c['hours'])}</p>
     </div>
   </div>
@@ -788,6 +794,6 @@ with open(os.path.join(OUT, "sitemap.xml"), "w") as fh:
         for c in LANGS: fh.write(f"  <url><loc>{SITE_URL}/{c['lang']}/{sub}</loc><lastmod>{today}</lastmod></url>\n")
     fh.write("</urlset>\n")
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /*/thanks/\nDisallow: /*/review-thanks/\nDisallow: /*/plan/thanks/\n\nSitemap: {SITE_URL}/sitemap.xml\n")
-open(os.path.join(OUT, "_redirects"), "w").write("/    /en/    301\n/he    /en/    301\n/he/*    /en/    301\n")
+open(os.path.join(OUT, "_redirects"), "w").write("https://felix-concierge.netlify.app/*    https://felixconcierge.com/:splat    301!\nhttp://felix-concierge.netlify.app/*    https://felixconcierge.com/:splat    301!\n/    /en/    301\n/he    /en/    301\n/he/*    /en/    301\n")
 open(os.path.join(OUT, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()\n/assets/*\n  Cache-Control: public, max-age=604800\n/media/*\n  Cache-Control: public, max-age=604800\n")
 print("built", OUT, "| languages:", ",".join(c["lang"] for c in LANGS))
