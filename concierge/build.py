@@ -100,9 +100,9 @@ def head(title, lead="", crumb="", extra=""):
     cr = f'<p class="crumb">{crumb}</p>' if crumb else ""
     return f'<header class="page-head"><div class="wrap">{cr}<h1>{e(title)}</h1>{f"<p>{e(lead)}</p>" if lead else ""}{extra}</div></header>'
 
-def card(c, k, sizes="(max-width:700px) 50vw, 280px", ratio=(560, 700)):
+def card(c, k, sizes="(max-width:700px) 50vw, 280px", ratio=(560, 700), photo=None):
     x = c["x"]; s = x["svc"][k]; slug, _, _, ph, _ = SVC[k]
-    return f"""<a class="card" href="/{c['lang']}/{slug}/"><span class="ph">{img(ph, *ratio, sizes)}</span><strong>{e(s['n'])}</strong><span>{e(s['l'])}</span></a>"""
+    return f"""<a class="card" href="/{c['lang']}/{slug}/"><span class="ph">{img(photo or ph, *ratio, sizes)}</span><strong>{e(s['n'])}</strong><span>{e(s['l'])}</span></a>"""
 
 def page_card(c, page, href, ph, sizes="(max-width:700px) 50vw, 280px"):
     t, lead, _ = c["x"]["pages"][page]
@@ -153,7 +153,7 @@ def home(c):
 </div></section>
 <section class="sec"><div class="wrap split"><h2>{e(h['intro_h'])}</h2><p class="lead">{e(h['intro_p'])}</p></div></section>
 <section class="sec tight"><div class="wrap"><div class="bar"><h2>{e(h['feat_h'])}</h2>{btn(f"/{L}/experiences/", e(u['all']), "link")}</div>
-  <div class="cards">{card(c, "city")}{card(c, "asado")}{card(c, "estancia")}{card(c, "workshop")}</div></div></section>
+  <div class="cards">{card(c, "city")}{card(c, "asado", photo="embers")}{card(c, "workshop")}{page_card(c, "dining", "dining", "corner")}</div></div></section>
 <section class="sec"><div class="wrap"><div class="split"><h2>{e(h['trips_h'])}</h2><p>{e(h['trips_p'])} {btn(f"/{L}/day-trips/", e(x['nav']['trips']), "link")}</p></div>
   <div class="trips">{tl("delta", "tigre")}{tl("estancia", "carriage")}</div></div></section>
 <section class="sec wash"><div class="wrap food"><div class="food-p"><span class="ph">{img("redwine", 520, 660, "(max-width:800px) 48vw, 270px")}</span><span class="ph">{img("market", 520, 660, "(max-width:800px) 48vw, 270px")}</span></div>
