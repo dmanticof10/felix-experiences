@@ -1,3 +1,5 @@
+https://felix-concierge.netlify.app/*    https://felixconcierge.com/:splat    301!
+http://felix-concierge.netlify.app/*    https://felixconcierge.com/:splat    301!
 /    /en/    301
 /he    /en/    301
 /he/*    /en/    301
