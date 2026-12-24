@@ -5,5 +5,3 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 /assets/*
   Cache-Control: public, max-age=604800
-/media/*
-  Cache-Control: public, max-age=604800

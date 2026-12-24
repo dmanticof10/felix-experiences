@@ -1,8 +1,4 @@
-# Felix Concierge
-
-One-page website for Felix Concierge in Buenos Aires, in English, Spanish, French, Hebrew and Russian.
-
-- Text: `content/<lang>.json` (same keys in every language).
-- Build: `python3 build.py site`. The finished site goes into `site/`, which is committed; Netlify publishes that folder as-is.
-- Requests arrive in Netlify under Forms → `concierge`.
-- Styles and scripts (`site.css`, `site.js`) are shared with the Felix Experiences site; `concierge.css` holds the additions.
+# Felix Experiences website (felixconcierge.com)
+Build: `cd concierge && python3 build.py site`. Text in `text/<lang>.py` (English is the master); see the top of `build.py`.
+The version before the December 2026 redesign is on the branch `concierge-before-redesign`.
+Do not commit supplier costs, margins or proposed prices here: this repository is public.
