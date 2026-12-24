@@ -50,7 +50,7 @@ T = {
   "routes": {
     "eyebrow": "Curated routes",
     "title": "Routes Daniel plans for his clients",
-    "text": "Bar to bar on foot, or dinner and cocktails at the world's best. Daniel books every stop and can have a driver waiting at the end.",
+    "text": "Bar to bar on foot, or dinner and cocktails at the world's best. Daniel asks for a table at each stop and can have a driver waiting at the end.",
     "ask": "Ask Daniel to arrange this route",
     "prefill": "I'd like the route: {title}.",
     "map": "Map",
@@ -67,7 +67,7 @@ T = {
       {"key": "palermo", "title": "Palermo, world class", "mood": "The most famous parrilla, then two of the world's 50 best bars.",
        "meta": "Night · on foot, then by car · 4 stops",
        "stops": [
-         ("Don Julio", "Guatemala 4699", "Dinner at the hardest table in town: one Michelin star and No. 11 in Latin America (2026). Daniel books it."),
+         ("Don Julio", "Guatemala 4699", "Dinner at the hardest table in town: one Michelin star and No. 11 in Latin America (2026). Daniel will ask for a table."),
          ("Tres Monos", "Guatemala 4899", "Two blocks away: No. 21 on The World's 50 Best Bars 2026, playful and serious about its drinks."),
          ("Victor Audio Bar", "Soler 5130", "A short walk: the city's listening bar, from the Tres Monos team, No. 31 in the world in 2026."),
          ("A VIP table", "Your driver takes you there", "End the night at a top club with fast entry and a table waiting, then home by car."),
