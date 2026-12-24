@@ -73,7 +73,7 @@
       if (first) { first.focus(); return; }
       btn.disabled = true; var label = btn.textContent; btn.textContent = RT.sending;
       if (!$('[name=may_publish]', rf).checked) rf.appendChild(Object.assign(document.createElement('input'), { type: 'hidden', name: 'may_publish', value: 'no' }));
-      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(rf)).toString() })
+      fetch(rf.getAttribute('action'), { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(rf)).toString() })
         .then(function (res) {
           if (!res.ok) throw new Error(res.status);
           $('[data-ok]', ok).textContent = RT.ok_text.replace('{name}', nm.value.trim().split(' ')[0]);
@@ -156,4 +156,18 @@
     var stop = !v.paused; if (stop) v.pause(); else v.play();
     b.classList.toggle('paused', stop); b.setAttribute('aria-label', stop ? b.dataset.play : b.dataset.pause);
   });
+})();
+
+/* ---------- language menu: closes on Escape, on a tap outside, and when the page menu opens ---------- */
+(function () {
+  'use strict';
+  var m = document.querySelector('.lang-menu');
+  if (!m) return;
+  m.addEventListener('toggle', function () {
+    var cur = m.querySelector('[aria-current]'), ul = m.querySelector('ul');
+    if (m.open && cur) ul.scrollTop = cur.offsetTop - ul.clientHeight / 2 + cur.offsetHeight / 2;
+  });
+  document.addEventListener('click', function (ev) { if (m.open && !m.contains(ev.target)) m.open = false; });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } });
+  m.addEventListener('focusout', function (ev) { if (ev.relatedTarget && !m.contains(ev.relatedTarget)) m.open = false; });
 })();
