@@ -729,7 +729,10 @@ def shell(c, langs, path, title, desc, body, page_key="home", noindex=False, sub
     alts = ""
     if page_key in ("home", "dining", "plan", "nights", "plans", "about"):
         alts = "".join(f'<link rel="alternate" hreflang="{l.get("html_lang", l["lang"])}" href="{SITE_URL}/{l["lang"]}/{sub}">' for l in langs) + f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/en/{sub}">'
-    switch = '<div class="lang">' + "".join(f'<a href="/{l["lang"]}/{sub}" lang="{l.get("html_lang", l["lang"])}"{" aria-current=true" if l["lang"] == L else ""}>{l.get("lang_label", l["lang"].upper())}</a>' for l in langs) + "</div>"
+    names = {"en": "English", "es": "Español", "fr": "Français", "pt": "Português", "ru": "Русский", "zh": "中文"}
+    word = {"en": "Language", "es": "Idioma", "fr": "Langue", "pt": "Idioma", "ru": "Язык", "zh": "语言"}[L]
+    items = "".join(f'<li><a href="/{l["lang"]}/{sub}" lang="{l.get("html_lang", l["lang"])}" hreflang="{l.get("html_lang", l["lang"])}"{" aria-current=true" if l["lang"] == L else ""}>{names[l["lang"]]}</a></li>' for l in langs)
+    switch = f'''<details class="lang-menu"><summary aria-label="{word}: {names[L]}"><svg class="lm-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.400 5.600 12 3Z"/></svg><span class="lm-name">{names[L]}</span><span class="lm-code" aria-hidden="true">{c.get("lang_label", L.upper())}</span><svg class="lm-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul>{items}</ul></details>'''
     home = f"/{L}/"
     n = c["nav2"]
     links = [("services", f"{home}#services"), ("dining", f"{home}dining/"), ("nights", f"{home}nights/"), ("plans", f"{home}plans/"), ("about", f"{home}about/")]
@@ -813,6 +816,13 @@ if os.path.isdir(os.path.join(HERE, "media")): shutil.copytree(os.path.join(HERE
 os.makedirs(os.path.join(OUT, "assets"))
 for f in ("site.css", "site.js", "concierge.css", "concierge.js"):
     shutil.copy(os.path.join(HERE, f), os.path.join(OUT, "assets", f))
+# Forms must be sent to a real page: "/" only forwards to /en/, and Netlify loses a form that is sent to a forwarded address.
+# site.js is shared with the other sites, so only the concierge copy is changed here.
+_js = open(os.path.join(HERE, "site.js"), encoding="utf-8").read()
+for _form, _var in (("cf", "new URLSearchParams(new FormData(cf))"), ("rf", "new URLSearchParams(new FormData(rf))")):
+    _i = _js.index("fetch('/', {", _js.index(_var))
+    _js = _js[:_i] + f"fetch({_form}.getAttribute('action'), {{" + _js[_i + len("fetch('/', {"):]
+open(os.path.join(OUT, "assets", "site.js"), "w", encoding="utf-8").write(_js)
 for f in ("og.jpg",):
     if os.path.exists(os.path.join(HERE, f)): shutil.copy(os.path.join(HERE, f), os.path.join(OUT, f))
 open(os.path.join(OUT, "favicon.svg"), "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0D0E12"/><text x="32" y="45" font-family="Georgia,serif" font-size="38" text-anchor="middle" fill="#E8CD8E">F</text></svg>')

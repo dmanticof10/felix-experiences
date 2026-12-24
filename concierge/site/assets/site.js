@@ -303,7 +303,7 @@
       var data = new URLSearchParams(new FormData(cf));
       var send = window.FELIX_PREVIEW
         ? new Promise(function (r) { setTimeout(function () { r({ ok: true }); }, 700); })
-        : fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() });
+        : fetch(cf.getAttribute('action'), { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() });
       send.then(function (res) {
         if (!res.ok) throw new Error(res.status);
         $('[data-ok]', cok).textContent = CT.ok_text.replace('{name}', nm.value.trim().split(' ')[0]);
@@ -336,7 +336,7 @@
       var data = new URLSearchParams(new FormData(rf));
       var send = window.FELIX_PREVIEW
         ? new Promise(function (r) { setTimeout(function () { r({ ok: true }); }, 700); })
-        : fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() });
+        : fetch(rf.getAttribute('action'), { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() });
       send.then(function (res) {
         if (!res.ok) throw new Error(res.status);
         $('[data-ok]', rok).textContent = RT.ok_text.replace('{name}', nm.value.trim().split(' ')[0]);
