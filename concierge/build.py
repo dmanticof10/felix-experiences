@@ -743,7 +743,7 @@ def shell(c, langs, path, title, desc, body, page_key="home", noindex=False, sub
     ld = {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Felix Concierge", "description": q["description"],
           "url": f"{SITE_URL}/{L}/", "image": OG_IMAGE, "telephone": "+" + WA, "email": EMAIL,
           "address": {"@type": "PostalAddress", "addressLocality": "Buenos Aires", "addressCountry": "AR"},
-          "openingHours": "Mo-Su 00:00-23:59", "sameAs": [f"https://instagram.com/{IG}"]}
+          "openingHours": "Mo-Su 00:00-23:59", "sameAs": [f"https://instagram.com/{IG}", "https://www.linkedin.com/company/felixconcierge/"]}
     ld_tag = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' if page_key == "home" else ""
     v = "?v=" + ASSET_VERSION
     doc = f"""<!DOCTYPE html>
@@ -793,7 +793,7 @@ def shell(c, langs, path, title, desc, body, page_key="home", noindex=False, sub
     </nav>
     <div>
       <h2>{e(c['contact_title'])}</h2><p>{e(c['contact_text'])}</p>
-      <ul class="contact-list"><li><a href="{wa(q['wa_text'])}" target="_blank" rel="noopener" dir="ltr">{WA_ICON} {WA_DISPLAY}</a></li><li>{mail_link()}</li><li><a href="https://instagram.com/{IG}" target="_blank" rel="noopener" dir="ltr">@{IG}</a></li></ul>
+      <ul class="contact-list"><li><a href="{wa(q['wa_text'])}" target="_blank" rel="noopener" dir="ltr">{WA_ICON} {WA_DISPLAY}</a></li><li>{mail_link()}</li><li><a href="https://instagram.com/{IG}" target="_blank" rel="noopener" dir="ltr">@{IG}</a></li><li><a href="https://www.linkedin.com/company/felixconcierge/" target="_blank" rel="noopener" aria-label="Felix Concierge, LinkedIn">LinkedIn</a></li></ul>
       <p class="fine">{e(c.get('city', 'Buenos Aires'))} · {e(c['hours'])}</p>
     </div>
   </div>
