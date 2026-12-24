@@ -213,6 +213,7 @@ CIRCLE_ICONS = {
 def circle_icon(k):
     return f'<svg class="svc-ic" viewBox="0 0 24 24" aria-hidden="true">{CIRCLE_ICONS[k]}</svg>'
 
+import home_text as HT
 import people as PEOPLE
 
 def person_text(c, pid):
@@ -614,16 +615,62 @@ def request_form(c):
   </div>
 </div></section>"""
 
+# ---------- home: film opening, few words, plenty of space ----------
+def ht(c): return _deep(c["lang"], HT.HOME[c["lang"]])
+
+def pic(url, cls, sizes, alt="", lazy=True):
+    ss = ", ".join(f"{e(url.format(w=w))} {w}w" for w in (800, 1280, 1920))
+    return f'<img class="{cls}" src="{e(url.format(w=1280))}" srcset="{ss}" sizes="{sizes}" alt="{e(alt)}"{" loading=lazy" if lazy else " fetchpriority=high"}>'
+
+def film_hero(c):
+    t = ht(c); q = c["concierge"]
+    return f"""<section class="lux-hero film" id="top">
+  <div class="film-bg" aria-hidden="true">{pic(HT.FILM['poster'], "film-poster", "(max-width: 800px) 180vw, 100vw", lazy=False)}<video class="film-video" muted loop playsinline preload="none" data-src="{HT.FILM['video']}"></video></div>
+  <div class="film-text"><h1>{e(t['h1'])}</h1><p>{e(t['sub'])}</p>
+    <a class="film-btn" href="#about">{e(t['meet'])}</a></div>
+  <button class="film-pause" type="button" hidden data-pause="{e(t['pause'])}" data-play="{e(t['play'])}" aria-label="{e(t['pause'])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7Z"/></svg></button>
+</section>"""
+
+def founder(c):
+    t = c["pp"]; L = c["lang"]; q = c["concierge"]
+    return f"""<section class="calm" id="about"><div class="wrap founder">
+  <figure class="reveal">{daniel_img(c, "", "(max-width: 800px) 80vw, 400px")}</figure>
+  <div class="reveal"><h2>{e(t['title'])}</h2><p class="calm-lead">{e(t['text'])}</p>
+    <p class="calm-links"><a class="line-link" href="/{L}/about/">{e(t['more'])}</a><a class="line-link" href="{wa(q['wa_text'])}" target="_blank" rel="noopener">{e(q['wa'])}</a></p></div>
+</div></section>"""
+
+def service_list(c):
+    q = c["concierge"]
+    rows = "".join(f'<li class="reveal"><a href="#request" data-service="{k}" id="svc-{k}"><strong>{e(t)}</strong><span>{e(p)}</span></a></li>' for k, t, p in q["services"])
+    return f"""<section class="calm" id="services"><div class="wrap">
+  <h2 class="calm-h reveal">{e(q['services_title'])}</h2><ul class="svc-lines">{rows}</ul></div></section>"""
+
+def promise(c):
+    return f"""<section class="dusk">{pic(HT.FILM['dusk'], "dusk-img", "100vw")}<p class="reveal">{e(c['concierge']['how'][1][1])}</p></section>"""
+
+def story(c):
+    t = ht(c)
+    beats = "".join(f'<li class="reveal" style="--d:{i}"><h3>{e(a)}</h3><p>{e(b)}</p></li>' for i, (a, b) in enumerate(t["story"]))
+    return f"""<section class="calm story" id="story"><div class="wrap">
+  <h2 class="calm-h reveal">{e(t['story_title'])}</h2><ol class="beats">{beats}</ol>
+  <p class="calm-links reveal"><a class="line-link" href="#reviews">{e(t['story_more'])}</a></p></div></section>"""
+
+def discreet(c):
+    t = c["privacy"]; L = c["lang"]; x = c["explore"]["items"]
+    links = "".join(f'<li><a href="/{L}/{h}">{e(x[k][0])}</a></li>' for k, h, _ in EXPLORE[:3])
+    return f"""<section class="calm discreet" id="privacy"><div class="wrap reveal"><h2>{e(t['title'])}</h2><p class="calm-lead">{e(t['text'])}</p></div>
+  <nav class="wrap big-links reveal" aria-label="{e(c['explore']['eyebrow'])}"><ul>{links}</ul></nav></section>"""
+
 def page(c):
     return f"""
-{hero(c)}
-{services(c)}
-{personal(c)}
-{how(c)}
-{explore(c)}
+{film_hero(c)}
+{founder(c)}
+{service_list(c)}
+{promise(c)}
+{story(c)}
 {reviews(c)}
-{request_form(c)}
-{faq(c)}"""
+{discreet(c)}
+{request_form(c)}"""
 
 def sub_hero(c, key):
     t = c["pages"][key]
@@ -654,6 +701,8 @@ def about_page(c):
 {meet_daniel(c)}
 <section class="lux-sec priv-sec"><div class="wrap narrow">{privacy_card(c, full=True)}</div></section>
 {circle(c)}
+{how(c)}
+{faq(c)}
 {request_form(c)}"""
 
 def review_thanks(c):
@@ -713,7 +762,7 @@ def shell(c, langs, path, title, desc, body, page_key="home", noindex=False, sub
 <link rel="stylesheet" href="/assets/site.css{v}"><link rel="stylesheet" href="/assets/concierge.css{v}">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 {ld_tag}</head>
-<body class="page-concierge concierge-site">
+<body class="page-concierge concierge-site{" film-home" if page_key == "home" else ""}">
 <div class="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">{e(c['skip'])}</a>
 <header class="site-header">

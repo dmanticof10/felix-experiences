@@ -1,0 +1,27 @@
+# Home page text (film opening, story). "marco" retells facts from Marco's own published review; nothing is invented.
+FILM = {
+ # Free Pexels clips (free licence, commercial use, no credit needed). Swap for Daniel's own film when he has it.
+ "video": "https://videos.pexels.com/video-files/36422291/15443516_2560_1440_25fps.mp4",            # Andres Idda Bianchi
+ "poster": "https://images.pexels.com/videos/36422291/pexels-photo-36422291.jpeg?auto=compress&cs=tinysrgb&w={w}",
+ "dusk": "https://images.pexels.com/videos/19909620/pexels-photo-19909620.jpeg?auto=compress&cs=tinysrgb&w={w}",  # Aaron Hairston
+}
+HOME = {
+ "en": {"h1": "In Buenos Aires, it's who you call.", "sub": "One person for your restaurants, nights out, drivers and private flights.", "meet": "Meet Daniel", "pause": "Pause the film", "play": "Play the film",
+  "story_eyebrow": "A client story", "story_title": "One Saturday in Buenos Aires",
+  "story": [["Morning", "Marco, visiting from Croatia, writes to Daniel. He wants to see what a night in Buenos Aires is like."], ["Evening", "Daniel picks him up, and they start at Bimbi Nilo."], ["Night", "A table inside Afrika, and an introduction to the owners."]], "story_more": "Read what Marco wrote"},
+ "es": {"h1": "En Buenos Aires, todo es saber a quién llamar.", "sub": "Una sola persona para tus restaurantes, salidas, choferes y vuelos privados.", "meet": "Conocé a Daniel", "pause": "Pausar el video", "play": "Reproducir el video",
+  "story_eyebrow": "La historia de un cliente", "story_title": "Un sábado en Buenos Aires",
+  "story": [["A la mañana", "Marco, de visita desde Croacia, le escribe a Daniel. Quiere ver cómo es una noche en Buenos Aires."], ["Al anochecer", "Daniel lo pasa a buscar y arrancan en Bimbi Nilo."], ["A la noche", "Una mesa en Afrika, y Daniel le presenta a los dueños."]], "story_more": "Leé lo que escribió Marco"},
+ "fr": {"h1": "À Buenos Aires, tout est de savoir qui appeler.", "sub": "Une seule personne pour vos restaurants, vos sorties, vos chauffeurs et vos vols privés.", "meet": "Rencontrer Daniel", "pause": "Mettre la vidéo en pause", "play": "Lire la vidéo",
+  "story_eyebrow": "L'histoire d'un client", "story_title": "Un samedi à Buenos Aires",
+  "story": [["Le matin", "Marco, venu de Croatie, écrit à Daniel. Il veut voir à quoi ressemble une nuit à Buenos Aires."], ["Le soir", "Daniel passe le chercher et ils commencent au Bimbi Nilo."], ["La nuit", "Une table à l'Afrika, et Daniel lui présente les propriétaires."]], "story_more": "Lire l'avis de Marco"},
+ "pt": {"h1": "Em Buenos Aires, tudo é saber para quem ligar.", "sub": "Uma só pessoa para seus restaurantes, noites, motoristas e voos privados.", "meet": "Conheça o Daniel", "pause": "Pausar o vídeo", "play": "Reproduzir o vídeo",
+  "story_eyebrow": "A história de um cliente", "story_title": "Um sábado em Buenos Aires",
+  "story": [["De manhã", "Marco, que veio da Croácia, escreve para o Daniel. Ele quer ver como é uma noite em Buenos Aires."], ["Ao anoitecer", "Daniel passa para buscá-lo e eles começam no Bimbi Nilo."], ["À noite", "Uma mesa no Afrika, e Daniel o apresenta aos donos."]], "story_more": "Leia o que Marco escreveu"},
+ "ru": {"h1": "В Буэнос-Айресе главное — знать, кому позвонить.", "sub": "Один человек для ваших ресторанов, ночных выходов, водителей и частных рейсов.", "meet": "Познакомиться с Даниэлем", "pause": "Остановить видео", "play": "Включить видео",
+  "story_eyebrow": "История клиента", "story_title": "Одна суббота в Буэнос-Айресе",
+  "story": [["Утро", "Марко, приехавший из Хорватии, пишет Даниэлю. Он хочет увидеть, какая она — ночь в Буэнос-Айресе."], ["Вечер", "Даниэль заезжает за ним, и они начинают с бара Bimbi Nilo."], ["Ночь", "Столик в клубе Afrika и знакомство с владельцами."]], "story_more": "Прочитать отзыв Марко"},
+ "zh": {"h1": "在布宜诺斯艾利斯，关键是找对人。", "sub": "餐厅、夜生活、司机和私人飞机，都由同一个人为您安排。", "meet": "认识 Daniel", "pause": "暂停视频", "play": "播放视频",
+  "story_eyebrow": "客户故事", "story_title": "布宜诺斯艾利斯的一个星期六",
+  "story": [["早晨", "来自克罗地亚的 Marco 给 Daniel 发来消息，想看看布宜诺斯艾利斯的夜晚是什么样子。"], ["傍晚", "Daniel 接上他，第一站是 Bimbi Nilo。"], ["深夜", "在 Afrika 俱乐部入座，并结识了那里的老板。"]], "story_more": "阅读 Marco 的评价"},
+}

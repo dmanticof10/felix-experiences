@@ -141,3 +141,19 @@
     }
   });
 })();
+
+/* ---------- home film: wide screens only, never with reduced motion or data saver; can be paused ---------- */
+(function () {
+  'use strict';
+  var v = document.querySelector('.film-video'), b = document.querySelector('.film-pause');
+  if (!v || !b) return;
+  var save = navigator.connection && navigator.connection.saveData;
+  if (save || !window.matchMedia('(min-width: 801px)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  v.addEventListener('playing', function () { v.classList.add('on'); b.hidden = false; }, { once: true });
+  v.src = v.dataset.src; v.muted = true;
+  var p = v.play(); if (p && p.catch) p.catch(function () {});
+  b.addEventListener('click', function () {
+    var stop = !v.paused; if (stop) v.pause(); else v.play();
+    b.classList.toggle('paused', stop); b.setAttribute('aria-label', stop ? b.dataset.play : b.dataset.pause);
+  });
+})();
