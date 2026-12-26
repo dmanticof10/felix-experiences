@@ -27,7 +27,7 @@ IG = "dannymantic"
 
 e = html.escape
 import hashlib
-ASSET_VERSION = hashlib.sha1(b"".join(open(os.path.join(HERE, f), "rb").read() for f in ("site.css", "site.js", "mate3d.js") + (("il.css", "il.js") if (os.environ.get("FELIX_THEME") == "il" or ONLY_LANGS == ["he"]) else ("il.css", "il.js", "build.py")) if os.path.exists(os.path.join(HERE, f)))).hexdigest()[:10]
+ASSET_VERSION = hashlib.sha1(b"".join(open(os.path.join(HERE, f), "rb").read() for f in ("site.css", "site.js", "mate3d.js") + (("il.css", "il.js", "money.js") if (os.environ.get("FELIX_THEME") == "il" or ONLY_LANGS == ["he"]) else ("il.css", "il.js", "build.py")) if os.path.exists(os.path.join(HERE, f)))).hexdigest()[:10]
 PAGE_PATHS = {"home": "", "experiences": "experiences/", "about": "about/", "book": "book/", "review": "review/", "tips": "tips/"}
 
 def load_langs():
@@ -651,6 +651,10 @@ if IL:
     import il_guide as ILG_HE, il_guide_en as ILG_EN
     IL_MODS = {"he": ILG_HE, "en": ILG_EN}   # Hebrew is the main language of the Israeli site; English is the second
     ILG = ILG_HE
+    PAGE_PATHS["services"] = "services/"
+    from il_services import SV
+    import il_money
+    PAGE_PATHS["money"] = "money/"
     PAGE_PATHS["guide"] = "guide/"
     PAGE_PATHS["nights"] = "nights/"
     PAGE_PATHS["sos"] = "sos/"
@@ -867,6 +871,77 @@ def il_teaser(x):
   <div class="btn-row center reveal"><a class="btn btn-primary" href="{x.url('guide')}">{e(t['button'])} {ARROW}</a></div>
 </div></section>"""
 
+def services(x):
+    t = SV[x.c["lang"]]
+    def card(i, n):
+        rows = "".join(f'<div><dt>{e(t[k])}</dt><dd>{e(i[v])}</dd></div>' for k, v in (("time", "time"), ("group", "for")) if i.get(v))
+        inc = f'<h4>{e(t["included"])}</h4><ul class="il-points">{"".join(f"<li>{e(p)}</li>" for p in i["inc"])}</ul>' if i.get("inc") else ""
+        out = f'<p class="sv-out">{e(i["out"])}</p>' if i.get("out") else ""
+        more = f'<a class="text-link" href="{x.url(i["url"])}">{e(i["url_label"])} {ARROW}</a>' if i.get("url") else ""
+        return (f'<article class="sv-card reveal" id="{i["id"]}" style="--d:{n % 3}"><span class="il-chip-ic">{ilic(i["icon"])}</span><h3>{e(i["name"])}</h3><p>{e(i["text"])}</p>'
+                f'{f"<dl>{rows}</dl>" if rows else ""}{inc}{out}<div class="sv-foot">{more}<a class="btn btn-ghost" href="{wa(i["wa"])}" target="_blank" rel="noopener">{WA_ICON} {e(t["ask"])}</a></div></article>')
+    blocks = "".join(f'<section class="sec{" tint" if n % 2 else ""}"><div class="wrap"><div class="head reveal"><h2>{e(l)}</h2></div><div class="sv-grid">{"".join(card(i, m) for m, i in enumerate([i for i in t["items"] if i["group"] == g]))}</div></div></section>' for n, (g, l) in enumerate(t["groups"]))
+    how = "".join(f'<li class="reveal"><span class="num">{n}</span><div><b>{e(a)}</b><span>{e(b)}</span></div></li>' for n, (a, b) in enumerate(t["how"], 1))
+    return f"""
+<section class="il-hero il-hero-short"><div class="il-hero-bg">{il_flight()}</div><div class="wrap narrow">
+  <p class="il-kicker">{ilic("walk", "il-ic sm")} <span>{e(t["eyebrow"])}</span></p><h1>{e(t["h1"])}</h1><p class="lead">{e(t["lead"])}</p>
+</div></section>
+<section class="sv-note"><div class="wrap"><p>{e(t["note"])}</p></div></section>
+{blocks}
+<section class="sec tint"><div class="wrap"><div class="head reveal"><h2>{e(t["how_title"])}</h2></div><ol class="sv-how">{how}</ol></div></section>
+{cta(x)}"""
+
+def converter(t, full=""):
+    cur = "".join(f'<label class="cv-row"><span class="cv-name"><b>{sym}</b>{e(t[k])}</span><input data-cur="{k}" type="text" inputmode="decimal" autocomplete="off" dir="ltr" aria-label="{e(t[k])}"></label>' for k, sym in (("usd", "$"), ("ils", "₪"), ("ars", "ARS")))
+    return f"""<div class="cv" data-conv data-nofx><p class="cv-hint">{e(t['hint'])}</p>{cur}
+  <p class="cv-mode-t">{e(t['mode'])}</p><div class="cv-modes"><button type="button" data-mode="cash" aria-pressed="true">{e(t['cash'])}</button><button type="button" data-mode="card" aria-pressed="false">{e(t['card'])}</button></div>
+  <p class="cv-warn" data-nocard hidden>{e(t['nocard'])}</p>
+  <dl class="cv-quick" data-quick hidden><div><dt>{e(t['one_usd'])}</dt><dd data-q="usd" dir="ltr"></dd></div><div><dt>{e(t['one_ils'])}</dt><dd data-q="ils" dir="ltr"></dd></div><div><dt>{e(t['k_ars'])}</dt><dd data-q="ars" dir="ltr"></dd></div></dl>
+  <div class="cv-foot"><span class="cv-status loading" data-status aria-live="polite">{e(t['loading'])}</span><button type="button" class="cv-refresh" data-refresh>{e(t['refresh'])}</button></div>
+  <p class="cv-note">{e(t['note'])}</p>{full}</div>"""
+
+def conv_popup(x, button=True):
+    """Converter that opens from every page of the Israeli site."""
+    m = il_money.MN[x.c["lang"]]; t = m["conv"]
+    txt = json.dumps({k: t[k] for k in ("loading", "updated", "saved", "error")}, ensure_ascii=False)
+    link = f'<a class="text-link" href="{x.url("money")}">{e(t["full"])} {ARROW}</a>'
+    if not button:
+        return f'<script type="application/json" id="conv-text">{txt}</script><script src="{x.url("assets/money.js")}" defer></script>'
+    return f"""
+<button type="button" class="cv-fab" data-conv-open aria-label="{e(m['fab_label'])}"><span aria-hidden="true">$ ₪</span>{e(m['fab'])}</button>
+<dialog class="cv-dialog" id="conv-dialog" aria-label="{e(t['title'])}"><div class="cv-dialog-in"><div class="cv-head"><h2>{e(t['title'])}</h2><button type="button" class="cv-x" data-conv-close aria-label="{e(m['close'])}">×</button></div>{converter(t, link)}</div></dialog>
+<script type="application/json" id="conv-text">{txt}</script><script src="{x.url('assets/money.js')}" defer></script>"""
+
+def money_page(x):
+    m = il_money.MN[x.c["lang"]]; t = m["conv"]
+    rates = "".join(f'<div class="cv-rate reveal"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in m["rates"])
+    areas = "".join(f'<h3 class="gd-sub">{e(l)}</h3>' + "".join(f'<div class="gd-place-row reveal"><div><h4 dir="ltr">{e(n)}</h4><p dir="ltr">{e(a)}</p></div><div class="gd-actions"><a class="gd-map" href="{e(il_money.maps(n, a))}" target="_blank" rel="noopener">{ilic("pin", "il-ic sm")}<span>{e(m["map"])}</span></a></div></div>' for n, a, k2 in il_money.PLACES if k2 == k) for k, l in m["areas"])
+    def way(i, w):
+        link = f'<a class="text-link" href="{e(w[3][1])}" target="_blank" rel="noopener">{e(w[3][0])} {ilic("ext", "il-ic sm")}</a>' if w[3] else ""
+        return f'<article class="gd-card reveal" style="--d:{i % 3}"><span class="gd-card-ic">{ilic(w[0])}</span><h3>{e(w[1])}</h3><p>{e(w[2])}</p>{link}</article>'
+    ways = "".join(way(i, w) for i, w in enumerate(m["ways"]))
+    tips = "".join(f"<li>{e(p)}</li>" for p in m["tips"])
+    return f"""
+<section class="il-hero il-hero-short"><div class="il-hero-bg">{il_flight()}</div><div class="wrap narrow">
+  <p class="il-kicker">{ilic("money", "il-ic sm")} <span>{e(m["eyebrow"])}</span></p><h1>{e(m["h1"])}</h1><p class="lead">{e(m["lead"])}</p>
+</div></section>
+<section class="sec" data-nofx><div class="wrap mn-top"><div class="mn-conv" data-conv-auto><h2>{e(t["title"])}</h2>{converter(t)}</div>
+  <div><h2>{e(m["rates_title"])}</h2>{rates}</div></div></section>
+<section class="sec tint" id="where" data-nofx><div class="wrap"><div class="head reveal"><h2>{e(m["where_title"])}</h2><p class="lead">{e(m["where_text"])}</p></div>
+  <div class="mn-places">{areas}</div><p><a class="text-link" href="{il_money.BCRA}" target="_blank" rel="noopener">{e(m["register"])} {ilic("ext", "il-ic sm")}</a></p></div></section>
+<section class="sec" data-nofx><div class="wrap"><div class="head reveal"><h2>{e(m["ways_title"])}</h2></div><div class="mn-ways">{ways}</div></div></section>
+<section class="sec tint" data-nofx><div class="wrap"><div class="head reveal"><h2>{e(m["tips_title"])}</h2></div><ul class="il-points mn-tips">{tips}</ul>
+  <div class="btn-row"><a class="btn btn-primary" href="{wa(m["wa"])}" target="_blank" rel="noopener">{WA_ICON} {e(m["ask"])}</a></div></div></section>"""
+
+def services_teaser(x):
+    t = SV[x.c["lang"]]; h = t["home"]
+    tiles = "".join(f'<a class="il-pillar reveal" style="--d:{n}" href="{x.url("services")}#{i["id"]}" data-spot><span class="il-chip-ic">{ilic(i["icon"])}</span><b>{e(i["name"])}</b></a>' for n, i in enumerate([i for i in t["items"] if i["id"] in ("city", "asado", "tigre", "estancia", "transfers", "plan")]))
+    return f"""<section class="sec tint"><div class="wrap">
+  <div class="head reveal"><p class="eyebrow">{e(h["eyebrow"])}</p><h2>{e(h["title"])}</h2><p class="lead">{e(h["text"])}</p></div>
+  <div class="il-pillars">{tiles}</div>
+  <div class="btn-row center reveal"><a class="btn btn-primary" href="{x.url("services")}">{e(h["button"])} {ARROW}</a></div>
+</div></section>"""
+
 def il_home(x):
     h = x.c["home"]
     note = f'<span class="qnote">{e(h["quote_note"])}</span>' if h.get("quote_note") else ""
@@ -880,6 +955,7 @@ def il_home(x):
   <div class="head reveal"><p class="eyebrow">{e(h['exp_eyebrow'])}</p><h2>{e(h['exp_title'])}</h2><p class="lead">{e(h['exp_text'])}</p></div>
   <div class="flips">{flip_card(x, 'empanada')}{flip_card(x, 'mate')}</div>
 </div></section>
+{services_teaser(x)}
 {il_extras(x, route=False)}
 {nights_teaser(x)}
 {il_places_teaser(x)}
@@ -941,6 +1017,9 @@ def gd_chapter(x, i, ch):
   <a class="btn btn-ghost" href="{wa_link(d['number'][1])}" target="_blank" rel="noopener">{WA_ICON} {e(d['wa'])}</a></div></div></div>""")
     if ch.get("cards"):
         body.append(gd_cards(x, ch["cards"]))
+    if ch["id"] == "money" and IL:
+        _m = il_money.MN[x.c["lang"]]
+        body.append(f'<a class="gd-places-link reveal" href="{x.url("money")}">{ilic("money")}<span><b>{e(_m["nav"])}</b><small>{e(_m["h1"])}</small></span>{ARROW}</a>')
     if ch.get("apps"):
         a = ch["apps"]
         items = "".join(f"""<article class="gd-app reveal" style="--d:{k % 3}" data-spot><div class="gd-app-head"><span class="gd-app-logo" dir="ltr">{e(it['name'][0])}</span><div><h4 dir="ltr">{e(it['name'])}</h4><span class="gd-app-tag">{e(it['tag'])}</span></div></div>
@@ -1388,7 +1467,7 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
     canonical = SITE_URL + "/" + path.replace("index.html", "")
     navlist = c["nav"]
     if IL:
-        navlist = [n for n in navlist if n[0] in ("home", "experiences")] + [("nights", ILG.NI["nav"]), ("places", ILG.PL["nav"]), ("guide", ILG.IL_NAV_LABEL), ("sos", ILG.SOS["nav"])] + [n for n in navlist if n[0] not in ("home", "experiences", "tips")]
+        navlist = [n for n in navlist if n[0] in ("home", "experiences")] + [("services", SV[c["lang"]]["nav"]), ("nights", ILG.NI["nav"]), ("places", ILG.PL["nav"]), ("guide", ILG.IL_NAV_LABEL), ("sos", ILG.SOS["nav"])] + [n for n in navlist if n[0] not in ("home", "experiences", "tips")]
     elif XP:
         navlist = [n for n in navlist if n[0] in ("home", "experiences")] + [("nights", ILG.NI["nav"]), ("places", ILG.PL["nav"]), ("sos", ILG.SOS["nav"])] + [n for n in navlist if n[0] not in ("home", "experiences")]
     nav = "".join(f'<a href="{x.url(k)}"{" aria-current=page" if k == key else ""}>{e(l)}</a>' for k, l in navlist)
@@ -1396,7 +1475,7 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
     il_js = f'<script src="{x.url("assets/il.js")}" defer></script>'
     il_body = " theme-il" if IL else " theme-xp"
     intro_head, intro_html = intro_bits(key)
-    il_foot = "".join(f'<li><a href="{x.url(k)}">{e(l)}</a></li>' for k, l in (("nights", ILG.NI["nav"]), ("places", ILG.PL["nav"]), ("guide", ILG.IL_NAV_LABEL), ("sos", ILG.SOS["nav"]))) if IL else "".join(f'<li><a href="{x.url(k)}">{e(l)}</a></li>' for k, l in (("nights", ILG.NI["nav"]), ("places", ILG.PL["nav"]), ("sos", ILG.SOS["nav"])))
+    il_foot = "".join(f'<li><a href="{x.url(k)}">{e(l)}</a></li>' for k, l in (("services", SV[c["lang"]]["nav"]), ("nights", ILG.NI["nav"]), ("places", ILG.PL["nav"]), ("guide", ILG.IL_NAV_LABEL), ("money", il_money.MN[c["lang"]]["nav"]), ("sos", ILG.SOS["nav"]))) if IL else "".join(f'<li><a href="{x.url(k)}">{e(l)}</a></li>' for k, l in (("nights", ILG.NI["nav"]), ("places", ILG.PL["nav"]), ("sos", ILG.SOS["nav"])))
     alts = "".join(f'<link rel="alternate" hreflang="{l.get("html_lang", l["lang"])}" href="{SITE_URL}/{l["lang"]}/{PAGE_PATHS.get(key, "")}">' for l in langs) if key in PAGE_PATHS else ""
     if alts:
         alts += f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/{langs[0]['lang']}/{PAGE_PATHS.get(key, "")}">'
@@ -1461,7 +1540,7 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
   </div>
   <div class="wrap foot-base"><span>{e(f['copyright'])}</span><em>{e(f['dedication'])}</em></div>
 </footer>
-{bar}
+{bar}{conv_popup(x, key not in ("sos", "money")) if IL else ""}
 <script src="{x.url('assets/site.js')}" defer></script>{il_js}
 </body>
 </html>
@@ -1490,7 +1569,7 @@ if os.path.isdir(os.path.join(HERE, "media")):
 for f in ("site.css", "site.js", "mate3d.js"):
     shutil.copy(os.path.join(HERE, f), os.path.join(OUT, "assets", f))
 if IL:
-    for f in ("il.css", "il.js"):
+    for f in ("il.css", "il.js", "money.js"):
         shutil.copy(os.path.join(HERE, f), os.path.join(OUT, "assets", f))
 else:
     shutil.copy(os.path.join(HERE, "il.js"), os.path.join(OUT, "assets", "il.js"))
@@ -1516,6 +1595,8 @@ for c in LANGS:
     shell(c, LANGS, "review", f"{L}/review/index.html", c["review"]["title"], c["review"]["description"], review)
     shell(c, LANGS, "tips", f"{L}/tips/index.html", c["tips"]["title"], c["tips"]["description"], tips)
     if IL:
+        shell(c, LANGS, "services", f"{L}/services/index.html", SV[L]["title"], SV[L]["description"], services)
+        shell(c, LANGS, "money", f"{L}/money/index.html", il_money.MN[L]["title"], il_money.MN[L]["description"], money_page)
         shell(c, LANGS, "guide", f"{L}/guide/index.html", ILG.G["title"], ILG.G["description"], guide)
         _m = IL_MODS.get(L, ILG_HE)
         shell(c, LANGS, "places", f"{L}/places/index.html", _m.PL["title"], _m.PL["description"], places)
