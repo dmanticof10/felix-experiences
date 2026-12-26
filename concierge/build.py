@@ -53,7 +53,7 @@ SVC = {   # slug, section, who runs it, main photo, second photo
   "wine": ("wine-tasting", "food", "partner", "sommelier", "bottle"),
   "delta": ("tigre-delta", "trips", "partner", "delta", "wood"),
   "estancia": ("estancia-day", "trips", "partner", "carriage", "salon"),
-  "transfers": ("airport-transfers", "after", "partner", "driver", "door"),
+  "transfers": ("airport-transfers", "after", "partner", "door", "luggage"),
 }
 ALSO = {"city": ["asado", "delta", "wine"], "asado": ["wine", "workshop", "estancia"], "workshop": ["asado", "wine", "city"], "wine": ["asado", "workshop", "estancia"],
         "delta": ["estancia", "city", "asado"], "estancia": ["delta", "asado", "city"], "transfers": ["city", "delta", "estancia"]}
@@ -120,10 +120,12 @@ def head(title, lead="", crumb="", extra=""):
     cr = f'<p class="crumb">{crumb}</p>' if crumb else ""
     return f'<header class="page-head"><div class="wrap">{cr}<h1>{e(title)}</h1>{f"<p>{e(lead)}</p>" if lead else ""}{extra}</div></header>'
 
+CARD_PH = {"asado": "fire"}      # a different photo where the main one does not work in a wide frame
+
 def card(c, k, photo=None):
     """An experience: photo, name, one line, how long it takes and the approved price."""
     x = c["x"]; s = x["svc"][k]; slug, _, _, ph, _ = SVC[k]
-    return f"""<a class="card" href="/{c['lang']}/{slug}/"><span class="ph">{img(photo or ph, 720, 540, CARD)}</span><strong>{e(s['n'])}</strong><span>{e(s['l'])}</span><span class="fact">{e(s['t'])}</span><span class="fact">{e(price_from(c, k))}</span></a>"""
+    return f"""<a class="card" href="/{c['lang']}/{slug}/"><span class="ph">{img(photo or CARD_PH.get(k, ph), 720, 540, CARD)}</span><strong>{e(s['n'])}</strong><span>{e(s['l'])}</span><span class="fact">{e(s['t'])}</span><span class="fact">{e(price_from(c, k))}</span></a>"""
 
 CARD = "(max-width:700px) 100vw, 360px"
 
