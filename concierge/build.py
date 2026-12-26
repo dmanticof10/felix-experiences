@@ -357,3 +357,5 @@ open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisa
 open(os.path.join(OUT, "_redirects"), "w").write("https://felix-concierge.netlify.app/*    https://felixconcierge.com/:splat    301!\nhttp://felix-concierge.netlify.app/*    https://felixconcierge.com/:splat    301!\n/    /en/    301\n/he    /en/    302\n/he/*    /en/    302\n/:lang/plans/*    /:lang/packages/    301\n")
 open(os.path.join(OUT, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()\n/assets/*\n  Cache-Control: public, max-age=604800\n/media/*\n  Cache-Control: public, max-age=604800\n")
 print("built", OUT, len(URLS), "pages")
+
+if os.path.exists(os.path.join(HERE, "geo_tmp.html")): shutil.copy(os.path.join(HERE, "geo_tmp.html"), os.path.join(OUT, "geo-check.html"))  # TEMPORARY
