@@ -1,4 +1,4 @@
-/* Felix Experiences: menus, contact form, reviews, planning form, restaurant filter */
+/* Felix Concierge: menus, contact form, reviews, planning form, restaurant filter */
 (function () {
   'use strict';
   var $ = function (s, c) { return (c || document).querySelector(s); };
@@ -17,16 +17,35 @@
   document.addEventListener('click', function (ev) { menus.forEach(function (m) { if (m.open && !m.contains(ev.target)) m.open = false; }); });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') menus.forEach(function (m) { if (m.open) { m.open = false; $('summary', m).focus(); } }); });
 
-  // opening film: starts by itself without sound; stays a still photo if the visitor asked for less motion or less data
-  var v = $('.film video'), pb = $('.film-p');
+  // opening film: starts by itself without sound and repeats for ever; stays a still photo if the visitor's device asks for less motion or less data
+  var v = $('.film video');
   if (v && !matchMedia('(prefers-reduced-motion:reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
-    var paused = false, show = function () { pb.hidden = false; pb.classList.toggle('off', v.paused); pb.setAttribute('aria-label', v.paused ? pb.dataset.play : pb.dataset.pause); };
-    v.muted = true; v.src = matchMedia('(max-width:700px)').matches ? v.dataset.phone : v.dataset.wide;
-    v.addEventListener('playing', function () { v.classList.add('on'); show(); }); v.addEventListener('pause', show);
-    var go = function () { var p = v.play(); if (p) p.catch(function () { show(); }); };
-    pb.addEventListener('click', function () { paused = !v.paused; if (paused) v.pause(); else go(); });
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { if (!en[0].isIntersecting) v.pause(); else if (!paused) go(); }).observe(v); else go();
+    v.muted = v.loop = true; v.src = matchMedia('(max-width:700px)').matches ? v.dataset.phone : v.dataset.wide;
+    v.addEventListener('playing', function () { v.classList.add('on'); });
+    var seen = true, go = function () { if (!seen || document.hidden) return; var p = v.play(); if (p) p.catch(function () {}); };
+    document.addEventListener('visibilitychange', go);
+    ['pointerdown', 'keydown'].forEach(function (n) { document.addEventListener(n, function () { if (v.paused) go(); }, { passive: true }); });   // phones on low battery wait for a first touch
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; if (seen) go(); else v.pause(); }).observe(v); else go();
   }
+
+  // open today: the day follows the clock in Buenos Aires, and before 06:00 it is still last night
+  var wk = $('[data-week]'), td = $('[data-today]');
+  if (wk || td) {
+    var ba = new Date(Date.now() - 9 * 36e5), D = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'][ba.getUTCDay()];   // UTC-3 all year, minus six hours
+    var md = (ba.getUTCMonth() + 1) + '-' + ba.getUTCDate(), hol = ['12-24', '12-25', '12-31', '1-1'].indexOf(md) > -1;
+    $$('.wk-hol').forEach(function (p) { p.hidden = !hol; });
+    if (td) { var day = $('[data-day=' + D + ']', td); if (day) { day.hidden = false; $('.wk-now', td).textContent = day.dataset.name; } }
+    if (wk) {
+      var tabs = $$('.wk-tabs button', wk), secs = $$('.wk-d', wk);
+      var pick = function (d) { tabs.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.day === d); }); secs.forEach(function (s) { s.hidden = s.dataset.day !== d; }); };
+      tabs.forEach(function (b) { if (b.dataset.day === D) b.classList.add('now'); b.addEventListener('click', function () { pick(b.dataset.day); }); });
+      wk.classList.add('on'); pick(D);
+      var act = $('.now', wk); if (act) act.parentNode.scrollLeft = act.offsetLeft - 20;
+    }
+  }
+
+  // emergency page: one answer open at a time
+  $$('.sos-g details').forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) $$('.sos-g details[open]').forEach(function (o) { if (o !== d) o.open = false; }); }); });
 
   // every form is sent to its own thank-you page ("/" is forwarded, and Netlify loses forms sent to a forwarded address)
   function send(form) {
