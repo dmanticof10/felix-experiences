@@ -50,7 +50,7 @@ def data(c):
     hours = {n: _d(h) for n, h in W.FOOD + W.MORE}; hours.update({n: _d(h) for n, _, h in W.BARS})
     gmap_q = lambda n, a: f"{n}, {a}, Buenos Aires" if a else f"{n}, Buenos Aires"
     for k, (n, area, txt, h, q, fl) in SEE.items():
-        out.append({"n": n, "t": "s", "a": hoods[area], "d": P.fr_fix(L, txt[i]), "p": AT["s:" + k], "h": _d(h) if h else None, "q": q, "f": fl, "m": gmap_q(n, "")})
+        out.append({"n": W.CEMETERY[i] if k == "cemetery" else n, "t": "s", "a": hoods[area], "d": P.fr_fix(L, txt[i]), "p": AT["s:" + k], "h": _d(h) if h else None, "q": q, "f": fl, "m": gmap_q(n, "")})
     for p in P.dn_places():
         if p["name"] not in AT: continue
         kind = F.FOOD[p["name"]]; T = set(p["tags"])
@@ -133,7 +133,3 @@ def page(c, head, end, ver):
   <p class="err" role="alert" hidden></p><div class="nr-which" hidden></div><p class="hint">{e(t['priv'])}</p></form>
  <script type="application/json" id="near-text">{json.dumps(js, ensure_ascii=False)}</script></div></section>
 <section class="nr-out" hidden tabindex="-1"><div class="wrap"></div></section>{end}<script src="/assets/near.js?v={ver}" defer></script>"""
-
-def band(c):
-    t = text(c)
-    return f'<section class="sec tight nr-band"><div class="wrap"><div><h2>{e(t["band_h"])}</h2><p>{e(t["band_p"])}</p></div><a class="btn" href="/{c["lang"]}/near-you/">{e(t["find"])}</a></div></section>'

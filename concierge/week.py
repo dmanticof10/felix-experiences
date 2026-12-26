@@ -64,6 +64,8 @@ def rows(lang, day, places):
     bars = [(n, a, "", _d(d)[day]) for n, a, d in BARS if day in _d(d)] + shared(KEEP_BARS)
     return [("out", out), ("food", food), ("bars", bars), ("night", shared(KEEP_NIGHT))]
 
+CEMETERY = ("Recoleta Cemetery", "Cementerio de la Recoleta", "Cimetière de Recoleta", "Cemitério da Recoleta", "Кладбище Реколета", "雷科莱塔公墓")   # shown in the visitor's language, searched on the map by its English name
+
 T = {
 "en": {"nav": "Open today", "title": "What’s open today in Buenos Aires, day by day", "h1": "What’s open today", "lead": "Outings, restaurants, bars and nights out for every day of the week. The page opens on today, by the clock in Buenos Aires.",
  "home_h": "Open today in Buenos Aires", "all": "See the whole week", "today": "Today", "from": "from {h}", "groups": {"out": "Things to do", "food": "Restaurants", "bars": "Bars", "night": "Clubs and tango"},
