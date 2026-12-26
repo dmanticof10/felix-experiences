@@ -651,6 +651,8 @@ if IL:
     import il_guide as ILG_HE, il_guide_en as ILG_EN
     IL_MODS = {"he": ILG_HE, "en": ILG_EN}   # Hebrew is the main language of the Israeli site; English is the second
     ILG = ILG_HE
+    PAGE_PATHS["services"] = "services/"
+    from il_services import SV
     PAGE_PATHS["guide"] = "guide/"
     PAGE_PATHS["nights"] = "nights/"
     PAGE_PATHS["sos"] = "sos/"
@@ -867,6 +869,35 @@ def il_teaser(x):
   <div class="btn-row center reveal"><a class="btn btn-primary" href="{x.url('guide')}">{e(t['button'])} {ARROW}</a></div>
 </div></section>"""
 
+def services(x):
+    t = SV[x.c["lang"]]
+    def card(i, n):
+        rows = "".join(f'<div><dt>{e(t[k])}</dt><dd>{e(i[v])}</dd></div>' for k, v in (("time", "time"), ("group", "for")) if i.get(v))
+        inc = f'<h4>{e(t["included"])}</h4><ul class="il-points">{"".join(f"<li>{e(p)}</li>" for p in i["inc"])}</ul>' if i.get("inc") else ""
+        out = f'<p class="sv-out">{e(i["out"])}</p>' if i.get("out") else ""
+        more = f'<a class="text-link" href="{x.url(i["url"])}">{e(i["url_label"])} {ARROW}</a>' if i.get("url") else ""
+        return (f'<article class="sv-card reveal" id="{i["id"]}" style="--d:{n % 3}"><span class="il-chip-ic">{ilic(i["icon"])}</span><h3>{e(i["name"])}</h3><p>{e(i["text"])}</p>'
+                f'{f"<dl>{rows}</dl>" if rows else ""}{inc}{out}<div class="sv-foot">{more}<a class="btn btn-ghost" href="{wa(i["wa"])}" target="_blank" rel="noopener">{WA_ICON} {e(t["ask"])}</a></div></article>')
+    blocks = "".join(f'<section class="sec{" tint" if n % 2 else ""}"><div class="wrap"><div class="head reveal"><h2>{e(l)}</h2></div><div class="sv-grid">{"".join(card(i, m) for m, i in enumerate([i for i in t["items"] if i["group"] == g]))}</div></div></section>' for n, (g, l) in enumerate(t["groups"]))
+    how = "".join(f'<li class="reveal"><span class="num">{n}</span><div><b>{e(a)}</b><span>{e(b)}</span></div></li>' for n, (a, b) in enumerate(t["how"], 1))
+    return f"""
+<section class="il-hero il-hero-short"><div class="il-hero-bg">{il_flight()}</div><div class="wrap narrow">
+  <p class="il-kicker">{ilic("walk", "il-ic sm")} <span>{e(t["eyebrow"])}</span></p><h1>{e(t["h1"])}</h1><p class="lead">{e(t["lead"])}</p>
+</div></section>
+<section class="sv-note"><div class="wrap"><p>{e(t["note"])}</p></div></section>
+{blocks}
+<section class="sec tint"><div class="wrap"><div class="head reveal"><h2>{e(t["how_title"])}</h2></div><ol class="sv-how">{how}</ol></div></section>
+{cta(x)}"""
+
+def services_teaser(x):
+    t = SV[x.c["lang"]]; h = t["home"]
+    tiles = "".join(f'<a class="il-pillar reveal" style="--d:{n}" href="{x.url("services")}#{i["id"]}" data-spot><span class="il-chip-ic">{ilic(i["icon"])}</span><b>{e(i["name"])}</b></a>' for n, i in enumerate([i for i in t["items"] if i["id"] in ("city", "asado", "tigre", "estancia", "transfers", "plan")]))
+    return f"""<section class="sec tint"><div class="wrap">
+  <div class="head reveal"><p class="eyebrow">{e(h["eyebrow"])}</p><h2>{e(h["title"])}</h2><p class="lead">{e(h["text"])}</p></div>
+  <div class="il-pillars">{tiles}</div>
+  <div class="btn-row center reveal"><a class="btn btn-primary" href="{x.url("services")}">{e(h["button"])} {ARROW}</a></div>
+</div></section>"""
+
 def il_home(x):
     h = x.c["home"]
     note = f'<span class="qnote">{e(h["quote_note"])}</span>' if h.get("quote_note") else ""
@@ -880,6 +911,7 @@ def il_home(x):
   <div class="head reveal"><p class="eyebrow">{e(h['exp_eyebrow'])}</p><h2>{e(h['exp_title'])}</h2><p class="lead">{e(h['exp_text'])}</p></div>
   <div class="flips">{flip_card(x, 'empanada')}{flip_card(x, 'mate')}</div>
 </div></section>
+{services_teaser(x)}
 {il_extras(x, route=False)}
 {nights_teaser(x)}
 {il_places_teaser(x)}
@@ -1388,7 +1420,7 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
     canonical = SITE_URL + "/" + path.replace("index.html", "")
     navlist = c["nav"]
     if IL:
-        navlist = [n for n in navlist if n[0] in ("home", "experiences")] + [("nights", ILG.NI["nav"]), ("places", ILG.PL["nav"]), ("guide", ILG.IL_NAV_LABEL), ("sos", ILG.SOS["nav"])] + [n for n in navlist if n[0] not in ("home", "experiences", "tips")]
+        navlist = [n for n in navlist if n[0] in ("home", "experiences")] + [("services", SV[c["lang"]]["nav"]), ("nights", ILG.NI["nav"]), ("places", ILG.PL["nav"]), ("guide", ILG.IL_NAV_LABEL), ("sos", ILG.SOS["nav"])] + [n for n in navlist if n[0] not in ("home", "experiences", "tips")]
     elif XP:
         navlist = [n for n in navlist if n[0] in ("home", "experiences")] + [("nights", ILG.NI["nav"]), ("places", ILG.PL["nav"]), ("sos", ILG.SOS["nav"])] + [n for n in navlist if n[0] not in ("home", "experiences")]
     nav = "".join(f'<a href="{x.url(k)}"{" aria-current=page" if k == key else ""}>{e(l)}</a>' for k, l in navlist)
@@ -1396,7 +1428,7 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
     il_js = f'<script src="{x.url("assets/il.js")}" defer></script>'
     il_body = " theme-il" if IL else " theme-xp"
     intro_head, intro_html = intro_bits(key)
-    il_foot = "".join(f'<li><a href="{x.url(k)}">{e(l)}</a></li>' for k, l in (("nights", ILG.NI["nav"]), ("places", ILG.PL["nav"]), ("guide", ILG.IL_NAV_LABEL), ("sos", ILG.SOS["nav"]))) if IL else "".join(f'<li><a href="{x.url(k)}">{e(l)}</a></li>' for k, l in (("nights", ILG.NI["nav"]), ("places", ILG.PL["nav"]), ("sos", ILG.SOS["nav"])))
+    il_foot = "".join(f'<li><a href="{x.url(k)}">{e(l)}</a></li>' for k, l in (("services", SV[c["lang"]]["nav"]), ("nights", ILG.NI["nav"]), ("places", ILG.PL["nav"]), ("guide", ILG.IL_NAV_LABEL), ("sos", ILG.SOS["nav"]))) if IL else "".join(f'<li><a href="{x.url(k)}">{e(l)}</a></li>' for k, l in (("nights", ILG.NI["nav"]), ("places", ILG.PL["nav"]), ("sos", ILG.SOS["nav"])))
     alts = "".join(f'<link rel="alternate" hreflang="{l.get("html_lang", l["lang"])}" href="{SITE_URL}/{l["lang"]}/{PAGE_PATHS.get(key, "")}">' for l in langs) if key in PAGE_PATHS else ""
     if alts:
         alts += f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/{langs[0]['lang']}/{PAGE_PATHS.get(key, "")}">'
@@ -1516,6 +1548,7 @@ for c in LANGS:
     shell(c, LANGS, "review", f"{L}/review/index.html", c["review"]["title"], c["review"]["description"], review)
     shell(c, LANGS, "tips", f"{L}/tips/index.html", c["tips"]["title"], c["tips"]["description"], tips)
     if IL:
+        shell(c, LANGS, "services", f"{L}/services/index.html", SV[L]["title"], SV[L]["description"], services)
         shell(c, LANGS, "guide", f"{L}/guide/index.html", ILG.G["title"], ILG.G["description"], guide)
         _m = IL_MODS.get(L, ILG_HE)
         shell(c, LANGS, "places", f"{L}/places/index.html", _m.PL["title"], _m.PL["description"], places)
