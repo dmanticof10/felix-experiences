@@ -7,7 +7,7 @@ Usage: python3 build.py <output-folder> [--preview]
 Contact email: read from the FELIX_EMAIL environment variable; left off when unset.
 Languages: every content_<code>.py next to this file is built under /<code>/.
 """
-import html, json, math, os, shutil, sys, urllib.parse, importlib.util
+import html, json, math, os, re, shutil, sys, urllib.parse, importlib.util
 from datetime import date
 
 OUT = sys.argv[1]
@@ -64,11 +64,11 @@ IL_CAREFUL = {
   ],
   "he": [
     ("בהחלט. מכינים גרסה צמחונית וגרסה ללא גלוטן כמו שצריך, ויש גם שתייה ללא אלכוהול שמתאימה לאוכל. פשוט ציינו את זה בהזמנה.",
-     "צמחוני וללא אלכוהול זה בלי בעיה, פשוט ציינו את זה בהזמנה. אוכלים ללא גלוטן או שיש לכם אלרגיה? כתבו לדניאל לפני שאתם מזמינים, והוא יגיד לכם בכנות מה הוא יכול להכין."),
-    ("בשר בקר קלאסי, ולצדו גרסה צמחונית וגרסה ללא גלוטן, מוכנות כמו שצריך.", "בשר בקר קלאסי, ולצדו גרסה צמחונית."),
-    ("צמחוני, ללא גלוטן וללא אלכוהול, מוכן כמו שצריך.", "יש אפשרות צמחונית וללא אלכוהול. ללא גלוטן או אלרגיה? שאלו את דניאל לפני ההזמנה."),
-    ("צמחוני, ללא גלוטן, ללא אלכוהול, לכל הגילים ובלי מדרגות.", "צמחוני, ללא אלכוהול, לכל הגילים ובלי מדרגות."),
-    ("ושותים את הסבב הראשון מהכוס שעיצבתם.", "ושותים יחד את הסבב הראשון."),
+     "צמחוני או ללא אלכוהול? אין בעיה, רק ציינו את זה בהזמנה. אוכלים ללא גלוטן, או שיש לכם אלרגיה? כתבו לדניאל לפני שאתם מזמינים, והוא יגיד לכם בכנות מה הוא יכול להכין."),
+    ("בשר בקר קלאסי, ולצדו גרסה צמחונית וגרסה ללא גלוטן, מוכנות כמו שצריך.", "בשר בקר קלאסי, ולצידו גרסה צמחונית."),
+    ("צמחוני, ללא גלוטן וללא אלכוהול, מוכן כמו שצריך.", "יש אפשרות צמחונית ושתייה ללא אלכוהול. אוכלים ללא גלוטן, או שיש אלרגיה? דברו עם דניאל לפני ההזמנה."),
+    ("צמחוני, ללא גלוטן, ללא אלכוהול, לכל הגילים ובלי מדרגות. להרגיש חלק מהשולחן, זה כל העניין.", "יש אפשרות צמחונית ושתייה ללא אלכוהול, מתאים לכל הגילים ואין מדרגות. העיקר שכולם ירגישו חלק מהשולחן."),
+    ("ושותים את הסבב הראשון מהכוס שעיצבתם.", "ושותים יחד את הסיבוב הראשון."),
     ("מכינים את המאטה כמו שצריך ושותים מהכוסות שעיצבתם, עם פקטורות על השולחן.", "מכינים את המאטה כמו שצריך ומעבירים אותו סביב השולחן, עם פקטורות ליד."),
     ("כוס מאטה בעטיפת עור ותרמוס, מוכנים לסבב בשמש", "כוס מאטה מעץ והבומביז׳ה שלה, ליד קופסאות צבע קטנות וחבילת מכחולים"),
     ("mate/yerba.jpg", "media:mate-paints"),
@@ -85,6 +85,10 @@ def il_hebrew_hosting(c):
         if isinstance(v, tuple): return tuple(fix(x) for x in v)
         return v
     return fix(c)
+
+def HEB_DIR(text, lang):
+    """Hebrew pages: a line that opens with a Spanish name but holds Hebrew must still read right to left."""
+    return ' dir="rtl"' if lang == "he" and re.search("[א-ת]", text) else ""
 
 def short_title(t):
     """Search results cut titles at about 60 characters: drop the brand suffix when a title is too long."""
@@ -970,7 +974,7 @@ def gd_chapter(x, i, ch):
         body.append(f'<div class="gd-block"><h3 class="gd-sub">{e(ch["phrases_title"])}</h3>{gd_phrases(ch["phrases"])}</div>')
     if ch.get("memory"):
         m = ch["memory"]
-        items = "".join(f'<a class="gd-memory-item reveal" href="{u}" target="_blank" rel="noopener"><span class="gd-flame" aria-hidden="true"></span><div><h4>{e(t)}</h4><p dir="auto">{e(d)}</p></div></a>' for t, d, u in m["items"])
+        items = "".join(f'<a class="gd-memory-item reveal" href="{u}" target="_blank" rel="noopener"><span class="gd-flame" aria-hidden="true"></span><div><h4>{e(t)}</h4><p{HEB_DIR(d, x.c["lang"]) or " dir=\"auto\""}>{e(d)}</p></div></a>' for t, d, u in m["items"])
         body.append(f'<div class="gd-block"><h3 class="gd-sub">{e(m["title"])}</h3><div class="gd-memory">{items}</div></div>')
     if ch.get("barber"):
         b = ch["barber"]
@@ -1084,7 +1088,7 @@ def pl_card(x, p):
         acts += f'<a class="pl-btn" href="tel:{num}">{ilic("call", "il-ic sm")}<span dir="ltr">{e(p["phone"])}</span></a>'
         if num.startswith("+549"):
             acts += f'<a class="pl-btn pl-wa" href="https://wa.me/{num[1:]}" target="_blank" rel="noopener" aria-label="{e(t["wa"])} {e(p["name"])}">{WA_ICON}</a>'
-    cert = f'<p class="pl-cert">{ilic("shield", "il-ic sm")}<span>{e(t["cert"])}: <bdi>{e(p["cert"])}</bdi></span></p>' if p.get("cert") else ""
+    cert = f'<p class="pl-cert">{ilic("shield", "il-ic sm")}<span>{e(t["cert"])}: <bdi{HEB_DIR(p["cert"], lang)}>{e(p["cert"])}</bdi></span></p>' if p.get("cert") else ""
     hood = t["hoods"][p["hood"]]
     q = " ".join([p["name"], p["addr"], desc, hood, catlabel] + ([p["desc"]["en"] if "desc" in p else p["en"]] if XP and lang != "en" else []) + [t["tags"][k] for k in p["tags"]] + ([p["cert"]] if p.get("cert") else []))
     return (f'<article class="pl-card" data-cats="{" ".join(p["cats"])}" data-sub="{p.get("sub") or ""}" data-hood="{p["hood"]}" data-q="{e(q.lower())}">'
