@@ -1286,6 +1286,9 @@ def sos_page(x):
         tp = s["police"][0]
         tiles += f'<a class="gd-sos gd-sos-emb reveal" style="--d:3" href="tel:{tp[3]}"><b dir="ltr">{e(tp[2])}</b><span>{e(tp[0])}</span></a>'
     tiles += f'<a class="gd-sos gd-sos-dan reveal" style="--d:4" href="tel:{dn["number"][1]}"><b dir="ltr">{e(dn["number"][0])}</b><span>{e(dn["tile"])}</span></a>'
+    if "hatzalah" in s:
+        hzt = s["hatzalah"]["tile"]
+        tiles += f'<a class="gd-sos gd-sos-emb gd-sos-hz reveal" style="--d:5" href="#hatzalah"><b>{e(hzt[0])}</b><span>{e(hzt[1])}</span></a>'
     daniel = f"""<div class="gd-daniel reveal" data-spot><span class="gd-daniel-ring" aria-hidden="true">{ilic("call", "il-ic lg")}</span>
   <div><p class="il-tag">{e(dn['tag'])}</p><h3>{e(dn['title'])}</h3><p>{e(dn['text'])}</p><p class="gd-daniel-sign">{e(dn['sign'])}</p>
   <a class="gd-daniel-num" href="tel:{dn['number'][1]}" dir="ltr">{e(dn['number'][0])}</a>
@@ -1314,6 +1317,7 @@ def sos_page(x):
         hz_call = f'<a class="btn btn-primary" href="tel:{hz["phone"][1]}">{ilic("call", "il-ic sm")} {e(hz["call"])} <bdi dir="ltr">{e(hz["phone"][0])}</bdi></a>' if hz["phone"][1] else ""
         hz_bases = "".join(f'<div class="gd-place-row"><div><h4>{e(n)}</h4><p dir="ltr">{e(a)}</p></div><div class="gd-actions"><a class="gd-map" href="{u}" target="_blank" rel="noopener">{ilic("pin", "il-ic sm")}<span>{e(g["map"])}</span></a></div></div>' for n, a, u in hz["bases"])
         hatz = f"""<div class="gd-chabad hz reveal"><div><p class="il-tag">{e(hz['tag'])}</p><p>{e(hz['text'])}</p><p class="hz-first"><b>{e(hz['first'])}</b></p>
+  <p>{e(hz['app_text'])}</p><div class="btn-row">{"".join(f'<a class="btn btn-primary" href="{u}" target="_blank" rel="noopener">{e(n)}</a>' for n, u in hz["apps"])}</div>
   <h4>{e(hz['when_title'])}</h4><ul class="hz-when">{"".join(f"<li>{e(w)}</li>" for w in hz["when"])}</ul>
   <div class="btn-row">{hz_call}<a class="btn btn-ghost" href="{wa_link(hz['wa'])}" target="_blank" rel="noopener">{WA_ICON} {e(hz['wa_label'])}</a>
   <a class="btn btn-ghost" href="{hz['site']}" target="_blank" rel="noopener">{e(hz['site_label'])} {ilic("ext", "il-ic sm")}</a></div>

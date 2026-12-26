@@ -638,3 +638,4 @@
   [dir=rtl] .pl-tile i{justify-self:end}
 }
 [dir=rtl] .il-city:first-of-type{transform:translateX(-38px)}
+.sos-row .gd-sos-hz{background:linear-gradient(160deg,#e8791f,#9a4210);grid-column:1/-1}
