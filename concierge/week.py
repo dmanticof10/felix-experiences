@@ -1,6 +1,6 @@
 """What's open each day of the week: outings, restaurants, bars, clubs and tango.
 Regular opening hours, checked 26 Dec 2026 (nightlife rows marked K come from ../il_nights_data.py, checked 17 Dec 2026).
-"Friday" means Friday night, even when it runs past midnight. Left out until Daniel confirms their nights: Tequila, Afrika."""
+"Friday" means Friday night, even when it runs past midnight. Afrika and Tequila: nights confirmed by Daniel on 26 Dec 2026 (Wednesday to Saturday)."""
 import il_nights_data, nights_i18n, nights_more
 DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 LANGS = ("en", "es", "fr", "pt", "ru", "zh")
@@ -29,6 +29,17 @@ FOOD = [  # name as in the restaurant guide, days
  ("Happening Costanera", "mon-fri 12:00–01:30; sat,sun 12:00–02:00"), ("Mansión Mihura", "mon-wed,sun 12:00–23:30; thu-sat 12:00–02:00"), ("Asadero", "tue-fri 19:30–23:30; sat 12:00–15:30, 19:30–23:30; sun 12:00–15:30"),
  ("CruzGodoy", "tue-sat 19:30–00:00"), ("La Carnicería", "mon-fri 19:00–00:00; sat,sun 13:00–16:00, 19:00–00:00"), ("La Brigada", "tue-sun 12:00–15:00, 20:00–00:00"), ("Café San Juan", "tue-sun 12:00–16:00, 19:30–00:00"),
  ("Casa Cavia", "mon,sun 10:00–19:00; tue-sat 10:00–00:00"), ("Las Violetas", "mon-sun 06:00–01:00"),
+ ("La Mar", "mon-thu 19:00–00:00; fri 19:00–00:30; sat 12:30–00:30; sun 12:30–00:00"), ("Chuchú", "mon-thu,sun 12:00–15:30, 19:00–23:00; fri,sat 12:00–15:30, 19:00–23:30"), ("Bis Bistró", "tue-sat 12:00–15:00, 19:00–23:00; sun 12:00–15:00"),
+ ("Siamo nel Forno", "tue-sun 19:00–00:00"), ("Oporto Almacén", "mon-sat 12:00–16:00, 20:00–00:00; sun 12:00–16:00"),
+]
+MORE = [  # opening hours used by the day planner only (public listings, 26 Dec 2026)
+ ("Asian Cantina", "mon-sat 19:00–23:30"), ("Una Canción Coreana", "tue-sun 12:00–23:00"), ("Orno", "mon-thu 19:00–00:00; fri-sun 12:00–16:00, 19:00–00:00"), ("Tandoor", "mon-sun 12:00–15:00, 20:00–22:30"),
+ ("Ninina", "mon-fri 08:00–21:00; sat,sun 09:00–21:00"), ("La Biela", "mon-sun 08:00–00:00"), ("Spiagge di Napoli", "mon-sat 12:00–16:00, 20:00–00:00; sun 12:00–16:00"), ("Albamonte", "mon-fri 20:00–00:00; sat,sun 12:00–15:00, 20:00–23:30"),
+ ("Las Cuartetas", "mon-fri 11:30–00:00; sat 12:00–02:00; sun 19:00–00:00"), ("Bar Británico", "mon-sun 07:00–03:00"), ("Café Margot", "mon-sun 08:00–02:00"), ("El Imperio de la Pizza", "mon-sun 06:00–00:00"),
+ ("Barra Chalaca San Telmo", "mon-fri 19:00–00:00; sat,sun 12:30–00:00"), ("Gordo Vegano", "mon,wed-sun 10:00–23:30"), ("Cang Tin", "mon-sun 12:00–23:30"), ("Güerrín", "mon-sun 11:00–01:00"), ("Café Tortoni", "mon-sun 08:00–21:00"),
+ ("Cabaña Las Lilas", "mon-sun 12:00–00:00"), ("El Cuartito", "tue-sun 12:30–00:00"), ("Narda Comedor", "mon-sat 08:30–23:00; sun 08:30–19:00"), ("Corte Comedor", "mon-sun 12:00–16:00, 19:00–23:00"), ("Fervor", "mon-sun 12:00–16:00, 19:30–00:00"),
+ ("Cuervo Café", "tue-sun 08:00–20:00"), ("El Federal", "mon-sun 08:00–02:00"), ("Confitería La Ideal", "mon-sun 07:00–00:00"), ("Croque Madame", "mon-sun 10:00–00:00"), ("Grasa", "mon-thu 19:30–00:00; fri-sun 12:00–16:00, 19:30–00:00"),
+ ("La Alacena Trattoria", "mon-wed 12:00–16:00, 19:30–23:30; sat,sun 12:00–16:30"), ("El Pobre Luis", "mon-sat 12:00–15:30, 19:30–00:00; sun 12:00–16:00"), ("Reliquia", "tue-sat 20:00–23:30"), ("A Fuego Fuerte", "thu-sat 19:00–00:00"),
 ]
 BARS = [
  ("Tres Monos", "palermo", "mon-wed 18:00–02:00; thu 18:00–03:00; fri,sat 16:00–03:00; sun 16:00–02:00"), ("Victor Audio Bar", "palermo", "mon-thu,sun 20:00–02:00; fri,sat 20:00–03:00"),
@@ -37,8 +48,8 @@ BARS = [
 ]
 KEEP_OUT = ("santelmo", "recoleta", "bomba", "costalunch")                    # outings from the shared nightlife list
 KEEP_BARS = ("victoria", "reydecopas")
-KEEP_NIGHT = ("catedral", "viruta", "severino", "jet", "costa", "caramelo", "cruza", "niceto", "crobar", "bnn", "moscu", "moby", "kika", "bahrein", "amerika")
-FIX = {"niceto": {"sat": "00:00"}, "moby": {k: v for k, v in _d("wed,thu 12:00–03:00; fri,sat 12:00–05:00").items()}}  # Club 69 is a Saturday party (Niceto's own agenda)
+KEEP_NIGHT = ("afrika", "tequila", "catedral", "viruta", "severino", "jet", "costa", "caramelo", "cruza", "niceto", "crobar", "bnn", "moscu", "moby", "kika", "bahrein", "amerika")
+FIX = {"afrika": {d: "00:00" for d in ("wed", "thu", "fri", "sat")}, "tequila": {d: "00:30" for d in ("wed", "thu", "fri", "sat")}, "niceto": {"sat": "00:00"}, "moby": {k: v for k, v in _d("wed,thu 12:00–03:00; fri,sat 12:00–05:00").items()}}  # Club 69 is a Saturday party (Niceto's own agenda)
 _V = {v["key"]: v for v in il_nights_data.V}
 def _kind(k, i):
     return _V[k]["en"][0] if i == 0 else {**nights_i18n.T.get(k, {}), **nights_more.T.get(k, {})}[LANGS[i]][0]

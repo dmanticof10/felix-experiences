@@ -107,14 +107,16 @@
 
   // restaurants: show all, and filter by neighbourhood
   $$('[data-more]').forEach(function (x) { x.addEventListener('click', function () { var g = $('.dine-grid', x.closest('.dine-group')); g.classList.remove('clip'); g.classList.add('opened'); x.parentNode.hidden = true; }); });
-  var sel = $('[data-hood-filter]');
-  if (sel) sel.addEventListener('change', function () {
-    var h = sel.value;
+  var sel = $('[data-hood-filter]'), knd = $('[data-kind-filter]');
+  function sift() {
+    var h = sel.value, k = knd.value, any = !!(h || k);
     $$('.dine-group').forEach(function (g) {
       var grid = $('.dine-grid', g), r = $('.dine-more-row', g), shown = 0;
-      if (r && !grid.classList.contains('opened')) { grid.classList.toggle('clip', !h); r.hidden = !!h; }
-      $$('.dine', g).forEach(function (d) { d.hidden = !!h && d.dataset.hood !== h; if (!d.hidden) shown++; });
-      $('.dine-none', g).hidden = shown > 0;
+      if (r && !grid.classList.contains('opened')) { grid.classList.toggle('clip', !any); r.hidden = any; }
+      $$('.dine', g).forEach(function (d) { d.hidden = (!!h && d.dataset.hood !== h) || (!!k && d.dataset.kind !== k); if (!d.hidden) shown++; });
+      $('.dine-none', g).hidden = true; g.hidden = any && !shown;
     });
-  });
+    var none = $('[data-none]'); if (none) none.hidden = !any || $$('.dine-group').some(function (g) { return !g.hidden; });
+  }
+  if (sel) { sel.addEventListener('change', sift); knd.addEventListener('change', sift); }
 })();

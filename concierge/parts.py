@@ -84,6 +84,7 @@ import il_places_data, places_intl, places_i18n, places_more, xp_fr
 from il_guide import maps as gmaps
 LUXE = {l: importlib.import_module(f"luxe_{l}").T for l in ("en", "es", "fr", "pt", "ru", "zh")}
 XPL = {l: importlib.import_module(f"xp_{l}").PL for l in ("en", "es", "fr", "pt", "ru", "zh")}
+import food as FO
 import places_extra as XTRA   # places, labels and groups that exist on this site only
 for _i, _l in enumerate(XTRA.LANGS):
     XPL[_l] = dict(XPL[_l], hoods={**XPL[_l]["hoods"], **{k: v[_i] for k, v in XTRA.HOODS.items()}}, tags={**XPL[_l]["tags"], **{k: v[_i] for k, v in XTRA.LABEL.items()}})
@@ -137,8 +138,14 @@ def dn_group(p):
     if t & {"luxury", "classic"} or "fine" in p["cats"]: return "upscale"
     return "more"
 
+def dn_kind(lang, p):
+    """What they serve, e.g. "Steak and grill"."""
+    return FO.KIND[FO.FOOD[p["name"]]][FO.LANGS.index(lang)]
+
 def dn_desc(lang, p):
-    if "desc" in p:
+    if p["name"] in FO.DESC:
+        d = FO.DESC[p["name"]][FO.LANGS.index(lang)]
+    elif "desc" in p:
         d = p["desc"][lang]
     elif lang == "en":
         d = places_i18n.EN_OVERRIDE.get(p["name"], p["en"])
@@ -156,14 +163,14 @@ def dn_card(c, p, compact=False):
     dist = [k for k in DN_DIST if k in p["tags"]]
     other = [k for k in DN_EXTRA if k in p["tags"]][:2]
     tags = "".join(f'<li class="d-gold">{e(pl["tags"][k])}</li>' for k in dist) + ("" if compact else "".join(f"<li>{e(pl['tags'][k])}</li>" for k in other))
-    meta = pl["hoods"].get(p["hood"], "") + " · " + pl["cats"][dn_cat(p)]
+    meta = pl["hoods"].get(p["hood"], ""); kind = dn_kind(L, p)
     ask = dn_cat(p) in ("cafe", "casual") or "queue" in p["tags"]
     msg = (t["ask_msg"] if ask else t["card_msg"]).replace("{name}", p["name"])
     act = f'<a class="dine-book" href="{e(wa(msg))}" target="_blank" rel="noopener">{WA_ICON}<span>{e(t["ask"] if ask else t["book"])}</span></a>'
     if compact:
-        return f"""<article class="dine dine-c reveal"><ul class="dine-tags">{tags}</ul><h3>{e(p['name'])}</h3><p class="dine-meta">{e(meta)}</p>{act}</article>"""
-    return f"""<article class="dine reveal" data-hood="{e(p['hood'])}">
-  <ul class="dine-tags">{tags}</ul><h3>{e(p['name'])}</h3><p class="dine-meta">{e(meta)}</p>
+        return f"""<article class="dine dine-c reveal"><ul class="dine-tags">{tags}</ul><h3>{e(p['name'])}</h3><p class="dine-meta"><b>{e(kind)}</b> · {e(meta)}</p>{act}</article>"""
+    return f"""<article class="dine reveal" data-hood="{e(p['hood'])}" data-kind="{FO.FOOD[p['name']]}">
+  <ul class="dine-tags">{tags}</ul><h3>{e(p['name'])}</h3><p class="dine-meta"><b>{e(kind)}</b> · {e(meta)}</p>
   <p class="dine-desc">{e(dn_desc(L, p))}</p>
   <div class="dine-acts">{act}<a class="dine-map" href="{e(p['maps'])}" target="_blank" rel="noopener">{e(p['addr'])} <span aria-hidden="true">↗</span><span class="sr"> · {e(t['map'])}</span></a></div>
 </article>"""
@@ -178,6 +185,8 @@ def dining_page(c):
     L = c["lang"]; t = lx(c)["dn"]; P = dn_places()
     hoods = sorted({p["hood"] for p in P}, key=lambda h: XPL[L]["hoods"].get(h, h))
     opts = f'<option value="">{e(t["hood_all"])}</option>' + "".join(f'<option value="{h}">{e(XPL[L]["hoods"].get(h, h))}</option>' for h in hoods)
+    used = {FO.FOOD[p["name"]] for p in P}; i = FO.LANGS.index(L)
+    kinds = f'<option value="">{e(FO.ALL[i])}</option>' + "".join(f'<option value="{k}">{e(v[i])}</option>' for k, v in sorted(FO.KIND.items(), key=lambda x: x[1][i]) if k in used)
     chips = "".join(f'<a href="#g-{g}">{e(t["groups"][g][0])}</a>' for g in DN_GROUPS)
     groups = []
     for g in DN_GROUPS:
@@ -195,8 +204,8 @@ def dining_page(c):
   {dn_stats(c, P)}
 </div></section>
 <div class="dine-bar"><div class="wrap dine-bar-in"><nav class="dine-chips" aria-label="{e(t['jump'])}">{chips}</nav>
-  <label class="dine-hood"><span class="sr">{e(t['hood_label'])}</span><select data-hood-filter>{opts}</select></label></div></div>
-{"".join(groups)}
+  <label class="dine-hood"><span class="sr">{e(t['hood_label'])}</span><select data-hood-filter>{opts}</select></label><label class="dine-hood"><span class="sr">{e(FO.ASK[i])}</span><select data-kind-filter>{kinds}</select></label></div></div>
+<p class="wrap note" data-none hidden>{e(FO.NONE[i])}</p>{"".join(groups)}
 <section class="lux-sec dine-end"><div class="wrap narrow center-text"><p class="club-note">{e(t['note'])}</p>
   <div class="btn-row center"><a class="btn btn-gold" href="{wa(c['concierge']['wa_text'])}" target="_blank" rel="noopener">{WA_ICON} {e(c['concierge']['wa'])}</a><a class="btn btn-glass" href="/{L}/">{e(t['back_home'])}</a></div></div></section>"""
 
