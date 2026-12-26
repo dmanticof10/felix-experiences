@@ -71,6 +71,7 @@
     shown = { day: day, label: opt.textContent, md: opt.dataset.md, late: late };
     draw(); out.hidden = false; out.focus({ preventScroll: true }); out.scrollIntoView({ block: 'start' });
   }
+  var ZH = /^zh/.test(document.documentElement.lang), SEP = ZH ? '，' : ', ';
   function maps(from, p, walk) { return 'https://www.google.com/maps/dir/?api=1&origin=' + from.join(',') + '&destination=' + encodeURIComponent(p.m) + '&travelmode=' + (walk ? 'walking' : 'driving'); }
 
   function draw(keep) {
@@ -84,8 +85,8 @@
       var x = k.list[k.i], p = x.p, g = leg(from, p, x.time), li = el('li'), start = from;
       li.appendChild(el('time', '', clock(x.time)));
       var b = el('div', 'nr-stop'); b.appendChild(el('span', 'nr-slot', T.slots[k.s[0]])); b.appendChild(el('h3', '', p.n));
-      b.appendChild(el('p', 'nr-meta', [p.k, p.a].filter(Boolean).join(' · '))); if (p.d) b.appendChild(el('p', '', p.d));
-      var facts = [hoursText(p, shown.day), p.f.indexOf('r') > -1 ? T.book : ''].filter(Boolean).join(' · '); if (facts) b.appendChild(el('p', 'nr-meta', facts));
+      b.appendChild(el('p', 'nr-meta', [p.k, p.a].filter(Boolean).join(SEP))); if (p.d) b.appendChild(el('p', '', p.d));
+      var facts = [hoursText(p, shown.day), p.f.indexOf('r') > -1 ? T.book : ''].filter(Boolean).join(ZH ? '。' : '. '); if (facts) b.appendChild(el('p', 'nr-meta', facts));
       li.appendChild(b);
       var act = el('div', 'nr-go'); act.appendChild(el('b', '', (g.w ? T.w : T.c).replace('{n}', g.n))); act.appendChild(link(T.dir, maps(start, p, g.w), 'link'));
       if (k.list.length > 1) { var sw = el('button', 'link', T.other); sw.type = 'button'; sw.dataset.n = n; sw.setAttribute('aria-label', T.other + ': ' + T.slots[k.s[0]]); sw.addEventListener('click', function () { next(n); }); act.appendChild(sw); }
@@ -115,7 +116,7 @@
       var ul = el('ul');
       L.forEach(function (x, i) {
         var w = walkMin(x.m), walk = x.p.f.indexOf('t') < 0 && w <= (onFoot() ? 28 : 10), li = el('li');
-        li.appendChild(link(x.p.n, maps(at.p, x.p, walk))); li.appendChild(el('span', '', [x.p.k, x.p.h || t !== 's' ? '' : T.check].filter(Boolean).join(' · ') || x.p.a));
+        li.appendChild(link(x.p.n, maps(at.p, x.p, walk))); li.appendChild(el('span', '', [x.p.k, x.p.h || t !== 's' ? '' : T.check].filter(Boolean).join(SEP) || x.p.a));
         li.appendChild(el('time', '', (walk ? T.w : T.c).replace('{n}', walk ? w : carMin(x.m)))); li.hidden = i > 5; ul.appendChild(li);
       });
       col.appendChild(ul);

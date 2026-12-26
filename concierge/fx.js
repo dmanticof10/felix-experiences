@@ -17,6 +17,10 @@
   document.addEventListener('click', function (ev) { menus.forEach(function (m) { if (m.open && !m.contains(ev.target)) m.open = false; }); });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') menus.forEach(function (m) { if (m.open) { m.open = false; $('summary', m).focus(); } }); });
 
+  // home: the header sits on the film and turns white once the page has moved
+  var bar = document.body.classList.contains('over') && $('.top');
+  if (bar) { var tone = function () { bar.classList.toggle('solid', scrollY > 40); }; addEventListener('scroll', tone, { passive: true }); tone(); }
+
   // opening film: starts by itself without sound and repeats for ever; stays a still photo if the visitor's device asks for less motion or less data
   var v = $('.film video');
   if (v && !matchMedia('(prefers-reduced-motion:reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {

@@ -158,6 +158,8 @@ def dn_desc(lang, p):
 def dn_cat(p):
     return next((k for k in p["cats"] if k not in ("top",)), p["cats"][0])
 
+SEP = lambda L: "，" if L == "zh" else ", "
+
 def dn_card(c, p, compact=False):
     L = c["lang"]; t = lx(c)["dn"]; pl = XPL[L]
     dist = [k for k in DN_DIST if k in p["tags"]]
@@ -168,11 +170,11 @@ def dn_card(c, p, compact=False):
     msg = (t["ask_msg"] if ask else t["card_msg"]).replace("{name}", p["name"])
     act = f'<a class="dine-book" href="{e(wa(msg))}" target="_blank" rel="noopener">{WA_ICON}<span>{e(t["ask"] if ask else t["book"])}</span></a>'
     if compact:
-        return f"""<article class="dine dine-c reveal"><ul class="dine-tags">{tags}</ul><h3>{e(p['name'])}</h3><p class="dine-meta"><b>{e(kind)}</b> · {e(meta)}</p>{act}</article>"""
+        return f"""<article class="dine dine-c reveal"><ul class="dine-tags">{tags}</ul><h3>{e(p['name'])}</h3><p class="dine-meta"><b>{e(kind)}</b>{SEP(L)}{e(meta)}</p>{act}</article>"""
     return f"""<article class="dine reveal" data-hood="{e(p['hood'])}" data-kind="{FO.FOOD[p['name']]}">
-  <ul class="dine-tags">{tags}</ul><h3>{e(p['name'])}</h3><p class="dine-meta"><b>{e(kind)}</b> · {e(meta)}</p>
+  <ul class="dine-tags">{tags}</ul><h3>{e(p['name'])}</h3><p class="dine-meta"><b>{e(kind)}</b>{SEP(L)}{e(meta)}</p>
   <p class="dine-desc">{e(dn_desc(L, p))}</p>
-  <div class="dine-acts">{act}<a class="dine-map" href="{e(p['maps'])}" target="_blank" rel="noopener">{e(p['addr'])} <span aria-hidden="true">↗</span><span class="sr"> · {e(t['map'])}</span></a></div>
+  <div class="dine-acts">{act}<a class="dine-map" href="{e(p['maps'])}" target="_blank" rel="noopener">{e(p['addr'])}<span class="sr">, {e(t['map'])}</span></a></div>
 </article>"""
 
 def dn_stats(c, P):
@@ -242,12 +244,12 @@ def person_card(c, meta, i):
     if meta.get("intro") and not meta.get("wa"):
         acts.append(f'<a class="btn btn-gold btn-sm" href="{e(wa(t["intro_msg"]))}" target="_blank" rel="noopener">{WA_ICON} {e(t["intro_btn"])}</a>')
     if meta.get("phone"):
-        acts.append(f'<a class="circle-link" href="tel:{meta["phone"][1]}" dir="ltr">{e(t["call_btn"])} · {meta["phone"][0]}</a>')
+        acts.append(f'<a class="circle-link" href="tel:{meta["phone"][1]}" dir="ltr">{e(t["call_btn"])}, {meta["phone"][0]}</a>')
     if meta.get("site"):
-        acts.append(f'<a class="circle-link" href="{e(meta["site"])}" target="_blank" rel="noopener">{e(t["site_btn"])} ↗</a>')
+        acts.append(f'<a class="circle-link" href="{e(meta["site"])}" target="_blank" rel="noopener">{e(t["site_btn"])}</a>')
     if meta.get("intro") and meta.get("wa"):
-        acts.append(f'<a class="circle-link" href="{e(wa(t["intro_msg"]))}" target="_blank" rel="noopener">{e(t["intro_btn"])} →</a>')
-    where = (f'<a class="circle-where" href="{e(meta["map"])}" target="_blank" rel="noopener">{e(t["where"])} <span aria-hidden="true">↗</span></a>'
+        acts.append(f'<a class="circle-link" href="{e(wa(t["intro_msg"]))}" target="_blank" rel="noopener">{e(t["intro_btn"])}</a>')
+    where = (f'<a class="circle-where" href="{e(meta["map"])}" target="_blank" rel="noopener">{e(t["where"])}</a>'
              if meta.get("map") else f'<p class="circle-where">{e(t["where"])}</p>')
     chips = "".join(f"<li>{e(x)}</li>" for x in t.get("services", []))
     chips = f'<ul class="circle-chips">{chips}</ul>' if chips else ""
@@ -301,7 +303,7 @@ ROUTE_MAPS = {   # stops with a real address get a map link (the last Palermo st
 def route_where(nm, where):
     if nm not in ROUTE_MAPS:
         return f'<p class="route-where">{e(where)}</p>'
-    return f'<a class="route-where" href="{e(gmaps(ROUTE_MAPS[nm]))}" target="_blank" rel="noopener">{e(where)} <span aria-hidden="true">↗</span></a>'
+    return f'<a class="route-where" href="{e(gmaps(ROUTE_MAPS[nm]))}" target="_blank" rel="noopener">{e(where)}</a>'
 
 def routes(c):
     t = lx(c)["routes"]; cards = []
@@ -486,7 +488,7 @@ def clubs(c):
   <div class="club-text">
     <div class="club-top"><h4>{e(cl['name'])}</h4><span class="club-price">{t['price']}</span></div>
     {area}<p>{e(cl['line'])}</p>
-    <a class="club-ask plan-ask" href="#request" data-services="tables" data-prefill="{e(prefill)}">{e(k['button'])} <span aria-hidden="true">→</span></a>
+    <a class="club-ask plan-ask" href="#request" data-services="tables" data-prefill="{e(prefill)}">{e(k['button'])}</a>
   </div>
 </article>""")
         tiers.append(f"""<div class="club-tier tier-{t['key']}">

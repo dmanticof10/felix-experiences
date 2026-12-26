@@ -4,3 +4,5 @@ http://felix-concierge.netlify.app/*    https://felixconcierge.com/:splat    301
 /he    /en/    302
 /he/*    /en/    302
 /:lang/plans/*    /:lang/packages/    301
+/:lang/private-tours/*    /:lang/experiences/    301
+/:lang/day-trips/*    /:lang/experiences/    301
