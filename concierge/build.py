@@ -15,6 +15,7 @@ from datetime import date
 import parts as P, home_text as HT, prices as PR
 from parts import e, wa, WA_ICON, PEOPLE, PLAN, LUXE
 import help_page as HP
+import near as NR
 
 HERE, OUT = os.path.dirname(os.path.abspath(__file__)), sys.argv[1]
 BRAND = "Felix Concierge"          # change the name here and it changes on every page
@@ -94,7 +95,7 @@ def load():
         c["faq"]["items"][4][1] = LATE[L]
         g = {}; exec(open(os.path.join(HERE, "text", L + ".py"), encoding="utf-8").read(), g)
         c["x"] = P._deep(L, g["T"]) if L != "fr" else P._deep(L, g["T"])
-        c["x"]["nav"].update(week=HP.week_text(c)["nav"], help=HP.text(c)["nav"])
+        c["x"]["nav"].update(near=NR.text(c)["nav"], week=HP.week_text(c)["nav"], help=HP.text(c)["nav"])
         out.append(c)
     return out
 
@@ -172,6 +173,7 @@ def home(c):
   <div class="hero-t"><h2>{e(h['intro_h'])}</h2><p>{e(h['intro_p'])}</p></div>
   <div class="hero-a ph">{img("courtyard", 760, 900, "(max-width:800px) 62vw, 440px")}</div><div class="hero-b ph">{img("table", 460, 580, "(max-width:800px) 34vw, 250px")}</div>
 </div></section>
+{NR.band(c)}
 {HP.today_home(c)}
 <section class="sec tight"><div class="wrap"><div class="bar"><h2>{e(h['feat_h'])}</h2>{btn(f"/{L}/experiences/", e(u['all']), "link")}</div>
   <div class="cards">{card(c, "city")}{card(c, "asado", photo="fire")}{card(c, "workshop", photo="matecup")}{page_card(c, "dining", "dining", "room")}</div></div></section>
@@ -268,7 +270,7 @@ def dining(c):
     t = c["x"]["pages"]["dining"]; d = P.lx(c)["dn"]
     body = P.dining_page(c); body = body[body.index("</section>") + 10:]; body = body[:body.index('<section class="lux-sec dine-end">')]
     body = body.replace("btn btn-glass dine-more", "btn line dine-more")
-    return head(t[0], t[1], extra=P.dn_stats(c, P.dn_places())) + f'<div class="wrap"><span class="ph wide">{img("dining", 1400, 520, "(max-width:1200px) 100vw, 1160px", eager=True)}</span></div>' + body + f'<section class="sec tight"><div class="wrap"><p class="note">{e(d["note"])}</p></div></section>' + end(c, t[0])
+    return head(t[0], t[1], extra=P.dn_stats(c, P.dn_places())) + f'<div class="wrap"><span class="ph wide">{img("dining", 1400, 520, "(max-width:1200px) 100vw, 1160px", eager=True)}</span></div>' + body + f'<section class="sec tight"><div class="wrap"><p class="note">{e(d["note"])}</p></div></section>' + NR.band(c) + end(c, t[0])
 
 def nights(c):
     t = c["x"]["pages"]["nights"]
@@ -282,7 +284,7 @@ def plan(c):
 def thanks(c, title, text):
     return head(title, text, extra=f'<p class="acts">{btn("/" + c["lang"] + "/", e(c["form"]["thanks_home"]))}</p>')
 
-PAGE_HREF = {"experiences": "experiences", "tours": "private-tours", "trips": "day-trips", "concierge": "concierge-services", "week": "open-today", "about": "about", "contact": "contact", "help": "emergency"}
+PAGE_HREF = {"experiences": "experiences", "tours": "private-tours", "trips": "day-trips", "concierge": "concierge-services", "week": "open-today", "near": "near-you", "about": "about", "contact": "contact", "help": "emergency"}
 
 # ---------- frame ----------
 def shell(c, langs, path, title, desc, body, key="", noindex=False, sub=None):
@@ -292,7 +294,8 @@ def shell(c, langs, path, title, desc, body, key="", noindex=False, sub=None):
     ls = sub or ""
     items = "".join(f'<li><a href="/{l["lang"]}/{ls}" lang="{hl(l)}" hreflang="{hl(l)}"{" aria-current=true" if l is c else ""}>{NAMES[l["lang"]]}</a></li>' for l in langs)
     lang = f'<details class="lang"><summary aria-label="{LANGWORD[L]}: {NAMES[L]}">{NAMES[L]}<svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg></summary><ul>{items}</ul></details>'
-    nav = "".join(f'<a href="/{L}/{h}/"{" aria-current=page" if key == k else ""}>{e(x["nav"][k])}</a>' for k, h in PAGE_HREF.items() if k != "contact")
+    nav = "".join(f'<a href="/{L}/{h}/"{" aria-current=page" if key == k else ""}>{e(x["nav"][k])}</a>' for k, h in PAGE_HREF.items() if k not in ("contact", "near"))
+    nav_all = nav + f'<a href="/{L}/near-you/"{" aria-current=page" if key == "near" else ""}>{e(x["nav"]["near"])}</a>'
     logo = f'<a class="logo" href="/{L}/">{BRAND}<span>Buenos Aires</span></a>'
     ld = {"@context": "https://schema.org", "@type": "TravelAgency", "name": BRAND, "description": x["home"]["desc"], "url": f"{SITE_URL}/{L}/", "image": SITE_URL + "/og.jpg", "telephone": "+" + P.WA, "email": EMAIL,
           "address": {"@type": "PostalAddress", "addressLocality": "Buenos Aires", "addressCountry": "AR"}, "sameAs": [f"https://instagram.com/{IG}", LINKEDIN]}
@@ -309,7 +312,7 @@ def shell(c, langs, path, title, desc, body, key="", noindex=False, sub=None):
 <link rel="stylesheet" href="/assets/fx.css?v={VER}">{ld_tag}</head>
 <body><a class="skip" href="#main">{e(c['skip'])}</a>
 <header class="top"><div class="wrap">{logo}<nav class="nav" aria-label="{e(c['menu'])}">{nav}</nav><div class="tools">{lang}{btn(ask(c), e(u['cta']), "btn small")}
-<details class="burger"><summary aria-label="{e(c['menu'])}"><i></i><i></i></summary><nav>{nav}{btn(ask(c), e(u['cta']))}</nav></details></div></div></header>
+<details class="burger"><summary aria-label="{e(c['menu'])}"><i></i><i></i></summary><nav>{nav_all}{btn(ask(c), e(u['cta']))}</nav></details></div></div></header>
 <main id="main">{body}</main>
 <footer class="foot"><div class="wrap"><div>{logo}<p>{e(x['home']['desc'])}</p></div><ul>{pages}<li><a href="/{L}/about/#privacy">{e(c['privacy']['title'])}</a></li></ul><ul>{svcs}</ul>
 <ul><li><a href="{e(wa(x['form']['wa']))}" target="_blank" rel="noopener">WhatsApp {P.WA_DISPLAY}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="https://instagram.com/{IG}" target="_blank" rel="noopener">Instagram</a></li><li><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></li></ul>
@@ -319,10 +322,10 @@ def shell(c, langs, path, title, desc, body, key="", noindex=False, sub=None):
     open(dest, "w", encoding="utf-8").write(doc)
 
 # ---------- build ----------
-VER = hashlib.sha1(b"".join(open(os.path.join(HERE, f), "rb").read() for f in ("fx.css", "fx.js"))).hexdigest()[:10]
+VER = hashlib.sha1(b"".join(open(os.path.join(HERE, f), "rb").read() for f in ("fx.css", "fx.js", "near.js", "near.py", "food.py", "coords.py", "week.py", "places_extra.py"))).hexdigest()[:10]
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(os.path.join(OUT, "assets"))
-for f in ("fx.css", "fx.js"): shutil.copy(os.path.join(HERE, f), os.path.join(OUT, "assets", f))
+for f in ("fx.css", "fx.js", "near.js"): shutil.copy(os.path.join(HERE, f), os.path.join(OUT, "assets", f))
 for f in os.listdir(os.path.join(HERE, "fonts")): shutil.copy(os.path.join(HERE, "fonts", f), os.path.join(OUT, "assets", f))
 os.makedirs(os.path.join(OUT, "media"))
 for f in ("puerto-madero-hd.mp4", "puerto-madero-phone-hd.mp4", "puerto-madero-2560.webp", "puerto-madero-phone.webp", "puerto-madero-1280.webp", "puerto-madero-1920.webp"): shutil.copy(os.path.join(HERE, "media", f), os.path.join(OUT, "media", f))
@@ -344,6 +347,8 @@ for c in LANGS:
         put(href, pg[key][2], pg[key][1], fn(c), key)
     wt = HP.week_text(c); ht = HP.text(c)
     put("open-today/", wt["title"], wt["lead"], HP.week_page(c, head, end(c, wt["h1"])), "week")
+    nt = NR.text(c); put("near-you/", nt["title"], nt["lead"], NR.page(c, head, end(c, nt["h1"]), VER), "near")
+    open(os.path.join(OUT, "assets", f"near-{L}.json"), "w", encoding="utf-8").write(NR.data(c))
     put("emergency/", ht["title"], ht["strip_p"], HP.help_page(c), "help")
     pt = P.pl(c); q = c["concierge"]
     put("plan/", pt["title"], pt["description"], plan(c))
@@ -355,5 +360,6 @@ today = date.today().isoformat()
 open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE_URL}/{u}</loc><lastmod>{today}</lastmod></url>\n" for u in URLS) + "</urlset>\n")
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /*/thanks/\nDisallow: /*/review-thanks/\nDisallow: /*/plan/thanks/\n\nSitemap: {SITE_URL}/sitemap.xml\n")
 open(os.path.join(OUT, "_redirects"), "w").write("https://felix-concierge.netlify.app/*    https://felixconcierge.com/:splat    301!\nhttp://felix-concierge.netlify.app/*    https://felixconcierge.com/:splat    301!\n/    /en/    301\n/he    /en/    302\n/he/*    /en/    302\n/:lang/plans/*    /:lang/packages/    301\n")
-open(os.path.join(OUT, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()\n/assets/*\n  Cache-Control: public, max-age=604800\n/media/*\n  Cache-Control: public, max-age=604800\n")
+open(os.path.join(OUT, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=(self), payment=(), usb=()\n/assets/*\n  Cache-Control: public, max-age=604800\n/media/*\n  Cache-Control: public, max-age=604800\n")
 print("built", OUT, len(URLS), "pages")
+
