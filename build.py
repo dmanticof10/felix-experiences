@@ -7,7 +7,7 @@ Usage: python3 build.py <output-folder> [--preview]
 Contact email: read from the FELIX_EMAIL environment variable; left off when unset.
 Languages: every content_<code>.py next to this file is built under /<code>/.
 """
-import html, json, math, os, shutil, sys, urllib.parse, importlib.util
+import html, json, math, os, re, shutil, sys, urllib.parse, importlib.util
 from datetime import date
 
 OUT = sys.argv[1]
@@ -48,8 +48,33 @@ def load_langs():
 # The international site keeps "English or Spanish".
 IL_HOSTING = {"en": [("English or Spanish", "Hebrew, English or Spanish")],
               "he": [("באנגלית או בספרדית", "בעברית, באנגלית או בספרדית"), ("אנגלית או ספרדית", "עברית, אנגלית או ספרדית")]}
+# Israeli site only (23 Dec 2026): careful wording until Daniel confirms gluten-free cooking and food-safe mate paint,
+# and Daniel's own mate photo instead of one loaded from the old site.
+IL_CAREFUL = {
+  "en": [
+    ("No problem. Vegetarian and gluten-free versions are made properly, and there are full alcohol-free pairings. Just tell us when you reserve.",
+     "Vegetarian and alcohol-free are no problem, just tell us when you reserve. If you eat gluten-free or have an allergy, message Daniel before you book and he will tell you honestly what he can prepare."),
+    ("classic beef, with vegetarian and gluten-free versions made properly alongside.", "classic beef, with a vegetarian version alongside."),
+    ("Vegetarian, gluten-free and alcohol-free, made properly.", "Vegetarian and alcohol-free options. Gluten-free or an allergy? Ask Daniel before you book."),
+    ("Vegetarian, gluten-free, alcohol-free, all ages, step-free.", "Vegetarian, alcohol-free, all ages, step-free."),
+    ("share the first round from the cup you made.", "share the first round of mate together."),
+    ("Brewed properly and shared from the cups you made, with facturas on the table.", "Brewed properly and passed around the table, with facturas to go with it."),
+    ("A leather-bound mate gourd and a thermos, ready for a round in the sun", "A wooden mate cup and its bombilla beside little pots of paint and a pack of brushes"),
+    ("mate/yerba.jpg", "media:mate-paints"),
+  ],
+  "he": [
+    ("בהחלט. מכינים גרסה צמחונית וגרסה ללא גלוטן כמו שצריך, ויש גם שתייה ללא אלכוהול שמתאימה לאוכל. פשוט ציינו את זה בהזמנה.",
+     "צמחוני או ללא אלכוהול? אין בעיה, רק ציינו את זה בהזמנה. אוכלים ללא גלוטן, או שיש לכם אלרגיה? כתבו לדניאל לפני שאתם מזמינים, והוא יגיד לכם בכנות מה הוא יכול להכין."),
+    ("בשר בקר קלאסי, ולצדו גרסה צמחונית וגרסה ללא גלוטן, מוכנות כמו שצריך.", "בשר בקר קלאסי, ולצידו גרסה צמחונית."),
+    ("צמחוני, ללא גלוטן וללא אלכוהול, מוכן כמו שצריך.", "יש אפשרות צמחונית ושתייה ללא אלכוהול. אוכלים ללא גלוטן, או שיש אלרגיה? דברו עם דניאל לפני ההזמנה."),
+    ("צמחוני, ללא גלוטן, ללא אלכוהול, לכל הגילים ובלי מדרגות. להרגיש חלק מהשולחן, זה כל העניין.", "יש אפשרות צמחונית ושתייה ללא אלכוהול, מתאים לכל הגילים ואין מדרגות. העיקר שכולם ירגישו חלק מהשולחן."),
+    ("ושותים את הסבב הראשון מהכוס שעיצבתם.", "ושותים יחד את הסיבוב הראשון."),
+    ("מכינים את המאטה כמו שצריך ושותים מהכוסות שעיצבתם, עם פקטורות על השולחן.", "מכינים את המאטה כמו שצריך ומעבירים אותו סביב השולחן, עם פקטורות ליד."),
+    ("כוס מאטה בעטיפת עור ותרמוס, מוכנים לסבב בשמש", "כוס מאטה מעץ והבומביז׳ה שלה, ליד קופסאות צבע קטנות וחבילת מכחולים"),
+    ("mate/yerba.jpg", "media:mate-paints"),
+  ]}
 def il_hebrew_hosting(c):
-    pairs = IL_HOSTING.get(c["lang"], [])
+    pairs = IL_HOSTING.get(c["lang"], []) + IL_CAREFUL.get(c["lang"], [])
     def fix(v):
         if isinstance(v, str):
             for a, b in pairs:
@@ -60,6 +85,10 @@ def il_hebrew_hosting(c):
         if isinstance(v, tuple): return tuple(fix(x) for x in v)
         return v
     return fix(c)
+
+def HEB_DIR(text, lang):
+    """Hebrew pages: a line that opens with a Spanish name but holds Hebrew must still read right to left."""
+    return ' dir="rtl"' if lang == "he" and re.search("[א-ת]", text) else ""
 
 def short_title(t):
     """Search results cut titles at about 60 characters: drop the brand suffix when a title is too long."""
@@ -569,6 +598,9 @@ STAR_IC = '<svg class="star-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="
 def review(x):
     r = x.c["review"]; ex = x.c["exp"]
     opts = "".join(f'<label class="choice"><input type="radio" name="experience" value="{e(ex[k]["title"])}"{" checked" if k == "empanada" else ""}><span>{e(ex[k]["title"])}</span></label>' for k in ("empanada", "mate"))
+    if IL:      # the Israeli site also offers nights out and the Shabbat dinner (24 Dec 2026)
+        more = {"he": ("בר קראול", "לילה במועדון", "ארוחת שבת"), "en": ("Bar crawl", "Club night", "Shabbat dinner")}[x.c["lang"]]
+        opts += "".join(f'<label class="choice"><input type="radio" name="experience" value="{e(m)}"><span>{e(m)}</span></label>' for m in more)
     stars = "".join(f'<input type="radio" id="star{i}" name="rating" value="{i}"{" required" if i == 5 else ""}><label for="star{i}" title="{i}/5">{STAR_IC}<span class="sr">{i}/5</span></label>' for i in range(5, 0, -1))
     js = {k: r[k] for k in ("err_rating", "err_text", "err_name", "sending", "err_send", "ok_text")}
     return f"""
@@ -623,6 +655,11 @@ if IL:
     PAGE_PATHS["nights"] = "nights/"
     PAGE_PATHS["sos"] = "sos/"
     import il_nights_data
+    # Club 69 is a Saturday party now (nicetoclub.com agenda, checked 23 Dec 2026). Israeli site only for now;
+    # the workshops site reads the same list and still shows Thursday too.
+    for _v in il_nights_data.V:
+        if _v["key"] == "niceto":
+            _v["days"] = {"sat": "00:00"}
 
 # ---------------- international site (felix-experiences): the same city pages, in the site's own warm colours ----------------
 XP = not IL
@@ -937,7 +974,7 @@ def gd_chapter(x, i, ch):
         body.append(f'<div class="gd-block"><h3 class="gd-sub">{e(ch["phrases_title"])}</h3>{gd_phrases(ch["phrases"])}</div>')
     if ch.get("memory"):
         m = ch["memory"]
-        items = "".join(f'<a class="gd-memory-item reveal" href="{u}" target="_blank" rel="noopener"><span class="gd-flame" aria-hidden="true"></span><div><h4>{e(t)}</h4><p dir="auto">{e(d)}</p></div></a>' for t, d, u in m["items"])
+        items = "".join(f'<a class="gd-memory-item reveal" href="{u}" target="_blank" rel="noopener"><span class="gd-flame" aria-hidden="true"></span><div><h4>{e(t)}</h4><p{HEB_DIR(d, x.c["lang"]) or " dir=\"auto\""}>{e(d)}</p></div></a>' for t, d, u in m["items"])
         body.append(f'<div class="gd-block"><h3 class="gd-sub">{e(m["title"])}</h3><div class="gd-memory">{items}</div></div>')
     if ch.get("barber"):
         b = ch["barber"]
@@ -1051,7 +1088,7 @@ def pl_card(x, p):
         acts += f'<a class="pl-btn" href="tel:{num}">{ilic("call", "il-ic sm")}<span dir="ltr">{e(p["phone"])}</span></a>'
         if num.startswith("+549"):
             acts += f'<a class="pl-btn pl-wa" href="https://wa.me/{num[1:]}" target="_blank" rel="noopener" aria-label="{e(t["wa"])} {e(p["name"])}">{WA_ICON}</a>'
-    cert = f'<p class="pl-cert">{ilic("shield", "il-ic sm")}<span>{e(t["cert"])}: <bdi>{e(p["cert"])}</bdi></span></p>' if p.get("cert") else ""
+    cert = f'<p class="pl-cert">{ilic("shield", "il-ic sm")}<span>{e(t["cert"])}: <bdi{HEB_DIR(p["cert"], lang)}>{e(p["cert"])}</bdi></span></p>' if p.get("cert") else ""
     hood = t["hoods"][p["hood"]]
     q = " ".join([p["name"], p["addr"], desc, hood, catlabel] + ([p["desc"]["en"] if "desc" in p else p["en"]] if XP and lang != "en" else []) + [t["tags"][k] for k in p["tags"]] + ([p["cert"]] if p.get("cert") else []))
     return (f'<article class="pl-card" data-cats="{" ".join(p["cats"])}" data-sub="{p.get("sub") or ""}" data-hood="{p["hood"]}" data-q="{e(q.lower())}">'
@@ -1249,6 +1286,9 @@ def sos_page(x):
         tp = s["police"][0]
         tiles += f'<a class="gd-sos gd-sos-emb reveal" style="--d:3" href="tel:{tp[3]}"><b dir="ltr">{e(tp[2])}</b><span>{e(tp[0])}</span></a>'
     tiles += f'<a class="gd-sos gd-sos-dan reveal" style="--d:4" href="tel:{dn["number"][1]}"><b dir="ltr">{e(dn["number"][0])}</b><span>{e(dn["tile"])}</span></a>'
+    if "hatzalah" in s:
+        hzt = s["hatzalah"]["tile"]
+        tiles += f'<a class="gd-sos gd-sos-emb gd-sos-hz reveal" style="--d:5" href="#hatzalah"><b>{e(hzt[0])}</b><span>{e(hzt[1])}</span></a>'
     daniel = f"""<div class="gd-daniel reveal" data-spot><span class="gd-daniel-ring" aria-hidden="true">{ilic("call", "il-ic lg")}</span>
   <div><p class="il-tag">{e(dn['tag'])}</p><h3>{e(dn['title'])}</h3><p>{e(dn['text'])}</p><p class="gd-daniel-sign">{e(dn['sign'])}</p>
   <a class="gd-daniel-num" href="tel:{dn['number'][1]}" dir="ltr">{e(dn['number'][0])}</a>
@@ -1271,6 +1311,19 @@ def sos_page(x):
   <p class="gd-note">{e(em['text'])}</p>
   <div class="btn-row"><a class="btn btn-primary" href="{em['url']}" target="_blank" rel="noopener">{e(em['button'])} {ilic("ext", "il-ic sm")}</a></div></div>"""
         chabad = ""
+    hatz = ""
+    if "hatzalah" in s:      # Israeli site only
+        hz = s["hatzalah"]
+        hz_call = f'<a class="btn btn-primary" href="tel:{hz["phone"][1]}">{ilic("call", "il-ic sm")} {e(hz["call"])} <bdi dir="ltr">{e(hz["phone"][0])}</bdi></a>' if hz["phone"][1] else ""
+        hz_bases = "".join(f'<div class="gd-place-row"><div><h4>{e(n)}</h4><p dir="ltr">{e(a)}</p></div><div class="gd-actions"><a class="gd-map" href="{u}" target="_blank" rel="noopener">{ilic("pin", "il-ic sm")}<span>{e(g["map"])}</span></a></div></div>' for n, a, u in hz["bases"])
+        hatz = f"""<div class="gd-chabad hz reveal"><div><p class="il-tag">{e(hz['tag'])}</p><p>{e(hz['text'])}</p><p class="hz-first"><b>{e(hz['first'])}</b></p>
+  <p>{e(hz['app_text'])}</p><div class="btn-row">{"".join(f'<a class="btn btn-primary" href="{u}" target="_blank" rel="noopener">{e(n)}</a>' for n, u in hz["apps"])}</div>
+  <h4>{e(hz['when_title'])}</h4><ul class="hz-when">{"".join(f"<li>{e(w)}</li>" for w in hz["when"])}</ul>
+  <div class="btn-row">{hz_call}<a class="btn btn-ghost" href="{wa_link(hz['wa'])}" target="_blank" rel="noopener">{WA_ICON} {e(hz['wa_label'])}</a>
+  <a class="btn btn-ghost" href="{hz['site']}" target="_blank" rel="noopener">{e(hz['site_label'])} {ilic("ext", "il-ic sm")}</a></div>
+  <p class="hz-note">{e(hz['wa_note'])}</p>
+  <p class="hz-links"><a href="{hz['ig']}" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:{hz['email']}" dir="ltr">{e(hz['email'])}</a></p></div></div>
+  <div class="gd-block">{hz_bases}</div>"""
     m = s["magaly"]
     import urllib.parse as up
     mwa = f'https://wa.me/{m["wa"][1].lstrip("+")}?text={up.quote(m["wa_text"])}'
@@ -1299,7 +1352,7 @@ def sos_page(x):
 </div></section>
 <nav class="gd-nav" aria-label="{e(s['jump'])}"><div class="wrap gd-nav-in">{chips}</div></nav>
 {block("call", "siren", sec["call"], '<div class="gd-sos-row sos-row">' + tiles + '</div>', s["save"])}
-{block("daniel", "call", sec["daniel"], daniel)}
+{block("daniel", "call", sec["daniel"], daniel)}{chr(10) + block("hatzalah", "siren", s["hatzalah"]["title"], hatz) if hatz else ""}
 {block("police", "shield", s["police_title"], '<div class="gd-contact-list">' + police + '</div>', s["police_text"])}
 {block("embassy", "pin", sec["embassy"], embassy + chabad)}
 {block("dental", "tooth", s["dental_title"], dental)}
