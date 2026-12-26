@@ -176,6 +176,7 @@ def home(c):
     conc = "".join(f"<li><strong>{e(t)}</strong><span>{e(P.SEP(L).join([v[0]] + [low(L, i) for i in v[1:2]]))}</span></li>" for t, v in x["conc"])
     why = "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in h["why"][1:])
     stay = "".join(f'<li><a href="/{L}/{p}/"><strong>{e(a)}</strong><span>{e(b)}</span></a></li>' for p, a, b in (("near-you", nt["h1"], nt["band_p"]), ("dining", pg["dining"][0], first(L, pg["dining"][1])), ("emergency", ht["nav"], ht["strip_p"])))
+    tips = "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for k in ("dinner", "taxi", "cash") for i, a, b, _ in c["tips"]["items"] if i == k)   # three of the nine on the city guide
     return f"""<section class="film"><picture><source media="(max-width:700px)" srcset="/media/puerto-madero-phone.webp"><img src="/media/puerto-madero-1920.webp" srcset="/media/puerto-madero-1280.webp 1280w, /media/puerto-madero-1920.webp 1920w, /media/puerto-madero-2560.webp 2560w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high"></picture>
   <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-wide="/media/puerto-madero-hd.mp4" data-phone="/media/puerto-madero-phone-hd.mp4"></video>
   <div class="wrap film-t"><h1>{e(h['h1'])}</h1><p>{e(h['sub'])}</p><p class="acts">{btn(ask(c), e(h['b1']), "btn light")}{btn(f"/{L}/experiences/", e(h['b2']), "link")}</p></div></section>
@@ -186,6 +187,7 @@ def home(c):
 <section class="sec"><div class="wrap conc-h"><span class="ph">{img("courtyard", 760, 900, "(max-width:800px) 100vw, 420px")}</span><div><h2>{e(pg['concierge'][0])}</h2><p class="lead">{e(pg['concierge'][1])}</p><ul class="index">{conc}</ul>{btn(f"/{L}/concierge-services/", e(u['more']), "link")}</div></div></section>
 <section class="sec wash"><div class="wrap"><div class="bar"><h2>{e(h['rev_h'])}</h2>{btn(f"/{L}/about/#reviews", e(h['rev_full']), "link")}</div><div class="revs">{quotes(c)}</div></div></section>
 <section class="sec"><div class="wrap stay"><div><h2>{e(h['guide_h'])}</h2><ul class="stay-l">{stay}</ul></div>{HP.today_home(c)}</div></section>
+<section class="sec"><div class="wrap"><div class="bar"><h2>{e(c['tips']['title'])}</h2>{btn(f"/{L}/city-guide/#tips", e(h['tips_all']), "link")}</div><div class="tips">{tips}</div></div></section>
 {end(c)}"""
 
 def low(L, s):
