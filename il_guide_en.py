@@ -434,7 +434,7 @@ NI = {
   "nav": "Nightlife",
   "eyebrow": "Buenos Aires nightlife",
   "h1": "What's open tonight?",
-  "lead": "A column for every day of the week: clubs, bars, tango and activities, with opening hours and addresses, so you know exactly where to go every night of your trip.",
+  "lead": "Pick a day and see what’s open: clubs, bars, tango and activities, with opening hours and addresses, so you know exactly where to go every night of your trip.",
   "checked": "Opening hours as published by each venue, checked in December 2026. Clubs change their nights with the season, holidays and events, so check the venue's Instagram or ask Daniel before you go.",
   "start": "Monday",
   "days": {"mon": "Mon", "tue": "Tue", "wed": "Wed", "thu": "Thu", "fri": "Fri", "sat": "Sat", "sun": "Sun"},

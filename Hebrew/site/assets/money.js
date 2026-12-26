@@ -65,10 +65,10 @@
       if (e.target.closest('[data-refresh]')) load();
     });
   });
-  var dlg = document.getElementById('conv-dialog'), fab = document.querySelector('[data-conv-open]');
-  if (dlg && fab) {
+  var dlg = document.getElementById('conv-dialog'), fabs = [].slice.call(document.querySelectorAll('[data-conv-open]'));
+  if (dlg && fabs.length) {
     var at = 0;
-    fab.addEventListener('click', function () { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); if (Date.now() - at > 6e5) { at = Date.now(); load(); } });
+    fabs.forEach(function (fab) { fab.addEventListener('click', function () { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); if (Date.now() - at > 6e5) { at = Date.now(); load(); } }); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('[data-conv-close]')) dlg.close(); });
   }
   if (document.querySelector('[data-conv-auto]')) load();
