@@ -133,9 +133,13 @@
   }
   function closest(p) { return [].slice.call(hood.options, 1).map(function (o) { return [dist(p, o.value.split(',').map(Number)), o.textContent]; }).sort(function (a, b) { return a[0] - b[0]; })[0][1]; }
   function nice(s) { return s.replace(/, CABA$/, '').toLowerCase().replace(/(^|[\s.,(-])([^\s.,(-])/g, function (m, a, b) { return a + b.toUpperCase(); }).replace(/ (De|Del|La|Las|Los|Y) /g, function (m) { return m.toLowerCase(); }); }
+  function tidy(s) {                                                           // drop the flat, postcode and city; a house number such as 1891 stays
+    return s.replace(/[,\s]+(piso|depto|dpto|departamento|apto?|apt|apartment|apartamento|floor|unit|suite|timbre)\b.*$/i, '').replace(/,\s*\d{1,2}\s*(º|°|er|do|ro|to|st|nd|rd|th)?\s*("?[a-z]"?)?\s*(,.*)?$/i, '')
+      .replace(/,\s*(c?1\d{3}[a-z]{0,3}|palermo|recoleta|san telmo|belgrano|ciudad aut.*|cdad.*)\b.*$/i, '').replace(/\s+c1\d{3}[a-z]{0,3}\b.*$/i, '').replace(/[,\s]+(caba|capital federal|buenos aires|argentina)\b.*$/i, '').trim();
+  }
   function find(text) {
     var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
-    var clean = text.replace(/,?\s*(piso|depto|dpto|apt|apartment|apartamento|floor|unit|suite)\b.*$/i, '').replace(/,?\s*(caba|capital federal|buenos aires|argentina|c?1\d{3}[a-z]{0,3})\b.*$/i, '').trim();
+    var clean = tidy(text);
     return fetch(FIND + encodeURIComponent((clean || text) + ', caba'), ctl ? { signal: ctl.signal, referrerPolicy: 'no-referrer' } : {}).then(function (r) { return r.json(); }).then(function (j) {
       clearTimeout(timer);
       return (j.direccionesNormalizadas || []).filter(function (a) { return a.coordenadas && +a.coordenadas.x; }).map(function (a) { return { n: nice(a.direccion), p: [+a.coordenadas.y, +a.coordenadas.x] }; });
