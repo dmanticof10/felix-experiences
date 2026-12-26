@@ -17,15 +17,15 @@
   document.addEventListener('click', function (ev) { menus.forEach(function (m) { if (m.open && !m.contains(ev.target)) m.open = false; }); });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') menus.forEach(function (m) { if (m.open) { m.open = false; $('summary', m).focus(); } }); });
 
-  // opening film: starts by itself without sound; stays a still photo if the visitor asked for less motion or less data
-  var v = $('.film video'), pb = $('.film-p');
+  // opening film: starts by itself without sound and repeats for ever; stays a still photo if the visitor's device asks for less motion or less data
+  var v = $('.film video');
   if (v && !matchMedia('(prefers-reduced-motion:reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
-    var paused = false, show = function () { pb.hidden = false; pb.classList.toggle('off', v.paused); pb.setAttribute('aria-label', v.paused ? pb.dataset.play : pb.dataset.pause); };
-    v.muted = true; v.src = matchMedia('(max-width:700px)').matches ? v.dataset.phone : v.dataset.wide;
-    v.addEventListener('playing', function () { v.classList.add('on'); show(); }); v.addEventListener('pause', show);
-    var go = function () { var p = v.play(); if (p) p.catch(function () { show(); }); };
-    pb.addEventListener('click', function () { paused = !v.paused; if (paused) v.pause(); else go(); });
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { if (!en[0].isIntersecting) v.pause(); else if (!paused) go(); }).observe(v); else go();
+    v.muted = v.loop = true; v.src = matchMedia('(max-width:700px)').matches ? v.dataset.phone : v.dataset.wide;
+    v.addEventListener('playing', function () { v.classList.add('on'); });
+    var seen = true, go = function () { if (!seen || document.hidden) return; var p = v.play(); if (p) p.catch(function () {}); };
+    document.addEventListener('visibilitychange', go);
+    ['pointerdown', 'keydown'].forEach(function (n) { document.addEventListener(n, function () { if (v.paused) go(); }, { passive: true }); });   // phones on low battery wait for a first touch
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; if (seen) go(); else v.pause(); }).observe(v); else go();
   }
 
   // every form is sent to its own thank-you page ("/" is forwarded, and Netlify loses forms sent to a forwarded address)

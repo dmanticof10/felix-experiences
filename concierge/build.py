@@ -163,11 +163,9 @@ def home(c):
     def tl(k, ph):
         s = x["svc"][k]
         return f'<a class="trip" href="/{L}/{SVC[k][0]}/"><span class="ph">{img(ph, 900, 620, "(max-width:800px) 100vw, 560px")}</span><strong>{e(s["n"])}</strong><span>{e(s["t"])}</span></a>'
-    ft = HT.HOME[L]
-    return f"""<section class="film"><picture><source media="(max-width:700px)" srcset="/media/puerto-madero-phone.webp"><img src="/media/puerto-madero-1920.webp" srcset="/media/puerto-madero-1280.webp 1280w, /media/puerto-madero-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high"></picture>
-  <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-wide="/media/puerto-madero.mp4" data-phone="/media/puerto-madero-phone.mp4"></video>
-  <div class="wrap film-t"><h1>{e(h['h1'])}</h1><p>{e(h['sub'])}</p><p class="acts">{btn(ask(c), e(h['b1']), "btn light")}{btn(f"/{L}/experiences/", e(h['b2']), "btn ghost")}</p></div>
-  <button class="film-p" type="button" hidden aria-label="{e(ft['pause'])}" data-pause="{e(ft['pause'])}" data-play="{e(ft['play'])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-a" d="M8 5v14M16 5v14"/><path class="i-b" d="M8 5l11 7-11 7z"/></svg></button></section>
+    return f"""<section class="film"><picture><source media="(max-width:700px)" srcset="/media/puerto-madero-phone.webp"><img src="/media/puerto-madero-1920.webp" srcset="/media/puerto-madero-1280.webp 1280w, /media/puerto-madero-1920.webp 1920w, /media/puerto-madero-2560.webp 2560w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high"></picture>
+  <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-wide="/media/puerto-madero-hd.mp4" data-phone="/media/puerto-madero-phone-hd.mp4"></video>
+  <div class="wrap film-t"><h1>{e(h['h1'])}</h1><p>{e(h['sub'])}</p><p class="acts">{btn(ask(c), e(h['b1']), "btn light")}{btn(f"/{L}/experiences/", e(h['b2']), "btn ghost")}</p></div></section>
 <section class="hero"><div class="wrap">
   <div class="hero-t"><h2>{e(h['intro_h'])}</h2><p>{e(h['intro_p'])}</p></div>
   <div class="hero-a ph">{img("courtyard", 760, 900, "(max-width:800px) 62vw, 440px")}</div><div class="hero-b ph">{img("table", 460, 580, "(max-width:800px) 34vw, 250px")}</div>
@@ -324,7 +322,7 @@ os.makedirs(os.path.join(OUT, "assets"))
 for f in ("fx.css", "fx.js"): shutil.copy(os.path.join(HERE, f), os.path.join(OUT, "assets", f))
 for f in os.listdir(os.path.join(HERE, "fonts")): shutil.copy(os.path.join(HERE, "fonts", f), os.path.join(OUT, "assets", f))
 os.makedirs(os.path.join(OUT, "media"))
-for f in ("puerto-madero.mp4", "puerto-madero-phone.mp4", "puerto-madero-phone.webp", "puerto-madero-1280.webp", "puerto-madero-1920.webp"): shutil.copy(os.path.join(HERE, "media", f), os.path.join(OUT, "media", f))
+for f in ("puerto-madero-hd.mp4", "puerto-madero-phone-hd.mp4", "puerto-madero-2560.webp", "puerto-madero-phone.webp", "puerto-madero-1280.webp", "puerto-madero-1920.webp"): shutil.copy(os.path.join(HERE, "media", f), os.path.join(OUT, "media", f))
 shutil.copy(os.path.join(HERE, "og.jpg"), os.path.join(OUT, "og.jpg"))
 open(os.path.join(OUT, "favicon.svg"), "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#1f3a30"/><text x="32" y="46" font-family="Georgia,serif" font-size="40" text-anchor="middle" fill="#fff">F</text></svg>')
 
