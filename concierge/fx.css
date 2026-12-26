@@ -102,3 +102,4 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{display:block;width
 @media (max-width:700px){.cards.c3{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){.film-p{top:14px;right:14px;bottom:auto}}
 @media (max-width:359px){.top .wrap{gap:8px;padding-inline:14px}.logo{font-size:1.08rem}.tools{gap:4px}}
+.ph img.at-right{object-position:92% 50%}.ph img.at-left{object-position:12% 50%}

@@ -31,8 +31,13 @@ IMG = {   # chosen by Daniel, 26 Dec 2026 (all free licence)
        "luggage": 36377043, "driver": 36498953, "door": 15774577, "dinner": 6839642, "room": 941861, "dining": 32738699,
        "trio": 36366519, "cocktails": 38935454, "bar": 15879552, "mate": 13011098, "leather": 13246793, "matecup": 25436250}
 
+FOCUS = {"driver": "right", "luggage": "left"}   # wide photos with the person at one side: kept uncropped, class sets the side
+
 def img(key, w, h, sizes, alt="", eager=False, cls=""):
     i = IMG[key]
+    if key in FOCUS:
+        u = lambda x: f"https://images.pexels.com/photos/{i}/pexels-photo-{i}.jpeg?auto=compress&amp;cs=tinysrgb&amp;w={x}"
+        return f'<img class="at-{FOCUS[key]}" src="{u(1000)}" srcset="{u(1000)} 1000w, {u(1700)} 1700w" sizes="(max-width:800px) 110vw, 760px" width="{w}" height="{h}" alt="{e(alt)}"' + (' fetchpriority="high">' if eager else ' loading="lazy">')
     u = lambda x: f"https://images.pexels.com/photos/{i}/pexels-photo-{i}.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w={x}&amp;h={round(x * h / w)}"
     ws = sorted({round(w / 2), w, min(round(w * 1.6), 2000)})
     return (f'<img{f" class={cls}" if cls else ""} src="{u(w)}" srcset="{", ".join(f"{u(x)} {x}w" for x in ws)}" sizes="{sizes}" width="{w}" height="{h}" alt="{e(alt)}"'
