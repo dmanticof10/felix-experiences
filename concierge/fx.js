@@ -1,4 +1,4 @@
-/* Felix Experiences: menus, contact form, reviews, planning form, restaurant filter */
+/* Felix Concierge: menus, contact form, reviews, planning form, restaurant filter */
 (function () {
   'use strict';
   var $ = function (s, c) { return (c || document).querySelector(s); };

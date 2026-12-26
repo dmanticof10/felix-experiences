@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Felix Experiences (felixconcierge.com): static site in six languages.
+"""Felix Concierge (felixconcierge.com): static site in six languages.
 
     python3 build.py site
 
@@ -16,18 +16,20 @@ import parts as P, home_text as HT, prices as PR
 from parts import e, wa, WA_ICON, PEOPLE, PLAN, LUXE
 
 HERE, OUT = os.path.dirname(os.path.abspath(__file__)), sys.argv[1]
-BRAND = "Felix Experiences"          # change the name here and it changes on every page
+BRAND = "Felix Concierge"          # change the name here and it changes on every page
 SITE_URL, EMAIL, IG = P.SITE_URL, P.EMAIL, P.IG
 LINKEDIN = "https://www.linkedin.com/company/felixconcierge/"
 ORDER = ["en", "es", "fr", "pt", "ru", "zh"]
 NAMES = {"en": "English", "es": "Español", "fr": "Français", "pt": "Português", "ru": "Русский", "zh": "中文"}
 LANGWORD = {"en": "Language", "es": "Idioma", "fr": "Langue", "pt": "Idioma", "ru": "Язык", "zh": "语言"}
 
-# ---------- photographs: real places, free Pexels licence, served by Pexels ----------
-IMG = {"street": 36140036, "facade": 31501177, "santelmo": 32441024, "market": 17914080, "ateneo": 22636981, "corner": 13558625, "cemetery": 28542808,
-       "asado": 37112856, "embers": 37126416, "grill": 37179555, "redwine": 8279979, "vines": 31025236, "mate": 8279918, "pour": 31547770,
-       "boats": 41001268, "canal": 36699748, "tigre": 36699743, "rider": 34144368, "horse": 31678623, "carriage": 11116385, "gaucho": 29158293,
-       "night": 33476565, "lights": 37919823, "arrive": 22805621, "bridge": 28832879, "balcony": 38148599, "tango": 38148586}
+# ---------- photographs ----------
+IMG = {   # chosen by Daniel, 26 Dec 2026 (all free licence)
+       "courtyard": 27396176, "chandelier": 33126369, "marble": 34995912, "palace": 22718715, "tower": 20897606,
+       "chef": 24205183, "fire": 16041746, "steak": 31235409, "table": 34434637, "sommelier": 34981128, "bottle": 34592276,
+       "castle": 31679152, "salon": 39726829, "carriage": 34144376, "delta": 41001268, "canal": 36699748, "wood": 29859220, "sunset": 29422003,
+       "luggage": 36377043, "driver": 36498953, "door": 15774577, "dinner": 6839642, "room": 941861, "dining": 32738699,
+       "trio": 36366519, "cocktails": 38935454, "bar": 15879552, "mate": 13011098, "leather": 13246793, "matecup": 25436250}
 
 def img(key, w, h, sizes, alt="", eager=False, cls=""):
     i = IMG[key]
@@ -38,13 +40,13 @@ def img(key, w, h, sizes, alt="", eager=False, cls=""):
 
 # ---------- the experiences ----------
 SVC = {   # slug, section, who runs it, main photo, second photo
-  "city": ("private-city-tour", "city", "partner", "santelmo", "ateneo"),
-  "asado": ("argentine-asado", "food", "partner", "asado", "embers"),
-  "workshop": ("empanadas-and-mate", "food", "us", "mate", "pour"),
-  "wine": ("wine-tasting", "food", "partner", "redwine", "vines"),
-  "delta": ("tigre-delta", "trips", "partner", "boats", "canal"),
-  "estancia": ("estancia-day", "trips", "partner", "rider", "carriage"),
-  "transfers": ("airport-transfers", "after", "partner", "arrive", "street"),
+  "city": ("private-city-tour", "city", "partner", "palace", "courtyard"),
+  "asado": ("argentine-asado", "food", "partner", "chef", "fire"),
+  "workshop": ("empanadas-and-mate", "food", "us", "mate", "leather"),
+  "wine": ("wine-tasting", "food", "partner", "sommelier", "bottle"),
+  "delta": ("tigre-delta", "trips", "partner", "delta", "wood"),
+  "estancia": ("estancia-day", "trips", "partner", "carriage", "salon"),
+  "transfers": ("airport-transfers", "after", "partner", "driver", "door"),
 }
 ALSO = {"city": ["asado", "delta"], "asado": ["wine", "workshop"], "workshop": ["asado", "city"], "wine": ["asado", "estancia"],
         "delta": ["estancia", "city"], "estancia": ["delta", "asado"], "transfers": ["city", "delta"]}
@@ -163,13 +165,13 @@ def home(c):
   <button class="film-p" type="button" hidden aria-label="{e(ft['pause'])}" data-pause="{e(ft['pause'])}" data-play="{e(ft['play'])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-a" d="M8 5v14M16 5v14"/><path class="i-b" d="M8 5l11 7-11 7z"/></svg></button></section>
 <section class="hero"><div class="wrap">
   <div class="hero-t"><h2>{e(h['intro_h'])}</h2><p>{e(h['intro_p'])}</p></div>
-  <div class="hero-a ph">{img("street", 760, 900, "(max-width:800px) 62vw, 440px")}</div><div class="hero-b ph">{img("asado", 460, 580, "(max-width:800px) 34vw, 250px")}</div>
+  <div class="hero-a ph">{img("courtyard", 760, 900, "(max-width:800px) 62vw, 440px")}</div><div class="hero-b ph">{img("table", 460, 580, "(max-width:800px) 34vw, 250px")}</div>
 </div></section>
 <section class="sec tight"><div class="wrap"><div class="bar"><h2>{e(h['feat_h'])}</h2>{btn(f"/{L}/experiences/", e(u['all']), "link")}</div>
-  <div class="cards">{card(c, "city")}{card(c, "asado", photo="embers")}{card(c, "workshop")}{page_card(c, "dining", "dining", "corner")}</div></div></section>
+  <div class="cards">{card(c, "city")}{card(c, "asado", photo="fire")}{card(c, "workshop", photo="matecup")}{page_card(c, "dining", "dining", "room")}</div></div></section>
 <section class="sec"><div class="wrap"><div class="split"><h2>{e(h['trips_h'])}</h2><p>{e(h['trips_p'])} {btn(f"/{L}/day-trips/", e(x['nav']['trips']), "link")}</p></div>
-  <div class="trips">{tl("delta", "tigre")}{tl("estancia", "carriage")}</div></div></section>
-<section class="sec wash"><div class="wrap food"><div class="food-p"><span class="ph">{img("redwine", 520, 660, "(max-width:800px) 48vw, 270px")}</span><span class="ph">{img("market", 520, 660, "(max-width:800px) 48vw, 270px")}</span></div>
+  <div class="trips">{tl("delta", "delta")}{tl("estancia", "castle")}</div></div></section>
+<section class="sec wash"><div class="wrap food"><div class="food-p"><span class="ph">{img("bottle", 520, 660, "(max-width:800px) 48vw, 270px")}</span><span class="ph">{img("steak", 520, 660, "(max-width:800px) 48vw, 270px")}</span></div>
   <div><h2>{e(h['food_h'])}</h2><p>{e(h['food_p'])}</p><ul class="lines">{"".join(f'<li><a href="/{L}/{SVC[k][0]}/">{e(x["svc"][k]["n"])}</a></li>' for k in ("asado", "wine", "workshop"))}<li><a href="/{L}/dining/">{e(h['food_l'])}</a></li></ul></div></div></section>
 <section class="sec"><div class="wrap split"><div><h2>{e(h['conc_h'])}</h2><p>{e(h['conc_p'])}</p>{btn(f"/{L}/concierge-services/", e(x['pages']['concierge'][0]), "link")}</div><ul class="index">{conc}</ul></div></section>
 {steps(c)}
@@ -181,9 +183,9 @@ def experiences(c):
     x = c["x"]; g = x["groups"]; t = x["pages"]["experiences"]; L = c["lang"]
     sec = lambda k, inner, extra="": f'<section class="sec tight" id="{k}"><div class="wrap"><h2>{e(g[k])}</h2><div class="cards">{inner}</div></div></section>'
     pk = "".join(f'<li><a href="/{L}/packages/">{e(p[0])}</a><span>{e(p[1])}</span></li>' for p in x["pk"]["items"])
-    return (head(t[0], t[1]) + sec("city", card(c, "city") + page_card(c, "packages", "packages", "facade") + card(c, "transfers"))
+    return (head(t[0], t[1]) + sec("city", card(c, "city") + page_card(c, "packages", "packages", "marble") + card(c, "transfers"))
             + sec("food", card(c, "asado") + card(c, "wine") + card(c, "workshop")) + sec("trips", card(c, "delta") + card(c, "estancia"))
-            + sec("after", page_card(c, "dining", "dining", "corner") + page_card(c, "nights", "nights", "night"))
+            + sec("after", page_card(c, "dining", "dining", "dining") + page_card(c, "nights", "nights", "trio"))
             + end(c))
 
 def listing(c, page, keys, extra=""):
@@ -202,19 +204,19 @@ def detail(c, k):
   <h2>{e(u['faq'])}</h2>{qa(s['q'])}</div>
   <aside class="facts"><dl><dt>{e(u['duration'])}</dt><dd>{e(s['t'])}</dd><dt>{e(u['group'])}</dt><dd>{e(s['g'])}</dd><dt>{e(u['suits'])}</dt><dd>{e(s['s'])}</dd><dt>{e(u['by'])}</dt><dd>{e(u[by])}</dd><dt>{e(u['price'])}</dt>{price_box(c, k)}</dl>
   {btn(ask(c, s['n']), e(u['ask']), "btn wide")}{btn(wa(s['n'] + ". " + x['form']['wa']), WA_ICON + " WhatsApp", "btn line wide", True)}</aside></div></section>
-<section class="sec tight"><div class="wrap"><h2>{e(u['also'])}</h2><div class="cards c3">{"".join(card(c, a) for a in ALSO[k])}{page_card(c, "dining", "dining", "corner")}</div></div></section>
+<section class="sec tight"><div class="wrap"><h2>{e(u['also'])}</h2><div class="cards c3">{"".join(card(c, a) for a in ALSO[k])}{page_card(c, "dining", "dining", "room")}</div></div></section>
 {end(c, s['n'])}"""
 
 def concierge(c):
     x = c["x"]; t = x["pages"]["concierge"]
     g = "".join(f'<div><h2>{e(a)}</h2><ul>{"".join(f"<li>{e(i)}</li>" for i in v)}</ul></div>' for a, v in x["conc"])
     return f"""{head(t[0], t[1])}<section class="sec tight"><div class="wrap"><div class="conc">{g}</div><p class="note">{e(x['conc_note'])}</p></div></section>
-<section class="sec tight"><div class="wrap"><div class="cards">{card(c, "transfers")}{page_card(c, "dining", "dining", "corner")}{page_card(c, "nights", "nights", "night")}{page_card(c, "packages", "packages", "facade")}</div></div></section>
+<section class="sec tight"><div class="wrap"><div class="cards">{card(c, "transfers", photo="luggage")}{page_card(c, "dining", "dining", "dinner")}{page_card(c, "nights", "nights", "cocktails")}{page_card(c, "packages", "packages", "marble")}</div></div></section>
 {steps(c)}{end(c)}"""
 
 def packages(c):
     x = c["x"]; t = x["pages"]["packages"]; u = x["ui"]
-    phs = ["facade", "embers", "balcony"]
+    phs = ["tower", "chef", "chandelier"]
     items = "".join(f"""<article class="pack"><span class="ph">{img(phs[i], 720, 480, "(max-width:800px) 100vw, 370px")}</span><h2>{e(n)}</h2><p>{e(l)}</p>
   <dl><dt>{e(u['duration'])}</dt><dd>{e(d)}</dd><dt>{e(u['suits'])}</dt><dd>{e(w)}</dd><dt>{e(u['price'])}</dt><dd><strong class="pv">{e(price(c, PR.PLANS[i]))}</strong></dd></dl><h3>{e(u['inc'])}</h3><ul class="yes">{"".join(f"<li>{e(z)}</li>" for z in inc)}</ul>{btn(ask(c, n), e(u['ask']), "btn line")}</article>""" for i, (n, l, d, w, inc) in enumerate(x["pk"]["items"]))
     tp = c["tips"]
@@ -265,7 +267,7 @@ def dining(c):
 def nights(c):
     t = c["x"]["pages"]["nights"]
     body = to_contact(c, P.clubs(c) + P.routes(c)).replace("btn btn-gold wide plan-ask", "btn line").replace(f'<p class="lead">{e(c["clubs"]["text"])}</p>', "", 1)
-    return head(t[0], t[1]) + f'<div class="wrap"><span class="ph wide">{img("lights", 1400, 520, "(max-width:1200px) 100vw, 1160px", eager=True)}</span></div>' + body + end(c, t[0])
+    return head(t[0], t[1]) + f'<div class="wrap"><span class="ph wide">{img("bar", 1400, 520, "(max-width:1200px) 100vw, 1160px", eager=True)}</span></div>' + body + end(c, t[0])
 
 def plan(c):
     t = P.pl(c); b = P.plan_page(c); b = b[b.index("</section>") + 10:]
