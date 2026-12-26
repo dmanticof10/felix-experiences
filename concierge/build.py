@@ -8,11 +8,11 @@ Text        text/<lang>.py      pages, experiences, plans, forms (en.py is the m
             people.py           Daniel and the contacts                    |  plan_text.py    long planning form
 Look        fx.css, fx.js, fonts/ (used by this site only)
 To add a language: add text/<lang>.py, content/<lang>.json, luxe_<lang>.py and its texts in people.py and plan_text.py.
-Prices are never published until Daniel has approved the supplier costs: every experience says "price on request".
+Prices: prices.py (approved by Daniel, for two guests). Anything he has not approved says "price on request".
 """
 import hashlib, json, os, re, shutil, sys, urllib.parse
 from datetime import date
-import parts as P
+import parts as P, home_text as HT, prices as PR
 from parts import e, wa, WA_ICON, PEOPLE, PLAN, LUXE
 
 HERE, OUT = os.path.dirname(os.path.abspath(__file__)), sys.argv[1]
@@ -90,6 +90,15 @@ def load():
     return out
 
 # ---------- small pieces ----------
+def price(c, n): return PR.FROM[c["lang"]].format(PR.money(n, c["lang"])) if n else c["x"]["ui"]["onreq"]
+def price_from(c, k):
+    v = [n for _, n in PR.PRICES[k] if n]
+    return price(c, min(v) if v else None)
+def price_box(c, k):
+    rows = PR.PRICES[k]
+    if not rows: return f'<dd>{e(c["x"]["ui"]["price_v"])}</dd>'
+    return "<dd>" + "".join((f'<span class="pl">{e(PR.LABEL[c["lang"]][l])}</span>' if l else "") + f'<strong class="pv">{e(price(c, n))}</strong>' for l, n in rows) + f'<span class="pn">{e(PR.NOTE[c["lang"]])}</span></dd>'
+
 def btn(href, text, cls="btn", ext=False):
     return f'<a class="{cls}" href="{e(href)}"{" target=_blank rel=noopener" if ext else ""}>{text}</a>'
 
@@ -113,7 +122,7 @@ def row(c, k, flip=False):
     x = c["x"]; u = x["ui"]; s = x["svc"][k]; slug, _, by, ph, _ = SVC[k]
     return f"""<article class="row"><a class="ph" href="/{c['lang']}/{slug}/" tabindex="-1" aria-hidden="true">{img(ph, 900, 640, "(max-width:800px) 100vw, 460px")}</a>
   <div><h2><a href="/{c['lang']}/{slug}/">{e(s['n'])}</a></h2><p class="line">{e(s['l'])}</p><p>{e(s['d'][0])}</p>
-  <dl class="mini"><div><dt>{e(u['duration'])}</dt><dd>{e(s['t'])}</dd></div><div><dt>{e(u['group'])}</dt><dd>{e(s['g'])}</dd></div><div><dt>{e(u['price'])}</dt><dd>{e(u['onreq'])}</dd></div></dl>
+  <dl class="mini"><div><dt>{e(u['duration'])}</dt><dd>{e(s['t'])}</dd></div><div><dt>{e(u['group'])}</dt><dd>{e(s['g'])}</dd></div><div><dt>{e(u['price'])}</dt><dd>{e(price_from(c, k))}</dd></div></dl>
   {btn(f"/{c['lang']}/{slug}/", e(u['more']), "link")}</div></article>"""
 
 def steps(c):
@@ -147,11 +156,15 @@ def home(c):
     def tl(k, ph):
         s = x["svc"][k]
         return f'<a class="trip" href="/{L}/{SVC[k][0]}/"><span class="ph">{img(ph, 900, 620, "(max-width:800px) 100vw, 560px")}</span><strong>{e(s["n"])}</strong><span>{e(s["t"])}</span></a>'
-    return f"""<section class="hero"><div class="wrap">
-  <div class="hero-t"><h1>{e(h['h1'])}</h1><p>{e(h['sub'])}</p><p class="acts">{btn(ask(c), e(h['b1']))}{btn(f"/{L}/experiences/", e(h['b2']), "link")}</p></div>
-  <div class="hero-a ph">{img("street", 760, 900, "(max-width:800px) 62vw, 440px", eager=True)}</div><div class="hero-b ph">{img("asado", 460, 580, "(max-width:800px) 34vw, 250px", eager=True)}</div>
+    ft = HT.HOME[L]
+    return f"""<section class="film"><picture><source media="(max-width:700px)" srcset="/media/puerto-madero-phone.webp"><img src="/media/puerto-madero-1920.webp" srcset="/media/puerto-madero-1280.webp 1280w, /media/puerto-madero-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high"></picture>
+  <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-wide="/media/puerto-madero.mp4" data-phone="/media/puerto-madero-phone.mp4"></video>
+  <div class="wrap film-t"><h1>{e(h['h1'])}</h1><p>{e(h['sub'])}</p><p class="acts">{btn(ask(c), e(h['b1']), "btn light")}{btn(f"/{L}/experiences/", e(h['b2']), "btn ghost")}</p></div>
+  <button class="film-p" type="button" hidden aria-label="{e(ft['pause'])}" data-pause="{e(ft['pause'])}" data-play="{e(ft['play'])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-a" d="M8 5v14M16 5v14"/><path class="i-b" d="M8 5l11 7-11 7z"/></svg></button></section>
+<section class="hero"><div class="wrap">
+  <div class="hero-t"><h2>{e(h['intro_h'])}</h2><p>{e(h['intro_p'])}</p></div>
+  <div class="hero-a ph">{img("street", 760, 900, "(max-width:800px) 62vw, 440px")}</div><div class="hero-b ph">{img("asado", 460, 580, "(max-width:800px) 34vw, 250px")}</div>
 </div></section>
-<section class="sec"><div class="wrap split"><h2>{e(h['intro_h'])}</h2><p class="lead">{e(h['intro_p'])}</p></div></section>
 <section class="sec tight"><div class="wrap"><div class="bar"><h2>{e(h['feat_h'])}</h2>{btn(f"/{L}/experiences/", e(u['all']), "link")}</div>
   <div class="cards">{card(c, "city")}{card(c, "asado", photo="embers")}{card(c, "workshop")}{page_card(c, "dining", "dining", "corner")}</div></div></section>
 <section class="sec"><div class="wrap"><div class="split"><h2>{e(h['trips_h'])}</h2><p>{e(h['trips_p'])} {btn(f"/{L}/day-trips/", e(x['nav']['trips']), "link")}</p></div>
@@ -187,7 +200,7 @@ def detail(c, k):
 <section class="sec tight"><div class="wrap det"><div class="prose">{"".join(f"<p>{e(p)}</p>" for p in s["d"])}
   <div class="two"><div><h2>{e(u['inc'])}</h2><ul class="yes">{li(s['i'])}</ul></div><div><h2>{e(u['exc'])}</h2><ul class="no">{li(s['x'])}</ul></div></div>
   <h2>{e(u['faq'])}</h2>{qa(s['q'])}</div>
-  <aside class="facts"><dl><dt>{e(u['duration'])}</dt><dd>{e(s['t'])}</dd><dt>{e(u['group'])}</dt><dd>{e(s['g'])}</dd><dt>{e(u['suits'])}</dt><dd>{e(s['s'])}</dd><dt>{e(u['by'])}</dt><dd>{e(u[by])}</dd><dt>{e(u['price'])}</dt><dd>{e(u['price_v'])}</dd></dl>
+  <aside class="facts"><dl><dt>{e(u['duration'])}</dt><dd>{e(s['t'])}</dd><dt>{e(u['group'])}</dt><dd>{e(s['g'])}</dd><dt>{e(u['suits'])}</dt><dd>{e(s['s'])}</dd><dt>{e(u['by'])}</dt><dd>{e(u[by])}</dd><dt>{e(u['price'])}</dt>{price_box(c, k)}</dl>
   {btn(ask(c, s['n']), e(u['ask']), "btn wide")}{btn(wa(s['n'] + ". " + x['form']['wa']), WA_ICON + " WhatsApp", "btn line wide", True)}</aside></div></section>
 <section class="sec tight"><div class="wrap"><h2>{e(u['also'])}</h2><div class="cards c3">{"".join(card(c, a) for a in ALSO[k])}{page_card(c, "dining", "dining", "corner")}</div></div></section>
 {end(c, s['n'])}"""
@@ -203,10 +216,10 @@ def packages(c):
     x = c["x"]; t = x["pages"]["packages"]; u = x["ui"]
     phs = ["facade", "embers", "balcony"]
     items = "".join(f"""<article class="pack"><span class="ph">{img(phs[i], 720, 480, "(max-width:800px) 100vw, 370px")}</span><h2>{e(n)}</h2><p>{e(l)}</p>
-  <dl><dt>{e(u['duration'])}</dt><dd>{e(d)}</dd><dt>{e(u['suits'])}</dt><dd>{e(w)}</dd><dt>{e(u['price'])}</dt><dd>{e(u['onreq'])}</dd></dl><h3>{e(u['inc'])}</h3><ul class="yes">{"".join(f"<li>{e(z)}</li>" for z in inc)}</ul>{btn(ask(c, n), e(u['ask']), "btn line")}</article>""" for i, (n, l, d, w, inc) in enumerate(x["pk"]["items"]))
+  <dl><dt>{e(u['duration'])}</dt><dd>{e(d)}</dd><dt>{e(u['suits'])}</dt><dd>{e(w)}</dd><dt>{e(u['price'])}</dt><dd><strong class="pv">{e(price(c, PR.PLANS[i]))}</strong></dd></dl><h3>{e(u['inc'])}</h3><ul class="yes">{"".join(f"<li>{e(z)}</li>" for z in inc)}</ul>{btn(ask(c, n), e(u['ask']), "btn line")}</article>""" for i, (n, l, d, w, inc) in enumerate(x["pk"]["items"]))
     tp = c["tips"]
     tips = "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for _, a, b, _ in tp["items"])
-    return f"""{head(t[0], t[1])}<section class="sec tight"><div class="wrap"><div class="packs">{items}</div><p class="note">{e(x['pk']['note'])}</p></div></section>
+    return f"""{head(t[0], t[1])}<section class="sec tight"><div class="wrap"><div class="packs">{items}</div><p class="note">{e(PR.NOTE[c['lang']])}</p></div></section>
 <section class="sec wash"><div class="wrap"><h2>{e(tp['title'])}</h2><div class="tips">{tips}</div></div></section>{end(c)}"""
 
 def about(c):
@@ -303,6 +316,8 @@ if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(os.path.join(OUT, "assets"))
 for f in ("fx.css", "fx.js"): shutil.copy(os.path.join(HERE, f), os.path.join(OUT, "assets", f))
 for f in os.listdir(os.path.join(HERE, "fonts")): shutil.copy(os.path.join(HERE, "fonts", f), os.path.join(OUT, "assets", f))
+os.makedirs(os.path.join(OUT, "media"))
+for f in ("puerto-madero.mp4", "puerto-madero-phone.mp4", "puerto-madero-phone.webp", "puerto-madero-1280.webp", "puerto-madero-1920.webp"): shutil.copy(os.path.join(HERE, "media", f), os.path.join(OUT, "media", f))
 shutil.copy(os.path.join(HERE, "og.jpg"), os.path.join(OUT, "og.jpg"))
 open(os.path.join(OUT, "favicon.svg"), "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#1f3a30"/><text x="32" y="46" font-family="Georgia,serif" font-size="40" text-anchor="middle" fill="#fff">F</text></svg>')
 
@@ -329,5 +344,5 @@ today = date.today().isoformat()
 open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE_URL}/{u}</loc><lastmod>{today}</lastmod></url>\n" for u in URLS) + "</urlset>\n")
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /*/thanks/\nDisallow: /*/review-thanks/\nDisallow: /*/plan/thanks/\n\nSitemap: {SITE_URL}/sitemap.xml\n")
 open(os.path.join(OUT, "_redirects"), "w").write("https://felix-concierge.netlify.app/*    https://felixconcierge.com/:splat    301!\nhttp://felix-concierge.netlify.app/*    https://felixconcierge.com/:splat    301!\n/    /en/    301\n/he    /en/    302\n/he/*    /en/    302\n/:lang/plans/*    /:lang/packages/    301\n")
-open(os.path.join(OUT, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()\n/assets/*\n  Cache-Control: public, max-age=604800\n")
+open(os.path.join(OUT, "_headers"), "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()\n/assets/*\n  Cache-Control: public, max-age=604800\n/media/*\n  Cache-Control: public, max-age=604800\n")
 print("built", OUT, len(URLS), "pages")
