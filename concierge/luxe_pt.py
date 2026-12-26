@@ -48,7 +48,7 @@ T = {
   "routes": {
     "eyebrow": "Roteiros sob medida",
     "title": "Roteiros que o Daniel monta para os clientes",
-    "text": "De bar em bar a pé, ou jantar e drinks nos melhores do mundo. O Daniel reserva cada parada e pode deixar um motorista esperando no final.",
+    "text": "De bar em bar a pé, ou jantar e drinks nos melhores do mundo. O Daniel pede mesa em cada parada e pode deixar um motorista esperando no final.",
     "ask": "Pedir este roteiro ao Daniel",
     "prefill": "Quero o roteiro: {title}.",
     "map": "Mapa",
@@ -65,7 +65,7 @@ T = {
       {"key": "palermo", "title": "Palermo de nível mundial", "mood": "A parrilla mais famosa e depois dois dos 50 melhores bares do mundo.",
        "meta": "Noite · a pé e depois de carro · 4 paradas",
        "stops": [
-         ("Don Julio", "Guatemala 4699", "Jantar na mesa mais disputada da cidade: uma estrela Michelin e nº 11 da América Latina (2026). O Daniel reserva."),
+         ("Don Julio", "Guatemala 4699", "Jantar na mesa mais disputada da cidade: uma estrela Michelin e nº 11 da América Latina (2026). O Daniel pede a mesa para você."),
          ("Tres Monos", "Guatemala 4899", "A duas quadras: nº 21 da lista The World's 50 Best Bars 2026, divertido e muito sério com os drinks."),
          ("Victor Audio Bar", "Soler 5130", "A poucos passos: o listening bar da cidade, da equipe do Tres Monos, nº 31 do mundo em 2026."),
          ("Uma mesa VIP", "Seu motorista leva você", "Feche a noite em uma grande balada com entrada rápida e a mesa esperando, e volte de carro."),

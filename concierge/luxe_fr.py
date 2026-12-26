@@ -49,7 +49,7 @@ T = {
   "routes": {
     "eyebrow": "Parcours sur mesure",
     "title": "Les parcours que Daniel organise pour ses clients",
-    "text": "De bar en bar à pied, ou dîner et cocktails parmi les meilleurs du monde. Daniel réserve chaque étape et peut faire attendre un chauffeur à la fin.",
+    "text": "De bar en bar à pied, ou dîner et cocktails parmi les meilleurs du monde. Daniel demande une table à chaque étape et peut faire attendre un chauffeur à la fin.",
     "ask": "Demander ce parcours à Daniel",
     "prefill": "Je voudrais le parcours : {title}.",
     "map": "Carte",
@@ -66,7 +66,7 @@ T = {
       {"key": "palermo", "title": "Palermo, niveau mondial", "mood": "La parrilla la plus célèbre, puis deux des 50 meilleurs bars du monde.",
        "meta": "Nuit · à pied puis en voiture · 4 étapes",
        "stops": [
-         ("Don Julio", "Guatemala 4699", "Dîner à la table la plus difficile de la ville : une étoile Michelin et n° 11 en Amérique latine (2026). Daniel la réserve."),
+         ("Don Julio", "Guatemala 4699", "Dîner à la table la plus difficile de la ville : une étoile Michelin et n° 11 en Amérique latine (2026). Daniel demandera une table pour vous."),
          ("Tres Monos", "Guatemala 4899", "À deux rues : n° 21 du classement The World's 50 Best Bars 2026, ludique et très sérieux sur ses cocktails."),
          ("Victor Audio Bar", "Soler 5130", "À quelques pas : le bar d'écoute de la ville, par l'équipe de Tres Monos, n° 31 mondial en 2026."),
          ("Une table VIP", "Votre chauffeur vous y emmène", "Terminez la nuit dans un grand club avec entrée rapide et table qui vous attend, puis retour en voiture."),
