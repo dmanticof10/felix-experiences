@@ -84,9 +84,13 @@ import il_places_data, places_intl, places_i18n, places_more, xp_fr
 from il_guide import maps as gmaps
 LUXE = {l: importlib.import_module(f"luxe_{l}").T for l in ("en", "es", "fr", "pt", "ru", "zh")}
 XPL = {l: importlib.import_module(f"xp_{l}").PL for l in ("en", "es", "fr", "pt", "ru", "zh")}
+import places_extra as XTRA   # places, labels and groups that exist on this site only
+for _i, _l in enumerate(XTRA.LANGS):
+    XPL[_l] = dict(XPL[_l], hoods={**XPL[_l]["hoods"], **{k: v[_i] for k, v in XTRA.HOODS.items()}}, tags={**XPL[_l]["tags"], **{k: v[_i] for k, v in XTRA.LABEL.items()}})
+    LUXE[_l]["dn"]["groups"].update({k: v[_i] for k, v in XTRA.GROUPS.items()})
 DN_SHOW = 6   # cards shown per Dining Book group before "Show all"
-DN_GROUPS = ["stars", "fifty", "bib", "michelin", "upscale", "more"]
-DN_DIST = ["star2", "star1", "fifty", "bib", "michelin"]          # distinctions, shown in gold
+DN_GROUPS = ["stars", "fifty", "steak", "bib", "new", "michelin", "bars", "upscale", "more"]
+DN_DIST = ["star2", "star1", "fifty", "bib", "michelin", "steak101", "ext100", "bars50", "timeout"]          # distinctions, shown in gold
 DN_EXTRA = ["luxury", "classic", "romantic", "veg", "book", "queue", "late", "taxi"]
 ROUTE_KEYS = {"recoleta": ["nightlife", "entry", "tables"], "palermo": ["restaurants", "nightlife", "tables", "transfers"]}
 
@@ -115,7 +119,8 @@ def dn_places():
             continue
         extra = places_intl.EXTRA_TAGS.get(p["name"])
         out.append(dict(p, tags=p["tags"] + extra) if extra else p)
-    out += [dict(p, maps=gmaps(f'{p["name"]} {p["addr"]} Buenos Aires')) for p in places_intl.ADD]
+    out += [dict(p, maps=gmaps(f'{p["name"]} {p["addr"]} Buenos Aires')) for p in places_intl.ADD + XTRA.ADD]
+    out = [dict(p, tags=p["tags"] + XTRA.TAGS[p["name"]]) if p["name"] in XTRA.TAGS else p for p in out]
     def rank(p):
         r = [places_intl.RANK.index(k) for k in p["tags"] if k in places_intl.RANK]
         return min(r) if r else len(places_intl.RANK)
@@ -126,6 +131,8 @@ def dn_group(p):
     if t & {"star1", "star2"}: return "stars"
     if "fifty" in t: return "fifty"
     if "bib" in t: return "bib"
+    for g in ("steak", "new", "bars"):
+        if "g-" + g in t: return g
     if "michelin" in t: return "michelin"
     if t & {"luxury", "classic"} or "fine" in p["cats"]: return "upscale"
     return "more"

@@ -28,6 +28,25 @@
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; if (seen) go(); else v.pause(); }).observe(v); else go();
   }
 
+  // open today: the day follows the clock in Buenos Aires, and before 06:00 it is still last night
+  var wk = $('[data-week]'), td = $('[data-today]');
+  if (wk || td) {
+    var ba = new Date(Date.now() - 9 * 36e5), D = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'][ba.getUTCDay()];   // UTC-3 all year, minus six hours
+    var md = (ba.getUTCMonth() + 1) + '-' + ba.getUTCDate(), hol = ['12-24', '12-25', '12-31', '1-1'].indexOf(md) > -1;
+    $$('.wk-hol').forEach(function (p) { p.hidden = !hol; });
+    if (td) { var day = $('[data-day=' + D + ']', td); if (day) { day.hidden = false; $('.wk-now', td).textContent = day.dataset.name; } }
+    if (wk) {
+      var tabs = $$('.wk-tabs button', wk), secs = $$('.wk-d', wk);
+      var pick = function (d) { tabs.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.day === d); }); secs.forEach(function (s) { s.hidden = s.dataset.day !== d; }); };
+      tabs.forEach(function (b) { if (b.dataset.day === D) b.classList.add('now'); b.addEventListener('click', function () { pick(b.dataset.day); }); });
+      wk.classList.add('on'); pick(D);
+      var act = $('.now', wk); if (act) act.parentNode.scrollLeft = act.offsetLeft - 20;
+    }
+  }
+
+  // emergency page: one answer open at a time
+  $$('.sos-g details').forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) $$('.sos-g details[open]').forEach(function (o) { if (o !== d) o.open = false; }); }); });
+
   // every form is sent to its own thank-you page ("/" is forwarded, and Netlify loses forms sent to a forwarded address)
   function send(form) {
     return fetch(form.getAttribute('action'), { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })

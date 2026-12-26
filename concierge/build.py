@@ -14,6 +14,7 @@ import hashlib, json, os, re, shutil, sys, urllib.parse
 from datetime import date
 import parts as P, home_text as HT, prices as PR
 from parts import e, wa, WA_ICON, PEOPLE, PLAN, LUXE
+import help_page as HP
 
 HERE, OUT = os.path.dirname(os.path.abspath(__file__)), sys.argv[1]
 BRAND = "Felix Concierge"          # change the name here and it changes on every page
@@ -93,6 +94,7 @@ def load():
         c["faq"]["items"][4][1] = LATE[L]
         g = {}; exec(open(os.path.join(HERE, "text", L + ".py"), encoding="utf-8").read(), g)
         c["x"] = P._deep(L, g["T"]) if L != "fr" else P._deep(L, g["T"])
+        c["x"]["nav"].update(week=HP.week_text(c)["nav"], help=HP.text(c)["nav"])
         out.append(c)
     return out
 
@@ -170,6 +172,7 @@ def home(c):
   <div class="hero-t"><h2>{e(h['intro_h'])}</h2><p>{e(h['intro_p'])}</p></div>
   <div class="hero-a ph">{img("courtyard", 760, 900, "(max-width:800px) 62vw, 440px")}</div><div class="hero-b ph">{img("table", 460, 580, "(max-width:800px) 34vw, 250px")}</div>
 </div></section>
+{HP.today_home(c)}
 <section class="sec tight"><div class="wrap"><div class="bar"><h2>{e(h['feat_h'])}</h2>{btn(f"/{L}/experiences/", e(u['all']), "link")}</div>
   <div class="cards">{card(c, "city")}{card(c, "asado", photo="fire")}{card(c, "workshop", photo="matecup")}{page_card(c, "dining", "dining", "room")}</div></div></section>
 <section class="sec"><div class="wrap"><div class="split"><h2>{e(h['trips_h'])}</h2><p>{e(h['trips_p'])} {btn(f"/{L}/day-trips/", e(x['nav']['trips']), "link")}</p></div>
@@ -180,7 +183,7 @@ def home(c):
 {steps(c)}
 <section class="sec"><div class="wrap why"><figure class="ph">{daniel_photo(c, "(max-width:800px) 60vw, 300px")}</figure><div><h2>{e(h['why_h'])}</h2><div class="why-g">{why}</div>{btn(f"/{L}/about/", e(x['pages']['about'][0]), "link")}</div></div></section>
 <section class="sec tight"><div class="wrap"><div class="bar"><h2>{e(h['rev_h'])}</h2>{btn(f"/{L}/about/#reviews", e(c['reviews']['button']), "link")}</div><div class="revs">{revs}</div></div></section>
-{end(c)}"""
+{HP.strip(c)}{end(c)}"""
 
 def experiences(c):
     x = c["x"]; g = x["groups"]; t = x["pages"]["experiences"]; L = c["lang"]
@@ -265,7 +268,7 @@ def dining(c):
     t = c["x"]["pages"]["dining"]; d = P.lx(c)["dn"]
     body = P.dining_page(c); body = body[body.index("</section>") + 10:]; body = body[:body.index('<section class="lux-sec dine-end">')]
     body = body.replace("btn btn-glass dine-more", "btn line dine-more")
-    return head(t[0], t[1], extra=P.dn_stats(c, P.dn_places())) + body + f'<section class="sec tight"><div class="wrap"><p class="note">{e(d["note"])}</p></div></section>' + end(c, t[0])
+    return head(t[0], t[1], extra=P.dn_stats(c, P.dn_places())) + f'<div class="wrap"><span class="ph wide">{img("dining", 1400, 520, "(max-width:1200px) 100vw, 1160px", eager=True)}</span></div>' + body + f'<section class="sec tight"><div class="wrap"><p class="note">{e(d["note"])}</p></div></section>' + end(c, t[0])
 
 def nights(c):
     t = c["x"]["pages"]["nights"]
@@ -279,7 +282,7 @@ def plan(c):
 def thanks(c, title, text):
     return head(title, text, extra=f'<p class="acts">{btn("/" + c["lang"] + "/", e(c["form"]["thanks_home"]))}</p>')
 
-PAGE_HREF = {"experiences": "experiences", "tours": "private-tours", "trips": "day-trips", "concierge": "concierge-services", "about": "about", "contact": "contact"}
+PAGE_HREF = {"experiences": "experiences", "tours": "private-tours", "trips": "day-trips", "concierge": "concierge-services", "week": "open-today", "about": "about", "contact": "contact", "help": "emergency"}
 
 # ---------- frame ----------
 def shell(c, langs, path, title, desc, body, key="", noindex=False, sub=None):
@@ -339,6 +342,9 @@ for c in LANGS:
         put(SVC[k][0] + "/", x["svc"][k]["n"] + " · Buenos Aires", x["svc"][k]["l"] + " " + x["svc"][k]["t"] + ". " + x["svc"][k]["g"], detail(c, k), {"city": "tours", "food": "experiences", "trips": "trips", "after": "concierge"}[SVC[k][1]])
     for key, href, fn in (("concierge", "concierge-services/", concierge), ("packages", "packages/", packages), ("about", "about/", about), ("contact", "contact/", contact), ("dining", "dining/", dining), ("nights", "nights/", nights)):
         put(href, pg[key][2], pg[key][1], fn(c), key)
+    wt = HP.week_text(c); ht = HP.text(c)
+    put("open-today/", wt["title"], wt["lead"], HP.week_page(c, head, end(c, wt["h1"])), "week")
+    put("emergency/", ht["title"], ht["strip_p"], HP.help_page(c), "help")
     pt = P.pl(c); q = c["concierge"]
     put("plan/", pt["title"], pt["description"], plan(c))
     for path, a, b in ((f"{L}/plan/thanks/index.html", pt["ok_title"], pt["ok_text"]), (f"{L}/thanks/index.html", q["ok_title"], q["ok_plain"]), (f"{L}/review-thanks/index.html", c["reviews"]["ok_title"], c["reviews"]["ok_plain"])):
