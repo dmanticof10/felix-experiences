@@ -96,10 +96,13 @@
   var subRow = document.querySelector('.pl-subs'), search = document.querySelector('.pl-search input');
   var hood = document.querySelector('.pl-hood'), count = document.querySelector('.pl-count'), none = document.querySelector('.pl-none');
   var notes = $$('.pl-note');
+  var more = document.querySelector('.pl-more'), step = more ? (window.innerWidth < 700 ? 12 : +more.dataset.step) : 0, limit = step;
+  if (more) more.addEventListener('click', function () { limit += step; draw(); });
   var state = { cat: 'all', sub: 'all', hood: 'all', q: '' };
   var norm = function (s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
   cards.forEach(function (c) { c._q = norm(c.dataset.q); });
-  function apply() {
+  function apply() { limit = step; draw(); }
+  function draw() {
     var q = norm(state.q).trim(), n = 0;
     cards.forEach(function (c) {
       var ok = (state.cat === 'all' || (' ' + c.dataset.cats + ' ').indexOf(' ' + state.cat + ' ') > -1) &&
@@ -110,6 +113,10 @@
       else if (!ok) c.hidden = true;
       if (ok) n++;
     });
+    if (more) {                          // show the list in steps, so the page isn't endless on a phone
+      var seen = 0; cards.forEach(function (c) { if (c.hidden) return; seen++; c.classList.toggle('later', seen > limit); });
+      more.parentNode.hidden = seen <= limit;
+    }
     count.textContent = count.dataset.fmt.replace('{n}', n);
     none.hidden = n > 0;
     subRow.hidden = state.cat !== 'kosher';
@@ -171,20 +178,32 @@
 
   function edgePad() { var cs = getComputedStyle(board); return parseFloat(rtl ? cs.paddingRight : cs.paddingLeft) || 0; }
   var lockUntil = 0;
+  var oneDay = document.body.classList.contains('theme-il');      // Israeli site: one day at a time, no sideways board
+  if (oneDay) board.classList.add('one-day');
   function show(day, smooth) {
     lockUntil = Date.now() + 900;
     var col = cols.filter(function (c) { return c.dataset.day === day; })[0];
     if (!col) return;
     tabs.forEach(function (t) { t.classList.toggle('on', t.dataset.day === day); t.setAttribute('aria-pressed', t.dataset.day === day ? 'true' : 'false'); });
+    if (oneDay) { cols.forEach(function (c) { c.classList.toggle('sel', c === col); }); return; }
     var br = board.getBoundingClientRect(), cr = col.getBoundingClientRect(), pad = edgePad();
     var delta = rtl ? (cr.right - (br.right - pad)) : (cr.left - (br.left + pad));
     board.scrollBy({ left: delta, behavior: smooth ? 'smooth' : 'auto' });
   }
   tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.day, true); }); });
 
+  // Israeli site: nine venues first, then a button for the rest of the day
+  function trim(col, all) {
+    var b = col.querySelector('.ni-more'); if (!b) return;
+    var n = 0; $$('.ni-card', col).forEach(function (c) { if (c.hidden) return; n++; c.classList.toggle('later', !all && n > 9); });
+    b.hidden = all || n <= 9;
+  }
+  cols.forEach(function (c) { var b = c.querySelector('.ni-more'); if (b) b.addEventListener('click', function () { trim(c, true); }); trim(c, false); });
+
   // which column is in view -> highlight its tab
   var raf;
   board.addEventListener('scroll', function () {
+    if (oneDay) return;
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(function () {
       if (Date.now() < lockUntil) return;
@@ -211,6 +230,7 @@
       $$('.ni-card', col).forEach(function (card) { var ok = kind === 'all' || card.dataset.kind === kind; card.hidden = !ok; if (ok && !card.classList.contains('ni-shabbat')) n++; });
       var em = col.querySelector('.ni-empty'); if (em) em.hidden = n > 0 || (kind === 'all');
       var cnt = col.querySelector('.ni-n'); if (cnt) cnt.textContent = n;
+      trim(col, false);
     });
   }
   chips.forEach(function (c) { c.addEventListener('click', function () { filter(c.dataset.kind); }); });
@@ -224,4 +244,12 @@
   if (location.hash !== '#health') return;
   var a = document.querySelector('.gd-sos-link');
   if (a) location.replace(a.href);
+})();
+
+/* Israeli site: the bar route and the evening offers moved from the workshops and guide pages to the nightlife page. */
+(function () {
+  var h = location.hash;
+  if (!document.body.classList.contains('theme-il') || document.querySelector(h && h.length > 1 && /^#[\w-]+$/.test(h) ? h : 'x-none')) return;
+  var to = { '#crawl-route': 'nights/#crawl-route', '#nights': 'nights/#with-daniel', '#shabbat': 'services/#shabbat' }[h];
+  if (to) location.replace(location.pathname.replace(/^(\/\w\w\/).*/, '$1') + to);
 })();
