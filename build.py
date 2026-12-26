@@ -1398,7 +1398,8 @@ def sos_page(x):
         hatz = f"""<div class="gd-chabad hz reveal"><div><p class="il-tag">{e(hz['tag'])}</p><p>{e(hz['text'])}</p><p class="hz-first"><b>{e(hz['first'])}</b></p>
   <p>{e(hz['app_text'])}</p><div class="btn-row">{"".join(f'<a class="btn btn-primary" href="{u}" target="_blank" rel="noopener">{e(n)}</a>' for n, u in hz["apps"])}</div>
   <h4>{e(hz['when_title'])}</h4><ul class="hz-when">{"".join(f"<li>{e(w)}</li>" for w in hz["when"])}</ul>
-  <div class="btn-row">{hz_call}<a class="btn btn-ghost" href="{wa_link(hz['wa'])}" target="_blank" rel="noopener">{WA_ICON} {e(hz['wa_label'])}</a>
+  <h4>{e(hz['facts_title'])}</h4><ul class="hz-when">{"".join(f"<li>{e(w)}</li>" for w in hz["facts"])}</ul>
+  <div class="btn-row">{hz_call}<a class="btn btn-ghost" href="{wa_link(hz['wa'])}" target="_blank" rel="noopener">{WA_ICON} {e(hz['wa_label'])} <bdi dir="ltr" style="white-space:nowrap">{e(hz['wa_show'])}</bdi></a>
   <a class="btn btn-ghost" href="{hz['site']}" target="_blank" rel="noopener">{e(hz['site_label'])} {ilic("ext", "il-ic sm")}</a></div>
   <p class="hz-note">{e(hz['wa_note'])}</p>
   <p class="hz-links"><a href="{hz['ig']}" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:{hz['email']}" dir="ltr">{e(hz['email'])}</a></p></div></div>
