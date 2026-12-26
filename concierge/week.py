@@ -49,7 +49,7 @@ BARS = [
 KEEP_OUT = ("santelmo", "recoleta", "bomba", "costalunch")                    # outings from the shared nightlife list
 KEEP_BARS = ("victoria", "reydecopas")
 KEEP_NIGHT = ("afrika", "tequila", "catedral", "viruta", "severino", "jet", "costa", "caramelo", "cruza", "niceto", "crobar", "bnn", "moscu", "moby", "kika", "bahrein", "amerika")
-FIX = {"afrika": {d: "00:00" for d in ("wed", "thu", "fri", "sat")}, "tequila": {d: "00:30" for d in ("wed", "thu", "fri", "sat")}, "niceto": {"sat": "00:00"}, "moby": {k: v for k, v in _d("wed,thu 12:00–03:00; fri,sat 12:00–05:00").items()}}  # Club 69 is a Saturday party (Niceto's own agenda)
+FIX = {"recoleta": {"sat": "10:00–20:00", "sun": "10:00–20:00"}, "afrika": {d: "00:00" for d in ("wed", "thu", "fri", "sat")}, "tequila": {d: "00:30" for d in ("wed", "thu", "fri", "sat")}, "niceto": {"sat": "00:00"}, "moby": {k: v for k, v in _d("wed,thu 12:00–03:00; fri,sat 12:00–05:00").items()}}  # Club 69 is a Saturday party (Niceto's own agenda)
 _V = {v["key"]: v for v in il_nights_data.V}
 def _kind(k, i):
     return _V[k]["en"][0] if i == 0 else {**nights_i18n.T.get(k, {}), **nights_more.T.get(k, {})}[LANGS[i]][0]
