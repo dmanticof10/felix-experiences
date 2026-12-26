@@ -1008,12 +1008,12 @@ def il_home(x):
 <section class="sec tint"><div class="wrap rf-aside"><div><h2>{e(k['sv_title'])}</h2><p>{e(k['sv_text'])}</p><a class="text-link" href="{x.url('services')}">{e(sv['home']['button'])}</a></div>
   <ul class="rf-links-list">{tours}</ul></div></section>
 <section class="sec" id="nights"><div class="wrap"><h2>{e(k['nt_title'])}</h2><div class="rf-three">{nights_}</div><p class="rf-meta">{e(ext['note'])} {e(ext['age'])}.</p></div></section>
-<section class="sec tint"><div class="wrap rf-split"><div class="rf-photo tall">{x.img(*h['story_photo'])}</div>
+<section class="sec rf-line"><div class="wrap rf-split"><div class="rf-photo tall">{x.img(*h['story_photo'])}</div>
   <div><h2>{e(h['story_title'])}</h2><p class="lead">{e(h['story_text'])}</p><p class="rf-sign">{e(h['story_sign'].lstrip('— '))}</p><a class="text-link" href="{x.url('about')}">{e(h['story_link'])}</a></div></div></section>
-<section class="sec"><div class="wrap"><h2>{e(h['guests_title'])}</h2><div class="rf-quotes">{quotes}</div>
+<section class="sec tint"><div class="wrap"><h2>{e(h['guests_title'])}</h2><div class="rf-quotes">{quotes}</div>
   <p class="rf-meta">{e(x.c['review']['home_text'])} <a class="text-link" href="{x.url('review')}">{e(x.c['review']['home_button'])}</a></p></div></section>
-<section class="sec tint"><div class="wrap rf-aside"><div><h2>{e(k['gd_title'])}</h2><p>{e(k['gd_text'])}</p></div><ul class="rf-links-list">{guide_}</ul></div></section>
-<section class="sec" id="questions"><div class="wrap rf-cols even"><div><h2>{e(k['bk_title'])}</h2>{il_steps(x.c['book']['steps'])}<a class="btn btn-primary" href="{x.url('book')}">{e(x.c['reserve_long'])}</a></div><div class="rf-faq">{il_faq(x)}</div></div></section>
+<section class="sec"><div class="wrap rf-aside"><div><h2>{e(k['gd_title'])}</h2><p>{e(k['gd_text'])}</p></div><ul class="rf-links-list">{guide_}</ul></div></section>
+<section class="sec tint" id="questions"><div class="wrap rf-cols even"><div><h2>{e(k['bk_title'])}</h2>{il_steps(x.c['book']['steps'])}<a class="btn btn-primary" href="{x.url('book')}">{e(x.c['reserve_long'])}</a></div><div class="rf-faq">{il_faq(x)}</div></div></section>
 {il_cta(x)}"""
 
 def gd_cards(x, cards):
