@@ -12,7 +12,7 @@
 /* dark mode: the same page after sunset. Only the colours change. */
 html[data-theme=dark]{--ink:#e8ede9;--soft:#a5b2ab;--line:#2c3a34;--wash:#18231e;--deep:#1a2a23;--paper:#101714;--accent:#a8c9b5;--fill:#a8c9b5;--fill2:#c3dccd;--onfill:#12201a;--field:#5b6c64;--ph:#22302a;--err:#f0957f;--faint:#8b9991;--star:#53635b;--note:#322a14;--onnote:#f0e0b4;color-scheme:dark}
 [data-theme=dark] .me .ph{background:#dfe6e1}
-.turn *,.turn{transition:background-color .3s,color .3s,border-color .3s!important}
+.turn *,.turn{transition:background-color .3s,border-color .3s!important}
 
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
