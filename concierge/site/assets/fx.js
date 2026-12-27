@@ -17,6 +17,19 @@
   document.addEventListener('click', function (ev) { menus.forEach(function (m) { if (m.open && !m.contains(ev.target)) m.open = false; }); });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') menus.forEach(function (m) { if (m.open) { m.open = false; $('summary', m).focus(); } }); });
 
+  // light and dark: light unless the visitor switches; the choice is kept in their own browser
+  var root = document.documentElement, modes = $$('.mode');
+  var show = function () { var d = root.dataset.theme === 'dark'; modes.forEach(function (m) { m.setAttribute('aria-checked', d); }); $('[name=theme-color]').content = d ? '#101714' : '#ffffff'; };
+  modes.forEach(function (m) {
+    m.addEventListener('click', function () {
+      root.classList.add('turn'); setTimeout(function () { root.classList.remove('turn'); }, 350);
+      if (root.dataset.theme === 'dark') delete root.dataset.theme; else root.dataset.theme = 'dark';
+      try { localStorage.setItem('theme', root.dataset.theme || 'light'); } catch (e) {}
+      show();
+    });
+  });
+  show();
+
   // home: the header sits on the film and turns white once the page has moved
   var bar = document.body.classList.contains('over') && $('.top');
   if (bar) { var tone = function () { bar.classList.toggle('solid', scrollY > 40); }; addEventListener('scroll', tone, { passive: true }); tone(); }
