@@ -17,6 +17,7 @@ T = {
   "group": "קבוצה", "group_v": "עד 12, או ערב פרטי ל־2 עד 20",
   "f_do": "חוויות", "f_info": "מידע למטיילים", "f_contact": "יצירת קשר", "home": "בית",
   "sos_short": "חירום", "conv_short": "ממיר מטבע", "amb": "אמבולנס 107",
+  "to_dark": "מעבר למצב כהה", "to_light": "מעבר למצב בהיר",
   "more_places": "הציגו עוד מקומות", "ni_offer": "לצאת עם דניאל",
  },
 "en": {
@@ -36,6 +37,7 @@ T = {
   "group": "Group", "group_v": "Up to 12, or private for 2 to 20",
   "f_do": "Experiences", "f_info": "Travel information", "f_contact": "Contact", "home": "Home",
   "sos_short": "Emergency", "conv_short": "Converter", "amb": "Ambulance 107",
+  "to_dark": "Switch to dark mode", "to_light": "Switch to light mode",
   "more_places": "Show more places", "ni_offer": "Go out with Daniel",
  },
 }

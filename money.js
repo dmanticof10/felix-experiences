@@ -1,3 +1,14 @@
+/* Light / dark switch (Israeli site). The first choice follows the visitor's device; a tap is remembered. */
+(function () {
+  'use strict';
+  var root = document.documentElement, b = document.querySelector('[data-mode-switch]'), m = document.querySelector('meta[name=theme-color]');
+  if (!b) return;
+  function label() { var d = root.getAttribute('data-theme') === 'dark'; b.setAttribute('aria-label', d ? b.dataset.light : b.dataset.dark); b.title = b.getAttribute('aria-label'); if (m) m.content = d ? '#10161F' : '#FFFFFF'; }
+  b.addEventListener('click', function () { var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', t); try { localStorage.setItem('felix-theme', t); } catch (e) {} label(); });
+  if (window.matchMedia) { var q = matchMedia('(prefers-color-scheme: dark)'); if (q.addEventListener) q.addEventListener('change', function () { var s = null; try { s = localStorage.getItem('felix-theme'); } catch (e) {} if (!s) { root.setAttribute('data-theme', q.matches ? 'dark' : 'light'); label(); } }); }
+  label();
+})();
+
 /* USD / ILS / ARS converter for the Israeli site. Rates are fetched live; nothing is hard-coded. */
 (function () {
   'use strict';
