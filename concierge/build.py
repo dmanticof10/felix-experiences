@@ -306,10 +306,10 @@ def shell(c, langs, path, title, desc, body, key="", noindex=False, sub=None):
     alts = "" if sub is None else "".join(f'<link rel="alternate" hreflang="{hl(l)}" href="{SITE_URL}/{l["lang"]}/{sub}">' for l in langs) + f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/en/{sub}">'
     ls = sub or ""
     items = "".join(f'<li><a href="/{l["lang"]}/{ls}" lang="{hl(l)}" hreflang="{hl(l)}"{" aria-current=true" if l is c else ""}>{NAMES[l["lang"]]}</a></li>' for l in langs)
-    lang = f'<details class="lang"><summary aria-label="{LANGWORD[L]}: {NAMES[L]}">{NAMES[L]}<svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg></summary><ul>{items}</ul></details>'
+    lang = f'<details class="lang"><summary aria-label="{LANGWORD[L]}: {NAMES[L]}"><span class="ln">{NAMES[L]}</span><span class="lc">{"中文" if L == "zh" else L.upper()}</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg></summary><ul>{items}</ul></details>'
     here = UNDER.get(key, key)
     nav = "".join(f'<a href="/{L}/{h}/"{" aria-current=" + ("page" if key == k else "true") if here == k else ""}>{e(x["nav"][k])}</a>' for k, h in PAGE_HREF.items())
-    sw = lambda label="": f'<button class="mode" type="button" role="switch" aria-checked="false" aria-label="{DARK[L]}">{label}<i aria-hidden="true"><svg class="sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.8"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.2 1.2M11.8 11.8 13 13M13 3l-1.2 1.2M4.2 11.8 3 13"/></svg><svg class="moon" viewBox="0 0 16 16"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1Z"/></svg></i></button>'
+    sw = f'<button class="mode" type="button" role="switch" aria-checked="false" aria-label="{DARK[L]}"><i aria-hidden="true"><svg class="sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.8"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.2 1.2M11.8 11.8 13 13M13 3l-1.2 1.2M4.2 11.8 3 13"/></svg><svg class="moon" viewBox="0 0 16 16"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1Z"/></svg></i></button>'
     logo = f'<a class="logo" href="/{L}/">{BRAND}</a>'
     ld = {"@context": "https://schema.org", "@type": "TravelAgency", "name": BRAND, "description": x["home"]["desc"], "url": f"{SITE_URL}/{L}/", "image": SITE_URL + "/og.jpg", "telephone": "+" + P.WA, "email": EMAIL,
           "address": {"@type": "PostalAddress", "addressLocality": "Buenos Aires", "addressCountry": "AR"}, "sameAs": [f"https://instagram.com/{IG}", LINKEDIN]}
@@ -324,8 +324,8 @@ def shell(c, langs, path, title, desc, body, key="", noindex=False, sub=None):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://images.pexels.com">{'' if L in ("ru", "zh") else '<link rel="preload" href="/assets/spectral-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>'}
 <meta name="theme-color" content="#ffffff"><script>(function(h){{h.classList.add("js");try{{if(localStorage.getItem("theme")=="dark"){{h.dataset.theme="dark";document.querySelector("[name=theme-color]").content="#101714"}}}}catch(e){{}}}})(document.documentElement)</script><link rel="stylesheet" href="/assets/fx.css?v={VER}"><noscript><style>.over .top{{position:static;background:#16261f}}</style></noscript>{ld_tag}</head>
 <body{' class="over"' if key == "home" else ""}><a class="skip" href="#main">{e(c['skip'])}</a>
-<header class="top"><div class="wrap">{logo}<nav class="nav" aria-label="{e(c['menu'])}">{nav}</nav><div class="tools">{sw()}{lang}{btn(ask(c), e(u['cta']), "btn small")}
-<details class="burger"><summary aria-label="{e(c['menu'])}"><i></i><i></i></summary><nav>{nav}{sw(DARK[L])}{btn(ask(c), e(u['cta']))}</nav></details></div></div></header>
+<header class="top"><div class="wrap">{logo}<nav class="nav" aria-label="{e(c['menu'])}">{nav}</nav><div class="tools">{sw}{lang}{btn(ask(c), e(u['cta']), "btn small")}
+<details class="burger"><summary aria-label="{e(c['menu'])}"><i></i><i></i></summary><nav>{nav}{btn(ask(c), e(u['cta']))}</nav></details></div></div></header>
 <main id="main">{body}</main>
 <footer class="foot"><div class="wrap">{logo}{fl("experiences", "packages", "concierge", "about")}</ul>{fl("guide", "dining", "nights", "week", "near", "help")}</ul>
 <ul><li><a href="{e(wa(x['form']['wa']))}" target="_blank" rel="noopener">WhatsApp {P.WA_DISPLAY}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="https://instagram.com/{IG}" target="_blank" rel="noopener">Instagram</a></li><li><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></li></ul>
