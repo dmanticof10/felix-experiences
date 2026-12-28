@@ -3,4 +3,4 @@ Allow: /
 Disallow: /*/book/thanks/
 Disallow: /*/review/thanks/
 
-Sitemap: https://felixexperiences-il.netlify.app/sitemap.xml
+Sitemap: https://felixexperiencesil.com/sitemap.xml
