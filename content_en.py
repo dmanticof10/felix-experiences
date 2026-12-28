@@ -74,16 +74,16 @@ C = {
     },
     "mate": {
       "tag": "Signature ritual", "title": "Mate workshop", "price": 30,
-      "blurb": "Paint your own mate cup, learn the ritual and its rules, then share the first round from the cup you made.",
+      "blurb": "Paint your own mate cup, learn the ritual and its rules, then share the first round.",
       "facts": ["About 2 to 3 hours, Sunday to Friday", "Up to 12 guests, or private from 2"],
       "included": ["A mate cup you paint and keep", "All paints and materials", "Yerba mate to take home", "Facturas and traditional snacks"],
       "photo": ("media:mate-cup", "A wooden mate cup with a steel bombilla on the workshop table, next to a Felix Experiences card"),
       "intro": "Mate is not a drink, it is a way of including someone. This is the evening I would send my own friends to first.",
       "steps": [
         ("Choose your cup", "A bare cup, brushes and paint. No artistic skill required."),
-        ("While the paint dries", "Where mate comes from, and how it travelled from the Guaraní into every Argentine kitchen."),
+        ("While you paint", "Where mate comes from, and how it travelled from the Guaraní into every Argentine kitchen."),
         ("The rules nobody tells you", "Who pours, which way the circle turns, and what gracias really means."),
-        ("The first round", "Brewed properly and shared from the cups you made, with facturas on the table."),
+        ("The first round", "Brewed properly and shared, with facturas on the table."),
       ],
       "gallery": [("media:mate-table", "The table set for six: wooden mate cups, steel bombillas, paints and brushes"),
                   ("media:mate-paints", "A wooden mate cup and its bombilla beside little pots of paint and a pack of brushes"),
@@ -95,7 +95,7 @@ C = {
   "mate3d": {
     "eyebrow": "Signature ritual",
     "title": "Mate is not a drink. It is a way of including someone.",
-    "text": "Paint your own cup, learn the rules nobody tells you, and share the first round from the cup you made.",
+    "text": "Paint your own cup, learn the rules nobody tells you, and share the first round.",
     "button": "Discover the mate workshop",
     "hint_mouse": "Move your mouse to turn it",
     "hint_touch": "Drag to turn it",
