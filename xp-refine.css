@@ -19,16 +19,20 @@
 .theme-xp .btn{min-height:46px;padding:10px 22px;font-size:1rem;box-shadow:none}.theme-xp .btn-sm{min-height:40px;padding:7px 18px;font-size:.94rem}
 /* hero */
 .theme-xp .hero-content .lead{margin:0 0 22px}.theme-xp .hero-content .trust{margin-top:20px}
+/* the whole kitchen photo, never cropped: beside the text on a computer, above it on a phone */
+.theme-xp .hero-full{min-height:0;background:#231811}
+.theme-xp .hero-bg{position:static;box-shadow:none;outline:0;aspect-ratio:auto;height:auto}.theme-xp .hero-bg::after{display:none}
+.theme-xp .hero-bg img{display:block;width:100%;height:auto;aspect-ratio:1200/1503;object-fit:contain}
 @media (min-width:821px){
-  .theme-xp .hero-full{min-height:0;padding:0;background:#231811}
-  .theme-xp .hero-content{padding-block:clamp(56px,7vw,100px);min-height:clamp(400px,38vw,540px);display:flex;flex-direction:column;justify-content:center}
-  .theme-xp .hero-bg{top:36px;bottom:36px;aspect-ratio:auto;width:min(48vw,570px);inset-inline-end:max(4vw,calc((100vw - 1160px) / 2 + 32px));border-radius:var(--r);box-shadow:none;outline:0}
-  .theme-xp .hero-content>*,.theme-xp .hero-content .lead,.theme-xp .hero-content h1{max-width:min(470px,43%)}
+  .theme-xp .hero-full{display:grid;grid-template-columns:minmax(0,1fr) min(37vw,440px);column-gap:clamp(32px,6vw,84px);align-items:center;padding:36px max(clamp(18px,4vw,32px),calc((100vw - var(--wrap)) / 2 + 32px))}
+  .theme-xp .hero-bg{order:2;width:100%;border-radius:var(--r);overflow:hidden}
+  .theme-xp .hero-content{padding:0;margin:0;max-width:540px;min-height:0;display:block}
+  .theme-xp .hero-content>*,.theme-xp .hero-content h1{max-width:100%}
 }
 @media (max-width:820px){
-  .theme-xp .hero-full{min-height:0;display:block;background:#231811}
-  .theme-xp .hero-bg{position:static;height:auto}.theme-xp .hero-bg img{height:auto;aspect-ratio:10/8;object-position:50% 30%}
-  .theme-xp .hero-content{padding-block:26px 34px}
+  .theme-xp .hero-full{display:block;padding:0}
+  .theme-xp .hero-bg{width:100%;max-width:520px;margin-inline:auto}
+  .theme-xp .hero-content{padding-block:24px 34px}
 }
 /* workshop cards */
 .xp-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,28px)}
@@ -65,7 +69,18 @@
   .theme-xp .mate-feature .mate3d{max-width:250px}.theme-xp .mate-feature-grid{gap:4px}.xp-card-body{padding:16px 18px 18px}
 }
 /* header: room between the logo and the menu */
-@media (min-width:1241px){.theme-xp .nav{gap:16px}.theme-xp .nav a{font-size:.9rem}.theme-xp .lang a{padding:5px 7px;font-size:.74rem}}
+@media (min-width:1241px){.theme-xp .nav{gap:16px}.theme-xp .nav a{font-size:.9rem}}
 /* tips and emergency pages */
 .theme-xp main .tip h2{font-size:1.25rem}.theme-xp main .tip-big h2{font-size:1.4rem}.theme-xp .tip{box-shadow:none;border-radius:var(--r)}
 .theme-xp .gd-ch{padding:var(--gap) 0}.theme-xp .gd-daniel{box-shadow:none}
+
+/* language menu and dark mode switch */
+.xl{position:relative}.xl summary{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border:1px solid var(--sand-deep);border-radius:999px;font-size:.86rem;font-weight:500;color:var(--ink-soft);cursor:pointer;list-style:none;white-space:nowrap;user-select:none}
+.xl summary::-webkit-details-marker{display:none}.xl summary:hover,.xl[open] summary,.xmode:hover{border-color:var(--terra)}
+.xl svg{width:17px;height:17px;flex:none}.xl .xl-chev{width:14px;height:14px;transition:transform .2s}.xl[open] .xl-chev{transform:rotate(180deg)}
+.xl-list{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:60;min-width:172px;padding:6px;background:#fff;border:1px solid var(--sand-deep);border-radius:var(--r);box-shadow:0 14px 34px rgba(31,29,27,.16)}
+.xl-list a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;text-decoration:none;font-size:.98rem;color:var(--ink-soft)}
+.xl-list a:hover{background:var(--bone-deep);color:var(--ink)}.xl-list a[aria-current]{background:var(--sand);color:var(--ink);font-weight:600}
+.xmode{display:none;place-items:center;width:40px;height:40px;flex:none;padding:0;border:1px solid var(--sand-deep);border-radius:50%;background:none;color:var(--ink-soft);cursor:pointer}.js .xmode{display:grid}
+.xmode svg{width:19px;height:19px;grid-area:1/1}.xmode .sun{display:none}[data-theme=dark] .xmode .sun{display:block}[data-theme=dark] .xmode .moon{display:none}
+@media (max-width:480px){.theme-xp .header-actions{gap:7px}.xl-globe{display:none}.xl summary{padding:0 9px 0 12px}}
