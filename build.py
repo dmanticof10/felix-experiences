@@ -27,7 +27,7 @@ IG = "dannymantic"
 
 e = html.escape
 import hashlib
-ASSET_VERSION = hashlib.sha1(b"".join(open(os.path.join(HERE, f), "rb").read() for f in ("site.css", "site.js", "mate3d.js") + (("il.css", "il.js", "money.js", "il-refine.css") if (os.environ.get("FELIX_THEME") == "il" or ONLY_LANGS == ["he"]) else ("il.css", "il.js", "build.py")) if os.path.exists(os.path.join(HERE, f)))).hexdigest()[:10]
+ASSET_VERSION = hashlib.sha1(b"".join(open(os.path.join(HERE, f), "rb").read() for f in ("site.css", "site.js", "mate3d.js") + (("il.css", "il.js", "money.js", "il-refine.css") if (os.environ.get("FELIX_THEME") == "il" or ONLY_LANGS == ["he"]) else ("il.css", "il.js", "build.py", "xp-refine.css")) if os.path.exists(os.path.join(HERE, f)))).hexdigest()[:10]
 PAGE_PATHS = {"home": "", "experiences": "experiences/", "about": "about/", "book": "book/", "review": "review/", "tips": "tips/"}
 
 def load_langs():
@@ -98,6 +98,12 @@ def short_title(t):
 def wa(text=None):
     return f"https://wa.me/{WA}" + (f"?text={urllib.parse.quote(text)}" if text else "")
 
+# International site: Daniel's own photos. The stock empanada, wine and mate shots are gone, and so are the
+# two mate photos where a card naming a neighbourhood could be read.
+XP_PHOTOS = {"home/hero.jpg": ("own-kitchen", 1351, 836), "home/story.jpg": ("own-daniel", 659, 880), "empanadas/filling.jpg": ("own-filling", 603, 525),
+             "media:mate-b": ("own-mate-paints", 1100, 1005), "media:mate-c": ("own-mate-paints", 1100, 1005), "media:mate-paints": ("own-mate-paints", 1100, 1005)}
+XP_STOCK = ("empanadas/folding.jpg", "empanadas/wine.jpg", "mate/yerba.jpg", "media:mate-c")
+
 class Ctx:
     """Per-page helper: knows the language and how deep the page sits, for relative links."""
     def __init__(self, c, depth):
@@ -108,11 +114,15 @@ class Ctx:
         full = f"{lang}/{path}" if not path.startswith(("assets/", "favicon", "media/")) else path
         if path.startswith("assets/") and path.endswith((".css", ".js")):
             full += "?v=" + ASSET_VERSION      # new version number whenever the file changes, so browsers never show an old look
-        if PREVIEW and (full.endswith("/")):
+        if PREVIEW and full.endswith("/") and not path.startswith("assets/"):
             full += "index.html"
         return "../" * self.depth + full
     def img(self, src, alt, eager=False, cls="", sizes="(max-width: 820px) 100vw, 50vw"):
         lazy = ' fetchpriority="high"' if eager else ' loading="lazy"'
+        if XP and src in XP_PHOTOS:                  # international site: photos kept on our own site, never loaded from the old one
+            name, w, h = XP_PHOTOS[src]
+            tag = f'<img class="{cls}" src="{self.url(f"media/{name}.webp")}" width="{w}" height="{h}" alt="{e(alt)}"{lazy} decoding="async">'
+            return f'<picture><source media="(max-width:820px)" srcset="{self.url("media/own-kitchen-phone.webp")}">{tag}</picture>' if src == "home/hero.jpg" else tag
         if src.startswith("media:"):                 # Daniel's own photos, stored in this repository
             name = src[6:]
             srcset = ", ".join(f"{self.url(f'media/{name}-{w}.webp')} {w}w" for w in (640, 1080, 1600))
@@ -229,6 +239,9 @@ def cta(x):
 <p class="fine">{e(t['fine'])}</p></div></section>"""
 
 def gallery(x, items):
+    if XP:
+        items = [i for i in items if i[0] not in XP_STOCK]
+        if len(items) < 2: return ""
     return '<div class="strip">' + "".join(f'<figure class="photo reveal">{x.img(s, a, sizes="(max-width: 820px) 75vw, 25vw")}</figure>' for s, a in items) + "</div>"
 
 # ---------------- pages ----------------
@@ -275,8 +288,47 @@ def night_feature(x):
   <div class="btn-row"><a class="btn btn-primary" href="{x.url('book')}?experience=night">{e(x.c['reserve_long'])}</a><a class="btn btn-light" href="{x.url('experiences')}#night">{e(n['button'])} {ARROW}</a></div></div>
 </div></section>"""
 
+def xp_card(x, key):
+    ex = x.c["exp"][key]
+    return f"""<a class="xp-card" href="{x.url('experiences')}#{key}"><span class="xp-card-pic">{x.img(*ex['photo'])}</span>
+<span class="xp-card-body"><span class="xp-card-top"><b>{e(ex['title'])}</b><span class="price">{money(x, ex['price'])} <small>{e(x.c['per_person'])}</small></span></span>
+<span class="xp-card-text">{e(ex['blurb'])}</span><span class="xp-card-more">{e(x.c['tap_flip'])} {ARROW}</span></span></a>"""
+
+def xp_home(x):
+    """International home, refined Dec 2026: the live look, with fewer and tighter sections."""
+    h = x.c["home"]
+    trust = "".join(f"<li>{e(t)}</li>" for t in h["trust"])
+    note = f'<span class="qnote">{e(h["quote_note"])}</span>' if h.get("quote_note") else ""
+    quotes = "".join(f'<figure class="quote"><blockquote>{e(q)}</blockquote><figcaption><b dir="auto">{e(n)}</b><span>{e(w)}</span>{note}</figcaption></figure>' for q, n, w in h["quotes"])
+    return f"""
+<section class="hero-full">
+  <div class="hero-bg">{x.img(*h['hero_photo'], eager=True)}</div>
+  <div class="wrap hero-content"><h1>{e(h['h1'])}</h1><p class="lead">{e(h['lead'])}</p>
+    <div class="btn-row"><a class="btn btn-primary" href="{x.url('book')}">{e(x.c['reserve_long'])}</a><a class="btn btn-glass" href="{x.url('experiences')}">{e(h['primary'])}</a></div>
+    <ul class="trust">{trust}</ul></div>
+</section>
+<section class="sec" id="experiences"><div class="wrap">
+  <div class="head"><h2>{e(h['exp_title'])}</h2><p class="lead">{e(h['exp_text'])}</p></div>
+  <div class="xp-cards">{xp_card(x, 'empanada')}{xp_card(x, 'mate')}</div>
+</div></section>
+{mate_feature(x, 'h')}
+<section class="sec"><div class="wrap story">
+  <div class="photo tall">{x.img(*h['story_photo'])}</div>
+  <div><h2>{e(h['story_title'])}</h2><p class="lead">{e(h['story_text'])}</p>
+  <blockquote class="pull">{e(h['story_quote'])}<cite>{e(h['story_sign'])}</cite></blockquote>
+  <a class="text-link" href="{x.url('about')}">{e(h['story_link'])} {ARROW}</a></div>
+</div></section>
+<section class="sec tint"><div class="wrap">
+  <div class="head"><h2>{e(h['guests_title'])}</h2></div><div class="quotes">{quotes}</div>
+  <div class="review-cta"><p>{e(x.c['review']['home_text'])}</p><a class="btn btn-ghost" href="{x.url('review')}">{STAR_IC} {e(x.c['review']['home_button'])}</a></div>
+</div></section>
+{xp_hub(x)}
+{tips_strip(x)}
+{cta(x)}"""
+
 def home(x):
     if IL: return il_home(x)
+    if XP: return xp_home(x)
     h = x.c["home"]
     trust = "".join(f"<li>{e(t)}</li>" for t in h["trust"])
     note = f'<span class="qnote">{e(h["quote_note"])}</span>' if h.get("quote_note") else ""
@@ -1638,6 +1690,11 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
 </body>
 </html>
 """
+    if XP:      # refinement pass: no labels above headings, no tilt/parallax/word effects
+        doc = re.sub(r'\s*<p class="(?:eyebrow|il-kicker)[^"]*">.*?</p>', "", doc, flags=re.S)
+        doc = re.sub(r'<div class="progress" aria-hidden="true"></div>\n?', "", doc)
+        doc = re.sub(r' data-(?:tilt|spot|words|parallax)(?:="[^"]*")?(?=[ >])', "", doc)
+        doc = doc.replace('<link rel="preconnect" href="https://felixexperiences.netlify.app">', "")
     if IL:      # refinement pass: no section labels above headings, no tilt/parallax/spotlight effects
         doc = re.sub(r'\s*<p class="(?:eyebrow|il-kicker)[^"]*">.*?</p>', "", doc, flags=re.S)
         doc = re.sub(r'<div class="il-hero-bg"[^>]*></div>|<div class="progress" aria-hidden="true"></div>\n?', "", doc)
@@ -1674,7 +1731,9 @@ if IL:
 else:
     shutil.copy(os.path.join(HERE, "il.js"), os.path.join(OUT, "assets", "il.js"))
     with open(os.path.join(OUT, "assets", "xp.css"), "w", encoding="utf-8") as fh:
-        fh.write(xp_css())
+        fh.write(xp_css() + open(os.path.join(HERE, "xp-refine.css"), encoding="utf-8").read())
+    for f in os.listdir(os.path.join(HERE, "xp-media")):
+        shutil.copy(os.path.join(HERE, "xp-media", f), os.path.join(OUT, "media", f))
 with open(os.path.join(OUT, "favicon.svg"), "w") as fh:
     fh.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#A8511F"/><text x="32" y="45" font-family="Georgia,serif" font-size="38" text-anchor="middle" fill="#FBF8F3">F</text></svg>')
 

@@ -179,7 +179,7 @@ def home(c):
     tips = "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for k in ("dinner", "taxi", "cash") for i, a, b, _ in c["tips"]["items"] if i == k)   # three of the nine on the city guide
     return f"""<section class="film"><picture><source media="(max-width:700px)" srcset="/media/puerto-madero-phone.webp"><img src="/media/puerto-madero-1920.webp" srcset="/media/puerto-madero-1280.webp 1280w, /media/puerto-madero-1920.webp 1920w, /media/puerto-madero-2560.webp 2560w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high"></picture>
   <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-wide="/media/puerto-madero-hd.mp4" data-phone="/media/puerto-madero-phone-hd.mp4"></video>
-  <div class="wrap film-t"><h1>{e(h['h1'])}</h1><p>{e(h['sub'])}</p><p class="acts">{btn(ask(c), e(h['b1']), "btn light")}{btn(f"/{L}/experiences/", e(h['b2']), "link")}</p></div></section>
+  <div class="wrap film-t"><h1>{e(h['h1'])}</h1><p>{e(h['sub'])}</p><p class="acts">{btn(ask(c), e(h['b1']), "btn clear")}{btn(f"/{L}/experiences/", e(h['b2']), "link")}</p></div></section>
 <section class="sec"><div class="wrap intro"><div><h2>{e(h['intro_h'])}</h2><p class="lead">{e(h['intro_p'])}</p>{btn(f"/{L}/about/", e(pg['about'][0]), "link")}<div class="why">{why}</div></div>
   <figure class="me"><span class="ph">{daniel_photo(c, "(max-width:800px) 90vw, 400px")}</span><figcaption>Daniel Manticof<span>{e(x['about']['role'])}</span></figcaption></figure></div></section>
 <section class="sec"><div class="wrap"><div class="bar"><h2>{e(pg['experiences'][0])}</h2>{btn(f"/{L}/experiences/", e(u['all']), "link")}</div>
@@ -298,15 +298,18 @@ MORE_HREF = {"packages": "packages", "nights": "nights", "week": "open-today", "
 UNDER = {"packages": "experiences", "nights": "guide", "week": "guide", "near": "guide", "help": "guide"}                                       # which menu item stays marked
 
 # ---------- frame ----------
+DARK = {"en": "Dark mode", "es": "Modo oscuro", "fr": "Mode sombre", "pt": "Modo escuro", "ru": "Тёмная тема", "zh": "深色模式"}
+
 def shell(c, langs, path, title, desc, body, key="", noindex=False, sub=None):
     x = c["x"]; L = c["lang"]; u = x["ui"]; hl = lambda l: l.get("html_lang", l["lang"])
     canonical = f"{SITE_URL}/" + (path[:-10] if path.endswith("index.html") else f"{L}/")
     alts = "" if sub is None else "".join(f'<link rel="alternate" hreflang="{hl(l)}" href="{SITE_URL}/{l["lang"]}/{sub}">' for l in langs) + f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/en/{sub}">'
     ls = sub or ""
     items = "".join(f'<li><a href="/{l["lang"]}/{ls}" lang="{hl(l)}" hreflang="{hl(l)}"{" aria-current=true" if l is c else ""}>{NAMES[l["lang"]]}</a></li>' for l in langs)
-    lang = f'<details class="lang"><summary aria-label="{LANGWORD[L]}: {NAMES[L]}">{NAMES[L]}<svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg></summary><ul>{items}</ul></details>'
+    lang = f'<details class="lang"><summary aria-label="{LANGWORD[L]}: {NAMES[L]}"><span class="ln">{NAMES[L]}</span><span class="lc">{"中文" if L == "zh" else L.upper()}</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg></summary><ul>{items}</ul></details>'
     here = UNDER.get(key, key)
     nav = "".join(f'<a href="/{L}/{h}/"{" aria-current=" + ("page" if key == k else "true") if here == k else ""}>{e(x["nav"][k])}</a>' for k, h in PAGE_HREF.items())
+    sw = f'<button class="mode" type="button" role="switch" aria-checked="false" aria-label="{DARK[L]}"><i aria-hidden="true"><svg class="sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.8"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.2 1.2M11.8 11.8 13 13M13 3l-1.2 1.2M4.2 11.8 3 13"/></svg><svg class="moon" viewBox="0 0 16 16"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1Z"/></svg></i></button>'
     logo = f'<a class="logo" href="/{L}/">{BRAND}</a>'
     ld = {"@context": "https://schema.org", "@type": "TravelAgency", "name": BRAND, "description": x["home"]["desc"], "url": f"{SITE_URL}/{L}/", "image": SITE_URL + "/og.jpg", "telephone": "+" + P.WA, "email": EMAIL,
           "address": {"@type": "PostalAddress", "addressLocality": "Buenos Aires", "addressCountry": "AR"}, "sameAs": [f"https://instagram.com/{IG}", LINKEDIN]}
@@ -319,9 +322,9 @@ def shell(c, langs, path, title, desc, body, key="", noindex=False, sub=None):
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canonical}">{alts}
 {'<meta name="robots" content="noindex">' if noindex else ''}<meta property="og:type" content="website"><meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{SITE_URL}/og.jpg"><meta property="og:locale" content="{c['locale']}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://images.pexels.com">{'' if L in ("ru", "zh") else '<link rel="preload" href="/assets/spectral-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>'}
-<link rel="stylesheet" href="/assets/fx.css?v={VER}"><noscript><style>.over .top{{position:static;background:#16261f}}</style></noscript>{ld_tag}</head>
+<meta name="theme-color" content="#ffffff"><script>(function(h){{h.classList.add("js");try{{if(localStorage.getItem("theme")=="dark"){{h.dataset.theme="dark";document.querySelector("[name=theme-color]").content="#101714"}}}}catch(e){{}}}})(document.documentElement)</script><link rel="stylesheet" href="/assets/fx.css?v={VER}"><noscript><style>.over .top{{position:static;background:#16261f}}</style></noscript>{ld_tag}</head>
 <body{' class="over"' if key == "home" else ""}><a class="skip" href="#main">{e(c['skip'])}</a>
-<header class="top"><div class="wrap">{logo}<nav class="nav" aria-label="{e(c['menu'])}">{nav}</nav><div class="tools">{lang}{btn(ask(c), e(u['cta']), "btn small")}
+<header class="top"><div class="wrap">{logo}<nav class="nav" aria-label="{e(c['menu'])}">{nav}</nav><div class="tools">{sw}{lang}{btn(ask(c), e(u['cta']), "btn small")}
 <details class="burger"><summary aria-label="{e(c['menu'])}"><i></i><i></i></summary><nav>{nav}{btn(ask(c), e(u['cta']))}</nav></details></div></div></header>
 <main id="main">{body}</main>
 <footer class="foot"><div class="wrap">{logo}{fl("experiences", "packages", "concierge", "about")}</ul>{fl("guide", "dining", "nights", "week", "near", "help")}</ul>

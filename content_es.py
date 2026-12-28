@@ -82,16 +82,16 @@ C = {
     },
     "mate": {
       "tag": "Ritual de la casa", "title": "Taller de mate", "price": EN["exp"]["mate"]["price"],
-      "blurb": "Pintás tu propio mate, aprendés el ritual y sus códigos, y compartimos la primera ronda en el mate que hiciste.",
+      "blurb": "Pintás tu propio mate, aprendés el ritual y sus códigos, y compartimos la primera ronda.",
       "facts": ["Unas 2 a 3 horas, de domingo a viernes", "Hasta 12 personas, o en privado desde 2"],
       "included": ["Un mate que pintás y te llevás", "Todas las pinturas y materiales", "Yerba para llevarte", "Facturas y algo rico para acompañar"],
       "photo": (EN["exp"]["mate"]["photo"][0], "Un mate de madera con bombilla de acero sobre la mesa del taller, junto a una tarjeta de Felix Experiences"),
       "intro": "El mate no es una bebida, es una forma de incluir a alguien. Es la experiencia a la que mandaría primero a mis propios amigos.",
       "steps": [
         ("Elegí tu mate", "Un mate sin pintar, pinceles y pintura. No hace falta ser artista."),
-        ("Mientras se seca la pintura", "De dónde viene el mate y cómo llegó de los guaraníes a todas las cocinas argentinas."),
+        ("Mientras pintás", "De dónde viene el mate y cómo llegó de los guaraníes a todas las cocinas argentinas."),
         ("Los códigos que nadie te cuenta", "Quién ceba, hacia qué lado gira la ronda y qué significa de verdad decir gracias."),
-        ("La primera ronda", "Bien cebado y compartido en los mates que pintaste, con facturas en la mesa."),
+        ("La primera ronda", "Bien cebado y compartido, con facturas en la mesa."),
       ],
       "gallery": [(EN["exp"]["mate"]["gallery"][0][0], "La mesa puesta para seis: mates de madera, bombillas de acero, pinturas y pinceles"),
                   (EN["exp"]["mate"]["gallery"][1][0], "Un mate de madera con su bombilla, junto a potecitos de pintura y un paquete de pinceles"),
@@ -118,7 +118,7 @@ C = {
   "mate3d": {
     "eyebrow": "Ritual de la casa",
     "title": "El mate no es una bebida. Es una forma de incluir a alguien.",
-    "text": "Pintás tu propio mate, aprendés los códigos que nadie te cuenta y compartís la primera ronda en el mate que hiciste.",
+    "text": "Pintás tu propio mate, aprendés los códigos que nadie te cuenta y compartís la primera ronda.",
     "button": "Conocé el taller de mate",
     "hint_mouse": "Mové el mouse para girarlo",
     "hint_touch": "Deslizá para girarlo",

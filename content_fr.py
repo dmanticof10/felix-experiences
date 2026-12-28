@@ -82,16 +82,16 @@ C = {
     },
     "mate": {
       "tag": "Le rituel du maté", "title": "Atelier maté", "price": 30,
-      "blurb": "Vous peignez votre propre tasse à maté, vous apprenez le rituel et ses règles, puis vous partagez la première tournée dans la tasse que vous avez décorée.",
+      "blurb": "Vous peignez votre propre tasse à maté, vous apprenez le rituel et ses règles, puis vous partagez la première tournée.",
       "facts": ["Environ 2 à 3" + NB + "heures, du dimanche au vendredi", "Jusqu'à 12 personnes, ou en privé dès 2"],
       "included": ["Une tasse à maté que vous peignez et emportez", "Toute la peinture et le matériel", "De la yerba maté à emporter", "Des facturas (viennoiseries argentines) et des en-cas traditionnels"],
       "photo": (EN["exp"]["mate"]["photo"][0], "Une tasse à maté en bois avec sa bombilla en acier sur la table de l'atelier, à côté d'une carte Felix Experiences"),
       "intro": "Le maté n'est pas une simple boisson, c'est une façon d'inviter quelqu'un dans le cercle. C'est l'atelier où j'enverrais mes propres amis en premier.",
       "steps": [
         ("Choisir sa tasse", "Une tasse en bois brut, des pinceaux et de la peinture. Aucun talent artistique nécessaire."),
-        ("Pendant que la peinture sèche", "D'où vient le maté, et comment il est passé des Guaranis, le peuple autochtone de la région, à toutes les cuisines d'Argentine."),
+        ("Pendant que vous peignez", "D'où vient le maté, et comment il est passé des Guaranis, le peuple autochtone de la région, à toutes les cuisines d'Argentine."),
         ("Les règles que personne n'explique", "Qui prépare et sert, dans quel sens tourne le maté, et ce que signifie vraiment «" + NB + "gracias" + NB + "»."),
-        ("La première tournée", "Un maté préparé dans les règles et partagé dans les tasses que vous avez peintes, avec des facturas sur la table."),
+        ("La première tournée", "Un maté préparé dans les règles et partagé, avec des facturas sur la table."),
       ],
       "gallery": [(EN["exp"]["mate"]["gallery"][0][0], "La table dressée pour six : tasses à maté en bois, bombillas en acier, peinture et pinceaux"),
                   (EN["exp"]["mate"]["gallery"][1][0], "Une tasse à maté en bois et sa bombilla, à côté de petits pots de peinture et d'un paquet de pinceaux"),
@@ -103,7 +103,7 @@ C = {
   "mate3d": {
     "eyebrow": "Le rituel du maté",
     "title": "Le maté n'est pas une boisson. C'est une façon d'accueillir quelqu'un.",
-    "text": "Peignez votre propre tasse, apprenez les règles que personne n'explique, et partagez la première tournée dans la tasse que vous avez décorée.",
+    "text": "Peignez votre propre tasse, apprenez les règles que personne n'explique, et partagez la première tournée.",
     "button": "Découvrir l'atelier maté",
     "hint_mouse": "Bougez la souris pour la faire tourner",
     "hint_touch": "Faites-la tourner du doigt",
