@@ -172,7 +172,7 @@ def quotes(c):
     return out
 
 def home(c):
-    x = c["x"]; h = x["home"]; u = x["ui"]; L = c["lang"]; pg = x["pages"]; nt = NR.text(c); ht = HP.text(c)
+    x = c["x"]; h = x["home"]; u = x["ui"]; L = c["lang"]; pg = x["pages"]; nt = NR.text(c); ht = HP.text(c); pr = HT.PROMO[L]
     conc = "".join(f"<li><strong>{e(t)}</strong><span>{e(P.SEP(L).join([v[0]] + [low(L, i) for i in v[1:2]]))}</span></li>" for t, v in x["conc"])
     why = "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in h["why"][1:])
     stay = "".join(f'<li><a href="/{L}/{p}/"><strong>{e(a)}</strong><span>{e(b)}</span></a></li>' for p, a, b in (("near-you", nt["h1"], nt["band_p"]), ("dining", pg["dining"][0], first(L, pg["dining"][1])), ("emergency", ht["nav"], ht["strip_p"])))
@@ -184,6 +184,8 @@ def home(c):
   <figure class="me"><span class="ph">{daniel_photo(c, "(max-width:800px) 90vw, 400px")}</span><figcaption>Daniel Manticof<span>{e(x['about']['role'])}</span></figcaption></figure></div></section>
 <section class="sec"><div class="wrap"><div class="bar"><h2>{e(pg['experiences'][0])}</h2>{btn(f"/{L}/experiences/", e(u['all']), "link")}</div>
   <div class="cards">{card(c, "city")}{card(c, "asado")}{card(c, "estancia")}</div><p class="note">{e(u['two'])}</p></div></section>
+<section class="sec"><div class="wrap intro"><div><h2>{e(pr[0])}</h2><p class="lead">{e(pr[1])}</p>{btn(ask(c), e(u['cta']), "btn")}</div>
+  <video class="promo" controls playsinline preload="none" poster="/media/one-message.webp" width="720" height="1280" aria-label="{e(pr[2])}"><source src="/media/one-message.mp4" type="video/mp4"></video></div></section>
 <section class="sec"><div class="wrap conc-h"><span class="ph">{img("courtyard", 760, 900, "(max-width:800px) 100vw, 420px")}</span><div><h2>{e(pg['concierge'][0])}</h2><p class="lead">{e(pg['concierge'][1])}</p><ul class="index">{conc}</ul>{btn(f"/{L}/concierge-services/", e(u['more']), "link")}</div></div></section>
 <section class="sec wash"><div class="wrap"><div class="bar"><h2>{e(h['rev_h'])}</h2>{btn(f"/{L}/about/#reviews", e(h['rev_full']), "link")}</div><div class="revs">{quotes(c)}</div></div></section>
 <section class="sec"><div class="wrap stay"><div><h2>{e(h['guide_h'])}</h2><ul class="stay-l">{stay}</ul></div>{HP.today_home(c)}</div></section>
@@ -341,7 +343,7 @@ os.makedirs(os.path.join(OUT, "assets"))
 for f in ("fx.css", "fx.js", "near.js"): shutil.copy(os.path.join(HERE, f), os.path.join(OUT, "assets", f))
 for f in os.listdir(os.path.join(HERE, "fonts")): shutil.copy(os.path.join(HERE, "fonts", f), os.path.join(OUT, "assets", f))
 os.makedirs(os.path.join(OUT, "media"))
-for f in ("puerto-madero-hd.mp4", "puerto-madero-phone-hd.mp4", "puerto-madero-2560.webp", "puerto-madero-phone.webp", "puerto-madero-1280.webp", "puerto-madero-1920.webp"): shutil.copy(os.path.join(HERE, "media", f), os.path.join(OUT, "media", f))
+for f in ("one-message.mp4", "one-message.webp", "puerto-madero-hd.mp4", "puerto-madero-phone-hd.mp4", "puerto-madero-2560.webp", "puerto-madero-phone.webp", "puerto-madero-1280.webp", "puerto-madero-1920.webp"): shutil.copy(os.path.join(HERE, "media", f), os.path.join(OUT, "media", f))
 shutil.copy(os.path.join(HERE, "og.jpg"), os.path.join(OUT, "og.jpg"))
 open(os.path.join(OUT, "favicon.svg"), "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#1f3a30"/><text x="32" y="46" font-family="Georgia,serif" font-size="40" text-anchor="middle" fill="#fff">F</text></svg>')
 
