@@ -562,6 +562,13 @@ def exp_section(x, key, visual):
   {gallery(x, ex['gallery']) if ex.get('gallery') else ''}{f'<p class="fine">{e(xp_ui.T[c["lang"]]["photos"])}</p>' if XP else ''}
 </div></section>"""
 
+IL_MODE_JS = """
+<script>(function(){var t=null;try{t=localStorage.getItem('felix-theme')}catch(e){}
+if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>"""
+
+def il_mode_btn(k):
+    return f'<button type="button" class="rf-mode" data-mode-switch data-dark="{e(k["to_dark"])}" data-light="{e(k["to_light"])}" aria-label="{e(k["to_dark"])}"><svg class="m-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="m-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg></button>'
+
 def il_ticks(items): return '<ul class="rf-list">' + "".join(f"<li>{e(i)}</li>" for i in items) + "</ul>"
 
 def il_faq(x):
@@ -1657,7 +1664,7 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
 <html lang="{c.get('html_lang', c['lang'])}" dir="{c['dir']}" class="no-js" data-assets="{x.url('assets/')}"{fx_attr}>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">{IL_MODE_JS if IL else ""}
 <title>{e(short_title(title))}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canonical}">
@@ -1679,7 +1686,7 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
   <div class="wrap header-inner">
     <a class="logo" href="{x.url('home')}" aria-label="{e(c['logo_label'])}"><span class="l1">Felix</span><span class="l2">Experiences</span></a>
     <nav class="nav" aria-label="Main">{nav}</nav>
-    <div class="header-actions">{il_tools}{switch}<a class="btn btn-primary btn-sm hide-m" href="{x.url('book')}">{e(c['reserve'])}</a>
+    <div class="header-actions">{il_tools}{il_mode_btn(il_copy.T[c["lang"]]) if IL else ""}{switch}<a class="btn btn-primary btn-sm hide-m" href="{x.url('book')}">{e(c['reserve'])}</a>
       <button class="menu-btn" aria-expanded="false" aria-controls="mnav" data-open="{e(c['menu'])}" data-close="{e(c['close'])}"><span class="burger" aria-hidden="true"></span><span class="sr">{e(c['menu'])}</span></button></div>
   </div>
   <nav class="mnav" id="mnav" aria-label="Mobile">{mnav}<a class="btn btn-primary wide" href="{x.url('book')}">{e(c['reserve_long'])}</a></nav>

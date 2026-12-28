@@ -26,3 +26,13 @@ HOME = {
   "story_eyebrow": "客户故事", "story_title": "布宜诺斯艾利斯的一个星期六",
   "story": [["早晨", "来自克罗地亚的 Marco 给 Daniel 发来消息，想看看布宜诺斯艾利斯的夜晚是什么样子。Daniel 很快回复，并按他的喜好安排了行程。"], ["傍晚", "Daniel 亲自去接他，第一站是高档酒吧 Bimbi Nilo。"], ["深夜", "在 Afrika 俱乐部入座，并结识了那里的老板。"]], "story_more": "阅读 Marco 的评价"},
 }
+
+# Short animated film on the home page (media/one-message.mp4, 36 s, English words on screen, music, no speech).
+PROMO = {
+ "en": ["It starts with one message", "You write to Daniel. He plans the city, an estancia, an asado and a night out, and you see the price before you commit.", "Short animated film about Felix Concierge, 36 seconds, with music"],
+ "es": ["Todo empieza con un mensaje", "Le escribís a Daniel. Él te arma la ciudad, una estancia, un asado y una salida, y ves el precio antes de confirmar.", "Video animado corto sobre Felix Concierge, 36 segundos, con música"],
+ "fr": ["Tout commence par un message", "Vous écrivez à Daniel. Il organise la ville, une estancia, un asado et une soirée, et vous voyez le prix avant de vous engager.", "Court film d’animation sur Felix Concierge, 36 secondes, avec musique"],
+ "pt": ["Tudo começa com uma mensagem", "Você escreve para o Daniel. Ele planeja a cidade, uma estância, um asado e uma noite fora, e você vê o preço antes de confirmar.", "Vídeo animado curto sobre a Felix Concierge, 36 segundos, com música"],
+ "ru": ["Всё начинается с одного сообщения", "Вы пишете Даниэлю. Он планирует город, эстансию, асадо и вечерний выход, а цену вы видите до того, как примете решение.", "Короткий анимационный ролик о Felix Concierge, 36 секунд, с музыкой"],
+ "zh": ["一切从一条消息开始", "您给 Daniel 发消息，他为您安排市区游览、庄园一日、阿根廷烤肉和夜晚外出，确认之前您就能看到价格。", "Felix Concierge 动画短片，36 秒，有音乐"],
+}
