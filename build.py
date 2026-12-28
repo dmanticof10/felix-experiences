@@ -27,7 +27,7 @@ IG = "dannymantic"
 
 e = html.escape
 import hashlib
-ASSET_VERSION = hashlib.sha1(b"".join(open(os.path.join(HERE, f), "rb").read() for f in ("site.css", "site.js", "mate3d.js") + (("il.css", "il.js", "money.js", "il-refine.css") if (os.environ.get("FELIX_THEME") == "il" or ONLY_LANGS == ["he"]) else ("il.css", "il.js", "build.py", "xp-refine.css")) if os.path.exists(os.path.join(HERE, f)))).hexdigest()[:10]
+ASSET_VERSION = hashlib.sha1(b"".join(open(os.path.join(HERE, f), "rb").read() for f in ("site.css", "site.js", "mate3d.js") + (("il.css", "il.js", "money.js", "il-refine.css") if (os.environ.get("FELIX_THEME") == "il" or ONLY_LANGS == ["he"]) else ("il.css", "il.js", "build.py", "xp-refine.css", "xp-dark.css", "xp_dark.py", "xp.js")) if os.path.exists(os.path.join(HERE, f)))).hexdigest()[:10]
 PAGE_PATHS = {"home": "", "experiences": "experiences/", "about": "about/", "book": "book/", "review": "review/", "tips": "tips/"}
 
 def load_langs():
@@ -98,11 +98,13 @@ def short_title(t):
 def wa(text=None):
     return f"https://wa.me/{WA}" + (f"?text={urllib.parse.quote(text)}" if text else "")
 
-# International site: Daniel's own photos. The stock empanada, wine and mate shots are gone, and so are the
-# two mate photos where a card naming a neighbourhood could be read.
-XP_PHOTOS = {"home/hero.jpg": ("own-kitchen", 1351, 836), "home/story.jpg": ("own-daniel", 659, 880), "empanadas/filling.jpg": ("own-filling", 603, 525),
-             "media:mate-b": ("own-mate-paints", 1100, 1005), "media:mate-c": ("own-mate-paints", 1100, 1005), "media:mate-paints": ("own-mate-paints", 1100, 1005)}
-XP_STOCK = ("empanadas/folding.jpg", "empanadas/wine.jpg", "mate/yerba.jpg", "media:mate-c")
+# International site photos. "own-" files are Daniel's own; "ph-" files come from the Pexels library (free licence, no credit needed:
+# 13689919, 36905236, 8279640, 8279914, 8279921). Library photos never claim to show his workshops or his guests.
+XP_PHOTOS = {"home/hero.jpg": ("own-kitchen-full", 1200, 1503), "home/story.jpg": ("own-daniel", 659, 880),
+             "xp:filling": ("own-filling", 603, 525), "xp:paints": ("own-mate-paints", 1100, 1005),
+             "xp:four": ("ph-empanadas-four", 1326, 888), "xp:six": ("ph-empanadas-six", 1374, 848), "xp:hands": ("ph-fold-hands", 1160, 870),
+             "xp:kettle": ("ph-mate-kettle", 1326, 888), "xp:hold": ("ph-mate-hand", 1122, 1022)}
+XP_SHOW = {"empanada": ("xp:four", ("xp:hands", "xp:six", "xp:filling")), "mate": ("xp:kettle", ("xp:paints", "xp:hold", "xp:kettle"))}
 
 class Ctx:
     """Per-page helper: knows the language and how deep the page sits, for relative links."""
@@ -122,7 +124,9 @@ class Ctx:
         if XP and src in XP_PHOTOS:                  # international site: photos kept on our own site, never loaded from the old one
             name, w, h = XP_PHOTOS[src]
             tag = f'<img class="{cls}" src="{self.url(f"media/{name}.webp")}" width="{w}" height="{h}" alt="{e(alt)}"{lazy} decoding="async">'
-            return f'<picture><source media="(max-width:820px)" srcset="{self.url("media/own-kitchen-phone.webp")}">{tag}</picture>' if src == "home/hero.jpg" else tag
+            if src == "home/hero.jpg":
+                tag = tag.replace(' width="', f' srcset="{self.url("media/own-kitchen-full-800.webp")} 800w, {self.url("media/own-kitchen-full.webp")} 1200w" sizes="(max-width: 820px) 100vw, 460px" width="', 1)
+            return tag
         if src.startswith("media:"):                 # Daniel's own photos, stored in this repository
             name = src[6:]
             srcset = ", ".join(f"{self.url(f'media/{name}-{w}.webp')} {w}w" for w in (640, 1080, 1600))
@@ -239,9 +243,6 @@ def cta(x):
 <p class="fine">{e(t['fine'])}</p></div></section>"""
 
 def gallery(x, items):
-    if XP:
-        items = [i for i in items if i[0] not in XP_STOCK]
-        if len(items) < 2: return ""
     return '<div class="strip">' + "".join(f'<figure class="photo reveal">{x.img(s, a, sizes="(max-width: 820px) 75vw, 25vw")}</figure>' for s, a in items) + "</div>"
 
 # ---------------- pages ----------------
@@ -558,7 +559,7 @@ def exp_section(x, key, visual):
     <div class="price-box reveal"><p class="big-price">{money(x, ex['price'])} <small>{e(c['per_person'])}</small></p><dl>{det}</dl>
       <a class="btn btn-primary wide" href="{x.url('book')}?experience={key}">{e(c['reserve_long'])}</a><p class="fine">{e(ex.get('fine', t['free']))}</p></div>
   </div>
-  {gallery(x, ex['gallery']) if ex.get('gallery') else ''}
+  {gallery(x, ex['gallery']) if ex.get('gallery') else ''}{f'<p class="fine">{e(xp_ui.T[c["lang"]]["photos"])}</p>' if XP else ''}
 </div></section>"""
 
 IL_MODE_JS = """
@@ -769,6 +770,7 @@ if IL:
 XP = not IL
 if XP:
     import xp_en, xp_es, xp_fr, xp_ru, xp_pt, xp_zh, places_i18n, nights_i18n, places_more, nights_more, il_nights_data
+    import xp_ui, xp_dark
     XP_MODS = {"en": xp_en, "es": xp_es, "fr": xp_fr, "ru": xp_ru, "pt": xp_pt, "zh": xp_zh}
     for _k, _v in nights_more.T.items():
         nights_i18n.T[_k].update(_v)
@@ -1593,8 +1595,9 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
     elif XP:
         navlist = [n for n in navlist if n[0] in ("home", "experiences")] + [("nights", ILG.NI["nav"]), ("places", ILG.PL["nav"]), ("sos", ILG.SOS["nav"])] + [n for n in navlist if n[0] not in ("home", "experiences")]
     nav = "".join(f'<a href="{x.url(k)}"{" aria-current=page" if k == key else ""}>{e(l)}</a>' for k, l in navlist)
-    il_css = f'<link rel="stylesheet" href="{x.url("assets/il.css")}">' if IL else f'<link rel="stylesheet" href="{x.url("assets/xp.css")}">'
+    il_css = f'<link rel="stylesheet" href="{x.url("assets/il.css")}">' if IL else f'<link rel="stylesheet" href="{x.url("assets/xp.css")}"><link rel="stylesheet" href="{x.url("assets/xp-dark.css")}">'
     il_js = f'<script src="{x.url("assets/il.js")}" defer></script>'
+    if XP: il_js += f'<script src="{x.url("assets/xp.js")}" defer></script>'
     mnav = nav; il_tools = ""
     if IL:
         k = il_copy.T[c["lang"]]
@@ -1611,6 +1614,13 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
     if len(langs) > 1 and key in PAGE_PATHS:
         switch = '<div class="lang">' + "".join(
             f'<a href="{x.url(key, l["lang"])}" lang="{l.get("html_lang", l["lang"])}"{" aria-current=true" if l["lang"] == c["lang"] else ""}>{l.get("lang_label", l["lang"].upper())}</a>' for l in langs) + "</div>"
+    if XP:
+        u = xp_ui.T[c["lang"]]
+        if switch:
+            here = c.get("lang_label", c["lang"].upper())
+            switch = (f'<details class="xl"><summary aria-label="{e(u["lang"])}: {e(xp_ui.NAMES[c["lang"]])}">{xp_ui.GLOBE}<span>{e(here)}</span>{xp_ui.CHEV}</summary><div class="xl-list">' + "".join(
+                f'<a href="{x.url(key, l["lang"])}" lang="{l.get("html_lang", l["lang"])}" hreflang="{l.get("html_lang", l["lang"])}"{" aria-current=true" if l["lang"] == c["lang"] else ""}>{e(xp_ui.NAMES[l["lang"]])}</a>' for l in langs) + "</div></details>")
+        switch += f'<button class="xmode" type="button" role="switch" aria-checked="false" aria-label="{e(u["dark"])}" title="{e(u["dark"])}">{xp_ui.MOON}{xp_ui.SUN}</button>'
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in c["faq"])
     email = f'<li><a href="mailto:{EMAIL}">{EMAIL}</a></li>' if EMAIL else ""
     robots = '<meta name="robots" content="noindex">\n' if (noindex or PREVIEW) else ""
@@ -1667,7 +1677,7 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
 <link rel="preconnect" href="https://felixexperiences.netlify.app"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{fonts}" rel="stylesheet">
 <link rel="stylesheet" href="{x.url('assets/site.css')}">{il_css}
-<script>document.documentElement.classList.replace('no-js','js')</script>{intro_head}
+<script>document.documentElement.classList.replace('no-js','js')</script>{xp_ui.HEAD if XP else ""}{intro_head}
 {extra_head}{flag}</head>
 <body class="page-{key}{il_body}">{intro_html}
 <div class="progress" aria-hidden="true"></div>
@@ -1730,14 +1740,22 @@ if IL:
         fh.write("\n" + open(os.path.join(HERE, "il-refine.css"), encoding="utf-8").read())
 else:
     shutil.copy(os.path.join(HERE, "il.js"), os.path.join(OUT, "assets", "il.js"))
+    _light = xp_css() + open(os.path.join(HERE, "xp-refine.css"), encoding="utf-8").read()
     with open(os.path.join(OUT, "assets", "xp.css"), "w", encoding="utf-8") as fh:
-        fh.write(xp_css() + open(os.path.join(HERE, "xp-refine.css"), encoding="utf-8").read())
+        fh.write(_light)
+    with open(os.path.join(OUT, "assets", "xp-dark.css"), "w", encoding="utf-8") as fh:
+        fh.write(xp_dark.dark_css(open(os.path.join(HERE, "site.css"), encoding="utf-8").read() + _light, open(os.path.join(HERE, "xp-dark.css"), encoding="utf-8").read()))
+    shutil.copy(os.path.join(HERE, "xp.js"), os.path.join(OUT, "assets", "xp.js"))
     for f in os.listdir(os.path.join(HERE, "xp-media")):
         shutil.copy(os.path.join(HERE, "xp-media", f), os.path.join(OUT, "media", f))
 with open(os.path.join(OUT, "favicon.svg"), "w") as fh:
     fh.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#A8511F"/><text x="32" y="45" font-family="Georgia,serif" font-size="38" text-anchor="middle" fill="#FBF8F3">F</text></svg>')
 
 LANGS = load_langs()
+if XP:
+    for _c in LANGS:      # better photos for the two workshops (Dec 2026)
+        for _k, (_p, _g) in XP_SHOW.items():
+            _c["exp"][_k]["photo"] = (_p, xp_ui.ALT[_c["lang"]][_p]); _c["exp"][_k]["gallery"] = [(_i, xp_ui.ALT[_c["lang"]][_i]) for _i in _g]
 if IL:
     for _c in LANGS:
         _c["marquee"] = IL_MODS.get(_c["lang"], ILG_HE).IL_MARQUEE

@@ -1,0 +1,4 @@
+/* touches by hand on top of the generated dark colours */
+[data-theme=dark] .burger,[data-theme=dark] .burger::before,[data-theme=dark] .burger::after{background:#F1E9DF}
+[data-theme=dark] .menu-btn[aria-expanded=true] .burger{background:transparent}
+[data-theme=dark] .theme-xp .cta{background:#120D0A}
