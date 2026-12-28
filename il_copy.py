@@ -41,3 +41,23 @@ T = {
   "more_places": "Show more places", "ni_offer": "Go out with Daniel",
  },
 }
+
+# workshop photos shared with the international site (28 Dec 2026)
+PHOTO_ALT = {
+  "en": {"note": "Some photos are illustrative.",
+         "xp:four": "Four baked empanadas, each closed with a different fold, on a wooden board with chimichurri",
+         "xp:six": "Six baked empanadas with different folds in a row on a wooden board",
+         "xp:hands": "Hands closing an empanada, folding the edge into a repulgue",
+         "xp:filling": "Daniel stirring the empanada filling in a wide pan on the stove",
+         "xp:kettle": "Wooden and gourd mates with their bombillas, loose yerba and a kettle on a striped woven cloth",
+         "xp:hold": "A hand holding a wooden mate filled with yerba",
+         "xp:paints": "A wooden mate cup with its bombilla, little pots of paint and brushes on the workshop table"},
+  "he": {"note": "חלק מהתמונות להמחשה.",
+         "xp:four": "ארבע אמפנדס אפויות, כל אחת סגורה בקיפול אחר, על קרש עץ עם צ׳ימיצ׳ורי",
+         "xp:six": "שש אמפנדס אפויות בקיפולים שונים, בשורה על קרש עץ",
+         "xp:hands": "ידיים סוגרות אמפנדה ומקפלות את השוליים לרפולגה",
+         "xp:filling": "דניאל מערבב את מלית האמפנדס במחבת רחבה על הכיריים",
+         "xp:kettle": "כוסות מאטה מעץ ומדלעת עם הבומביז׳ות שלהן, עלי ירבה וקומקום על בד ארוג בפסים",
+         "xp:hold": "יד מחזיקה כוס מאטה מעץ מלאה בירבה",
+         "xp:paints": "כוס מאטה מעץ עם הבומביז׳ה שלה, קופסאות צבע קטנות ומכחולים על שולחן הסדנה"},
+}

@@ -238,3 +238,6 @@ html[data-theme=dark] .theme-il .err,html[data-theme=dark] .theme-il .form-error
 .theme-il .ni-hours,.theme-il .ni-hours *{color:var(--ink)}
 .theme-il .sos-magaly .sos-magaly-name{color:var(--ink)!important}.theme-il .sos-magaly-nums a:not(.btn){color:var(--terra-deep)}
 .theme-il .gd-callout h3,.theme-il .gd-callout b,.theme-il .gd-callout h4{color:var(--ink)}
+
+/* shared workshop photos carry their own width and height, so let the layout set the height (28 Dec 2026) */
+.rf-photo img{height:auto}

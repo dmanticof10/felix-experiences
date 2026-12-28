@@ -105,6 +105,7 @@ XP_PHOTOS = {"home/hero.jpg": ("own-kitchen-full", 1200, 1503), "home/story.jpg"
              "xp:four": ("ph-empanadas-four", 1326, 888), "xp:six": ("ph-empanadas-six", 1374, 848), "xp:hands": ("ph-fold-hands", 1160, 870),
              "xp:kettle": ("ph-mate-kettle", 1326, 888), "xp:hold": ("ph-mate-hand", 1122, 1022)}
 XP_SHOW = {"empanada": ("xp:four", ("xp:hands", "xp:six", "xp:filling")), "mate": ("xp:kettle", ("xp:paints", "xp:hold", "xp:kettle"))}
+IL_SHOW = {**XP_SHOW, "mate": ("xp:kettle", ("xp:paints", "xp:hold", "media:mate-table"))}
 
 class Ctx:
     """Per-page helper: knows the language and how deep the page sits, for relative links."""
@@ -121,7 +122,7 @@ class Ctx:
         return "../" * self.depth + full
     def img(self, src, alt, eager=False, cls="", sizes="(max-width: 820px) 100vw, 50vw"):
         lazy = ' fetchpriority="high"' if eager else ' loading="lazy"'
-        if XP and src in XP_PHOTOS:                  # international site: photos kept on our own site, never loaded from the old one
+        if src in XP_PHOTOS:                  # photos kept on our own sites, never loaded from the old one
             name, w, h = XP_PHOTOS[src]
             tag = f'<img class="{cls}" src="{self.url(f"media/{name}.webp")}" width="{w}" height="{h}" alt="{e(alt)}"{lazy} decoding="async">'
             if src == "home/hero.jpg":
@@ -591,6 +592,7 @@ def il_experiences(x):
     <a class="btn btn-primary" href="{x.url('book')}?experience={key}">{e(x.c['reserve_long'])}</a><p class="fine">{e(x.c['cta']['fine'])}</p></div></div>
   <div class="rf-cols"><div><h3>{e(t['how'])}</h3>{il_steps(ex['steps'])}</div><div><h3>{e(t['included'])}</h3>{il_ticks(ex['included'])}</div></div>
   <div class="rf-shots n{len(ex['gallery'])}">{shots}</div>
+  <p class="fine">{e(il_copy.PHOTO_ALT[x.c['lang']]['note'])}</p>
 </div></section>"""
     return f"""
 <section class="hero short"><div class="wrap"><h1>{e(k['exp_h1'])}</h1><p class="lead">{e(t['lead'])}</p></div></section>
@@ -1674,7 +1676,7 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
 <meta property="og:url" content="{canonical}"><meta property="og:image" content="{OG_IMAGE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="{c['locale']}">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FBF8F3">
 <link rel="icon" href="{x.url('favicon.svg')}" type="image/svg+xml">
-<link rel="preconnect" href="https://felixexperiences.netlify.app"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{"" if IL else '<link rel="preconnect" href="https://felixexperiences.netlify.app">'}<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{fonts}" rel="stylesheet">
 <link rel="stylesheet" href="{x.url('assets/site.css')}">{il_css}
 <script>document.documentElement.classList.replace('no-js','js')</script>{xp_ui.HEAD if XP else ""}{intro_head}
@@ -1738,6 +1740,8 @@ if IL:
         shutil.copy(os.path.join(HERE, f), os.path.join(OUT, "assets", f))
     with open(os.path.join(OUT, "assets", "il.css"), "a", encoding="utf-8") as fh:   # Israeli site only: the refinement layer
         fh.write("\n" + open(os.path.join(HERE, "il-refine.css"), encoding="utf-8").read())
+    for _n in [v[0] for v in XP_PHOTOS.values()] + ["own-kitchen-full-800"]:
+        shutil.copy(os.path.join(HERE, "xp-media", _n + ".webp"), os.path.join(OUT, "media", _n + ".webp"))
 else:
     shutil.copy(os.path.join(HERE, "il.js"), os.path.join(OUT, "assets", "il.js"))
     _light = xp_css() + open(os.path.join(HERE, "xp-refine.css"), encoding="utf-8").read()
@@ -1758,6 +1762,9 @@ if XP:
             _c["exp"][_k]["photo"] = (_p, xp_ui.ALT[_c["lang"]][_p]); _c["exp"][_k]["gallery"] = [(_i, xp_ui.ALT[_c["lang"]][_i]) for _i in _g]
 if IL:
     for _c in LANGS:
+        for _k, (_p, _g) in IL_SHOW.items():      # the same workshop photos as the international site (Daniel, 28 Dec 2026)
+            _alt = il_copy.PHOTO_ALT[_c["lang"]]; _own = dict(_c["exp"][_k]["gallery"])
+            _c["exp"][_k]["photo"] = (_p, _alt[_p]); _c["exp"][_k]["gallery"] = [(_i, _alt.get(_i) or _own[_i]) for _i in _g]
         _c["marquee"] = IL_MODS.get(_c["lang"], ILG_HE).IL_MARQUEE
         if _c["lang"] == "en":   # English on the Israeli site: show shekels too, and an Israeli example in the review form
             _c["fx"] = {"to": "ILS", "fallback": 3.27, "fmt": "(≈ ₪{n})", "locale": "en-US"}
