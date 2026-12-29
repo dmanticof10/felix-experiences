@@ -2,8 +2,8 @@
 /* ================= Israeli site: the Buenos Aires street, headline font and moving parts (28 Dec 2026) =================
    Drawing in il_scene.py. Light mode is day, dark mode is night. */
 .theme-il{--head:"Karantina","Rubik","Heebo",sans-serif;--h1:clamp(2.9rem,5.6vw,4.5rem);--h2:clamp(2.2rem,3.6vw,2.9rem);
-  --bz-top:#BFE0F6;--bz-low:#EAF6FD;--dim:none;--win:#A9C3D6;--win-on:#A9C3D6}
-html[data-theme=dark] .theme-il{--bz-top:#0C1424;--bz-low:#22365A;--dim:url(#bzn);--win:#1B2536;--win-on:#FFD36A}
+  --bz-top:#BFE0F6;--bz-low:#EAF6FD;--win:#A9C3D6;--win-on:#A9C3D6}
+html[data-theme=dark] .theme-il{--bz-top:#0C1424;--bz-low:#22365A;--win:#1B2536;--win-on:#FFD36A}
 .theme-il h1,.theme-il h1.il,.theme-il .il-hero h1{font-family:var(--head);font-weight:700;line-height:.98;letter-spacing:.005em;text-wrap:balance}
 .theme-il main h2,.theme-il .gd-head h2,.theme-il .rf-cta h2{font-family:var(--head);font-weight:700;line-height:1.02;letter-spacing:.005em;text-wrap:balance}
 .theme-il .rf-cta h2{font-size:clamp(1.9rem,3vw,2.4rem)}
@@ -25,7 +25,6 @@ html[data-theme=dark] .theme-il .bz-on .rf-inline{color:#C4CDD8}
 [dir=rtl] .bz.sm>.bz-city{left:0}[dir=ltr] .bz.sm>.bz-city{right:0}
 
 /* the drawing's colours */
-.bz-city .dim{filter:var(--dim)}
 .bz-city :is(.far){fill:#A9CFE8}.bz-city .cream{fill:#FBF4E6}.bz-city .cream2{fill:#E6D8BF}.bz-city .stone{fill:#EDE3D6}.bz-city .stone2{fill:#CFC3B3}.bz-city .rose{fill:#F0C9B4}
 .bz-city .white{fill:#fff}.bz-city .white2{fill:#DCE6EE}.bz-city .slate{fill:#5F6F82}.bz-city .copper{fill:#6FB09F}.bz-city .copper2{fill:#8FC7B8}
 .bz-city .h1{fill:#F2B33D}.bz-city .h2{fill:#2F86C9}.bz-city .h3{fill:#E2553A}.bz-city .h4{fill:#46A277}.bz-city .corr{stroke:rgba(0,0,0,.11);stroke-width:1.2}
@@ -138,3 +137,6 @@ html[data-theme=dark] .theme-il .bz-night{background:linear-gradient(#0B1322,#16
 @media (max-width:350px){[dir=ltr] .theme-il .rf-hero h1{font-size:2.35rem}.bz-say{padding-inline:22px}}
 .theme-il .bz-on .rf-inline .fx{color:inherit}
 @media (max-width:820px){.bz-stars i:nth-child(even){display:none}}
+@media (max-width:820px){.bz-cloud.c2{display:none}}
+/* English subheadings: same plain face as the text, so only the headline font stands out */
+[dir=ltr] .theme-il :is(main h3,.form-card h2,legend,.tip h2,.tip-big h2){font-family:var(--sans);font-weight:600;letter-spacing:-.005em}
