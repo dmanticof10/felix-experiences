@@ -84,3 +84,10 @@
   }
   if (document.querySelector('[data-conv-auto]')) load();
 })();
+
+/* the street scene rests while it is off screen */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) { es.forEach(function (x) { x.target.classList.toggle('bz-off', !x.isIntersecting); }); }, { rootMargin: '80px' });
+  [].forEach.call(document.querySelectorAll('.bz,.bz-stick,.bz-lights'), function (n) { io.observe(n); });
+})();
