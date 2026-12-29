@@ -17,12 +17,12 @@
 .theme-il .head{margin-bottom:28px;max-width:44em}
 .theme-il .pt0{padding-top:0}
 .theme-il img{border-radius:0}
-/* motion: nothing moves unless the visitor asks for it */
+/* motion: only the street scene, stickers and string lights move (il-scene.css) */
 .js .theme-il .reveal,.theme-il .reveal{opacity:1;transform:none;transition:none}
 .theme-il .zoom img,.theme-il .photo img{transform:none!important;transition:none}
-.theme-il main *,.theme-il main *::before,.theme-il main *::after{animation:none!important}
+.theme-il main *:not(.bz-on *,.bz-stick *,.bz-lights *),.theme-il main *::before,.theme-il main *::after{animation:none!important}
 .theme-il main a,.theme-il main article,.theme-il main button{transform:none!important}
-.theme-il main *{box-shadow:none!important}
+.theme-il main *:not(.bz *){box-shadow:none!important}
 /* buttons and links */
 .theme-il .btn{border-radius:6px;padding:12px 22px;min-height:48px;font-size:1rem;font-weight:500;box-shadow:none}
 .theme-il .btn-sm{padding:8px 16px;min-height:40px;font-size:.9375rem}

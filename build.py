@@ -27,7 +27,7 @@ IG = "dannymantic"
 
 e = html.escape
 import hashlib
-ASSET_VERSION = hashlib.sha1(b"".join(open(os.path.join(HERE, f), "rb").read() for f in ("site.css", "site.js", "mate3d.js") + (("il.css", "il.js", "money.js", "il-refine.css") if (os.environ.get("FELIX_THEME") == "il" or ONLY_LANGS == ["he"]) else ("il.css", "il.js", "build.py", "xp-refine.css", "xp-dark.css", "xp_dark.py", "xp.js")) if os.path.exists(os.path.join(HERE, f)))).hexdigest()[:10]
+ASSET_VERSION = hashlib.sha1(b"".join(open(os.path.join(HERE, f), "rb").read() for f in ("site.css", "site.js", "mate3d.js") + (("il.css", "il.js", "money.js", "il-refine.css", "il-scene.css") if (os.environ.get("FELIX_THEME") == "il" or ONLY_LANGS == ["he"]) else ("il.css", "il.js", "build.py", "xp-refine.css", "xp-dark.css", "xp_dark.py", "xp.js")) if os.path.exists(os.path.join(HERE, f)))).hexdigest()[:10]
 PAGE_PATHS = {"home": "", "experiences": "experiences/", "about": "about/", "book": "book/", "review": "review/", "tips": "tips/"}
 
 def load_langs():
@@ -586,7 +586,7 @@ def il_experiences(x):
         det = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in rows)
         shots = "".join(f'<figure>{x.img(s, a, sizes="(max-width: 820px) 46vw, 30vw")}</figure>' for s, a in ex["gallery"])
         return f"""<section class="sec rf-ws" id="{key}"><div class="wrap">
-  <div class="rf-split"><div class="rf-photo">{x.img(*ex['photo'], eager=key == 'empanada')}</div>
+  <div class="rf-split"><div class="bz-pic"><div class="rf-photo">{x.img(*ex['photo'], eager=key == 'empanada')}</div>{il_scene.sticker(key)}</div>
   <div><h2>{e(ex['title'])}</h2><p class="lead">{e(ex['intro'])}</p>
     <p class="rf-price">{money(x, ex['price'])} <small>{e(x.c['per_person'])}</small></p><dl class="rf-facts">{det}</dl>
     <a class="btn btn-primary" href="{x.url('book')}?experience={key}">{e(x.c['reserve_long'])}</a><p class="fine">{e(x.c['cta']['fine'])}</p></div></div>
@@ -756,7 +756,7 @@ if IL:
     PAGE_PATHS["services"] = "services/"
     from il_services import SV
     import il_money
-    import il_copy
+    import il_copy, il_scene
     PAGE_PATHS["money"] = "money/"
     PAGE_PATHS["guide"] = "guide/"
     PAGE_PATHS["nights"] = "nights/"
@@ -1046,7 +1046,7 @@ def il_home(x):
     facts = "".join(f"<li>{e(f)}</li>" for f in k["hero_facts"])
     def ws(key):
         ex = x.c["exp"][key]; f = "".join(f"<li>{e(i)}</li>" for i in ex["facts"])
-        return f"""<article class="rf-card"><a class="rf-photo" href="{x.url('experiences')}#{key}" tabindex="-1" aria-hidden="true">{x.img(*ex['photo'])}</a>
+        return f"""<article class="rf-card"><div class="bz-pic"><a class="rf-photo" href="{x.url('experiences')}#{key}" tabindex="-1" aria-hidden="true">{x.img(*ex['photo'])}</a>{il_scene.sticker(key)}</div>
   <h3>{e(ex['title'])}</h3><p>{e(ex['blurb'])}</p><p class="rf-price">{money(x, ex['price'])} <small>{e(x.c['per_person'])}</small></p><ul class="rf-inline">{f}</ul>
   <p class="rf-links"><a class="btn btn-primary" href="{x.url('book')}?experience={key}">{e(x.c['reserve_long'])}</a><a class="text-link" href="{x.url('experiences')}#{key}">{e(k['ws_more'])}</a></p></article>"""
     tours = "".join(f'<li><a href="{x.url("services")}#{i["id"]}"><b>{e(i["name"])}</b><span>{e(i.get("time") or "")}</span></a></li>' for i in sv["items"] if i["id"] in ("city", "asado", "wine", "tigre", "estancia", "transfers", "plan"))
@@ -1058,8 +1058,8 @@ def il_home(x):
     note = f'<span>{e(h["quote_note"])}</span>' if h.get("quote_note") else ""
     quotes = "".join(f'<figure><blockquote>{e(q)}</blockquote><figcaption><b dir="auto">{e(n)}</b><span>{e(w)}</span>{note}</figcaption></figure>' for q, n, w in h["quotes"])
     return f"""
-<section class="rf-hero"><div class="wrap">
-  <div><h1>{e(H['h1'])}</h1><p class="lead">{e(k['hero_lead'])}</p>
+<section class="rf-hero bz-on">{il_scene.scene()}<div class="wrap">
+  <div>{il_scene.say(H['h1'])}<p class="lead">{e(k['hero_lead'])}</p>
   <div class="btn-row"><a class="btn btn-primary" href="{x.url('book')}">{e(x.c['reserve_long'])}</a><a class="btn btn-ghost" href="{x.url('services')}">{e(k['hero_2'])}</a></div>
   <ul class="rf-inline">{facts}</ul></div>
   <figure>{x.img(h['hero_photo'][0], H['photo_alt'], eager=True, sizes="(max-width: 820px) 100vw, 46vw")}<figcaption>{e(H['photo_tag'])}</figcaption></figure>
@@ -1070,7 +1070,7 @@ def il_home(x):
 </div></section>
 <section class="sec tint"><div class="wrap rf-aside"><div><h2>{e(k['sv_title'])}</h2><p>{e(k['sv_text'])}</p><a class="text-link" href="{x.url('services')}">{e(sv['home']['button'])}</a></div>
   <ul class="rf-links-list">{tours}</ul></div></section>
-<section class="sec" id="nights"><div class="wrap"><h2>{e(k['nt_title'])}</h2><div class="rf-three">{nights_}</div><p class="rf-meta">{e(ext['note'])} {e(ext['age'])}.</p></div></section>
+<section class="sec bz-night" id="nights">{il_scene.lights()}<div class="wrap"><h2>{e(k['nt_title'])}</h2><div class="rf-three">{nights_}</div><p class="rf-meta">{e(ext['note'])} {e(ext['age'])}.</p></div></section>
 <section class="sec rf-line"><div class="wrap rf-split"><div class="rf-photo tall">{x.img(*h['story_photo'])}</div>
   <div><h2>{e(h['story_title'])}</h2><p class="lead">{e(h['story_text'])}</p><p class="rf-sign">{e(h['story_sign'].lstrip('— '))}</p><a class="text-link" href="{x.url('about')}">{e(h['story_link'])}</a></div></div></section>
 <section class="sec tint"><div class="wrap"><h2>{e(h['guests_title'])}</h2><div class="rf-quotes">{quotes}</div>
@@ -1661,7 +1661,7 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
 </div><div class="wrap foot-base"><span>{e(f['copyright'])}</span></div></footer>"""
     flag = "<script>window.FELIX_PREVIEW=true</script>\n" if PREVIEW else ""
     fonts = ("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..400"
-             "&family=Inter:wght@400;500;600" + ("&family=Rubik:wght@300..700&family=Heebo:wght@300..700" if c["dir"] == "rtl" else "") + "&display=swap")
+             "&family=Inter:wght@400;500;600" + ("&family=Rubik:wght@300..700&family=Heebo:wght@300..700" if c["dir"] == "rtl" else "") + ("&family=Karantina:wght@700" if IL else "") + "&display=swap")
     doc = f"""<!DOCTYPE html>
 <html lang="{c.get('html_lang', c['lang'])}" dir="{c['dir']}" class="no-js" data-assets="{x.url('assets/')}"{fx_attr}>
 <head>
@@ -1708,6 +1708,9 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
         doc = re.sub(r' data-(?:tilt|spot|words|parallax)(?:="[^"]*")?(?=[ >])', "", doc)
         doc = doc.replace('<link rel="preconnect" href="https://felixexperiences.netlify.app">', "")
     if IL:      # refinement pass: no section labels above headings, no tilt/parallax/spotlight effects
+        if key in ("experiences", "services", "nights", "places", "guide", "about", "tips"):   # the small street scene; busy or urgent pages stay plain
+            doc, _n = re.subn(r'<section class="(hero short|il-hero il-hero-short)"([^>]*)>', lambda m: f'<section class="{m[1]} bz-on"{m[2]}>' + il_scene.scene(True), doc, count=1)
+            assert _n == 1, key
         doc = re.sub(r'\s*<p class="(?:eyebrow|il-kicker)[^"]*">.*?</p>', "", doc, flags=re.S)
         doc = re.sub(r'<div class="il-hero-bg"[^>]*></div>|<div class="progress" aria-hidden="true"></div>\n?', "", doc)
         doc = re.sub(r' data-(?:tilt|spot|words|parallax)(?:="[^"]*")?(?=[ >])', "", doc)
@@ -1739,7 +1742,7 @@ if IL:
     for f in ("il.css", "il.js", "money.js"):
         shutil.copy(os.path.join(HERE, f), os.path.join(OUT, "assets", f))
     with open(os.path.join(OUT, "assets", "il.css"), "a", encoding="utf-8") as fh:   # Israeli site only: the refinement layer
-        fh.write("\n" + open(os.path.join(HERE, "il-refine.css"), encoding="utf-8").read())
+        fh.write("\n" + open(os.path.join(HERE, "il-refine.css"), encoding="utf-8").read() + open(os.path.join(HERE, "il-scene.css"), encoding="utf-8").read())
     for _n in [v[0] for v in XP_PHOTOS.values()] + ["own-kitchen-full-800"]:
         shutil.copy(os.path.join(HERE, "xp-media", _n + ".webp"), os.path.join(OUT, "media", _n + ".webp"))
 else:
