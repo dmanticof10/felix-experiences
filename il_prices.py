@@ -4,21 +4,21 @@ import html
 ARS_PER_USD = 1630      # official wholesale rate, 30 Dec 2026 (dolarapi.com)
 ILS_PER_USD = 3.3658    # open.er-api.com, 1 Jan 2027
 DATE = {"he": "1 בינואר 2027", "en": "1 January 2027"}
-PESOS = {"empanada": [(2, 2, 80000), (3, 5, 60000), (6, None, 40000)], "mate": [(1, None, 70000)]}
+PESOS = {"empanada": [(2, 4, 50000), (5, None, 40000)], "mate": [(1, None, 50000)]}
 
 usd = lambda p: round(p / ARS_PER_USD)
 ils = lambda p: round(p / ARS_PER_USD * ILS_PER_USD)
 def amount(L, p): return f"{ils(p)} ₪" if L == "he" else f"${usd(p)}"
 def pesos(L, p): return f"{p:,} פסו" if L == "he" else ""
 T = {
- "he": {"from": "החל מ־{}", "each": "לאדם", "two": "סדנה פרטית לשניים", "range": "{}–{} משתתפים", "plus": "{} משתתפים ומעלה", "by": "המחיר לאדם, לפי גודל הקבוצה",
+ "he": {"from": "החל מ־{}", "each": "לאדם", "range": "קבוצה פרטית, {}–{} משתתפים", "plus": "{} משתתפים ומעלה", "by": "המחיר לאדם, לפי גודל הקבוצה",
         "note": "המחירים בשקלים חושבו לפי שער החליפין ב־{}."},
- "en": {"from": "From {}", "each": "per person", "two": "Private, 2 people", "range": "{} to {} people", "plus": "{} people or more", "by": "Price per person, by group size",
+ "en": {"from": "From {}", "each": "per person", "range": "Private group, {} to {} people", "plus": "{} people or more", "by": "Price per person, by group size",
         "note": "Prices in dollars use the exchange rate of {}."}}
 e = html.escape
 def low(key): return min(p for _, _, p in PESOS[key])
 def high(key): return max(p for _, _, p in PESOS[key])
-def label(L, a, b): t = T[L]; return t["two"] if a == b == 2 else t["range"].format(a, b) if b else t["plus"].format(a)
+def label(L, a, b): t = T[L]; return t["range"].format(a, b) if b else t["plus"].format(a)
 def aside(L, p): return f' <small class="ars">({pesos(L, p)})</small>' if pesos(L, p) else ""
 
 def short(L, key):
