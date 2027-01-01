@@ -92,19 +92,6 @@ def scene(small=False):
     return (f'<div class="bz{" sm" if small else ""}" aria-hidden="true" dir="ltr"><div class="bz-stars">{stars}</div><span class="bz-orb"></span>{clouds}'
             + ("" if small else f'<span class="bz-plane">{PLANE}</span>') + city() + petals + f'<span class="bz-taxi">{TAXI}</span><span class="bz-bus">{BUS}</span></div>')
 
-STEAM = '<g class="steam"><path d="M46 26q-6-7 0-13t0-13"/><path d="M60 24q-6-7 0-13t0-13"/><path d="M74 26q-6-7 0-13t0-13"/></g>'
-def sticker(key):
-    import math
-    if key == "empanada":
-        cx, cy, R = 60, 84, 42
-        dots = "".join(ci(cx + (R - 1) * math.cos(math.pi * (1 + i / 13)), cy + (R - 1) * math.sin(math.pi * (1 + i / 13)), 5.4, "e1") for i in range(14))
-        cuts = "".join(f'<path class="e3" d="M{cx+(R+4)*math.cos(a):.1f} {cy+(R+4)*math.sin(a):.1f}L{cx+(R-8)*math.cos(a-.13):.1f} {cy+(R-8)*math.sin(a-.13):.1f}"/>' for a in (math.pi * (1 + (i + .5) / 13) for i in range(13)))
-        art = dots + p(f"M{cx-R} {cy}a{R} {R} 0 0 1 {2*R} 0q0 6-6 6H{cx-R+6}q-6 0-6-6z", "e1") + cuts + ci(48, 68, 3.4, "e2") + ci(66, 62, 4.4, "e2") + ci(76, 76, 3, "e2") + ci(57, 78, 2.6, "e2")
-    else:
-        art = ('<path class="m3" d="M78 22L62 58"/><path class="m4" d="M80 17l-5 11"/>' + p("M34 50Q24 84 44 98Q60 106 76 98Q96 84 86 50z", "m1") + p("M44 58Q36 82 50 94Q42 92 37 84Q31 72 37 56z", "m5")
-               + '<ellipse class="m2" cx="60" cy="50" rx="27" ry="8.4"/><ellipse class="m6" cx="60" cy="50" rx="21.5" ry="5.8"/><path class="m3" d="M69 42L63 51"/>')
-    return f'<span class="bz-stick s-{key}" aria-hidden="true"><svg viewBox="0 0 120 112">{STEAM}{art}</svg></span>'
-
 def say(h1):
     """the headline in Daniel's speech bubble, on two lines"""
     import html

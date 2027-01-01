@@ -89,5 +89,25 @@
 (function () {
   if (!('IntersectionObserver' in window)) return;
   var io = new IntersectionObserver(function (es) { es.forEach(function (x) { x.target.classList.toggle('bz-off', !x.isIntersecting); }); }, { rootMargin: '80px' });
-  [].forEach.call(document.querySelectorAll('.bz,.bz-stick,.bz-lights'), function (n) { io.observe(n); });
+  [].forEach.call(document.querySelectorAll('.bz,.bz-lights'), function (n) { io.observe(n); });
 })();
+
+/* booking form: the estimate follows the price per group size (il_prices.py). Runs after site.js, whose own estimate it replaces. */
+document.addEventListener('DOMContentLoaded', function () {
+  var form = document.getElementById('booking-form'), est = document.getElementById('estimate'), txt = document.getElementById('form-text');
+  if (!form || !est || !txt) return;
+  var T = JSON.parse(txt.textContent); if (!T.tiers) return;
+  function per(rows, n) { for (var i = 0; i < rows.length; i++) if (n <= rows[i][1]) return rows[i][2]; return rows[rows.length - 1][2]; }
+  function show() {
+    var key = form.querySelector('[name=experience]:checked').id === 'exp-mate' ? 'mate' : 'empanada', rows = T.tiers[key];
+    var n = parseInt(form.querySelector('#guests').value, 10), own = per(rows, n) * n, full = rows[rows.length - 1][2] * n, f = function (v) { return v.toLocaleString('en-US'); };
+    var shared = form.querySelector('[name=format]:checked').value === 'shared' && full < own;      // more people may join, and then it costs less each
+    est.querySelector('strong').textContent = shared ? T.sum_range.replace('{a}', f(full)).replace('{b}', f(own)) : T.estimate_fmt.replace('{n}', f(own));
+    est.querySelector('p').textContent = shared ? T.note_shared : T.estimate_note;
+  }
+  function menu() {      // the meat or dairy choice belongs to the empanada workshop only
+    var box = document.getElementById('menu-field'), off = form.querySelector('[name=experience]:checked').id === 'exp-mate';
+    if (!box) return; box.hidden = off; [].forEach.call(box.querySelectorAll('input'), function (i) { i.disabled = off; });
+  }
+  form.addEventListener('change', function () { menu(); show(); }); menu(); show();
+});
