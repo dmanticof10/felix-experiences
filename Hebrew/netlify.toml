@@ -1,6 +1,8 @@
 # Saves Netlify credits: only deploy the Israeli site when its own files changed.
+# The live site compares with the version just before it on main. Comparing with the last build, which can be the
+# preview of the same change, made Netlify skip a real update on 1 Jan 2027.
 # (Exit 0 = skip this deploy. A manual "Trigger deploy" of the same commit always builds.)
 [build]
-  ignore = 'if [ "$CACHED_COMMIT_REF" = "$COMMIT_REF" ]; then exit 1; fi; git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- site'
+  ignore = 'if [ "$CACHED_COMMIT_REF" = "$COMMIT_REF" ]; then exit 1; fi; if [ "$CONTEXT" = "production" ]; then git diff --quiet "$COMMIT_REF^1" "$COMMIT_REF" -- site netlify.toml; else git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- site; fi'
   publish = "site"
   command = "echo Publishing the ready-made Hebrew site"
