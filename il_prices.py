@@ -62,24 +62,24 @@ FOOD = {
   "title": "בוחרים תפריט: בשרי או חלבי", "text": "המטבח כשר והבשר כשר. בכל סדנה מכינים תפריט אחד.",
   "menus": [("meat", "תפריט בשרי", ["אמפנדס בקר", "אמפנדס עוף"]), ("dairy", "תפריט חלבי", ["אמפנדס גבינה ובצל, המפורסמות", "אמפנדס תירס", "אמפנדס תרד וגבינה"])],
   "blurb": "מכינים יחד אמפנדס בשריות או חלביות במטבח כשר, ולומדים ארבע דרכים לקפל ולסגור אותן. לפחות 10 אמפנדס לכל אחד, ויין ממנדוסה בלי הגבלה.",
-  "included": ["לפחות 10 אמפנדס לכל משתתף. נשארו? לוקחים הביתה", "יין בלי הגבלה מהרי מנדוסה (מגיל 18)", "לא שותים אלכוהול? יש קולה, ספרייט ומים", "כל המצרכים, במטבח כשר", "המתכונים של המשפחה, כתובים, לקחת הביתה"],
+  "included": ["לפחות 10 אמפנדס לכל משתתף. נשארו? לוקחים הביתה", "יין בלי הגבלה מהרי מנדוסה: כשר או רגיל, לבחירתכם (מגיל 18)", "לא שותים אלכוהול? יש קולה, ספרייט ומים", "כל המצרכים, במטבח כשר", "המתכונים של המשפחה, כתובים, לקחת הביתה"],
   "steps": {0: ("קודם כול, כוס יין", "פותחים בכוס יין ממנדוסה, או בקולה, ספרייט או מים, ומדברים על מה שהארגנטינאים באמת אוכלים."),
             2: ("המילוי", "מבשלים אותו יחד, לפי התפריט שבחרתם: בקר ועוף, או גבינה ובצל, תירס, ותרד וגבינה."),
             4: ("לתנור, ואז לשולחן", "האמפנדס יוצאות מהתנור, ואנחנו מתיישבים לאכול יחד. מה שנשאר, אתם לוקחים הביתה.")},
-  "faq_kosher": ("האם הסדנה כשרה?", "המטבח כשר, וגם הבשר כשר. בכל סדנה מכינים תפריט אחד בלבד: בשרי או חלבי. יש לכם שאלה על הכשרות? כתבו לדניאל לפני שאתם מזמינים."),
+  "faq_kosher": ("האם הסדנה כשרה?", "המטבח, הבשר והבצק כשרים. בכל סדנה מכינים תפריט אחד בלבד: בשרי או חלבי. היין לבחירתכם: כשר או רגיל. רוצים יין כשר? סמנו את זה בהזמנה. יש לכם שאלה על הכשרות? כתבו לדניאל לפני שאתם מזמינים."),
   "faq_diet": "צמחונים? בחרו בתפריט החלבי. לא שותים אלכוהול? יש קולה, ספרייט ומים. אוכלים ללא גלוטן, או שיש לכם אלרגיה? כתבו לדניאל לפני שאתם מזמינים, והוא יגיד לכם בכנות מה הוא יכול להכין.",
-  "desc": ("בעברית ובקבוצות קטנות.", "בעברית ובמטבח כשר."), "field": "תפריט", "hint": "תפריט אחד לכל הסדנה."},
+  "desc": ("בעברית ובקבוצות קטנות.", "בעברית ובמטבח כשר."), "field": "תפריט", "wine": "יין כשר", "hint": "תפריט אחד לכל הסדנה."},
  "en": {
   "title": "Choose your menu: meat or dairy", "text": "The kitchen is kosher and so is the meat. Each workshop makes one menu.",
   "menus": [("meat", "Meat menu", ["Beef empanadas", "Chicken empanadas"]), ("dairy", "Dairy menu", ["The famous cheese and onion empanadas", "Corn empanadas", "Spinach and cheese empanadas"])],
   "blurb": "Make meat or dairy empanadas together in a kosher kitchen, and learn four ways to fold and seal them. At least 10 empanadas each, with unlimited wine from Mendoza.",
-  "included": ["At least 10 empanadas per person, and you take home any extras", "Unlimited wine from the mountains of Mendoza (18 and over)", "Not drinking alcohol? There is Coke, Sprite and water", "All ingredients, in a kosher kitchen", "The family recipes to take home"],
+  "included": ["At least 10 empanadas per person, and you take home any extras", "Unlimited wine from the mountains of Mendoza, kosher or regular, your choice (18 and over)", "Not drinking alcohol? There is Coke, Sprite and water", "All ingredients, in a kosher kitchen", "The family recipes to take home"],
   "steps": {0: ("A glass first", "Mendoza wine, or a Coke, Sprite or water, and a chat about what Argentines actually eat."),
             2: ("The filling", "We cook it together, from the menu you chose: beef and chicken, or cheese and onion, corn, and spinach and cheese."),
             4: ("Oven, then table", "Straight from the oven onto the table, and we sit down to eat together. You take home whatever is left.")},
-  "faq_kosher": ("Is the workshop kosher?", "The kitchen is kosher and so is the meat. Each workshop makes one menu only: meat or dairy. If you have a question about kashrut, message Daniel before you book."),
+  "faq_kosher": ("Is the workshop kosher?", "The kitchen, the meat and the dough are kosher. Each workshop makes one menu only: meat or dairy. The wine is your choice, kosher or regular. Would you like kosher wine? Tick it when you reserve. If you have a question about kashrut, message Daniel before you book."),
   "faq_diet": "Vegetarian? Choose the dairy menu. Not drinking alcohol? There is Coke, Sprite and water. If you eat gluten-free or have an allergy, message Daniel before you book and he will tell you honestly what he can prepare.",
-  "desc": ("Small groups.", "In a kosher kitchen, in small groups."), "field": "Menu", "hint": "One menu for the whole workshop."}}
+  "desc": ("Small groups.", "In a kosher kitchen, in small groups."), "field": "Menu", "wine": "Kosher wine", "hint": "One menu for the whole workshop."}}
 
 def food(c):
     f = FOOD[c["lang"]]; x = c["exp"]["empanada"]
@@ -87,6 +87,7 @@ def food(c):
     x["steps"] = [f["steps"].get(i, st) for i, st in enumerate(x["steps"])]; assert len(x["steps"]) == 5
     k = next(i for i, (q, _) in enumerate(c["faq"]) if "צמחונ" in q or "vegetarian" in q)
     c["faq"][k] = (c["faq"][k][0], f["faq_diet"]); c["faq"].insert(k, f["faq_kosher"])
+    c["book"]["diet"] = [("wine_kosher", f["wine"])] + list(c["book"]["diet"])
     d = c["experiences"]["description"]; assert f["desc"][0] in d; c["experiences"]["description"] = d.replace(*f["desc"])
 
 def menus(L):
