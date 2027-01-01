@@ -588,7 +588,7 @@ def il_experiences(x):
         return f"""<section class="sec rf-ws" id="{key}"><div class="wrap">
   <div class="rf-split"><div class="bz-pic"><div class="rf-photo">{x.img(*ex['photo'], eager=key == 'empanada')}</div>{il_scene.sticker(key)}</div>
   <div><h2>{e(ex['title'])}</h2><p class="lead">{e(ex['intro'])}</p>
-    <p class="rf-price">{money(x, ex['price'])} <small>{e(x.c['per_person'])}</small></p><dl class="rf-facts">{det}</dl>
+    {il_prices.full(x.c['lang'], key)}<dl class="rf-facts">{det}</dl>
     <a class="btn btn-primary" href="{x.url('book')}?experience={key}">{e(x.c['reserve_long'])}</a><p class="fine">{e(x.c['cta']['fine'])}</p></div></div>
   <div class="rf-cols"><div><h3>{e(t['how'])}</h3>{il_steps(ex['steps'])}</div><div><h3>{e(t['included'])}</h3>{il_ticks(ex['included'])}</div></div>
   <div class="rf-shots n{len(ex['gallery'])}">{shots}</div>
@@ -646,6 +646,7 @@ def book(x):
                             "estimate_private_note", "err_date", "err_date_past", "date_hint", "date_hint_night", "err_send", "err_send_link", "sending", "ok_text",
                             "wa_intro", "wa_date", "wa_guests", "wa_name", "wa_prepare"]}
     js["lang"] = x.c["lang"]
+    if IL: js.update({k: b[k] for k in ("tiers", "sum_range", "note_shared")})
     return f"""
 <section class="hero short"><div class="wrap narrow"><p class="eyebrow reveal">{e(b['eyebrow'])}</p><h1 data-words>{e(il_copy.T[x.c['lang']]['book_h1'] if IL else b['h1'])}</h1><p class="lead reveal">{e(b['lead'])}</p>
 <ol class="mini-steps reveal">{steps}</ol></div></section>
@@ -657,8 +658,8 @@ def book(x):
   <script type="application/json" id="form-text">{json.dumps(js, ensure_ascii=False)}</script>
   <fieldset><legend>{e(b['legend1'])}</legend>
     <div class="field"><span class="label">{e(b['experience'])}</span><div class="choices">
-      <label class="choice"><input type="radio" name="experience" id="exp-empanada" value="{e(ex['empanada']['title'])}" data-price="{ex['empanada']['price']}" checked><span>{e(ex['empanada']['title'])}<small>{money(x, ex['empanada']['price'])} {e(x.c['per_person'])}</small></span></label>
-      <label class="choice"><input type="radio" name="experience" id="exp-mate" value="{e(ex['mate']['title'])}" data-price="{ex['mate']['price']}"><span>{e(ex['mate']['title'])}<small>{money(x, ex['mate']['price'])} {e(x.c['per_person'])}</small></span></label>
+      <label class="choice"><input type="radio" name="experience" id="exp-empanada" value="{e(ex['empanada']['title'])}" data-price="{ex['empanada']['price']}" checked><span>{e(ex['empanada']['title'])}<small>{il_prices.choice(x.c['lang'], 'empanada') if IL else money(x, ex['empanada']['price']) + ' ' + e(x.c['per_person'])}</small></span></label>
+      <label class="choice"><input type="radio" name="experience" id="exp-mate" value="{e(ex['mate']['title'])}" data-price="{ex['mate']['price']}"><span>{e(ex['mate']['title'])}<small>{il_prices.choice(x.c['lang'], 'mate') if IL else money(x, ex['mate']['price']) + ' ' + e(x.c['per_person'])}</small></span></label>
     </div></div>
     <div class="field"><span class="label">{e(b['format'])}</span><div class="choices">
       <label class="choice"><input type="radio" name="format" id="fmt-shared" value="shared" checked><span>{e(b['shared'])}<small>{e(b['shared_sub'])}</small></span></label>
@@ -668,7 +669,7 @@ def book(x):
       <div class="field"><label for="date">{e(b['date'])}</label><input type="date" id="date" name="date" required><p class="hint" id="date-hint">{e(b['date_hint'])}</p><p class="err">{e(b['err_date'])}</p></div>
       <div class="field"><label for="guests">{e(b['guests'])}</label><select id="guests" name="guests">{guest_opts}</select><p class="hint" id="guests-hint">{e(b['guests_hint_shared'])}</p></div>
     </div>
-    <div class="estimate" id="estimate" aria-live="polite"><span class="label">{e(b['estimate_label'])}</span><strong>{e(b.get('estimate_fmt', '${n} USD').replace('{n}', str(ex['empanada']['price'] * 2)))}</strong><p>{e(b['estimate_note'])}</p></div>
+    <div class="estimate" id="estimate" aria-live="polite"><span class="label">{e(b['estimate_label'])}</span><strong>{e(b['sum_range'].replace('{a}', str(b['tiers']['empanada'][-1][2] * 2)).replace('{b}', str(b['tiers']['empanada'][0][2] * 2)) if IL else b.get('estimate_fmt', '${n} USD').replace('{n}', str(ex['empanada']['price'] * 2)))}</strong><p>{e(b['note_shared'] if IL else b['estimate_note'])}</p></div>
   </fieldset>
   <fieldset><legend>{e(b['legend2'])}</legend>
     <div class="two">
@@ -756,7 +757,7 @@ if IL:
     PAGE_PATHS["services"] = "services/"
     from il_services import SV
     import il_money
-    import il_copy, il_scene
+    import il_copy, il_scene, il_prices
     PAGE_PATHS["money"] = "money/"
     PAGE_PATHS["guide"] = "guide/"
     PAGE_PATHS["nights"] = "nights/"
@@ -1047,7 +1048,7 @@ def il_home(x):
     def ws(key):
         ex = x.c["exp"][key]; f = "".join(f"<li>{e(i)}</li>" for i in ex["facts"])
         return f"""<article class="rf-card"><div class="bz-pic"><a class="rf-photo" href="{x.url('experiences')}#{key}" tabindex="-1" aria-hidden="true">{x.img(*ex['photo'])}</a>{il_scene.sticker(key)}</div>
-  <h3>{e(ex['title'])}</h3><p>{e(ex['blurb'])}</p><p class="rf-price">{money(x, ex['price'])} <small>{e(x.c['per_person'])}</small></p><ul class="rf-inline">{f}</ul>
+  <h3>{e(ex['title'])}</h3><p>{e(ex['blurb'])}</p><p class="rf-price">{il_prices.short(x.c['lang'], key)}</p><ul class="rf-inline">{f}</ul>
   <p class="rf-links"><a class="btn btn-primary" href="{x.url('book')}?experience={key}">{e(x.c['reserve_long'])}</a><a class="text-link" href="{x.url('experiences')}#{key}">{e(k['ws_more'])}</a></p></article>"""
     tours = "".join(f'<li><a href="{x.url("services")}#{i["id"]}"><b>{e(i["name"])}</b><span>{e(i.get("time") or "")}</span></a></li>' for i in sv["items"] if i["id"] in ("city", "asado", "wine", "tigre", "estancia", "transfers", "plan"))
     def night(n, link):
@@ -1723,7 +1724,7 @@ def shell(c, langs, key, path, title, desc, body_fn, extra_head="", noindex=Fals
 def business_ld(c):
     d = {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Felix Experiences",
          "description": c["home"]["description"], "url": f"{SITE_URL}/{c['lang']}/", "image": OG_IMAGE,
-         "telephone": "+5491125816767", "priceRange": "$30–$40",
+         "telephone": "+5491125816767", "priceRange": c.get("price_range", "$30–$40"),
          "address": {"@type": "PostalAddress", "addressLocality": "Buenos Aires", "addressCountry": "AR"},
          
          "sameAs": [f"https://instagram.com/{IG}"]}
@@ -1769,9 +1770,8 @@ if IL:
             _alt = il_copy.PHOTO_ALT[_c["lang"]]; _own = dict(_c["exp"][_k]["gallery"])
             _c["exp"][_k]["photo"] = (_p, _alt[_p]); _c["exp"][_k]["gallery"] = [(_i, _alt.get(_i) or _own[_i]) for _i in _g]
         _c["marquee"] = IL_MODS.get(_c["lang"], ILG_HE).IL_MARQUEE
-        if _c["lang"] == "en":   # English on the Israeli site: show shekels too, and an Israeli example in the review form
-            _c["fx"] = {"to": "ILS", "fallback": 3.27, "fmt": "(≈ ₪{n})", "locale": "en-US"}
-            _c["review"]["from_placeholder"] = "e.g. Tel Aviv, Israel"
+        il_prices.apply(_c); il_copy.T[_c["lang"]]["hero_facts"][0] = il_prices.hero(_c["lang"])   # prices: Daniel, 1 Jan 2027
+        if _c["lang"] == "en": _c["review"]["from_placeholder"] = "e.g. Tel Aviv, Israel"
 for c in LANGS:
     L = c["lang"]
     shell(c, LANGS, "home", f"{L}/index.html", c["home"]["title"], c["home"]["description"], home, business_ld(c))
