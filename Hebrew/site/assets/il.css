@@ -1073,3 +1073,21 @@ html[data-theme=dark] .theme-il .bz-night{background:linear-gradient(#0B1322,#16
 @media (max-width:820px){.bz-cloud.c2{display:none}}
 /* English subheadings: same plain face as the text, so only the headline font stands out */
 [dir=ltr] .theme-il :is(main h3,.form-card h2,legend,.tip h2,.tip-big h2){font-family:var(--sans);font-weight:600;letter-spacing:-.005em}
+
+/* phones: calmer text sizes, and the portrait keeps the whole head (Daniel, 1 Jan 2027) */
+.theme-il .rf-photo.tall img{object-position:50% 0}
+@media (max-width:820px){
+  .theme-il{--h1:clamp(2rem,9vw,2.5rem);--h2:clamp(1.7rem,7.2vw,2rem)}
+  .theme-il .rf-cta h2{font-size:1.7rem}
+  .theme-il .rf-hero h1,[dir=ltr] .theme-il .rf-hero h1{font-size:clamp(2rem,10.4vw,2.9rem);line-height:.98}
+  .theme-il .rf-hero .bz-say{display:table;border-radius:20px;padding:13px 20px 15px;margin-bottom:30px}
+  .theme-il .rf-hero .lead,.theme-il .hero.short .lead,.theme-il .il-hero .lead{font-size:1.0625rem;line-height:1.6}
+  .theme-il .rf-photo.tall{max-width:290px;margin-inline:auto}.theme-il .rf-photo.tall img{aspect-ratio:4/5}
+}
+@media (min-width:351px) and (max-width:820px){
+  .theme-il .rf-hero .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .theme-il .rf-hero .btn-row .btn{width:100%;min-width:0;padding-inline:8px;white-space:nowrap;font-size:1rem}
+}
+.theme-il main img[src*="own-daniel"]{object-fit:cover;object-position:50% 0!important}
+@media (max-width:820px){.theme-il main img[src*="own-daniel"]{aspect-ratio:4/5!important;height:auto!important;max-width:290px;margin-inline:auto;display:block;border-radius:var(--r)}}
+@media (max-width:820px){.theme-il main .photo:has(img[src*="own-daniel"]){width:290px;max-width:100%;height:auto;aspect-ratio:4/5;margin-inline:auto;background:none}}
