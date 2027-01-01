@@ -20,7 +20,7 @@
 /* motion: only the street scene, stickers and string lights move (il-scene.css) */
 .js .theme-il .reveal,.theme-il .reveal{opacity:1;transform:none;transition:none}
 .theme-il .zoom img,.theme-il .photo img{transform:none!important;transition:none}
-.theme-il main *:not(.bz-on *,.bz-stick *,.bz-lights *),.theme-il main *::before,.theme-il main *::after{animation:none!important}
+.theme-il main *:not(.bz-on *,.bz-lights *),.theme-il main *::before,.theme-il main *::after{animation:none!important}
 .theme-il main a,.theme-il main article,.theme-il main button{transform:none!important}
 .theme-il main *:not(.bz *){box-shadow:none!important}
 /* buttons and links */

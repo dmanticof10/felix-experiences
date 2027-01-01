@@ -708,7 +708,7 @@
 /* motion: only the street scene, stickers and string lights move (il-scene.css) */
 .js .theme-il .reveal,.theme-il .reveal{opacity:1;transform:none;transition:none}
 .theme-il .zoom img,.theme-il .photo img{transform:none!important;transition:none}
-.theme-il main *:not(.bz-on *,.bz-stick *,.bz-lights *),.theme-il main *::before,.theme-il main *::after{animation:none!important}
+.theme-il main *:not(.bz-on *,.bz-lights *),.theme-il main *::before,.theme-il main *::after{animation:none!important}
 .theme-il main a,.theme-il main article,.theme-il main button{transform:none!important}
 .theme-il main *:not(.bz *){box-shadow:none!important}
 /* buttons and links */
@@ -1013,8 +1013,6 @@ html[data-theme=dark] :is(.bz-bus,.bz-taxi) svg{filter:brightness(.82)}
 @keyframes bz-sway{50%{transform:rotate(1.6deg)}}
 @keyframes bz-beam{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(9deg)}}
 @keyframes bz-fall{0%{opacity:0;transform:none}12%{opacity:.95}85%{opacity:.9}100%{opacity:0;transform:translate(38px,calc(var(--h)*.24)) rotate(300deg)}}
-@keyframes bz-steam{0%{opacity:0;stroke-dashoffset:26}45%{opacity:.9}100%{opacity:0;stroke-dashoffset:-20}}
-@keyframes bz-rock{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(3deg)}}
 @keyframes bz-pop{0%{opacity:0;transform:scale(.7)}65%{opacity:1;transform:scale(1.03)}100%{transform:none}}
 @media (prefers-reduced-motion:no-preference){
   .js .bz-bus{animation:bz-r 24s linear infinite -7s}.js .bz-taxi{animation:bz-l 17s linear infinite -5s}
@@ -1026,8 +1024,6 @@ html[data-theme=dark] :is(.bz-bus,.bz-taxi) svg{filter:brightness(.82)}
   .js .bz .sway{animation:bz-sway 6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
   html[data-theme=dark].js .bz .beam{animation:bz-beam 14s ease-in-out infinite}
   .js .bz-petal{animation:bz-fall 10s linear infinite}
-  .js .bz-stick svg{animation:bz-rock 5s ease-in-out infinite}.js .bz-stick .steam path{animation:bz-steam 3.2s ease-in-out infinite}
-  .js .bz-stick .steam path:nth-child(2){animation-delay:-1.1s}.js .bz-stick .steam path:nth-child(3){animation-delay:-2.1s}
   .js .bz-lights circle{animation:bz-tw 4s ease-in-out infinite}
   .js .rf-hero .bz-say{animation:bz-pop .55s cubic-bezier(.3,.9,.4,1) both}
   .theme-il .rf-card .rf-photo img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}.theme-il .rf-card:hover .rf-photo img{transform:scale(1.05)}
@@ -1046,14 +1042,6 @@ html[data-theme=dark] .bz-say,html[data-theme=dark] .bz-say::after{background:#F
 .theme-il .rf-hero figure{position:relative}
 .theme-il .rf-hero img{height:clamp(300px,34vw,460px)}
 .theme-il .rf-hero figcaption{position:absolute;bottom:14px;inset-inline-start:14px;margin:0;padding:5px 13px 6px;border-radius:99px;background:#fff;color:#122338;font-size:.9375rem;font-weight:500}
-
-/* stickers on the workshop photos */
-.bz-pic{position:relative}.bz-stick{position:absolute;z-index:3;bottom:-26px;inset-inline-end:14px;width:clamp(92px,10vw,124px);pointer-events:none}
-.bz-stick svg{display:block;width:100%;overflow:visible;transform:rotate(-4deg);transform-origin:50% 90%;filter:drop-shadow(0 0 0 #fff)}
-.bz-stick .steam path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:18 40;opacity:.9}
-.bz-stick .e1{fill:#EDB55C;stroke:#fff;stroke-width:7;paint-order:stroke;stroke-linejoin:round}.bz-stick .e2{fill:#CF8A38}.bz-stick .e3{stroke:#CF8A38;stroke-width:2.2;stroke-linecap:round}
-.bz-stick .m1{fill:#8A4B2C;stroke:#fff;stroke-width:7;paint-order:stroke;stroke-linejoin:round}.bz-stick .m2{fill:#D9E1E8}.bz-stick .m6{fill:#7E9A3E}.bz-stick .m3{fill:none;stroke:#C3CDD6;stroke-width:4;stroke-linecap:round}.bz-stick .m4{fill:none;stroke:#8E9BA7;stroke-width:6;stroke-linecap:round}.bz-stick .m5{fill:#A8623E}
-.theme-il .rf-card h3{margin-top:26px!important}
 
 /* nights out: always night, under a string of lights */
 .theme-il .bz-night{position:relative;overflow:hidden;--ink:#F1F5FA;--ink-soft:#C9D4E1;--ink-muted:#A5B3C4;--terra:#A9CEF5;--terra-deep:#A9CEF5;--sand-deep:#33486A;background:linear-gradient(#12213C,#1B3157);color:var(--ink-soft);padding-top:calc(var(--gap) + 34px)}

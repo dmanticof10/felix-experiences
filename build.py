@@ -586,7 +586,7 @@ def il_experiences(x):
         det = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in rows)
         shots = "".join(f'<figure>{x.img(s, a, sizes="(max-width: 820px) 46vw, 30vw")}</figure>' for s, a in ex["gallery"])
         return f"""<section class="sec rf-ws" id="{key}"><div class="wrap">
-  <div class="rf-split"><div class="bz-pic"><div class="rf-photo">{x.img(*ex['photo'], eager=key == 'empanada')}</div>{il_scene.sticker(key)}</div>
+  <div class="rf-split"><div class="bz-pic"><div class="rf-photo">{x.img(*ex['photo'], eager=key == 'empanada')}</div></div>
   <div><h2>{e(ex['title'])}</h2><p class="lead">{e(ex['intro'])}</p>
     {il_prices.full(x.c['lang'], key)}<dl class="rf-facts">{det}</dl>
     <a class="btn btn-primary" href="{x.url('book')}?experience={key}">{e(x.c['reserve_long'])}</a><p class="fine">{e(x.c['cta']['fine'])}</p></div></div>
@@ -1048,7 +1048,7 @@ def il_home(x):
     facts = "".join(f"<li>{e(f)}</li>" for f in k["hero_facts"])
     def ws(key):
         ex = x.c["exp"][key]; f = "".join(f"<li>{e(i)}</li>" for i in ex["facts"])
-        return f"""<article class="rf-card"><div class="bz-pic"><a class="rf-photo" href="{x.url('experiences')}#{key}" tabindex="-1" aria-hidden="true">{x.img(*ex['photo'])}</a>{il_scene.sticker(key)}</div>
+        return f"""<article class="rf-card"><div class="bz-pic"><a class="rf-photo" href="{x.url('experiences')}#{key}" tabindex="-1" aria-hidden="true">{x.img(*ex['photo'])}</a></div>
   <h3>{e(ex['title'])}</h3><p>{e(ex['blurb'])}</p><p class="rf-price">{il_prices.short(x.c['lang'], key)}</p><ul class="rf-inline">{f}</ul>
   <p class="rf-links"><a class="btn btn-primary" href="{x.url('book')}?experience={key}">{e(x.c['reserve_long'])}</a><a class="text-link" href="{x.url('experiences')}#{key}">{e(k['ws_more'])}</a></p></article>"""
     tours = "".join(f'<li><a href="{x.url("services")}#{i["id"]}"><b>{e(i["name"])}</b><span>{e(i.get("time") or "")}</span></a></li>' for i in sv["items"] if i["id"] in ("city", "asado", "wine", "tigre", "estancia", "transfers", "plan"))

@@ -89,7 +89,7 @@
 (function () {
   if (!('IntersectionObserver' in window)) return;
   var io = new IntersectionObserver(function (es) { es.forEach(function (x) { x.target.classList.toggle('bz-off', !x.isIntersecting); }); }, { rootMargin: '80px' });
-  [].forEach.call(document.querySelectorAll('.bz,.bz-stick,.bz-lights'), function (n) { io.observe(n); });
+  [].forEach.call(document.querySelectorAll('.bz,.bz-lights'), function (n) { io.observe(n); });
 })();
 
 /* booking form: the estimate follows the price per group size (il_prices.py). Runs after site.js, whose own estimate it replaces. */
