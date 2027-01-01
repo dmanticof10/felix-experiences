@@ -590,6 +590,7 @@ def il_experiences(x):
   <div><h2>{e(ex['title'])}</h2><p class="lead">{e(ex['intro'])}</p>
     {il_prices.full(x.c['lang'], key)}<dl class="rf-facts">{det}</dl>
     <a class="btn btn-primary" href="{x.url('book')}?experience={key}">{e(x.c['reserve_long'])}</a><p class="fine">{e(x.c['cta']['fine'])}</p></div></div>
+  {il_prices.menus(x.c['lang']) if key == 'empanada' else ''}
   <div class="rf-cols"><div><h3>{e(t['how'])}</h3>{il_steps(ex['steps'])}</div><div><h3>{e(t['included'])}</h3>{il_ticks(ex['included'])}</div></div>
   <div class="rf-shots n{len(ex['gallery'])}">{shots}</div>
   <p class="fine">{e(il_copy.PHOTO_ALT[x.c['lang']]['note'])}</p>
@@ -661,7 +662,7 @@ def book(x):
       <label class="choice"><input type="radio" name="experience" id="exp-empanada" value="{e(ex['empanada']['title'])}" data-price="{ex['empanada']['price']}" checked><span>{e(ex['empanada']['title'])}<small>{il_prices.choice(x.c['lang'], 'empanada') if IL else money(x, ex['empanada']['price']) + ' ' + e(x.c['per_person'])}</small></span></label>
       <label class="choice"><input type="radio" name="experience" id="exp-mate" value="{e(ex['mate']['title'])}" data-price="{ex['mate']['price']}"><span>{e(ex['mate']['title'])}<small>{il_prices.choice(x.c['lang'], 'mate') if IL else money(x, ex['mate']['price']) + ' ' + e(x.c['per_person'])}</small></span></label>
     </div></div>
-    <div class="field"><span class="label">{e(b['format'])}</span><div class="choices">
+{il_prices.menu_field(x.c['lang']) if IL else ''}    <div class="field"><span class="label">{e(b['format'])}</span><div class="choices">
       <label class="choice"><input type="radio" name="format" id="fmt-shared" value="shared" checked><span>{e(b['shared'])}<small>{e(b['shared_sub'])}</small></span></label>
       <label class="choice"><input type="radio" name="format" id="fmt-private" value="private"><span>{e(b['private'])}<small>{e(b['private_sub'])}</small></span></label>
     </div></div>
@@ -1770,7 +1771,7 @@ if IL:
             _alt = il_copy.PHOTO_ALT[_c["lang"]]; _own = dict(_c["exp"][_k]["gallery"])
             _c["exp"][_k]["photo"] = (_p, _alt[_p]); _c["exp"][_k]["gallery"] = [(_i, _alt.get(_i) or _own[_i]) for _i in _g]
         _c["marquee"] = IL_MODS.get(_c["lang"], ILG_HE).IL_MARQUEE
-        il_prices.apply(_c); il_copy.T[_c["lang"]]["hero_facts"][0] = il_prices.hero(_c["lang"])   # prices: Daniel, 1 Jan 2027
+        il_prices.apply(_c); il_prices.food(_c); il_copy.T[_c["lang"]]["hero_facts"][0] = il_prices.hero(_c["lang"])   # prices: Daniel, 1 Jan 2027
         if _c["lang"] == "en": _c["review"]["from_placeholder"] = "e.g. Tel Aviv, Israel"
 for c in LANGS:
     L = c["lang"]

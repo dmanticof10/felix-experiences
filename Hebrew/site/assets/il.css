@@ -936,6 +936,14 @@ html[data-theme=dark] .theme-il .err,html[data-theme=dark] .theme-il .form-error
 .rf-tiers td{text-align:end;white-space:nowrap}.rf-tiers b{font-size:1.25rem;font-weight:600;color:var(--ink)}
 .rf-tiers .ars,.rf-price .ars{font-size:.9375rem;font-weight:400;color:var(--ink-muted)}.theme-il .rf-pnote{margin:8px 0 18px}
 
+/* meat or dairy menu */
+.rf-menus{margin:clamp(28px,4vw,44px) 0 0}.theme-il .rf-menus h3{margin:0 0 4px}.rf-menus>p{margin:0 0 16px;color:var(--ink-soft)}
+.rf-menus>div{display:grid;grid-template-columns:1fr 1fr;gap:16px}.rf-menu{border:1px solid var(--sand-deep);border-top:5px solid var(--mc);border-radius:10px;padding:16px 20px 18px;background:var(--surface)}
+.m-meat{--mc:#C5342B}.m-dairy{--mc:#2F86C9}.theme-il .rf-menu h4{margin:0 0 8px;font-size:1.125rem;font-weight:600;color:var(--ink)}
+.rf-menu ul{list-style:none;margin:0;padding:0}.rf-menu li{padding:5px 0;color:var(--ink-soft)}
+#menu-field[hidden]{display:none}
+@media (max-width:560px){.rf-menus>div{grid-template-columns:1fr}}
+
 /* ================= Israeli site: the Buenos Aires street, headline font and moving parts (28 Dec 2026) =================
    Drawing in il_scene.py. Light mode is day, dark mode is night. */
 .theme-il{--head:"Karantina","Rubik","Heebo",sans-serif;--h1:clamp(2.9rem,5.6vw,4.5rem);--h2:clamp(2.2rem,3.6vw,2.9rem);

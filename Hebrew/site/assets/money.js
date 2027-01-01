@@ -105,5 +105,9 @@ document.addEventListener('DOMContentLoaded', function () {
     est.querySelector('strong').textContent = shared ? T.sum_range.replace('{a}', f(full)).replace('{b}', f(own)) : T.estimate_fmt.replace('{n}', f(own));
     est.querySelector('p').textContent = shared ? T.note_shared : T.estimate_note;
   }
-  form.addEventListener('change', show); show();
+  function menu() {      // the meat or dairy choice belongs to the empanada workshop only
+    var box = document.getElementById('menu-field'), off = form.querySelector('[name=experience]:checked').id === 'exp-mate';
+    if (!box) return; box.hidden = off; [].forEach.call(box.querySelectorAll('input'), function (i) { i.disabled = off; });
+  }
+  form.addEventListener('change', function () { menu(); show(); }); menu(); show();
 });
