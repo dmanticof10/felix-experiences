@@ -1,10 +1,10 @@
-"""Workshop prices and food on the Israeli site (Daniel, 1 Jan 2027). Set in pesos; SHOW holds the round amounts he wants shown.
+"""Workshop prices and food on the Israeli site (Daniel, 1 Jan 2027; empanada lowered 2 Jan). Set in pesos; SHOW holds the round amounts he wants shown.
 Hebrew pages show shekels (pesos beside them), English pages show dollars only.
-At 1,630 pesos and 3.37 shekels to the dollar (1 Jan 2027) 50,000 pesos is $30.7 or 103 shekels, and 40,000 is $24.5 or 83 shekels."""
+At 1,630 pesos and 3.37 shekels to the dollar (1 Jan 2027) 50,000 pesos is $30.7 or 103 shekels, 40,000 is $24.5 or 83 shekels, and 30,000 is $18.4 or 62 shekels."""
 import html
-PESOS = {"empanada": [(2, 4, 50000), (5, None, 40000)], "mate": [(1, None, 50000)]}
+PESOS = {"empanada": [(2, 4, 40000), (5, None, 30000)], "mate": [(1, None, 50000)]}
 
-SHOW = {50000: (30, 100), 40000: (25, 80)}      # pesos: (dollars, shekels)
+SHOW = {50000: (30, 100), 40000: (25, 80), 30000: (20, 60)}      # pesos: (dollars, shekels)
 usd = lambda p: SHOW[p][0]
 ils = lambda p: SHOW[p][1]
 def amount(L, p): return f"{ils(p)} ₪" if L == "he" else f"${usd(p)}"
