@@ -21,7 +21,7 @@ IL_HERO = {
   "stats": [("12246", "km from Ben Gurion", True), ("UTC−3", "all year, no daylight saving", False), ("☀", "December to February is summer here", False)],
   "from": "Tel Aviv", "to": "Buenos Aires",
   "photo_alt": "Daniel cooking with guests in his kitchen in Buenos Aires, everyone laughing",
-  "photo_tag": "Empanada night at Daniel's",
+  "photo_tag": "Empanada night with Daniel",
 }
 
 IL_TEASER = {
