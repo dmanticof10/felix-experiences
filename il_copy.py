@@ -1,10 +1,10 @@
 # Israeli site, refinement pass (Dec 2026): short copy used by the restructured pages. Facts come from the existing content files.
 T = {
 "he": {
-  "hero_lead": "דניאל, ארגנטינאי ששירת כחייל בודד בנח״ל, מארח ישראלים בבית שלו לסדנאות אמפנדס ומאטה בעברית, ומסדר סיורים, ימי טיול ולילות בעיר.",
+  "hero_lead": "דניאל, ארגנטינאי ששירת כחייל בודד בנח״ל, מארח ישראלים בסדנאות אמפנדס ומאטה בעברית, ומסדר סיורים, ימי טיול ולילות בעיר.",
   "hero_facts": ["סדנאות מ־30 דולר לאדם", "עד 12 משתתפים", "ביטול בחינם עד 24 שעות לפני"],
   "hero_2": "סיורים ושירותים",
-  "ws_title": "הסדנאות", "ws_text": "שעתיים עד שלוש בבית של דניאל. כל האוכל והשתייה כלולים במחיר.",
+  "ws_title": "הסדנאות", "ws_text": "שעתיים עד שלוש בבואנוס איירס. כל האוכל והשתייה כלולים במחיר.",
   "ws_more": "איך נראה הערב", "ws_inc": "כלול במחיר",
   "sv_title": "סיורים, ימי טיול ושירותים", "sv_text": "חלק מהחוויות דניאל מארח בעצמו, ובשאר הוא עובד עם מדריכים, נהגים ואסטנסיות מקומיים. לכל בקשה תקבלו הצעה עם מחיר ופירוט, לפני שמחליטים.",
   "nt_title": "לילות בעיר וארוחת שבת", "nt_ask": "לפרטים ומחיר בוואטסאפ",
@@ -13,7 +13,7 @@ T = {
   "bk_title": "איך מזמינים סדנה", "faq_title": "שאלות נפוצות",
   "ask_title": "יש לכם שאלה?", "ask_text": "ההודעות מגיעות ישר לדניאל, והוא חוזר אליכם בהקדם.", "ask_btn": "כתבו לדניאל בוואטסאפ",
   "cta_title": "רוצים להצטרף לסדנה?", "cta_text": "שולחים בקשה בלי לשלם, ודניאל מאשר בוואטסאפ.",
-  "exp_h1": "סדנאות אמפנדס ומאטה בבית של דניאל", "sv_h1": "סיורים פרטיים, ימי טיול והסעות", "sos_h1": "חירום, רפואה ועזרה", "book_h1": "הזמנת סדנה",
+  "exp_h1": "סדנאות אמפנדס ומאטה בבואנוס איירס", "sv_h1": "סיורים פרטיים, ימי טיול והסעות", "sos_h1": "חירום, רפואה ועזרה", "book_h1": "הזמנת סדנה",
   "group": "קבוצה", "group_v": "עד 12, או ערב פרטי ל־2 עד 20",
   "f_do": "חוויות", "f_info": "מידע למטיילים", "f_contact": "יצירת קשר", "home": "בית",
   "sos_short": "חירום", "conv_short": "ממיר מטבע", "amb": "אמבולנס 107",
@@ -21,10 +21,10 @@ T = {
   "more_places": "הציגו עוד מקומות", "ni_offer": "לצאת עם דניאל",
  },
 "en": {
-  "hero_lead": "Daniel is an Argentinian who served as a lone soldier in Nahal. He hosts Israelis at home for empanada and mate workshops in Hebrew, and arranges tours, day trips and nights out.",
+  "hero_lead": "Daniel is an Argentinian who served as a lone soldier in Nahal. He hosts Israelis for empanada and mate workshops in Hebrew, and arranges tours, day trips and nights out.",
   "hero_facts": ["Workshops from $30 per person", "Up to 12 guests", "Free cancellation up to 24 hours before"],
   "hero_2": "Tours & services",
-  "ws_title": "The workshops", "ws_text": "Two to three hours at Daniel’s home. All food and drink are included in the price.",
+  "ws_title": "The workshops", "ws_text": "Two to three hours in Buenos Aires. All food and drink are included in the price.",
   "ws_more": "How the evening goes", "ws_inc": "Included",
   "sv_title": "Tours, day trips and services", "sv_text": "Daniel hosts some of these himself. For the rest he works with local guides, drivers and estancias. You always get a written plan with a price before you decide.",
   "nt_title": "Nights out and Shabbat dinner", "nt_ask": "Details and price on WhatsApp",
@@ -33,7 +33,7 @@ T = {
   "bk_title": "How to book a workshop", "faq_title": "Common questions",
   "ask_title": "Have a question?", "ask_text": "Messages go straight to Daniel, and he replies as soon as he can.", "ask_btn": "Write to Daniel on WhatsApp",
   "cta_title": "Want to join a workshop?", "cta_text": "Send a request without paying, and Daniel confirms on WhatsApp.",
-  "exp_h1": "Empanada and mate workshops at Daniel’s home", "sv_h1": "Private tours, day trips and transfers", "sos_h1": "Emergency, health and help", "book_h1": "Book a workshop",
+  "exp_h1": "Empanada and mate workshops in Buenos Aires", "sv_h1": "Private tours, day trips and transfers", "sos_h1": "Emergency, health and help", "book_h1": "Book a workshop",
   "group": "Group", "group_v": "Up to 12, or private for 2 to 20",
   "f_do": "Experiences", "f_info": "Travel information", "f_contact": "Contact", "home": "Home",
   "sos_short": "Emergency", "conv_short": "Converter", "amb": "Ambulance 107",

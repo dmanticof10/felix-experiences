@@ -21,7 +21,7 @@ IL_HERO = {
   "stats": [("12246", "km from Ben Gurion", True), ("UTC−3", "all year, no daylight saving", False), ("☀", "December to February is summer here", False)],
   "from": "Tel Aviv", "to": "Buenos Aires",
   "photo_alt": "Daniel cooking with guests in his kitchen in Buenos Aires, everyone laughing",
-  "photo_tag": "Empanada night at Daniel's",
+  "photo_tag": "Empanada night with Daniel",
 }
 
 IL_TEASER = {
@@ -371,7 +371,7 @@ IL_WELCOME = {
   "sign": "Daniel",
   "role": "Your host in Buenos Aires",
   "pillars": [
-    ("food", "Workshops", "Empanadas and mate in Daniel's home", "experiences", ""),
+    ("food", "Workshops", "Empanadas and mate in Buenos Aires", "experiences", ""),
     ("moon", "Nightlife", "What's open each night, and a bar crawl with Daniel", "nights", ""),
     ("candles", "Shabbat dinner", "One table for your whole group", "home", "#shabbat"),
     ("pin", "Where to eat", "186 places, kosher and Israeli too", "places", ""),
