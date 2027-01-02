@@ -61,8 +61,8 @@ FOOD = {
  "he": {
   "title": "בוחרים תפריט: בשרי או חלבי", "text": "המטבח כשר והבשר כשר. בכל סדנה מכינים תפריט אחד.",
   "menus": [("meat", "תפריט בשרי", ["אמפנדס בקר", "אמפנדס עוף"]), ("dairy", "תפריט חלבי", ["אמפנדס גבינה ובצל, המפורסמות", "אמפנדס תירס", "אמפנדס תרד וגבינה"])],
-  "blurb": "מכינים יחד אמפנדס בשריות או חלביות במטבח כשר, ולומדים ארבע דרכים לקפל ולסגור אותן. לפחות 10 אמפנדס לכל אחד, ויין ממנדוסה בלי הגבלה.",
-  "included": ["לפחות 10 אמפנדס לכל משתתף. נשארו? לוקחים הביתה", "יין בלי הגבלה מהרי מנדוסה: כשר או רגיל, לבחירתכם (מגיל 18)", "לא שותים אלכוהול? יש קולה, ספרייט ומים", "כל המצרכים, במטבח כשר", "המתכונים של המשפחה, כתובים, לקחת הביתה"],
+  "blurb": "מכינים יחד אמפנדס בשריות או חלביות במטבח כשר, ולומדים ארבע דרכים לקפל ולסגור אותן. אמפנדס בשפע, ויין מסורתי ממנדוסה.",
+  "included": ["אמפנדס בשפע. נשארו? לוקחים הביתה", "יין מהרי מנדוסה: כשר או רגיל, לבחירתכם (מגיל 18)", "לא שותים אלכוהול? יש קולה, ספרייט ומים", "כל המצרכים, במטבח כשר", "המתכונים של המשפחה, כתובים, לקחת הביתה"],
   "steps": {0: ("קודם כול, כוס יין", "פותחים בכוס יין ממנדוסה, או בקולה, ספרייט או מים, ומדברים על מה שהארגנטינאים באמת אוכלים."),
             2: ("המילוי", "מבשלים אותו יחד, לפי התפריט שבחרתם: בקר ועוף, או גבינה ובצל, תירס, ותרד וגבינה."),
             4: ("לתנור, ואז לשולחן", "האמפנדס יוצאות מהתנור, ואנחנו מתיישבים לאכול יחד. מה שנשאר, אתם לוקחים הביתה.")},
@@ -72,8 +72,8 @@ FOOD = {
  "en": {
   "title": "Choose your menu: meat or dairy", "text": "The kitchen is kosher and so is the meat. Each workshop makes one menu.",
   "menus": [("meat", "Meat menu", ["Beef empanadas", "Chicken empanadas"]), ("dairy", "Dairy menu", ["The famous cheese and onion empanadas", "Corn empanadas", "Spinach and cheese empanadas"])],
-  "blurb": "Make meat or dairy empanadas together in a kosher kitchen, and learn four ways to fold and seal them. At least 10 empanadas each, with unlimited wine from Mendoza.",
-  "included": ["At least 10 empanadas per person, and you take home any extras", "Unlimited wine from the mountains of Mendoza, kosher or regular, your choice (18 and over)", "Not drinking alcohol? There is Coke, Sprite and water", "All ingredients, in a kosher kitchen", "The family recipes to take home"],
+  "blurb": "Make meat or dairy empanadas together in a kosher kitchen, and learn four ways to fold and seal them. Plenty of empanadas, with traditional wine from Mendoza.",
+  "included": ["Plenty of empanadas, and you take home any extras", "Wine from the mountains of Mendoza, kosher or regular, your choice (18 and over)", "Not drinking alcohol? There is Coke, Sprite and water", "All ingredients, in a kosher kitchen", "The family recipes to take home"],
   "steps": {0: ("A glass first", "Mendoza wine, or a Coke, Sprite or water, and a chat about what Argentines actually eat."),
             2: ("The filling", "We cook it together, from the menu you chose: beef and chicken, or cheese and onion, corn, and spinach and cheese."),
             4: ("Oven, then table", "Straight from the oven onto the table, and we sit down to eat together. You take home whatever is left.")},
