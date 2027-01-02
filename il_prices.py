@@ -47,6 +47,9 @@ def apply(c):
                  note_shared="המחיר לאדם תלוי במספר המשתתפים בערב. דניאל מאשר את הסכום הסופי לפני התשלום.")
     else:
         c.pop("fx", None)
+        for k, f, a, n in (("home", "description", "in a Buenos Aires home. Fold empanadas", "in Buenos Aires. Cook empanadas"), ("experiences", "description", "Two evenings in a Buenos Aires home:", "Two evenings in Buenos Aires:"),
+                           ("experiences", "lead", "in his Buenos Aires home", "in Buenos Aires")):
+            assert a in c[k][f], a; c[k][f] = c[k][f].replace(a, n)
         c["bar_note"] = f"From {lo} · Small groups"
         c["home"]["description"] = c["home"]["description"].replace("From $30", f"From {lo}")
         c["home"]["trust"] = [x.replace("From $30", f"From {lo}") for x in c["home"]["trust"]]
@@ -61,24 +64,24 @@ FOOD = {
  "he": {
   "title": "בוחרים תפריט: בשרי או חלבי", "text": "המטבח כשר והבשר כשר. בכל סדנה מכינים תפריט אחד.",
   "menus": [("meat", "תפריט בשרי", ["אמפנדס בקר", "אמפנדס עוף"]), ("dairy", "תפריט חלבי", ["אמפנדס גבינה ובצל, המפורסמות", "אמפנדס תירס", "אמפנדס תרד וגבינה"])],
-  "blurb": "מכינים יחד אמפנדס בשריות או חלביות במטבח כשר, ולומדים ארבע דרכים לקפל ולסגור אותן. אמפנדס בשפע, ויין מסורתי ממנדוסה.",
-  "included": ["אמפנדס בשפע. נשארו? לוקחים הביתה", "יין מהרי מנדוסה: כשר או רגיל, לבחירתכם (מגיל 18)", "לא שותים אלכוהול? יש קולה, ספרייט ומים", "כל המצרכים, במטבח כשר", "המתכונים של המשפחה, כתובים, לקחת הביתה"],
-  "steps": {0: ("קודם כול, כוס יין", "פותחים בכוס יין ממנדוסה, או בקולה, ספרייט או מים, ומדברים על מה שהארגנטינאים באמת אוכלים."),
+  "blurb": "מבשלים ביחד אמפנדס בשריות או חלביות, במטבח כשר. אמפנדס בשפע, ויין מסורתי ממנדוסה.",
+  "included": ["אמפנדס בשפע. נשארו? לוקחים הביתה", "יין מסורתי ממנדוסה: מלבק, קברנה, שרדונה ולבן מתוק", "כל המצרכים, במטבח כשר", "המתכונים של המשפחה, כתובים, לקחת הביתה"],
+  "steps": {0: ("קודם כול, כוס יין", "פותחים בכוס יין ממנדוסה ומדברים על מה שהארגנטינאים באמת אוכלים."),
             2: ("המילוי", "מבשלים אותו יחד, לפי התפריט שבחרתם: בקר ועוף, או גבינה ובצל, תירס, ותרד וגבינה."),
             4: ("לתנור, ואז לשולחן", "האמפנדס יוצאות מהתנור, ואנחנו מתיישבים לאכול יחד. מה שנשאר, אתם לוקחים הביתה.")},
-  "faq_kosher": ("האם הסדנה כשרה?", "המטבח, הבשר והבצק כשרים. בכל סדנה מכינים תפריט אחד בלבד: בשרי או חלבי. היין לבחירתכם: כשר או רגיל. רוצים יין כשר? סמנו את זה בהזמנה. יש לכם שאלה על הכשרות? כתבו לדניאל לפני שאתם מזמינים."),
-  "faq_diet": "צמחונים? בחרו בתפריט החלבי. לא שותים אלכוהול? יש קולה, ספרייט ומים. אוכלים ללא גלוטן, או שיש לכם אלרגיה? כתבו לדניאל לפני שאתם מזמינים, והוא יגיד לכם בכנות מה הוא יכול להכין.",
+  "faq_kosher": ("האם הסדנה כשרה?", "המטבח, הבשר והבצק כשרים. בכל סדנה מכינים תפריט אחד בלבד: בשרי או חלבי. לא כל היינות כשרים. רוצים יין כשר? סמנו את זה בהזמנה, ודניאל יכין לכם. יש לכם שאלה על הכשרות? כתבו לדניאל לפני שאתם מזמינים."),
+  "faq_diet": "צמחונים? בחרו בתפריט החלבי. היין מוגש מגיל 18. לא שותים אלכוהול? יש קולה, ספרייט ומים. אוכלים ללא גלוטן, או שיש לכם אלרגיה? כתבו לדניאל לפני שאתם מזמינים, והוא יגיד לכם בכנות מה הוא יכול להכין.",
   "desc": ("בעברית ובקבוצות קטנות.", "בעברית ובמטבח כשר."), "field": "תפריט", "wine": "יין כשר", "hint": "תפריט אחד לכל הסדנה."},
  "en": {
   "title": "Choose your menu: meat or dairy", "text": "The kitchen is kosher and so is the meat. Each workshop makes one menu.",
   "menus": [("meat", "Meat menu", ["Beef empanadas", "Chicken empanadas"]), ("dairy", "Dairy menu", ["The famous cheese and onion empanadas", "Corn empanadas", "Spinach and cheese empanadas"])],
-  "blurb": "Make meat or dairy empanadas together in a kosher kitchen, and learn four ways to fold and seal them. Plenty of empanadas, with traditional wine from Mendoza.",
-  "included": ["Plenty of empanadas, and you take home any extras", "Wine from the mountains of Mendoza, kosher or regular, your choice (18 and over)", "Not drinking alcohol? There is Coke, Sprite and water", "All ingredients, in a kosher kitchen", "The family recipes to take home"],
-  "steps": {0: ("A glass first", "Mendoza wine, or a Coke, Sprite or water, and a chat about what Argentines actually eat."),
+  "blurb": "We cook meat or dairy empanadas together in a kosher kitchen. Plenty of empanadas, with traditional wine from Mendoza.",
+  "included": ["Plenty of empanadas, and you take home any extras", "Traditional wine from Mendoza: Malbec, Cabernet, Chardonnay and sweet white", "All ingredients, in a kosher kitchen", "The family recipes to take home"],
+  "steps": {0: ("A glass first", "A glass of Mendoza wine and a chat about what Argentines actually eat."),
             2: ("The filling", "We cook it together, from the menu you chose: beef and chicken, or cheese and onion, corn, and spinach and cheese."),
             4: ("Oven, then table", "Straight from the oven onto the table, and we sit down to eat together. You take home whatever is left.")},
-  "faq_kosher": ("Is the workshop kosher?", "The kitchen, the meat and the dough are kosher. Each workshop makes one menu only: meat or dairy. The wine is your choice, kosher or regular. Would you like kosher wine? Tick it when you reserve. If you have a question about kashrut, message Daniel before you book."),
-  "faq_diet": "Vegetarian? Choose the dairy menu. Not drinking alcohol? There is Coke, Sprite and water. If you eat gluten-free or have an allergy, message Daniel before you book and he will tell you honestly what he can prepare.",
+  "faq_kosher": ("Is the workshop kosher?", "The kitchen, the meat and the dough are kosher. Each workshop makes one menu only: meat or dairy. Not every wine is kosher. Would you like kosher wine? Tick it when you reserve and Daniel will have it ready. If you have a question about kashrut, message Daniel before you book."),
+  "faq_diet": "Vegetarian? Choose the dairy menu. Wine is for guests 18 and over. Not drinking alcohol? There is Coke, Sprite and water. If you eat gluten-free or have an allergy, message Daniel before you book and he will tell you honestly what he can prepare.",
   "desc": ("Small groups.", "In a kosher kitchen, in small groups."), "field": "Menu", "wine": "Kosher wine", "hint": "One menu for the whole workshop."}}
 
 def food(c):

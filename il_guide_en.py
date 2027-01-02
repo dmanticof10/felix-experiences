@@ -371,7 +371,7 @@ IL_WELCOME = {
   "sign": "Daniel",
   "role": "Your host in Buenos Aires",
   "pillars": [
-    ("food", "Workshops", "Empanadas and mate in Daniel's home", "experiences", ""),
+    ("food", "Workshops", "Empanadas and mate in Buenos Aires", "experiences", ""),
     ("moon", "Nightlife", "What's open each night, and a bar crawl with Daniel", "nights", ""),
     ("candles", "Shabbat dinner", "One table for your whole group", "home", "#shabbat"),
     ("pin", "Where to eat", "186 places, kosher and Israeli too", "places", ""),
