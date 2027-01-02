@@ -63,22 +63,22 @@ def hero(L):
 FOOD = {
  "he": {
   "title": "בוחרים תפריט: בשרי או חלבי", "text": "המטבח כשר והבשר כשר. בכל סדנה מכינים תפריט אחד.",
-  "menus": [("meat", "תפריט בשרי", ["אמפנדס בקר", "אמפנדס עוף"]), ("dairy", "תפריט חלבי", ["אמפנדס גבינה ובצל, המפורסמות", "אמפנדס תירס", "אמפנדס תרד וגבינה"])],
+  "menus": [("meat", "תפריט בשרי", ["אמפנדס בקר", "אמפנדס עוף"]), ("dairy", "תפריט חלבי", ["גבינה ובצל, האמפנדס המפורסמות", "חומיטה, אמפנדס במילוי תירס", "תרד וגבינה, גם הן טעימות מאוד"])],
   "blurb": "מבשלים ביחד אמפנדס בשריות או חלביות, במטבח כשר. אמפנדס בשפע, ויין מסורתי ממנדוסה.",
   "included": ["אמפנדס בשפע. נשארו? לוקחים הביתה", "יין מסורתי ממנדוסה: מלבק, קברנה, שרדונה ולבן מתוק", "כל המצרכים, במטבח כשר", "המתכונים של המשפחה, כתובים, לקחת הביתה"],
   "steps": {0: ("קודם כול, כוס יין", "פותחים בכוס יין ממנדוסה ומדברים על מה שהארגנטינאים באמת אוכלים."),
-            2: ("המילוי", "מבשלים אותו יחד, לפי התפריט שבחרתם: בקר ועוף, או גבינה ובצל, תירס, ותרד וגבינה."),
+            2: ("המילוי", "מבשלים אותו יחד, לפי התפריט שבחרתם: בקר ועוף, או גבינה ובצל, חומיטה (תירס), ותרד וגבינה."),
             4: ("לתנור, ואז לשולחן", "האמפנדס יוצאות מהתנור, ואנחנו מתיישבים לאכול יחד. מה שנשאר, אתם לוקחים הביתה.")},
   "faq_kosher": ("האם הסדנה כשרה?", "המטבח, הבשר והבצק כשרים. בכל סדנה מכינים תפריט אחד בלבד: בשרי או חלבי. לא כל היינות כשרים. רוצים יין כשר? סמנו את זה בהזמנה, ודניאל יכין לכם. יש לכם שאלה על הכשרות? כתבו לדניאל לפני שאתם מזמינים."),
   "faq_diet": "צמחונים? בחרו בתפריט החלבי. היין מוגש מגיל 18. לא שותים אלכוהול? יש קולה, ספרייט ומים. אוכלים ללא גלוטן, או שיש לכם אלרגיה? כתבו לדניאל לפני שאתם מזמינים, והוא יגיד לכם בכנות מה הוא יכול להכין.",
   "desc": ("בעברית ובקבוצות קטנות.", "בעברית ובמטבח כשר."), "field": "תפריט", "wine": "יין כשר", "hint": "תפריט אחד לכל הסדנה."},
  "en": {
   "title": "Choose your menu: meat or dairy", "text": "The kitchen is kosher and so is the meat. Each workshop makes one menu.",
-  "menus": [("meat", "Meat menu", ["Beef empanadas", "Chicken empanadas"]), ("dairy", "Dairy menu", ["The famous cheese and onion empanadas", "Corn empanadas", "Spinach and cheese empanadas"])],
+  "menus": [("meat", "Meat menu", ["Beef empanadas", "Chicken empanadas"]), ("dairy", "Dairy menu", ["Cheese and onion, the famous ones", "Humita, filled with corn", "Spinach and cheese, also very good"])],
   "blurb": "We cook meat or dairy empanadas together in a kosher kitchen. Plenty of empanadas, with traditional wine from Mendoza.",
   "included": ["Plenty of empanadas, and you take home any extras", "Traditional wine from Mendoza: Malbec, Cabernet, Chardonnay and sweet white", "All ingredients, in a kosher kitchen", "The family recipes to take home"],
   "steps": {0: ("A glass first", "A glass of Mendoza wine and a chat about what Argentines actually eat."),
-            2: ("The filling", "We cook it together, from the menu you chose: beef and chicken, or cheese and onion, corn, and spinach and cheese."),
+            2: ("The filling", "We cook it together, from the menu you chose: beef and chicken, or cheese and onion, humita (corn), and spinach and cheese."),
             4: ("Oven, then table", "Straight from the oven onto the table, and we sit down to eat together. You take home whatever is left.")},
   "faq_kosher": ("Is the workshop kosher?", "The kitchen, the meat and the dough are kosher. Each workshop makes one menu only: meat or dairy. Not every wine is kosher. Would you like kosher wine? Tick it when you reserve and Daniel will have it ready. If you have a question about kashrut, message Daniel before you book."),
   "faq_diet": "Vegetarian? Choose the dairy menu. Wine is for guests 18 and over. Not drinking alcohol? There is Coke, Sprite and water. If you eat gluten-free or have an allergy, message Daniel before you book and he will tell you honestly what he can prepare.",
@@ -101,4 +101,4 @@ def menu_field(L):
     f = FOOD[L]
     opts = "".join(f'<label class="choice"><input type="radio" name="menu" id="menu-{k}" value="{e(n)}"{" checked" if k == "meat" else ""}><span>{e(n)}<small>{e(", ".join(SHORT[L][k]))}</small></span></label>' for k, n, _ in f["menus"])
     return f'<div class="field" id="menu-field"><span class="label">{e(f["field"])}</span><div class="choices">{opts}</div><p class="hint">{e(f["hint"])}</p></div>'
-SHORT = {"he": {"meat": ["בקר", "עוף"], "dairy": ["גבינה ובצל", "תירס", "תרד וגבינה"]}, "en": {"meat": ["beef", "chicken"], "dairy": ["cheese and onion", "corn", "spinach and cheese"]}}
+SHORT = {"he": {"meat": ["בקר", "עוף"], "dairy": ["גבינה ובצל", "חומיטה (תירס)", "תרד וגבינה"]}, "en": {"meat": ["beef", "chicken"], "dairy": ["cheese and onion", "humita (corn)", "spinach and cheese"]}}
